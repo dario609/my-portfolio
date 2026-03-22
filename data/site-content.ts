@@ -897,6 +897,10 @@ export const siteContent: SiteContent = {
       icon: "/assets/skills/vuejs.webp"
     },
     {
+      name: "Angular.js",
+      icon: "/assets/skills/angularjs.webp"
+    },
+    {
       name: "JavaScript",
       icon: "/assets/skills/javascript.svg"
     },
