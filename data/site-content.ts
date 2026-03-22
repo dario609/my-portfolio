@@ -592,6 +592,147 @@ export const siteContent: SiteContent = {
       image: "/assets/projects/arbitrage-bot.png"
     },
     {
+      title: "Shark Eyes Global: Swimming Gear & B2B Platform",
+      src: "_next/shop1fee9.png?url=%2Fimages%2Fsharkeyes.png&w=3840&q=75",
+      description: "A lead-focused, responsive website and e-commerce platform for swimming gear, featuring interactive forms, CRM integration, fantasy UI/UX, fast loading, and multiple payment options (PayPal, Apple Pay, Google Pay, Visa, Mastercard) to boost client engagement and conversion.",
+      tags: [
+        "Vue.js",
+        "React",
+        "Shopify",
+        "Swimming Gear",
+        "B2B",
+        "+ 3"
+      ],
+      href: "https://www.sharkeyesglobal.com/",
+      categories: [
+        "Shopify",
+        "Custom Web Development"
+      ],
+      image: "/assets/projects/sharkeyes-shop.png"
+    },
+    {
+      title: "Topify Store: Canadian Online Retail",
+      src: "_next/shop1fee9.png?url=%2Fimages%2Ftopifystore.png&w=3840&q=75",
+      description: "An e-commerce platform for a Canadian online retail store, featuring a responsive design, fast-loading interactive product catalog, secure checkout, and optimized user experience for Canadian customers.",
+      tags: [
+        "Shopify",
+        "E-commerce",
+        "Online Retail",
+        "topifystore",
+        "+ 3"
+      ],
+      href: "https://topifystore.ca/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/topifystore-shop.png"
+    },
+    {
+      title: "9Teen Boutique: Women's Fashion",
+      src: "_next/shop1fee9.png?url=%2Fimages%2F9teenboutique.png&w=3840&q=75",
+      description: "An e-commerce platform for a women’s fashion boutique, featuring a responsive store with trendy collections, enhanced product galleries, and a streamlined checkout experience to boost engagement and conversions.",
+      tags: [
+        "Shopify",
+        "E-commerce",
+        "Women's Fashion",
+        "9teenboutique",
+        "+ 3"
+      ],
+      href: "https://9teenboutique.com/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/9teenboutique-shop.png"
+    },
+    {
+      title: "Shop Ambiance: Women's Fashion Boutique",
+      src: "_next/shop1fee9.png?url=%2Fimages%2Fshopambiance.png&w=3840&q=75",
+      description: "An e-commerce platform for a women’s fashion boutique, featuring a responsive store with curated collections, seamless browsing and checkout, and a premium brand-focused shopping experience.",
+      tags: [
+        "Shopify",
+        "E-commerce",
+        "Women's Fashion",
+        "shopambiance",
+        "+ 3"
+      ],
+      href: "https://www.shopambiance.com/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/shopambiance-shop.png"
+    },
+    {
+      title: "The Things Between: Fashion & Lifestyle",
+      src: "_next/shop1fee9.png?url=%2Fimages%2Fthingsbetween.png&w=3840&q=75",
+      description: "An e-commerce platform for fashion and lifestyle products, featuring a responsive store with elevated design, smooth browsing and checkout flow, and a focus on everyday comfort and style.",
+      tags: [
+        "Shopify",
+        "E-commerce",
+        "thethingsbetween",
+        "Fashion",
+        "Lifestyle",
+
+        "+ 4"
+      ],
+      href: "https://thethingsbetween.com/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/thingsbetween-shop.png"
+    },
+    {
+      title: "Knee Brace Australia: Ergonomic Knee Braces",
+      src: "_next/shop1fee9.png?url=%2Fimages%2Fkneebrace.png&w=3840&q=75",
+      description: "An e-commerce platform for ergonomic knee braces, featuring a responsive store with clear product presentation, smooth browsing experience, and nationwide shipping across Australia.",
+      tags: [
+        "Shopify",
+        "E-commerce",
+        "kneebraceaustralia",
+        "Health",
+        "Wellness",
+        "+ 3"
+      ],
+      href: "https://kneebraceaustralia.com.au/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/kneebrace-shop.png"
+    },
+    {
+      title: "Fragrance.one: Premium Fragrances",
+      src: "_next/shop1fee9.png?url=%2Fimages%2Fshop1.png&w=3840&q=75",
+      description: "An e-commerce platform for fitness apparel and accessories, featuring a responsive Shopify store with sleek design and a seamless shopping experience.",
+      tags: [
+        "Shopify",
+        "E-commerce",
+        "Premium Fragrances",
+        "fragrance",
+        "+ 3"
+      ],
+      href: "https://www.fragrance.one/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/fragranceone-shop.png"
+    },
+    {
+      title: "Gymshark: Fitness Apparel & Accessories",
+      src: "_next/shop1fee9.png?url=%2Fimages%2Fshop1.png&w=3840&q=75",
+      description: "An e-commerce platform for fitness apparel and accessories, featuring a responsive Shopify store with sleek design and a seamless shopping experience.",
+      tags: [
+        "Shopify",
+        "E-commerce",
+        "Fitness Apparel & Accessories",
+        "gymshark",
+        "+ 3"
+      ],
+      href: "https://www.gymshark.com/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/gymshark-shop.png"
+    },
+    {
       title: "Ruggable: Washable Rugs",
       src: "_next/shop1fee9.png?url=%2Fimages%2Fshop1.png&w=3840&q=75",
       description: "An e-commerce platform for washable rugs and home decor, featuring a responsive Shopify store with modern design and seamless shopping experience.",
