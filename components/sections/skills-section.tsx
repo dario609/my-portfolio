@@ -1,0 +1,56 @@
+import Image from "next/image";
+import { Reveal } from "@/components/ui/reveal";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+import type { SiteContent } from "@/types/portfolio";
+
+interface SkillsSectionProps {
+  content: SiteContent;
+}
+
+export function SkillsSection({ content }: SkillsSectionProps) {
+  return (
+    <section
+      id="skills"
+      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[var(--bgColor)]"
+    >
+      <div className="absolute inset-0 bg-[url('/stars.svg')] bg-cover bg-center opacity-20" />
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/10 via-blue-900/10 to-pink-900/10" />
+
+      <div className="constrained-width relative z-20 flex w-full flex-col overflow-hidden p-4 py-16">
+        <div className="relative flex w-full flex-col items-start gap-12">
+          <Reveal className="relative flex w-full flex-row items-center gap-4">
+            <h2 className="whitespace-nowrap text-2xl font-bold text-white sm:text-3xl md:text-4xl">&lt; Tech Stack /&gt;</h2>
+            <div className="ml-4 h-px flex-1 bg-gradient-to-r from-purple-500 via-pink-500 to-transparent" />
+          </Reveal>
+
+          <div className="relative mt-8 grid w-full grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-10">
+            {content.skills.map((skill, index) => (
+              <Reveal key={skill.name} delay={Math.min(index * 0.02, 0.18)}>
+                <SpotlightCard className="group relative aspect-square w-full rounded-lg border border-white/10 bg-white/5 p-4 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10">
+                  <div className="relative flex h-full w-full flex-col items-center justify-center gap-2">
+                    <div className="relative flex h-12 w-12 items-center justify-center sm:h-16 sm:w-16">
+                      {skill.icon ? (
+                        <Image
+                          src={skill.icon}
+                          alt={`logo-${skill.name}`}
+                          width={64}
+                          height={64}
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center rounded-full bg-cyan-400/20 text-sm font-semibold text-cyan-300">
+                          {skill.name.slice(0, 2).toUpperCase()}
+                        </div>
+                      )}
+                    </div>
+                    <p className="text-center text-xs font-medium leading-tight text-white sm:text-sm">{skill.name}</p>
+                  </div>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
