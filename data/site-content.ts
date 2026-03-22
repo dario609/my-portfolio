@@ -889,6 +889,10 @@ export const siteContent: SiteContent = {
       icon: "/assets/skills/react.svg"
     },
     {
+      name: "Next.js",
+      icon: "/assets/skills/nextjs.webp"
+    },
+    {
       name: "JavaScript",
       icon: "/assets/skills/javascript.svg"
     },
@@ -903,10 +907,6 @@ export const siteContent: SiteContent = {
     {
       name: "Dart",
       icon: "/assets/skills/dart.svg"
-    },
-    {
-      name: "Next.js",
-      icon: "/assets/skills/nextjs.webp"
     },
     {
       name: "HTML",
