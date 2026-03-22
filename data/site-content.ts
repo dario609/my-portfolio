@@ -605,8 +605,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.sharkeyesglobal.com/",
       categories: [
-        "Shopify",
-        "Custom Web Development"
+        "Shopify"
       ],
       image: "/assets/projects/sharkeyes-shop.png"
     },
