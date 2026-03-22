@@ -592,6 +592,23 @@ export const siteContent: SiteContent = {
       image: "/assets/projects/arbitrage-bot.png"
     },
     {
+      title: "Nordic Rooms: Scandinavian Homewares",
+      src: "_next/shop1fee9.png?url=%2Fimages%2Fnordicrooms.png&w=3840&q=75",
+      description: "An e-commerce platform for Scandinavian homewares, featuring a responsive store with curated product listings, advanced filtering, and a clean UI to enhance browsing, user experience, and online sales.",
+      tags: [
+        "Shopify",
+        "E-commerce",
+        "Homewares",
+        "nordicrooms",
+        "+ 3"
+      ],
+      href: "https://www.nordicrooms.com.au/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/nordicrooms-shop.png"
+    },
+    {
       title: "Shark Eyes Global: Swimming Gear & B2B Platform",
       src: "_next/shop1fee9.png?url=%2Fimages%2Fsharkeyes.png&w=3840&q=75",
       description: "A lead-focused, responsive website and e-commerce platform for swimming gear, featuring interactive forms, CRM integration, fantasy UI/UX, fast loading, and multiple payment options (PayPal, Apple Pay, Google Pay, Visa, Mastercard) to boost client engagement and conversion.",
@@ -625,6 +642,23 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       image: "/assets/projects/topifystore-shop.png"
+    },
+    {
+      title: "Luca Living: Homewares & Lifestyle",
+      src: "_next/shop1fee9.png?url=%2Fimages%2Flucaliving.png&w=3840&q=75",
+      description: "An e-commerce platform for homewares and lifestyle products, featuring a responsive store with dynamic product listings, advanced filtering, and a clean UI to improve browsing, user experience, and online sales.",
+      tags: [
+        "Shopify",
+        "E-commerce",
+        "Homewares",
+        "lucaliving",
+        "+ 3"
+      ],
+      href: "https://www.lucaliving.com.au/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/lucaliving-shop.png"
     },
     {
       title: "9Teen Boutique: Women's Fashion",
