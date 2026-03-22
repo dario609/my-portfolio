@@ -893,6 +893,10 @@ export const siteContent: SiteContent = {
       icon: "/assets/skills/nextjs.webp"
     },
     {
+      name: "Vue.js",
+      icon: "/assets/skills/vuejs.webp"
+    },
+    {
       name: "JavaScript",
       icon: "/assets/skills/javascript.svg"
     },
