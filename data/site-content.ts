@@ -925,6 +925,10 @@ export const siteContent: SiteContent = {
       icon: "/assets/skills/css.svg"
     },
     {
+      name: "CSS",
+      icon: "/assets/skills/tailwindcss.jpg"
+    },
+    {
       name: "SASS",
       icon: "/assets/skills/sass.svg"
     },
