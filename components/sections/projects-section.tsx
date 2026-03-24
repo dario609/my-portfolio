@@ -86,7 +86,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   <div className="relative flex w-full flex-col items-start gap-3 p-4">
                     <h3 className="text-lg font-bold text-white">{project.title}</h3>
                     <p className="line-clamp-2 text-sm text-white/70">{project.description}</p>
-                    <div className="relative mt-2 flex w-full flex-wrap items-center gap-2">
+                    <div className="relative mt-2 flex w-full flex-wrap items-center gap-2 justify-between">
                       {project.tags.map((tag) => {
                         const compact = /^\+\s?\d+$/i.test(tag) || /^\+\d+$/i.test(tag);
                         return (

@@ -661,6 +661,41 @@ export const siteContent: SiteContent = {
       image: "/assets/projects/lucaliving-shop.png"
     },
     {
+      title: "RSChrono: Precision Timepieces & Accessories",
+      src: "_next/shop1fee9.png?url=%2Fimages%2Frschrono.png&w=3840&q=75",
+      description: "An e‑commerce platform for premium watches and accessories, featuring a responsive design, refined product presentation, seamless browsing, and an optimized user experience to boost engagement and online sales.",
+      tags: [
+        "Shopify",
+        "E‑commerce",
+        "Watches",
+        "Accessories",
+        "rschrono",
+        "+ 3"
+      ],
+      href: "https://www.rschrono.com/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/rschrono-shop.png"
+    },
+    {
+      title: "Ultima Peak: Adventure & Travel",
+      src: "_next/ultimapeak123.png?url=%2Fimages%2Fultimapeak.png&w=3840&q=75",
+      description: "A dynamic adventure and travel platform showcasing curated trips and outdoor experiences, featuring responsive pages, interactive components, and optimized UX to help users explore, book, and enjoy seamless journeys across devices.",
+      tags: [
+        "Shopify",
+        "E-commerce",
+        "Adventure",
+        "UltimaPeak",
+        "+ 3"
+      ],
+      href: "https://ultimapeak.com/",
+      categories: [
+        "Shopify"
+      ],
+      image: "/assets/projects/ultimapeak-travel.png"
+    },
+    {
       title: "9Teen Boutique: Women's Fashion",
       src: "_next/shop1fee9.png?url=%2Fimages%2F9teenboutique.png&w=3840&q=75",
       description: "An e-commerce platform for a women’s fashion boutique, featuring a responsive store with trendy collections, enhanced product galleries, and a streamlined checkout experience to boost engagement and conversions.",
