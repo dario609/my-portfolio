@@ -1317,6 +1317,24 @@ export const siteContent: SiteContent = {
         "E-commerce",
       ],
       image: "/assets/projects/gorilla-prize-draw.png"
+    },
+    {
+      title: "HeraldLenders: Financial Services Platform",
+      src: "_next/heraldlenders123.png?url=%2Fimages%2Fheraldlenders.png&w=3840&q=75",
+      description: "Digital platform for HeraldLenders, a United States–based financial services provider. Developed and optimized the interface to simplify loan access, enhance user engagement, satisfy clients, and support long-term growth.",
+      tags: [
+        "React",
+        "TailwindCSS",
+        "Financial Services",
+        "Loan Platform",
+        "Interactive UI",
+        "+ 2"
+      ],
+      href: "https://heraldlenders.com/",
+      categories: [
+        "Finance"
+      ],
+      image: "/assets/projects/heraldlenders-finance.png"
     }
   ],
   
