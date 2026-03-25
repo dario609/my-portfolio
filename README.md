@@ -1,6 +1,6 @@
-# Portfolio Clone UI — Animated Update
+# Portfolio — Animated Update
 
-This package is a Vercel-ready **Next.js + TypeScript** portfolio clone rebuilt from the live reference structure and the mirrored export you uploaded.
+This package is a Vercel-ready **Next.js + TypeScript** portfolio rebuilt from the live reference structure and the mirrored export you uploaded.
 
 ## Added in this update
 

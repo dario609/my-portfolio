@@ -10,7 +10,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio Clone UI",
+  title: "Rico Portfolio",
   description: "Closer UI and animation clone rebuilt as a Next.js fullstack-ready portfolio frontend."
 };
 
