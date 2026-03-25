@@ -2,11 +2,14 @@ export type ProjectCategory =
   | "All"
   | "AI"
   | "Automation"
-  | "Shopify"
+  | "E-commerce"
+  | "Finance"
   | "Mobile"
-  | "Blockchain"
-  | "Trading"
-  | "Trading Bot";
+  | "Web Apps"
+  | "Portfolio"
+  | "Business"
+  | "Health"
+  | "Real Estate";
 
 export interface Project {
   title: string;

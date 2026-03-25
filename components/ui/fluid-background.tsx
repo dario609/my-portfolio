@@ -2,24 +2,54 @@
 
 import { useEffect, useRef } from "react";
 
-type Particle = {
+type SymbolParticle = {
   x: number;
   y: number;
   vx: number;
   vy: number;
   size: number;
   opacity: number;
+  text: string;
+  life: number;
+  maxLife: number;
 };
 
-type Orb = {
+type Star = {
   x: number;
   y: number;
-  r: number;
-  vx: number;
-  vy: number;
-  hue: number;
-  alpha: number;
+  size: number;
+  opacity: number;
+  speed: number;
 };
+
+const SYMBOLS = [
+  "0",
+  "1",
+  "{",
+  "}",
+  "<",
+  ">",
+  "/",
+  "=",
+  "(",
+  ")",
+  "[",
+  "]",
+  ";",
+  "&",
+  "*",
+  "#",
+  "@",
+  "%",
+  "!",
+  "?",
+  "+",
+  "-",
+];
+
+function randomBetween(min: number, max: number) {
+  return Math.random() * (max - min) + min;
+}
 
 export function FluidBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -28,144 +58,163 @@ export function FluidBackground() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext("2d", { alpha: true });
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let raf = 0;
     let width = 0;
     let height = 0;
+
     const pointer = {
-      x: 0.5,
-      y: 0.5,
-      tx: 0.5,
-      ty: 0.5,
-      active: false
+      x: 0,
+      y: 0,
+      active: false,
     };
 
-    const particles: Particle[] = Array.from({ length: 90 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.00075,
-      vy: (Math.random() - 0.5) * 0.00075,
-      size: 0.8 + Math.random() * 1.6,
-      opacity: 0.2 + Math.random() * 0.4
-    }));
+    let stars: Star[] = [];
+    let particles: SymbolParticle[] = [];
 
-    const orbs: Orb[] = Array.from({ length: 8 }, (_, index) => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: 160 + Math.random() * 140,
-      vx: (Math.random() - 0.5) * 0.00018,
-      vy: (Math.random() - 0.5) * 0.00018,
-      hue: index % 3 === 0 ? 190 : index % 3 === 1 ? 275 : 325,
-      alpha: 0.04 + Math.random() * 0.04
-    }));
+    const getFocusPoint = () => {
+      const isMobile = window.innerWidth < 1024;
+      return {
+        x: isMobile ? window.innerWidth * 0.5 : window.innerWidth * 0.22,
+        y: window.innerHeight * 0.5,
+      };
+    };
+
+    let focus = getFocusPoint();
+
+    const createParticle = (): SymbolParticle => {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = randomBetween(80, 220);
+
+      return {
+        x: focus.x + Math.cos(angle) * radius,
+        y: focus.y + Math.sin(angle) * radius,
+        vx: randomBetween(-0.2, 0.2),
+        vy: randomBetween(-0.2, 0.2),
+        size: randomBetween(10, 22),
+        opacity: randomBetween(0.35, 0.85),
+        text: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
+        life: 0,
+        maxLife: randomBetween(220, 420),
+      };
+    };
 
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
+
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
+
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      focus = getFocusPoint();
+
+      stars = Array.from({ length: Math.floor((width * height) / 11000) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: randomBetween(0.6, 1.8),
+        opacity: randomBetween(0.2, 0.9),
+        speed: randomBetween(0.002, 0.01),
+      }));
+
+      particles = Array.from({ length: 26 }, () => createParticle());
     };
 
-    const move = (event: MouseEvent | TouchEvent) => {
-      const point = "touches" in event ? event.touches[0] : event;
-      if (!point) return;
-      pointer.tx = point.clientX / Math.max(window.innerWidth, 1);
-      pointer.ty = point.clientY / Math.max(window.innerHeight, 1);
+    const onMove = (event: MouseEvent) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
       pointer.active = true;
     };
 
-    const stop = () => {
+    const onLeave = () => {
       pointer.active = false;
     };
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
 
-      ctx.globalCompositeOperation = "source-over";
-      const baseGradient = ctx.createLinearGradient(0, 0, width, height);
-      baseGradient.addColorStop(0, "rgba(10, 13, 15, 0.06)");
-      baseGradient.addColorStop(0.5, "rgba(10, 13, 15, 0.0)");
-      baseGradient.addColorStop(1, "rgba(10, 13, 15, 0.06)");
-      ctx.fillStyle = baseGradient;
+      const bg = ctx.createLinearGradient(0, 0, width, height);
+      bg.addColorStop(0, "rgba(10, 13, 15, 0.25)");
+      bg.addColorStop(0.5, "rgba(10, 13, 15, 0.08)");
+      bg.addColorStop(1, "rgba(10, 13, 15, 0.25)");
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, width, height);
 
-      ctx.globalCompositeOperation = "lighter";
-      for (const orb of orbs) {
-        orb.x += orb.vx + (pointer.x - 0.5) * 0.00005;
-        orb.y += orb.vy + (pointer.y - 0.5) * 0.00005;
-        if (orb.x < -0.15) orb.x = 1.15;
-        if (orb.x > 1.15) orb.x = -0.15;
-        if (orb.y < -0.15) orb.y = 1.15;
-        if (orb.y > 1.15) orb.y = -0.15;
+      for (const star of stars) {
+        star.opacity += Math.sin(Date.now() * 0.001 * star.speed * 100) * 0.002;
 
-        const x = orb.x * width;
-        const y = orb.y * height;
-        const gradient = ctx.createRadialGradient(x, y, 0, x, y, orb.r);
-        gradient.addColorStop(0, `hsla(${orb.hue} 92% 60% / ${orb.alpha})`);
-        gradient.addColorStop(0.35, `hsla(${orb.hue} 90% 55% / ${orb.alpha * 0.35})`);
-        gradient.addColorStop(1, `hsla(${orb.hue} 90% 55% / 0)`);
-        ctx.fillStyle = gradient;
         ctx.beginPath();
-        ctx.arc(x, y, orb.r, 0, Math.PI * 2);
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${Math.max(0.12, Math.min(1, star.opacity))})`;
         ctx.fill();
       }
 
-      ctx.globalCompositeOperation = "source-over";
-      const points = particles.map((particle) => {
-        particle.x += particle.vx + (pointer.x - 0.5) * 0.00022;
-        particle.y += particle.vy + (pointer.y - 0.5) * 0.00018;
+      for (const particle of particles) {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
 
-        if (particle.x < -0.05) particle.x = 1.05;
-        if (particle.x > 1.05) particle.x = -0.05;
-        if (particle.y < -0.05) particle.y = 1.05;
-        if (particle.y > 1.05) particle.y = -0.05;
+        const dx = focus.x - particle.x;
+        const dy = focus.y - particle.y;
+        const dist = Math.hypot(dx, dy);
 
-        const px = particle.x * width;
-        const py = particle.y * height;
-
-        ctx.fillStyle = `rgba(226, 232, 240, ${particle.opacity})`;
-        ctx.beginPath();
-        ctx.arc(px, py, particle.size, 0, Math.PI * 2);
-        ctx.fill();
-
-        return { x: px, y: py, opacity: particle.opacity };
-      });
-
-      const maxDistance = 120;
-      for (let i = 0; i < points.length; i += 1) {
-        for (let j = i + 1; j < points.length; j += 1) {
-          const dx = points[i].x - points[j].x;
-          const dy = points[i].y - points[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist > maxDistance) continue;
-          const alpha = (1 - dist / maxDistance) * 0.14;
-          ctx.strokeStyle = `rgba(125, 211, 252, ${alpha})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(points[i].x, points[i].y);
-          ctx.lineTo(points[j].x, points[j].y);
-          ctx.stroke();
+        if (dist > 180) {
+          const angle = Math.atan2(dy, dx);
+          particle.vx += Math.cos(angle) * 0.008;
+          particle.vy += Math.sin(angle) * 0.008;
         }
+
+        particle.vx *= 0.992;
+        particle.vy *= 0.992;
+        particle.life += 1;
+
+        const fade = 1 - particle.life / particle.maxLife;
+        const pulse = 0.45 + 0.2 * Math.sin(particle.life * 0.09);
+        particle.opacity = Math.max(0.15, pulse * fade);
+
+        if (particle.life >= particle.maxLife || particle.opacity <= 0.1) {
+          Object.assign(particle, createParticle());
+        }
+
+        ctx.save();
+        ctx.globalAlpha = particle.opacity;
+        ctx.font = `bold ${particle.size}px monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        const colors = [
+          `rgba(34, 197, 94, ${particle.opacity})`,
+          `rgba(59, 130, 246, ${particle.opacity})`,
+          `rgba(168, 85, 247, ${particle.opacity})`,
+          `rgba(236, 72, 153, ${particle.opacity})`,
+        ];
+
+        const color = colors[Math.floor((particle.life / 10) % colors.length)];
+        ctx.fillStyle = color;
+        ctx.shadowBlur = 16;
+        ctx.shadowColor = color;
+        ctx.fillText(particle.text, particle.x, particle.y);
+        ctx.restore();
+      }
+
+      if (particles.length < 32 && Math.random() < 0.02) {
+        particles.push(createParticle());
       }
 
       if (pointer.active) {
-        const px = pointer.x * width;
-        const py = pointer.y * height;
-        const cursorGlow = ctx.createRadialGradient(px, py, 0, px, py, 180);
-        cursorGlow.addColorStop(0, "rgba(34, 211, 238, 0.12)");
-        cursorGlow.addColorStop(0.5, "rgba(168, 85, 247, 0.06)");
-        cursorGlow.addColorStop(1, "rgba(168, 85, 247, 0)");
-        ctx.fillStyle = cursorGlow;
+        const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 220);
+        glow.addColorStop(0, "rgba(34,211,238,0.12)");
+        glow.addColorStop(0.35, "rgba(59,130,246,0.08)");
+        glow.addColorStop(0.65, "rgba(168,85,247,0.05)");
+        glow.addColorStop(1, "rgba(168,85,247,0)");
+        ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(px, py, 180, 0, Math.PI * 2);
+        ctx.arc(pointer.x, pointer.y, 220, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -176,26 +225,23 @@ export function FluidBackground() {
     render();
 
     window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", move, { passive: true });
-    window.addEventListener("touchmove", move, { passive: true });
-    window.addEventListener("mouseleave", stop);
-    window.addEventListener("touchend", stop);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("mouseleave", onLeave);
 
     return () => {
       window.cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", move);
-      window.removeEventListener("touchmove", move);
-      window.removeEventListener("mouseleave", stop);
-      window.removeEventListener("touchend", stop);
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseleave", onLeave);
     };
   }, []);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[1] overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.08),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.08),transparent_30%)]" />
-      <div className="noise-overlay absolute inset-0 opacity-40" />
-      <canvas ref={canvasRef} id="fluid" className="block h-screen w-screen opacity-90" />
+      <div className="absolute inset-0 bg-[url('/stars.svg')] bg-cover bg-center opacity-20" />
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/10 via-blue-900/10 to-pink-900/10" />
+      <div className="noise-overlay absolute inset-0 opacity-30" />
+      <canvas ref={canvasRef} className="block h-screen w-screen opacity-90" />
     </div>
   );
 }

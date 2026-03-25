@@ -8,6 +8,7 @@ import { AnimatedCursor } from "@/components/ui/animated-cursor";
 import { FluidBackground } from "@/components/ui/fluid-background";
 import { ScrollToTopButton } from "@/components/ui/scroll-to-top-button";
 import { siteContent } from "@/data/site-content";
+import { SpaceHeroCanvas } from "@/components/ui/space-hero-canvas";
 
 export default function HomePage() {
   return (
@@ -21,6 +22,7 @@ export default function HomePage() {
       <SkillsSection content={siteContent} />
       <ContactSection content={siteContent} />
       <ScrollToTopButton />
+      <SpaceHeroCanvas />
     </main>
   );
 }

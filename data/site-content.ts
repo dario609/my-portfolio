@@ -14,11 +14,15 @@ export const siteContent: SiteContent = {
     "All",
     "AI",
     "Automation",
-    "Shopify",
+    "Finance",
+    "E-commerce",
     "Mobile",
-    "Blockchain",
-    "Trading",
-    "Trading Bot"
+    "Web Apps",
+    "Portfolio",
+    "Business",
+
+    "Health",
+    "Real Estate"
   ],
   projects: [
     {
@@ -34,7 +38,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.vitadao.com/",
       categories: [
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/vitdao.png"
     },
@@ -51,7 +55,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://somniumspace.com/",
       categories: [
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/metaverse-blockchain.png"
     },
@@ -60,6 +64,7 @@ export const siteContent: SiteContent = {
       src: "_next/resonate55e1.png?url=%2Fimages%2Fresonate.png&w=3840&q=75",
       description: "A social virtual reality platform with blockchain integration and AI-powered interactions.",
       tags: [
+        "AI Developement",
         "C#",
         ".NET",
         "Blockchain",
@@ -69,7 +74,7 @@ export const siteContent: SiteContent = {
       href: "https://resonite.com/",
       categories: [
         "AI",
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/social-vr-platform.png"
     },
@@ -86,7 +91,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.bleap.finance/",
       categories: [
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/non-custodial-fintech-platform.png"
     },
@@ -95,6 +100,7 @@ export const siteContent: SiteContent = {
       src: "_next/nyxci161d2.png?url=%2Fimages%2Fnyxci1.png&w=3840&q=75",
       description: "An AI-powered agent integrated with blockchain technology for intelligent crypto operations.",
       tags: [
+        "AI Developement",
         "Web3",
         "Blockchain",
         "CryptoCurrency",
@@ -104,7 +110,7 @@ export const siteContent: SiteContent = {
       href: "https://nyxcipher.ai/",
       categories: [
         "AI",
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/blockchain-ai-agent.png"
     },
@@ -121,7 +127,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://ecofrog.my.canva.site/greentv-dao",
       categories: [
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/greentv.png"
     },
@@ -138,7 +144,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://nefentus.com/",
       categories: [
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/crypto-payment-gateway.png"
     },
@@ -155,7 +161,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://dexfi.com/",
       categories: [
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/defi-project.png"
     },
@@ -168,13 +174,12 @@ export const siteContent: SiteContent = {
         "bundler",
         "anchor",
         "web3",
+        "Blockchain",
         "+ 3"
       ],
       href: "https://app.pumpski.fun/",
       categories: [
-        "Blockchain",
-        "Trading Bot",
-        "Trading"
+        "Finance"
       ],
       image: "/assets/projects/pumpfun-wallet-tool.png"
     },
@@ -191,7 +196,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://france-colombage.com/",
       categories: [
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/nft-game-development.png"
     },
@@ -204,11 +209,12 @@ export const siteContent: SiteContent = {
         "Rust",
         "SmartContract",
         "Web3",
+        "Blockchain",
         "+ 1"
       ],
       href: "https://boop.fun/",
       categories: [
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/token-launchpad.png"
     },
@@ -225,7 +231,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://betpanda1.io/",
       categories: [
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/crypto-gambling.png"
     },
@@ -242,7 +248,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://floppylabs.io/",
       categories: [
-        "Blockchain"
+        "Finance"
       ],
       image: "/assets/projects/nft-project.png"
     },
@@ -268,8 +274,8 @@ export const siteContent: SiteContent = {
       src: "_next/talkie1a1f.png?url=%2Fimages%2Ftalkie.png&w=3840&q=75",
       description: "A healthcare-focused AI agent platform with full-stack development for medical consultations.",
       tags: [
-        "Healthcare",
         "AI Developement",
+        "Healthcare",
         "AI Agent",
         "Next.js",
         "+ 5"
@@ -498,7 +504,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://tradingvps.io/",
       categories: [
-        "Trading"
+        "Finance"
       ],
       image: "/assets/projects/tradingvps-vps-hosting-for-trading.png"
     },
@@ -515,7 +521,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://turbotrade.tech/",
       categories: [
-        "Trading"
+        "Finance"
       ],
       image: "/assets/projects/turbotrade-trading-platform.png"
     },
@@ -532,7 +538,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://spaace.io/",
       categories: [
-        "Trading"
+        "Finance"
       ],
       image: "/assets/projects/spaace-trading-platform.png"
     },
@@ -549,7 +555,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://tradoxvps.com/",
       categories: [
-        "Trading"
+        "Finance"
       ],
       image: "/assets/projects/tradoxvps-vps-for-trading.png"
     },
@@ -558,17 +564,18 @@ export const siteContent: SiteContent = {
       src: "_next/solana-sniperbotd1f1.png?url=%2Fimages%2Fsolana-sniper%20bot.png&w=3840&q=75",
       description: "An advanced Solana sniper bot designed for high-speed token launches and new listing detection. Features real-time monitoring, instant execution, and automated trading strategies for Pump.fun and other Solana DEX platforms.",
       tags: [
+        "Automation",
         "Solana",
         "Trading Bot",
         "Sniper Bot",
         "Web3",
+        "Blockchain",
         "+ 6"
       ],
       href: "index.html",
       categories: [
         "Automation",
-        "Blockchain",
-        "Trading Bot"
+        "Finance"
       ],
       image: "/assets/projects/solana-sniper-bot.png"
     },
@@ -577,17 +584,18 @@ export const siteContent: SiteContent = {
       src: "_next/solana-arbitrage-bot9331.png?url=%2Fimages%2Fsolana-arbitrage-bot.png&w=3840&q=75",
       description: "A sophisticated arbitrage trading bot that identifies and exploits price differences across multiple Solana DEX platforms. Features real-time price monitoring, automated execution, and risk management for profitable arbitrage opportunities.",
       tags: [
+        "Automation",
         "Arbitrage Trading",
         "Trading Bot",
         "Solana",
         "DEX Arbitrage",
+        "Blockchain",
         "+ 6"
       ],
       href: "index.html",
       categories: [
         "Automation",
-        "Blockchain",
-        "Trading Bot"
+        "Finance"
       ],
       image: "/assets/projects/arbitrage-bot.png"
     },
@@ -604,7 +612,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.nordicrooms.com.au/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/nordicrooms-shop.png"
     },
@@ -622,7 +630,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.sharkeyesglobal.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/sharkeyes-shop.png"
     },
@@ -639,7 +647,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://topifystore.ca/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/topifystore-shop.png"
     },
@@ -656,7 +664,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.lucaliving.com.au/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/lucaliving-shop.png"
     },
@@ -674,7 +682,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.rschrono.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/rschrono-shop.png"
     },
@@ -691,7 +699,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://ultimapeak.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/ultimapeak-travel.png"
     },
@@ -708,7 +716,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://9teenboutique.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/9teenboutique-shop.png"
     },
@@ -725,7 +733,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.shopambiance.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/shopambiance-shop.png"
     },
@@ -744,7 +752,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://thethingsbetween.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/thingsbetween-shop.png"
     },
@@ -762,7 +770,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://kneebraceaustralia.com.au/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/kneebrace-shop.png"
     },
@@ -779,7 +787,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.fragrance.one/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/fragranceone-shop.png"
     },
@@ -796,7 +804,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.gymshark.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/gymshark-shop.png"
     },
@@ -813,7 +821,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://ruggable.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/ruggable-washable-rugs.png"
     },
@@ -830,7 +838,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.tinyorganics.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/tiny-organics-organic-baby-food.png"
     },
@@ -847,7 +855,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.cheekbonebeauty.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/cheekbone-beauty-indigenous-beauty-brand.png"
     },
@@ -864,7 +872,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.pipsnacks.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/pip-snacks-premium-snacks.png"
     },
@@ -881,7 +889,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.houseplant.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/houseplant-cannabis-lifestyle-brand.png"
     },
@@ -898,7 +906,7 @@ export const siteContent: SiteContent = {
       ],
       href: "https://www.luxyhair.com/",
       categories: [
-        "Shopify"
+        "E-commerce"
       ],
       image: "/assets/projects/luxy-hair-hair-extensions.png"
     },
@@ -907,6 +915,8 @@ export const siteContent: SiteContent = {
       src: "_next/11660.png?url=%2Fimages%2Fautomation%2F1.png&w=3840&q=75",
       description: "Automated order processing workflow that syncs e-commerce orders across multiple platforms, updates inventory in real-time, and sends automated notifications to fulfillment teams.",
       tags: [
+        "AI Development",
+        "Automation",
         "make.com",
         "API Integration",
         "Webhooks",
@@ -925,6 +935,8 @@ export const siteContent: SiteContent = {
       src: "_next/2f966.png?url=%2Fimages%2Fautomation%2F2.png&w=3840&q=75",
       description: "Intelligent ticket routing system that automatically categorizes support requests, assigns them to appropriate teams based on priority and expertise, and tracks response times.",
       tags: [
+        "AI Development",
+        "Automation",
         "n8n",
         "Workflow Automation",
         "Conditional Logic",
@@ -943,6 +955,7 @@ export const siteContent: SiteContent = {
       src: "_next/36543.png?url=%2Fimages%2Fautomation%2F3.png&w=3840&q=75",
       description: "Automated social media management system that schedules posts across multiple platforms, analyzes engagement metrics, and generates performance reports for marketing teams.",
       tags: [
+        "Automation",
         "make.com",
         "Social Media API",
         "Content Management",
@@ -960,6 +973,7 @@ export const siteContent: SiteContent = {
       src: "_next/46f6e.png?url=%2Fimages%2Fautomation%2F4.png&w=3840&q=75",
       description: "Automated lead management workflow that captures leads from multiple sources, enriches contact data, scores prospects, and syncs seamlessly with CRM systems for sales teams.",
       tags: [
+        "Automation",
         "n8n",
         "CRM Integration",
         "Lead Scoring",
@@ -1090,8 +1104,125 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       image: "/assets/projects/api-monitoring-alert-system.png"
+    },
+
+    // Real Estate
+    {
+      title: "ERA Estate Real Estate Platform",
+      src: "_next/eraestate146.png?url=%2Fimages%2Feraestate.png&w=3840&q=75",
+      description: "A real estate brokerage and property services platform in the UAE, showcasing residential and commercial listings with clear filters and a smooth user experience.",
+      tags: [
+        "Real Estate",
+        "Property Listings",
+        "Three.js",
+        "jQuery",
+        "Webpack",
+        "Datadog",
+        "Cloudflare",
+        "PWA",
+        "HSTS",
+        "HTTP/3",
+        "Priority Hints",
+        "Open Graph",
+        "+ more"
+      ],
+      href: "https://era.estate/",
+      categories: [
+        "Real Estate"
+      ],
+      image: "/assets/projects/era-estate-real-estate-platform.png"
+    },
+    {
+      title: "Property Solutions Hua Hin",
+      src: "_next/propertysolutions146.png?url=%2Fimages%2Fpropertysolutions.png&w=3840&q=75",
+      description: "A real estate agency website in Thailand with intuitive property listings, search and filter features, and lead generation enhancements.",
+      tags: [
+        "Real Estate",
+        "Property Listings",
+        "UI/UX",
+        "WordPress",
+        "Elementor",
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "jQuery",
+        "Bootstrap",
+        "lit-html",
+        "lit-element",
+        "FancyBox",
+        "Chart.js",
+        "SEO",
+        "RankMath",
+        "GA4",
+        "Cloudflare",
+        "NitroPack",
+        "LazySizes",
+        "Weglot",
+        "WhatsApp Chat",
+        "+ more"
+      ],
+      href: "https://propertysolutionshuahin.com/",
+      categories: [
+        "Real Estate"
+      ],
+      image: "/assets/projects/property-solutions-hua-hin.png"
+    },
+    {
+      title: "VAM Construction Inc",
+      src: "_next/vamconstruction146.png?url=%2Fimages%2Fvamconstruction.png&w=3840&q=75",
+      description: "A general contractor website showcasing home construction, remodeling, and renovation services with portfolio sections and lead-generation features.",
+      tags: [
+        "Construction",
+        "Real Estate",
+        "Business",
+        "Portfolio",
+        "UI/UX",  
+        "Alpine.js",
+        "Axios",
+        "JavaScript",
+        "PHP",
+        "Apache",
+        "Google Fonts",
+        "Open Graph",
+        "+ more"
+      ],
+      href: "https://vamconstructioninc.com/",
+      categories: [
+        "Real Estate",
+        "Business",
+        "Portfolio"
+      ],
+      image: "/assets/projects/vam-construction-inc.png"
+    },
+
+    {
+      "title": "NextCare Health Platform",
+      "src": "_next/nextcare146.png?url=%2Fimages%2Fnextcare.png&w=3840&q=75",
+      "description": "A UAE-based health insurance and healthcare platform optimized for claims, appointments, and telehealth services.",
+      "tags": [
+        "WordPress",
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "jQuery",
+        "FancyBox",
+        "Swiper",
+        "Contact Form 7",
+        "Polylang",
+        "Yoast SEO",
+        "Verloop Chat",
+        "Google Analytics (GA4)",
+        "+ more"
+      ],
+      "href": "https://www.nextcarehealth.com/",
+      "categories": [
+        "Health",
+        "Business",
+      ],
+      "image": "/assets/projects/nextcare-health-platform.png"
     }
   ],
+  
   skills: [
     {
       name: "React",
@@ -1247,3 +1378,5 @@ export const siteContent: SiteContent = {
   },
   profileImage: "/assets/profile/portrait.png"
 } as const;
+
+

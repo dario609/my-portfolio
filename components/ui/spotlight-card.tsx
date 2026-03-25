@@ -28,7 +28,7 @@ export function SpotlightCard({ children, className = "" }: SpotlightCardProps) 
   }, []);
 
   return (
-    <div onMouseMove={handleMove} onMouseLeave={reset} className={`spotlight-card ${className}`} data-cursor="interactive">
+    <div onMouseMove={handleMove} onMouseLeave={reset} className={`spotlight-card ${className}`}>
       {children}
     </div>
   );
