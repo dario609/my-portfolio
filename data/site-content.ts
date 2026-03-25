@@ -1297,6 +1297,26 @@ export const siteContent: SiteContent = {
         "E-commerce"
       ],
       image: "/assets/projects/8hearts-luxury-jewelry.png"
+    },
+    {
+      title: "Gorilla Competitions: Prize Draw Platform",
+      src: "_next/gorilla123.png?url=%2Fimages%2Fgorilla.png&w=3840&q=75",
+      description: "Interactive platform for Gorilla Competitions, a UK-based prize draw site offering users chances to win cars, tech, and cash. Developed and optimized the site to make entering and tracking draws seamless, improve engagement, ensure participant satisfaction, and support long-term growth.",
+      tags: [
+        "Vue.js",
+        "Nuxt.js",
+        "TailwindCSS",
+        "Betting",
+        "Game",
+        "Prize Draws",
+        "E-commerce",
+        "+ 2"
+      ],
+      href: "https://www.gorillacompetitions.co.uk/",
+      categories: [
+        "E-commerce",
+      ],
+      image: "/assets/projects/gorilla-prize-draw.png"
     }
   ],
   
