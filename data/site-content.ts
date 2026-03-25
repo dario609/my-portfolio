@@ -1277,6 +1277,26 @@ export const siteContent: SiteContent = {
         "E-commerce",
       ],
       image: "/assets/projects/jontom-fashion-apparel.png"
+    },
+    {
+      title: "8Hearts: Luxury Diamond Jewelry",
+      src: "_next/8hearts123.png?url=%2Fimages%2F8hearts.png&w=3840&q=75",
+      description: "E-commerce platform for 8Hearts, an India-based luxury diamond jewelry brand. Developed the platform to enhance product discovery, boost engagement, satisfy clients, and support long-term growth.",
+      tags: [
+        "Wordpress",
+        "E-commerce",
+        "Luxury Jewelry",
+        "Diamonds",
+        "LiteSpeed",
+        "Yoast SEO",
+        "Hostinger",
+        "+ 2"
+      ],
+      href: "https://8hearts.com/",
+      categories: [
+        "E-commerce"
+      ],
+      image: "/assets/projects/8hearts-luxury-jewelry.png"
     }
   ],
   
