@@ -1220,6 +1220,63 @@ export const siteContent: SiteContent = {
         "Business",
       ],
       "image": "/assets/projects/nextcare-health-platform.png"
+    },
+
+    // ecommerce
+    {
+      title: "VendiBean: Smart Coffee Platform",
+      src: "_next/vendibean123.png?url=%2Fimages%2Fvendibean.png&w=3840&q=75",
+      description: "Interactive platform for VendiBean’s smart coffee solution in San Diego, showcasing barista-quality machines and real-time management tools. Boosted user engagement locally and nationally while supporting long-term growth and client satisfaction.",
+      tags: [
+        "React",
+        "Interactive UI",
+        "Smart Coffee",
+        "Real-time Management",
+        "+ 2"
+      ],
+      href: "https://www.vendibean.com/",
+      categories: [
+        "E-commerce"
+      ],
+      image: "/assets/projects/vendibean-smart-coffee.png"
+    },
+    {
+      title: "Energym: Smart Fitness & Clean Energy",
+      src: "_next/energym123.png?url=%2Fimages%2Fenergym.png&w=3840&q=75",
+      description: "Interactive platform for Energym, a Birmingham, United Kingdom–based smart fitness and clean-energy solution that converts workouts into usable electrical power. Built and optimized the digital experience to highlight product benefits, boost user engagement, satisfy clients, and support long-term growth.",
+      tags: [
+        "E-commerce",
+        "Shopify",
+        "Sports",
+        "Clean Energy",
+        "paypal",
+        "+ 2"
+      ],
+      href: "https://energym.io/",
+      categories: [
+        "E-commerce"
+      ],
+      image: "/assets/projects/energym-smart-fitness.png"
+    },
+    {
+      title: "Jontom: Fashion & Apparel",
+      src: "_next/jontom123.png?url=%2Fimages%2Fjontom.png&w=3840&q=75",
+      description: "Digital storefront for Jontom, a UK-based fashion brand showcasing stylish apparel and accessories. Developed and optimized the platform to improve browsing, boost engagement, satisfy customers, and support long-term growth.",
+      tags: [
+        "Wordpress",
+        "WooCommerce",
+        "React",
+        "E-commerce",
+        "Elementor",
+        "LiteSpeed",
+        "Fashion",
+        "Apparel",
+      ],
+      href: "https://jontom.co.uk/new/",
+      categories: [
+        "E-commerce",
+      ],
+      image: "/assets/projects/jontom-fashion-apparel.png"
     }
   ],
   
