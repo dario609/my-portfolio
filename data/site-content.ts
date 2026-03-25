@@ -1335,6 +1335,23 @@ export const siteContent: SiteContent = {
         "Finance"
       ],
       image: "/assets/projects/heraldlenders-finance.png"
+    },
+    {
+      title: "GAIL: AI Leadership Network",
+      src: "_next/gail123.png?url=%2Fimages%2Fgail.png&w=3840&q=75",
+      description: "Interactive platform for GAIL, a UK-based AI leadership network headquartered in Edinburgh. Developed and optimized the site to showcase insights, Special Interest Groups, and collaboration opportunities, while improving user engagement and supporting long-term member growth and satisfaction.",
+      tags: [
+        "React",
+        "AI Platform",
+        "Community",
+        "Leadership Network",
+        "+ 2"
+      ],
+      href: "https://www.gailnetwork.com/",
+      categories: [
+        "Business"
+      ],
+      image: "/assets/projects/gail-ai-network.png"
     }
   ],
   
