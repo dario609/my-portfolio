@@ -10,8 +10,11 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Rico Portfolio",
-  description: "Closer UI and animation clone rebuilt as a Next.js fullstack-ready portfolio frontend."
+  title: "Rico | Dev",
+  description: "Closer UI and animation clone rebuilt as a Next.js fullstack-ready portfolio frontend.",
+  icons: {
+    icon: "/assets/logo-sm.png" // <- Add your favicon here
+  }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
