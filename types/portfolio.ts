@@ -1,15 +1,16 @@
 export type ProjectCategory =
   | "All"
-  | "AI"
-  | "Automation"
   | "E-commerce"
   | "Finance"
-  | "Mobile"
   | "Web Apps"
   | "Portfolio"
   | "Business"
   | "Health"
-  | "Real Estate";
+  | "Real Estate"
+  | "Mobile"
+  | "AI"
+  | "Automation"
+;
 
 export interface Project {
   title: string;

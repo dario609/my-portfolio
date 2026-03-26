@@ -12,17 +12,16 @@ export const siteContent: SiteContent = {
   availability: "I'm available for freelancing.",
   projectCategories: [
     "All",
-    "AI",
-    "Automation",
-    "Finance",
     "E-commerce",
-    "Mobile",
+    "Finance",
     "Web Apps",
     "Portfolio",
     "Business",
-
     "Health",
-    "Real Estate"
+    "Real Estate",
+    "AI",
+    "Automation",
+    "Mobile", 
   ],
   projects: [
     {
@@ -738,25 +737,6 @@ export const siteContent: SiteContent = {
       image: "/assets/projects/shopambiance-shop.png"
     },
     {
-      title: "The Things Between: Fashion & Lifestyle",
-      src: "_next/shop1fee9.png?url=%2Fimages%2Fthingsbetween.png&w=3840&q=75",
-      description: "An e-commerce platform for fashion and lifestyle products, featuring a responsive store with elevated design, smooth browsing and checkout flow, and a focus on everyday comfort and style.",
-      tags: [
-        "Shopify",
-        "E-commerce",
-        "thethingsbetween",
-        "Fashion",
-        "Lifestyle",
-
-        "+ 4"
-      ],
-      href: "https://thethingsbetween.com/",
-      categories: [
-        "E-commerce"
-      ],
-      image: "/assets/projects/thingsbetween-shop.png"
-    },
-    {
       title: "Knee Brace Australia: Ergonomic Knee Braces",
       src: "_next/shop1fee9.png?url=%2Fimages%2Fkneebrace.png&w=3840&q=75",
       description: "An e-commerce platform for ergonomic knee braces, featuring a responsive store with clear product presentation, smooth browsing experience, and nationwide shipping across Australia.",
@@ -1264,41 +1244,8 @@ export const siteContent: SiteContent = {
       image: "/assets/projects/gail-ai-network.png"
     },
     {
-          title: "8Hearts",
-          src: "/assets/projects/8hearts-luxury-jewelry.png",
-          description: "8hearts.com is an India‑based luxury diamond jewelry brand, and I developed its e‑commerce platform to enhance product discovery, boost engagement, satisfy clients, and support long‑term growth.",
-          tags: [
-            "WordPress",
-            "React",
-            "Chat App",
-            "Animation",
-            "Jewelry",
-            "+ 1"
-          ],
-          href: "https://8hearts.com/",
-          categories: [
-            "E-commerce"
-          ],
-          image: "/assets/projects/8hearts-luxury-jewelry.png"
-        },
-    {
-          title: "9Teen Boutique",
-          src: "/assets/projects/9teenboutique-shop.png",
-          description: "9Teen Boutique is a women’s fashion boutique based in Panama City Beach, Florida, USA, offering trendy apparel, seasonal collections, and accessories both online and in-store.I developed and optimized its e-commerce platform with improved product galleries, responsive design, and streamlined checkout flows to boost user engagement and conversions.",
-          tags: [
-            "Shopify",
-            "Fashion Retail",
-            "Retail UX"
-          ],
-          href: "https://9teenboutique.com/",
-          categories: [
-            "E-commerce"
-          ],
-          image: "/assets/projects/9teenboutique-shop.png"
-        },
-    {
           title: "D2 Trading",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/d2trading.png",
           description: "D2 Trading is a United States–based online retail store offering a variety of products including clothing, accessories, electronics, and lifestyle items through e-commerce channels.I developed and optimized its online storefront with updated product categories, responsive design, and improved checkout flow to enhance user experience and boost conversions.",
           tags: [
             "React",
@@ -1310,101 +1257,13 @@ export const siteContent: SiteContent = {
           ],
           href: "https://www.d2trading.com/",
           categories: [
-            "E-commerce",
             "Finance"
           ],
-          image: "/assets/projects/portrait.png"
-        },
-    {
-          title: "Energym",
-          src: "/assets/projects/energym-smart-fitness.png",
-          description: "Energym is a Birmingham, United Kingdom–based smart fitness and clean‑energy platform that turns workouts into usable electrical power through innovative gym tech.",
-          tags: [
-            "Shopify",
-            "Fitness",
-            "Health",
-            "Animation"
-          ],
-          href: "https://energym.io/",
-          categories: [
-            "E-commerce",
-            "Health"
-          ],
-          image: "/assets/projects/energym-smart-fitness.png"
-        },
-    {
-          title: "Fragrance.one",
-          src: "/assets/projects/fragranceone-shop.png",
-          description: "Fragrance.one is a premium e‑commerce site based in the United States, offering high-end fragrances to global customers.",
-          tags: [
-            "Shopify",
-            "Stay AI",
-            "TailwindCSS",
-            "Animation",
-            "Fragrance"
-          ],
-          href: "https://www.fragrance.one/",
-          categories: [
-            "E-commerce"
-          ],
-          image: "/assets/projects/fragranceone-shop.png"
+          image: "/assets/projects/d2trading.png"
         },
         {
-          title: "Gymshark",
-          src: "/assets/projects/gymshark-shop.png",
-          description: "Gymshark is a fitness apparel platform based in the United Kingdom. I developed its interactive digital experience to boost engagement, showcase products effectively, satisfy users, and support long-term growth.",
-          tags: [
-            "Shopify",
-            "Amazon Webstore",
-            "React",
-            "Next.js",
-            "Fashion Retail",
-            "+ 1"
-          ],
-          href: "https://www.gymshark.com/",
-          categories: [
-            "E-commerce",
-            "Health"
-          ],
-          image: "/assets/projects/gymshark-shop.png"
-        },
-        {
-          title: "Jontom",
-          src: "/assets/projects/jontom-fashion-apparel.png",
-          description: "Jontom is a UK-based fashion brand showcasing stylish apparel and accessories. I developed and optimized its digital storefront to improve browsing, boost engagement, satisfy customers, and support long-term growth.",
-          tags: [
-            "WooCommerce",
-            "React",
-            "Elementor",
-            "Fashion Retail",
-            "Animation",
-            "+ 1"
-          ],
-          href: "https://jontom.co.uk/new/",
-          categories: [
-            "E-commerce"
-          ],
-          image: "/assets/projects/jontom-fashion-apparel.png"
-        },
-    {
-          title: "Knee Brace Australia",
-          src: "/assets/projects/kneebrace-shop.png",
-          description: "Knee Brace Australia is an Australia‑based e‑commerce brand selling ergonomic knee braces nationwide, with warehouses in Melbourne and Sydney and free shipping across Australia.",
-          tags: [
-            "Shopify",
-            "UI/UX",
-            "WooCommerce"
-          ],
-          href: "https://kneebraceaustralia.com.au/",
-          categories: [
-            "E-commerce",
-            "Health"
-          ],
-          image: "/assets/projects/kneebrace-shop.png"
-        },
-    {
           title: "Kunal Jewels",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/kunaljewels.png",
           description: "I built Kunal Jewels, an India-based online jewelry store, creating a responsive platform with interactive product catalogs, inquiry forms, and optimized mobile experience to enhance customer engagement and showcase gold, silver, and diamond collections.",
           tags: [
             "WooCommerce",
@@ -1416,37 +1275,7 @@ export const siteContent: SiteContent = {
           categories: [
             "E-commerce"
           ],
-          image: "/assets/projects/portrait.png"
-        },
-    {
-          title: "Luca Living",
-          src: "/assets/projects/lucaliving-shop.png",
-          description: "Luca Living is an Australian family-owned homewares and lifestyle brand offering innovative storage and décor solutions, where I developed and optimized their eCommerce website with dynamic product listings, filtering, and a clean UI to enhance user experience and online sales.",
-          tags: [
-            "Neto E-Commerce",
-            "AngularJS",
-            "Top Ui/Ux Shopify"
-          ],
-          href: "https://www.lucaliving.com.au/",
-          categories: [
-            "E-commerce"
-          ],
-          image: "/assets/projects/lucaliving-shop.png"
-        },
-    {
-          title: "Nordic Rooms",
-          src: "/assets/projects/nordicrooms-shop.png",
-          description: "Nordic Rooms is an Australian Scandinavian homewares brand offering curated décor and lifestyle products.",
-          tags: [
-            "Neto E-Commerce",
-            "AngularJS",
-            "Top Ui/Ux Shopify"
-          ],
-          href: "https://www.nordicrooms.com.au/",
-          categories: [
-            "E-commerce"
-          ],
-          image: "/assets/projects/nordicrooms-shop.png"
+          image: "/assets/projects/kunaljewels.png"
         },
     {
           title: "Shark Eyes",
@@ -1467,45 +1296,7 @@ export const siteContent: SiteContent = {
           ],
           image: "/assets/projects/sharkeyes-shop.png"
         },
-    {
-          title: "Shark Eyes Global",
-          src: "/assets/projects/portrait.png",
-          description: "I developed a lead-focused, responsive website for Shark Eyes Global in the United States, integrating interactive forms, CRM pipelines, and modern UI/UX to streamline client inquiries, improve engagement, and increase conversion efficiency.",
-          tags: [
-            "Vue.js",
-            "React",
-            "Paypal",
-            "Apple Pay",
-            "Google Pay",
-            "+ 8"
-          ],
-          href: "https://www.sharkeyesglobal.com/",
-          categories: [
-            "E-commerce",
-            "Finance"
-          ],
-          image: "/assets/projects/portrait.png"
-        },
-    {
-          title: "Shop Ambiance",
-          src: "/assets/projects/shopambiance-shop.png",
-          description: "Shop Ambiance is a women’s clothing and lifestyle boutique in California, USA, with physical locations in San Luis Obispo and Paso Robles offering curated fashion, accessories, and seasonal apparel.",
-          tags: [
-            "Shopify",
-            "Boutique Retail",
-            "Shop",
-            "AI Chatbot",
-            "UI/UX",
-            "+ 1"
-          ],
-          href: "https://www.shopambiance.com/",
-          categories: [
-            "E-commerce",
-            "AI"
-          ],
-          image: "/assets/projects/shopambiance-shop.png"
-        },
-    {
+        {
           title: "The Things Between",
           src: "/assets/projects/thingsbetween-shop.png",
           description: "The Things Between is a direct-to-consumer fashion and lifestyle brand selling elevated comfort apparel, accessories, and home goods online, mainly serving customers in Canada and the United States with a focus on casual, everyday style. I developed and optimized its online store to improve product presentation, enhance browsing and checkout flow, and support user engagement and long-term growth.",
@@ -1519,38 +1310,9 @@ export const siteContent: SiteContent = {
           ],
           image: "/assets/projects/thingsbetween-shop.png"
         },
-    {
-          title: "Topify Store",
-          src: "/assets/projects/topifystore-shop.png",
-          description: "Topify Store is a Canada-based e-commerce store providing online retail services to Canadian consumers, focusing on a variety of consumer products via its online platform.",
-          tags: [
-            "Shopify",
-            "UI/UX",
-            "Service Platform"
-          ],
-          href: "https://topifystore.ca/",
-          categories: [
-            "E-commerce"
-          ],
-          image: "/assets/projects/topifystore-shop.png"
-        },
-    {
-          title: "Ultima Peak",
-          src: "/assets/projects/ultimapeak-travel.png",
-          description: "Ultima Peak is a dynamic adventure and travel website showcasing curated experiences, trips, and outdoor activities.",
-          tags: [
-            "Shopify",
-            "UI/UX"
-          ],
-          href: "https://ultimapeak.com/",
-          categories: [
-            "E-commerce"
-          ],
-          image: "/assets/projects/ultimapeak-travel.png"
-        },
-    {
+        {
           title: "Worx",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/worx.png",
           description: "Worx is a global lawn and garden tools brand, headquartered in Suzhou, China, with North American HQ in Charlotte, USA.I developed and optimized its online storefront to highlight products, improve browsing, and boost engagement, supporting long-term growth.",
           tags: [
             "Magento",
@@ -1563,7 +1325,7 @@ export const siteContent: SiteContent = {
           categories: [
             "E-commerce"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/worx.png"
         },
     {
           title: "8Elements Technologies",
@@ -1630,24 +1392,7 @@ export const siteContent: SiteContent = {
           ],
           image: "/assets/projects/europarkhotelbursa.png"
         },
-    {
-          title: "Gorilla Competitions",
-          src: "/assets/projects/gorilla-prize-draw.png",
-          description: "Gorilla Competitions is a United Kingdom‑based prize draw platform where users enter for chances to win big prizes like cars, tech, and cash.",
-          tags: [
-            "Vue.js",
-            "Nuxt.js",
-            "TailwindCSS",
-            "Betting",
-            "Car"
-          ],
-          href: "https://www.gorillacompetitions.co.uk/",
-          categories: [
-            "Business"
-          ],
-          image: "/assets/projects/gorilla-prize-draw.png"
-        },
-    {
+        {
           title: "High Ticket Solutions",
           src: "/assets/projects/highticketsolutions.png",
           description: "High Ticket Solutions is a Montreal, Canada–based business consulting and sales scaling agency helping founders grow revenue on high-ticket offers through automated sales systems, consulting, and performance-based operations.I developed and optimized its platform to clearly showcase service offerings, streamline lead capture, highlight performance guarantees, and create an interactive, conversion-focused experience for prospective clients.",
@@ -1752,7 +1497,7 @@ export const siteContent: SiteContent = {
         },
     {
           title: "Rolls Right Driving School",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/rollsrightdrivingschool.png",
           description: "Rolls Right Driving School is a Canada-based driving school in Surrey, British Columbia, offering ICBC-certified driving lessons, road-test preparation, and defensive driving training for beginner and experienced drivers.",
           tags: [
             "WordPress",
@@ -1765,11 +1510,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/rollsrightdrivingschool.png"
         },
     {
           title: "Sea Green Hotel",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/seagreenhotel.png",
           description: "Sea Green Hotel is a historic 3‑star hotel, offering sea-view rooms, modern amenities, and convenient access to local attractions for tourists and business travelers.",
           tags: [
             "Hotel Booking",
@@ -1780,11 +1525,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/seagreenhotel.png"
         },
     {
           title: "Universal Basic Income",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/universalbasicincome.png",
           description: "UniversalBasicIncome.com is a global informational site that explains the concept of universal basic income, including its benefits, challenges, and real-world examples.",
           tags: [
             "UI/UX",
@@ -1794,27 +1539,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
-        },
-    {
-          title: "VendiBean",
-          src: "/assets/projects/vendibean-smart-coffee.png",
-          description: "I built VendiBean’s interactive platform for our San Diego, United States‑based smart coffee solution, showcasing barista‑quality machines and real‑time management tools.",
-          tags: [
-            "Webflow E-Commerce",
-            "Coffee Shop",
-            "Animation",
-            "Chat"
-          ],
-          href: "https://www.vendibean.com/",
-          categories: [
-            "Business"
-          ],
-          image: "/assets/projects/vendibean-smart-coffee.png"
+          image: "/assets/projects/universalbasicincome.png"
         },
     {
           title: "WebRowdy",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/webrowdy.png",
           description: "WebRowdy is a US-based digital marketing agency from Texas that helps businesses grow online through SEO, social media marketing, PPC campaigns, and custom website and app development.",
           tags: [
             "WordPress",
@@ -1826,46 +1555,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/webrowdy.png"
         },
-    {
-          title: "BookingKoala",
-          src: "/assets/projects/portrait.png",
-          description: "BookingKoala (USA) is a SaaS platform that enables entrepreneurs to launch fully automated service marketplaces, developed by me.",
-          tags: [
-            "Bookingkoala",
-            "Usa",
-            "I Enhance Ui/Ux",
-            "Optimize Real-Time Workflows",
-            "WordPress",
-            "+ 6"
-          ],
-          href: "https://www.bookingkoala.com/",
-          categories: [
-            "AI",
-            "Business"
-          ],
-          image: "/assets/projects/portrait.png"
-        },
-    {
-          title: "GAIL Network",
-          src: "/assets/projects/gail-ai-network.png",
-          description: "GAIL is a UK-based AI leadership network headquartered in Edinburgh, offering insights, Special Interest Groups, and collaboration for executives.",
-          tags: [
-            "React",
-            "Company Website",
-            "Recruitment"
-          ],
-          href: "https://www.gailnetwork.com/",
-          categories: [
-            "AI",
-            "Business"
-          ],
-          image: "/assets/projects/gail-ai-network.png"
-        },
-    {
+       {
           title: "HubSpot",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/hubspot.png",
           description: "HubSpot, a US-based cloud CRM and marketing automation platform, centralizes lead management, sales pipelines, and campaign analytics.",
           tags: [
             "Amazon Webstore",
@@ -1879,11 +1573,11 @@ export const siteContent: SiteContent = {
             "AI",
             "Finance"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/hubspot.png"
         },
     {
           title: "MeetWithMe.ai",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/MeetWithMe.png",
           description: "MeetWithMe.ai is an AI-powered scheduling assistant that automates meeting coordination and eliminates back-and-forth communication, where I developed conversational booking flows, calendar integrations, and real-time scheduling logic to deliver a seamless user experience.",
           tags: [
             "UI/UX",
@@ -1895,11 +1589,11 @@ export const siteContent: SiteContent = {
             "AI",
             "Web Apps"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/MeetWithMe.png"
         },
     {
           title: "Twym",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/twym.png",
           description: "Twym is a United States–based digital networking platform (TWYM, Inc.) that offers smart digital business cards, lead capture tools, and AI-powered connection features for professionals and teams — you can share profiles via QR, NFC, and links while capturing contacts and scheduling follow-ups. I developed and optimized its site to clearly present the smart business card features and AI followup tools, improve onboarding flows, and enhance engagement for users seeking better networking and lead capture.",
           tags: [
             "React",
@@ -1912,11 +1606,11 @@ export const siteContent: SiteContent = {
             "AI",
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/twym.png"
         },
     {
           title: "10X Traders",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/10xtraders.png",
           description: "10X Traders is a financial technology and investment education platform focused on helping traders and investors improve performance with AI‑driven market analysis, course content, and trading strategies.",
           tags: [
             "React",
@@ -1931,11 +1625,11 @@ export const siteContent: SiteContent = {
             "Finance",
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/10xtraders.png"
         },
     {
           title: "Coast",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/coastpay.png",
           description: "Coast is a United States–based corporate expense and fuel card platform that helps businesses manage spending, track fuel purchases, control employee card usage, and streamline expense workflows.I developed and optimized its digital interface to present card features, simplified signup flows, and intuitive dashboards to enhance user clarity, increase adoption, and support long-term business growth.",
           tags: [
             "React",
@@ -1949,11 +1643,11 @@ export const siteContent: SiteContent = {
             "Finance",
             "Web Apps"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/coastpay.png"
         },
     {
           title: "Emergent Ventures",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/emergentventures.png",
           description: "I developed the Emergent Ventures website (USA), a venture capital firm supporting startups and innovative businesses, creating a sleek, professional, and responsive design to showcase portfolio companies, investment focus, and team expertise. The new site improved visitor engagement, clearly communicated the firm’s mission, and received positive client feedback for its modern, user-friendly experience.",
           tags: [
             "WordPress",
@@ -1968,61 +1662,11 @@ export const siteContent: SiteContent = {
             "Finance",
             "Portfolio"
           ],
-          image: "/assets/projects/portrait.png"
-        },
-    {
-          title: "Financial Cloud",
-          src: "/assets/projects/portrait.png",
-          description: "Financial Cloud is a United Kingdom–based fintech SaaS company headquartered in Glasgow, UK, offering a unified CRM and customer experience platform tailored for financial services like lending, insurance, collections, and payments. I developed and optimized its user interface and product pages to clearly present CRM features, customer portals, and payment tools, improve navigation and engagement, and support long-term lead generation and conversions.",
-          tags: [
-            "WordPress",
-            "Bootstrap",
-            "Financial",
-            "Banking"
-          ],
-          href: "https://www.financial-cloud.com/",
-          categories: [
-            "Finance",
-            "Business"
-          ],
-          image: "/assets/projects/portrait.png"
-        },
-    {
-          title: "HeraldLenders",
-          src: "/assets/projects/heraldlenders-finance.png",
-          description: "HeraldLenders is a United States–based financial services platform. I developed and optimized its digital interface to simplify loan access, enhance user engagement, satisfy clients, and support long-term growth.",
-          tags: [
-            "React",
-            "TailwindCSS",
-            "Financial"
-          ],
-          href: "https://heraldlenders.com/",
-          categories: [
-            "Finance",
-            "Business"
-          ],
-          image: "/assets/projects/heraldlenders-finance.png"
-        },
-    {
-          title: "Loom Loans",
-          src: "/assets/projects/portrait.png",
-          description: "Loom Loans is a U.S.-based online lending company offering personal loan services with an emphasis on convenience, quick approval, and digital applications.",
-          tags: [
-            "WordPress",
-            "Elementor",
-            "UI/UX",
-            "Business"
-          ],
-          href: "https://loomloans.com/",
-          categories: [
-            "Finance",
-            "Business"
-          ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/emergentventures.png"
         },
     {
           title: "Option Premium",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/optionpremium.png",
           description: "Option Premium LLC is an online notarization platform in the United States that allows users to notarize documents remotely through video calls with certified notaries, available 24/7 and legally accepted across all 50 states.",
           tags: [
             "WordPress",
@@ -2037,11 +1681,11 @@ export const siteContent: SiteContent = {
             "Finance",
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/optionpremium.png"
         },
     {
           title: "Pfida",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/pfida.png",
           description: "Pfida is a London, United Kingdom–based fintech platform offering Shariah-compliant finance products such as interest-free home buying and ethical savings/investment accounts.",
           tags: [
             "WordPress",
@@ -2053,7 +1697,7 @@ export const siteContent: SiteContent = {
             "Finance",
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/pfida.png"
         },
     {
           title: "Become Unbreakable",
@@ -2067,8 +1711,7 @@ export const siteContent: SiteContent = {
           ],
           href: "https://becomeunbreakable.com",
           categories: [
-            "Health",
-            "Mobile"
+            "Health"
           ],
           image: "/assets/projects/becomeunbreakable.png"
         },
@@ -2090,23 +1733,6 @@ export const siteContent: SiteContent = {
             "Portfolio"
           ],
           image: "/assets/projects/jasonruedy.png"
-        },
-    {
-          title: "MD Clinix",
-          src: "/assets/projects/portrait.png",
-          description: "I developed the MD Clinix website (USA), a healthcare clinic providing medical consultations, diagnostics, and patient care services, designing a clean, responsive interface with easy appointment booking and clear service presentation. The updated site improved patient engagement, simplified appointment scheduling, and received positive client feedback for its professional, user-friendly design.",
-          tags: [
-            "Medical",
-            "Google Maps",
-            "UI/UX",
-            "Smart & Clean"
-          ],
-          href: "https://www.mdclinix.us/",
-          categories: [
-            "Health",
-            "Business"
-          ],
-          image: "/assets/projects/portrait.png"
         },
         {
           title: "ERA Estate",
@@ -2250,7 +1876,7 @@ export const siteContent: SiteContent = {
         },
     {
           title: "Aqua Forge Buddy",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/Aqua Forge Buddy.png",
           description: "Aqua Forge Buddy is a lightweight web application where I developed a responsive UI and dynamic features to deliver a fast, user-friendly experience for real-time interactions.",
           tags: [
             "React",
@@ -2264,11 +1890,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Web Apps"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/Aqua Forge Buddy.png"
         },
     {
           title: "IMVU Retro Server Platform",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/imvu.png",
           description: "A Habbo-style retro server platform built with PHP, MySQL, and JavaScript, combining interactive virtual world gameplay with robust backend systems and intuitive UI.",
           tags: [
             "Oscommerce",
@@ -2282,11 +1908,11 @@ export const siteContent: SiteContent = {
             "Web Apps",
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/imvu.png"
         },
     {
           title: "SBX Cars",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/sbxcars.png",
           description: "SBX Cars is a US-based online auction platform for rare and luxury vehicles, connecting global buyers and sellers with live auctions, dynamic program pages, and responsive layouts.",
           tags: [
             "ASP.NET",
@@ -2301,11 +1927,11 @@ export const siteContent: SiteContent = {
             "Web Apps",
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/sbxcars.png"
         },
     {
           title: "Volex",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/volex.png",
           description: "Volex is a UK-based global manufacturer of power and connectivity solutions where I contributed as a developer, building and maintaining internal web platforms and dashboards to streamline production monitoring, inventory management, and operational workflows across their global facilities.",
           tags: [
             "Umbraco CMS",
@@ -2317,11 +1943,11 @@ export const siteContent: SiteContent = {
             "Web Apps",
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/volex.png"
         },
     {
           title: "Watch Wise",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/Watch Wise.png",
           description: "Watch Wise is a fast, modern web app built with React, Vite, and Supabase that delivers seamless performance and real-time data interactions for users.",
           tags: [
             "React",
@@ -2335,11 +1961,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Web Apps"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/Watch Wise.png"
         },
     {
           title: "8 Ball Pool",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/8 Ball Pool.png",
           description: "A multiplayer billiards game featuring real-time PvP duels, physics-based ball interactions, cross-platform play, and leaderboard systems.",
           tags: [
             "Mobile Game",
@@ -2352,11 +1978,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Mobile"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/8 Ball Pool.png"
         },
     {
           title: "Bigo Live",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/Bigo Live.png",
           description: "A global live-streaming app featuring real-time video and voice streaming, multi-guest live rooms, and interactive mobile broadcasting experiences.",
           tags: [
             "Mobile App",
@@ -2369,11 +1995,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Mobile"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/Bigo Live.png"
         },
     {
           title: "Chess.com",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/Chess.com.png",
           description: "A competitive online chess platform with real-time matchmaking, PvP duels, synchronized play, and dynamic ranking systems.",
           tags: [
             "Mobile Game",
@@ -2386,11 +2012,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Mobile"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/Chess.com.png"
         },
     {
           title: "Colorex Trade",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/Colorex Trade.png",
           description: "A shopping and trade-ordering app for browsing catalogs, placing supply orders, viewing app-only promotions, and tracking local deliveries.",
           tags: [
             "Mobile App",
@@ -2402,13 +2028,12 @@ export const siteContent: SiteContent = {
           href: "https://apps.apple.com/in/app/colorex-trade/id6474099865",
           categories: [
             "Mobile",
-            "E-commerce"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/Colorex Trade.png"
         },
     {
           title: "Mazoom",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/Mazoom.png",
           description: "A cross-platform Flutter app for creating, sending, and managing interactive invitations with RSVP tracking, push notifications, and a Node.js + Firebase backend.",
           tags: [
             "Flutter",
@@ -2421,11 +2046,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Mobile"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/Mazoom.png"
         },
     {
           title: "MemoNeet",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/MemoNeet.png",
           description: "A mobile learning app for NEET exam preparation with interactive practice questions and structured revision based on NCERT content.",
           tags: [
             "Mobile App",
@@ -2438,11 +2063,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Mobile"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/MemoNeet.png"
         },
     {
           title: "SUGO: Voice Chat Party",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/SUGO Voice Chat Party.png",
           description: "A voice-chat platform with real-time voice rooms, interactive party features, and a seamless cross-platform social audio experience.",
           tags: [
             "Flutter",
@@ -2455,11 +2080,11 @@ export const siteContent: SiteContent = {
           categories: [
             "Mobile"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/SUGO Voice Chat Party.png"
         },
     {
           title: "WhatSub",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/WhatSub.png",
           description: "A subscription-management app with real-time tracking, reminders, and an intuitive UI for monitoring recurring payments across devices.",
           tags: [
             "Mobile App",
@@ -2470,31 +2095,13 @@ export const siteContent: SiteContent = {
           ],
           href: "https://play.google.com/store/apps/details?id=org.grow90.whatsub",
           categories: [
-            "Mobile",
-            "Finance"
-          ],
-          image: "/assets/projects/portrait.png"
-        },
-    {
-          title: "Words With Friends 2",
-          src: "/assets/projects/portrait.png",
-          description: "A turn-based multiplayer word game with asynchronous PvP, real-time match handling, and leaderboard systems for competitive play.",
-          tags: [
-            "Mobile Game",
-            "Word Game",
-            "PvP",
-            "Leaderboards",
-            "Asynchronous"
-          ],
-          href: "https://play.google.com/store/apps/details?id=com.zynga.words2",
-          categories: [
             "Mobile"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/WhatSub.png"
         },
     {
           title: "Rev Video Productions",
-          src: "/assets/projects/portrait.png",
+          src: "/assets/projects/revvideoproductions.png",
           description: "Rev Video Productions is a United States–based video production company specializing in corporate videos, promotional content, event coverage, and storytelling for brands.I developed and optimized its website to highlight portfolio work, clarify service offerings, and create smooth contact and booking flows to increase engagement and client inquiries.",
           tags: [
             "React",
@@ -2509,7 +2116,7 @@ export const siteContent: SiteContent = {
             "Portfolio",
             "Business"
           ],
-          image: "/assets/projects/portrait.png"
+          image: "/assets/projects/revvideoproductions.png"
         }
   ],
   
