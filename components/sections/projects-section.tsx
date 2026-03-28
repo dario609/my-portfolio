@@ -246,6 +246,28 @@ function getDisplayUrl(url: string) {
   }
 }
 
+function getProjectBadgeTone(badge?: string | null) {
+  const normalized = badge?.trim().toLowerCase();
+
+  if (!normalized) {
+    return "border-cyan-400/25 bg-cyan-400/10 text-cyan-100";
+  }
+
+  if (normalized.includes("top")) {
+    return "border-amber-300/35 bg-amber-300/12 text-amber-100";
+  }
+
+  if (normalized.includes("popular")) {
+    return "border-fuchsia-300/30 bg-fuchsia-400/12 text-fuchsia-100";
+  }
+
+  if (normalized.includes("featured")) {
+    return "border-violet-300/30 bg-violet-400/12 text-violet-100";
+  }
+
+  return "border-cyan-400/25 bg-cyan-400/10 text-cyan-100";
+}
+
 type ProjectProfile = {
   label: string;
   audience: string;
@@ -657,6 +679,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
+  const [expandedStackTags, setExpandedStackTags] = useState<Record<string, boolean>>({});
 
   const availableDetailTags = useMemo(() => {
     const tags = new Set<string>();
@@ -854,8 +877,10 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     const { detailTags, stackTags } = getProjectTagGroups(project);
                     const links = getProjectLinks(project);
                     const primaryLink = links[0];
-                    const visibleStackTags = stackTags.slice(0, 2);
                     const projectCardKey = `${project.title}-${project.image}`;
+                    const areStackTagsExpanded = !!expandedStackTags[projectCardKey];
+                    const visibleStackTags = areStackTagsExpanded ? stackTags : stackTags.slice(0, 2);
+                    const hiddenStackTagCount = Math.max(stackTags.length - 2, 0);
                     const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
                     const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 2);
                     const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
@@ -885,10 +910,18 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         >
                           <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
                             <div className="border-b border-white/8 p-4">
-                              <div className="mb-3">
+                              <div className="mb-3 flex items-start justify-between gap-3">
                                 <span className="inline-flex rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200">
                                   {primaryCategory}
                                 </span>
+
+                                {project.badge?.trim() ? (
+                                  <span
+                                    className={`inline-flex shrink-0 rounded-lg border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] shadow-[0_0_18px_rgba(0,0,0,0.18)] ${getProjectBadgeTone(project.badge)}`}
+                                  >
+                                    {project.badge}
+                                  </span>
+                                ) : null}
                               </div>
 
                               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/8 bg-[#09111f]">
@@ -938,6 +971,50 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                                         {tag}
                                       </span>
                                     ))}
+
+                                    {!areStackTagsExpanded && hiddenStackTagCount > 0 ? (
+                                      <button
+                                        type="button"
+                                        onClick={(event) => {
+                                          event.preventDefault();
+                                          event.stopPropagation();
+                                          setExpandedStackTags((current) => ({
+                                            ...current,
+                                            [projectCardKey]: true,
+                                          }));
+                                        }}
+                                        onKeyDown={(event) => {
+                                          event.stopPropagation();
+                                        }}
+                                        data-cursor="interactive"
+                                        className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
+                                        aria-label={`Show ${hiddenStackTagCount} more core stack items for ${project.title}`}
+                                      >
+                                        +{hiddenStackTagCount} more
+                                      </button>
+                                    ) : null}
+
+                                    {areStackTagsExpanded && stackTags.length > 2 ? (
+                                      <button
+                                        type="button"
+                                        onClick={(event) => {
+                                          event.preventDefault();
+                                          event.stopPropagation();
+                                          setExpandedStackTags((current) => ({
+                                            ...current,
+                                            [projectCardKey]: false,
+                                          }));
+                                        }}
+                                        onKeyDown={(event) => {
+                                          event.stopPropagation();
+                                        }}
+                                        data-cursor="interactive"
+                                        className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                                        aria-label={`Show fewer core stack items for ${project.title}`}
+                                      >
+                                        Show less
+                                      </button>
+                                    ) : null}
                                   </div>
                                 </div>
                               ) : null}
@@ -1054,15 +1131,25 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       <div className="grid gap-0 lg:grid-cols-[minmax(340px,430px)_minmax(0,1fr)]">
         <div className="border-r border-white/8 bg-[#071120] p-6">
-          <div className="mb-4 flex flex-wrap gap-2">
-            {modalProject.categories.map((category) => (
+          <div className="mb-4 flex items-start justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              {modalProject.categories.map((category) => (
+                <span
+                  key={`${modalProject.title}-${category}`}
+                  className="rounded-md border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+                >
+                  {category}
+                </span>
+              ))}
+            </div>
+
+            {modalProject.badge?.trim() ? (
               <span
-                key={`${modalProject.title}-${category}`}
-                className="rounded-md border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+                className={`inline-flex shrink-0 rounded-md border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] shadow-[0_0_18px_rgba(0,0,0,0.18)] ${getProjectBadgeTone(modalProject.badge)}`}
               >
-                {category}
+                {modalProject.badge}
               </span>
-            ))}
+            ) : null}
           </div>
 
           <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">

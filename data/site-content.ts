@@ -36,6 +36,7 @@ export const siteContent: SiteContent = {
         "+ 2"
       ],
       href: "https://www.vitadao.com/",
+      badge: "Top",
       categories: [
         "Finance"
       ],
@@ -89,6 +90,7 @@ export const siteContent: SiteContent = {
         "+ 2"
       ],
       href: "https://www.bleap.finance/",
+      badge: "Popular",
       categories: [
         "Finance"
       ],
@@ -107,6 +109,7 @@ export const siteContent: SiteContent = {
         "+ 3"
       ],
       href: "https://nyxcipher.ai/",
+      badge: "Top",
       categories: [
         "AI",
         "Finance"
@@ -431,6 +434,7 @@ export const siteContent: SiteContent = {
     },
     {
       title: "Sports Tracker: Run Bike Hike",
+      badge: "Popular",
       src: "_next/mobile6898b.png?url=%2Fimages%2Fmobile6.png&w=3840&q=75",
       description: "Sports Tracker: Run Bike Hike is a project for activity tracking, focused on GPS-backed activity logging, progress visibility, and habit-friendly UX. The app experience is built to feel fast, clear, and easy to use on the go.",
       tags: [
