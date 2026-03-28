@@ -189,6 +189,402 @@ function getDisplayUrl(url: string) {
   }
 }
 
+type ProjectProfile = {
+  label: string;
+  audience: string;
+  goals: [string, string, string];
+  contribution: [string, string, string];
+};
+
+function getStableIndex(input: string, size: number) {
+  let hash = 0;
+
+  for (let index = 0; index < input.length; index += 1) {
+    hash = (hash * 31 + input.charCodeAt(index)) >>> 0;
+  }
+
+  return size > 0 ? hash % size : 0;
+}
+
+function getProjectSearchText(project: Project) {
+  return [
+    project.title,
+    project.description,
+    ...(project.tags ?? []),
+    ...(project.categories ?? []),
+    project.href ?? "",
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+function getProjectPrimaryCategory(project: Project) {
+  return project.categories?.[0] ?? "Business";
+}
+
+function getProjectStackSummary(project: Project) {
+  const stackTags = getProjectTagGroups(project).stackTags;
+
+  if (stackTags.length >= 3) {
+    return `${stackTags[0]}, ${stackTags[1]}, and ${stackTags[2]}`;
+  }
+
+  if (stackTags.length === 2) {
+    return `${stackTags[0]} and ${stackTags[1]}`;
+  }
+
+  if (stackTags.length === 1) {
+    return stackTags[0];
+  }
+
+  return "the frontend and integration stack";
+}
+
+function getRetailProfile(text: string): ProjectProfile {
+  if (/(jewel|diamond|watch|chrono)/.test(text)) {
+    return {
+      label: "luxury commerce experience",
+      audience: "shoppers comparing premium jewelry and accessories",
+      goals: ["high-trust presentation", "clear product discovery", "confident purchase flow"],
+      contribution: ["premium catalog layouts", "mobile shopping flow", "conversion-focused polish"],
+    };
+  }
+
+  if (/(fashion|boutique|apparel|hair|gymshark)/.test(text)) {
+    return {
+      label: "fashion retail storefront",
+      audience: "style-focused customers browsing fast-moving collections",
+      goals: ["merchandising clarity", "smooth category browsing", "mobile-first checkout paths"],
+      contribution: ["collection pages", "responsive shopping states", "conversion-oriented refinements"],
+    };
+  }
+
+  if (/(rug|homeware|living|furniture|organics|snack|fragrance|beauty|cosmetic|baby food|coffee|cannabis|houseplant)/.test(text)) {
+    return {
+      label: "direct-to-consumer commerce site",
+      audience: "customers exploring a branded product catalog online",
+      goals: ["strong product storytelling", "frictionless browsing", "higher purchase confidence"],
+      contribution: ["storefront UI", "catalog interactions", "launch-ready buying journeys"],
+    };
+  }
+
+  return {
+    label: "e-commerce storefront",
+    audience: "online shoppers comparing products and promotions",
+    goals: ["discoverability", "frictionless conversion", "brand-led presentation"],
+    contribution: ["shopping flow implementation", "responsive UI", "release-ready storefront refinement"],
+  };
+}
+
+function inferProjectProfile(project: Project): ProjectProfile {
+  const text = getProjectSearchText(project);
+  const primaryCategory = getProjectPrimaryCategory(project);
+
+  if (/(dao|governance|proposal)/.test(text)) {
+    return {
+      label: "DAO governance platform",
+      audience: "decentralized communities coordinating proposals and decisions",
+      goals: ["member participation", "transparent governance", "clear on-chain actions"],
+      contribution: ["proposal flows", "wallet-connected interactions", "transaction clarity"],
+    };
+  }
+
+  if (/(metaverse|webxr|social vr|virtual world|somnium|resonite|imvu|vr platform)/.test(text)) {
+    return {
+      label: "immersive virtual experience",
+      audience: "users exploring shared 3D spaces and digital communities",
+      goals: ["real-time presence", "world interaction", "engaging social immersion"],
+      contribution: ["interactive frontends", "real-time scene flows", "stable immersive UX"],
+    };
+  }
+
+  if (/(non-custodial|wallet|crypto payment|payment gateway|self-custody|pumpfun)/.test(text)) {
+    return {
+      label: "crypto finance product",
+      audience: "users managing wallet-based payments and on-chain activity",
+      goals: ["secure transaction flow", "reduced user friction", "clear financial actions"],
+      contribution: ["wallet journeys", "transaction feedback", "frontend reliability"],
+    };
+  }
+
+  if (/(launchpad|token launch|boop\.fun)/.test(text)) {
+    return {
+      label: "token launch platform",
+      audience: "teams launching and promoting new crypto assets",
+      goals: ["guided onboarding", "launch visibility", "streamlined participation"],
+      contribution: ["launch workflows", "Web3 interaction states", "production-ready frontend polish"],
+    };
+  }
+
+  if (/(nft|collectible)/.test(text)) {
+    return {
+      label: "digital asset product",
+      audience: "communities interacting with NFT collections and tokenized experiences",
+      goals: ["collection discovery", "ownership visibility", "simpler Web3 actions"],
+      contribution: ["collection interfaces", "mint or wallet flows", "clearer asset interactions"],
+    };
+  }
+
+  if (/(casino|gambling|bet)/.test(text)) {
+    return {
+      label: "crypto gaming platform",
+      audience: "players moving through wallet-enabled wagering experiences",
+      goals: ["fast entry", "clear action states", "trustworthy game flow"],
+      contribution: ["betting interfaces", "wallet-triggered actions", "release hardening"],
+    };
+  }
+
+  if (/(sniper bot|arbitrage bot|trading bot|solana sniper|arbitrage)/.test(text)) {
+    return {
+      label: "trading automation tool",
+      audience: "active traders seeking faster execution and automated strategy support",
+      goals: ["execution speed", "signal clarity", "workflow efficiency"],
+      contribution: ["bot control panels", "data-driven states", "operational stability"],
+    };
+  }
+
+  if (/(vps hosting|tradingvps|tradoxvps|low latency|windows server)/.test(text)) {
+    return {
+      label: "trading infrastructure service",
+      audience: "traders who depend on stable low-latency environments",
+      goals: ["uptime confidence", "technical credibility", "fast infrastructure access"],
+      contribution: ["technical landing pages", "service explanation flows", "deployment-ready UI"],
+    };
+  }
+
+  if (/(trading platform|10x traders|option premium|d2 trading|trader|broker)/.test(text)) {
+    return {
+      label: "trader-focused financial platform",
+      audience: "users monitoring markets and executing time-sensitive decisions",
+      goals: ["fast information access", "execution confidence", "clean performance dashboards"],
+      contribution: ["trading interfaces", "data-heavy layouts", "usability refinement under pressure"],
+    };
+  }
+
+  if (/(healthcare|medical|brace|patient|clinic|talkie\.ai)/.test(text)) {
+    return {
+      label: "healthcare-oriented digital product",
+      audience: "people seeking guidance, support, or health-related recommendations",
+      goals: ["trust-first communication", "clear next steps", "low-friction engagement"],
+      contribution: ["guided user flows", "sensitive UX copy presentation", "stable production behavior"],
+    };
+  }
+
+  if (/(customer support|support ticket|ticket routing|intercom|balto|hubspot|help desk)/.test(text)) {
+    return {
+      label: "support enablement system",
+      audience: "teams handling service conversations and customer issues at scale",
+      goals: ["faster response handling", "better routing", "consistent support quality"],
+      contribution: ["agent-facing workflows", "routing logic surfaces", "operational reliability"],
+    };
+  }
+
+  if (/(lead generation|crm sync|crm|salesforce|lead)/.test(text)) {
+    return {
+      label: "sales operations workflow",
+      audience: "teams managing lead capture, enrichment, and pipeline follow-up",
+      goals: ["clean handoff", "better pipeline visibility", "less manual work"],
+      contribution: ["data sync flows", "integration touchpoints", "workflow stabilization"],
+    };
+  }
+
+  if (/(invoice|payment processing|billing)/.test(text)) {
+    return {
+      label: "finance operations automation",
+      audience: "teams processing invoices, approvals, and payment events",
+      goals: ["accuracy", "traceability", "reduced manual effort"],
+      contribution: ["workflow implementation", "status handling", "production-ready automation controls"],
+    };
+  }
+
+  if (/(data migration|etl|pipeline|document processing|ocr|api monitoring|alert system|inventory management|reordering|employee management|onboarding)/.test(text)) {
+    return {
+      label: "internal operations platform",
+      audience: "teams improving back-office workflows and system visibility",
+      goals: ["process reliability", "clear system status", "operational efficiency"],
+      contribution: ["workflow UIs", "integration points", "day-to-day operational polish"],
+    };
+  }
+
+  if (/(ai agent|llm|ai leadership|gail|meetwithme|twym|coast|emergent ventures)/.test(text)) {
+    return {
+      label: "AI-enabled product experience",
+      audience: "users interacting with guided conversations, recommendations, or AI workflows",
+      goals: ["useful automation", "natural interaction", "clear task completion"],
+      contribution: ["assistant-facing UX", "conversation flow implementation", "launch-ready refinement"],
+    };
+  }
+
+  if (/(real estate|property|estate|construction|architecture|fazwaz|era|stay parker chase|vita architecture|property solutions)/.test(text)) {
+    return {
+      label: "property-focused digital platform",
+      audience: "buyers, renters, or clients evaluating spaces and property services",
+      goals: ["listing clarity", "lead capture", "decision-friendly presentation"],
+      contribution: ["property browsing UI", "inquiry journeys", "responsive production polish"],
+    };
+  }
+
+  if (/(trip|travel|road planner|hotel|odyssey|tourism)/.test(text)) {
+    return {
+      label: "travel planning product",
+      audience: "people organizing trips, stays, and destination decisions",
+      goals: ["simple trip planning", "clear discovery", "repeat-friendly mobile use"],
+      contribution: ["planning flows", "mobile interaction design", "high-clarity booking paths"],
+    };
+  }
+
+  if (/(delivery|courier|grocery delivery|logistics)/.test(text)) {
+    return {
+      label: "delivery operations app",
+      audience: "customers or operators tracking orders and fulfillment status",
+      goals: ["real-time visibility", "fast dispatch flow", "operational clarity"],
+      contribution: ["tracking interfaces", "status-heavy UI states", "mobile-ready release quality"],
+    };
+  }
+
+  if (/(fitness tracking|sports tracker|energym|run|bike|hike|workout)/.test(text)) {
+    return {
+      label: "fitness and activity product",
+      audience: "users tracking habits, workouts, and performance progress",
+      goals: ["motivation", "progress visibility", "easy repeat engagement"],
+      contribution: ["tracking dashboards", "mobile activity flows", "performance-focused polish"],
+    };
+  }
+
+  if (/(marketplace|buy and sell|classified)/.test(text)) {
+    return {
+      label: "peer-to-peer marketplace",
+      audience: "buyers and sellers managing listings, search, and direct interest",
+      goals: ["trust-building discovery", "fast search", "frictionless listing flow"],
+      contribution: ["search and filter UI", "listing interactions", "responsive launch refinement"],
+    };
+  }
+
+  if (/(voice chat|live streaming|live video|video productions|bigo|sugo|whatsub|streaming)/.test(text)) {
+    return {
+      label: "audience engagement platform",
+      audience: "users creating, sharing, or joining live and social content experiences",
+      goals: ["retention", "community activity", "smooth real-time interaction"],
+      contribution: ["engagement surfaces", "content navigation", "frontend behavior tuning"],
+    };
+  }
+
+  if (/(8 ball pool|chess\.com|game)/.test(text)) {
+    return {
+      label: "consumer gaming experience",
+      audience: "players returning frequently for competitive or social gameplay",
+      goals: ["session ease", "clear progression", "strong repeat engagement"],
+      contribution: ["game-adjacent UI", "responsive interaction states", "high-clarity frontend delivery"],
+    };
+  }
+
+  if (primaryCategory === "Automation") {
+    return {
+      label: "automation workflow",
+      audience: "teams replacing repetitive manual steps with connected processes",
+      goals: ["efficiency", "error reduction", "better operational visibility"],
+      contribution: ["workflow implementation", "system integration", "production-ready controls"],
+    };
+  }
+
+  if (primaryCategory === "Mobile") {
+    return {
+      label: "mobile-first product",
+      audience: "users expecting fast, intuitive experiences on the go",
+      goals: ["speed", "clarity", "repeat engagement"],
+      contribution: ["mobile UX delivery", "interaction refinement", "store-ready frontend quality"],
+    };
+  }
+
+  if (primaryCategory === "E-commerce") {
+    return getRetailProfile(text);
+  }
+
+  if (primaryCategory === "AI") {
+    return {
+      label: "AI-driven application",
+      audience: "users relying on guided prompts, recommendations, and task support",
+      goals: ["practical automation", "clear task flow", "trust in the output"],
+      contribution: ["AI product UX", "frontend implementation", "production stabilization"],
+    };
+  }
+
+  if (primaryCategory === "Finance") {
+    return {
+      label: "financial product",
+      audience: "users navigating high-value decisions and transaction-heavy workflows",
+      goals: ["clarity", "speed", "confidence in each step"],
+      contribution: ["flow simplification", "frontend delivery", "launch-ready stabilization"],
+    };
+  }
+
+  if (primaryCategory === "Real Estate") {
+    return {
+      label: "property services site",
+      audience: "clients evaluating spaces, listings, or construction-related offerings",
+      goals: ["credibility", "lead capture", "clear service communication"],
+      contribution: ["marketing pages", "responsive frontend work", "user-journey refinement"],
+    };
+  }
+
+  if (primaryCategory === "Portfolio") {
+    return {
+      label: "brand presentation site",
+      audience: "visitors evaluating services, case studies, and credibility",
+      goals: ["clear positioning", "strong first impression", "easy next-step conversion"],
+      contribution: ["visual implementation", "content structure", "polished launch delivery"],
+    };
+  }
+
+  return {
+    label: "digital business platform",
+    audience: "users expecting a clear and trustworthy online experience",
+    goals: ["usability", "performance", "business-focused outcomes"],
+    contribution: ["frontend implementation", "flow refinement", "release readiness"],
+  };
+}
+
+function getGeneratedBusinessOverview(project: Project) {
+  const profile = inferProjectProfile(project);
+  const variant = getStableIndex(`${project.title}-${project.href ?? project.description}-overview`, 6);
+
+  switch (variant) {
+    case 0:
+      return `${project.title} is a ${profile.label} built for ${profile.audience}, with emphasis on ${profile.goals[0]}, ${profile.goals[1]}, and ${profile.goals[2]}.`;
+    case 1:
+      return `Built for ${profile.audience}, ${project.title} focuses on ${profile.goals[0]}, ${profile.goals[1]}, and ${profile.goals[2]} to create a more effective ${profile.label}.`;
+    case 2:
+      return `${project.title} supports ${profile.audience} through a ${profile.label} that prioritizes ${profile.goals[0]}, ${profile.goals[1]}, and ${profile.goals[2]}.`;
+    case 3:
+      return `This project positions itself as a ${profile.label} for ${profile.audience}, combining ${profile.goals[0]}, ${profile.goals[1]}, and ${profile.goals[2]} in one focused experience.`;
+    case 4:
+      return `${project.title} serves ${profile.audience} with a ${profile.label} shaped around ${profile.goals[0]}, ${profile.goals[1]}, and ${profile.goals[2]}.`;
+    default:
+      return `The product was designed as a ${profile.label} for ${profile.audience}, where ${profile.goals[0]}, ${profile.goals[1]}, and ${profile.goals[2]} define the core user journey.`;
+  }
+}
+
+function getGeneratedContribution(project: Project) {
+  const profile = inferProjectProfile(project);
+  const stackSummary = getProjectStackSummary(project);
+  const variant = getStableIndex(`${project.title}-${project.href ?? project.description}-contribution`, 6);
+
+  switch (variant) {
+    case 0:
+      return `Handled implementation across the interface layer, with a focus on ${profile.contribution[0]}, ${profile.contribution[1]}, and ${profile.contribution[2]} using ${stackSummary}.`;
+    case 1:
+      return `Led hands-on frontend work around ${profile.contribution[0]}, ${profile.contribution[1]}, and ${profile.contribution[2]}, helping turn ${stackSummary} into a smoother production experience.`;
+    case 2:
+      return `Contributed across UI delivery and launch hardening, especially for ${profile.contribution[0]}, ${profile.contribution[1]}, and ${profile.contribution[2]}, while working with ${stackSummary}.`;
+    case 3:
+      return `Owned key parts of the product implementation, translating requirements into stable flows for ${profile.contribution[0]}, ${profile.contribution[1]}, and ${profile.contribution[2]}.`;
+    case 4:
+      return `Worked across frontend architecture and user-facing refinement, improving ${profile.contribution[0]}, ${profile.contribution[1]}, and ${profile.contribution[2]} with production-ready detail.`;
+    default:
+      return `Built and polished important product surfaces tied to ${profile.contribution[0]}, ${profile.contribution[1]}, and ${profile.contribution[2]}, keeping the release dependable and user-friendly.`;
+  }
+}
+
 function getCategoryPillClass(active: boolean) {
   return active
     ? "rounded-lg border border-cyan-300/45 bg-cyan-400 px-4 py-2 text-sm font-semibold text-black shadow-[0_0_26px_rgba(34,211,238,0.28)] transition-all duration-300"
@@ -610,7 +1006,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 <p className="mt-3 text-sm leading-7 text-white/75">
                   {modalProject.siteInfo?.trim() ||
                     modalProject.overview?.trim() ||
-                    "A production-focused digital product delivered with attention to usability, performance, and business outcomes."}
+                    getGeneratedBusinessOverview(modalProject)}
                 </p>
               </div>
 
@@ -620,7 +1016,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 </p>
                 <p className="mt-3 text-sm leading-7 text-white/75">
                   {modalProject.experienceSummary?.trim() ||
-                    "Handled implementation across UI, frontend architecture, integration flow, and production-ready refinement to support a stable release."}
+                    getGeneratedContribution(modalProject)}
                 </p>
               </div>
             </div>

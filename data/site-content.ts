@@ -27,7 +27,7 @@ export const siteContent: SiteContent = {
     {
       title: "VitDao",
       src: "_next/vitdaod64f.png?url=%2Fimages%2Fvitdao.png&w=3840&q=75",
-      description: "A decentralized autonomous organization platform built on blockchain technology.",
+      description: "VitDao is a project for DAO governance, focused on community participation, on-chain coordination, and transparent governance flows. I used Blockchain and Web3 to make complex financial flows feel clearer and more trustworthy.",
       tags: [
         "Blockchain",
         "DAO",
@@ -44,7 +44,7 @@ export const siteContent: SiteContent = {
     {
       title: "Metaverse Blockchain",
       src: "_next/solmium6acc.png?url=%2Fimages%2Fsolmium.png&w=3840&q=75",
-      description: "A blockchain-based metaverse platform with WebXR integration and Unity engine support.",
+      description: "For Metaverse Blockchain, I prioritized immersive 3D interaction, real-time environments, and WebXR-ready experiences within a project built for metaverse experiences. I used Blockchain to make complex financial flows feel clearer and more trustworthy.",
       tags: [
         "Blockchain",
         "WebXR",
@@ -61,7 +61,7 @@ export const siteContent: SiteContent = {
     {
       title: "Social VR platform",
       src: "_next/resonate55e1.png?url=%2Fimages%2Fresonate.png&w=3840&q=75",
-      description: "A social virtual reality platform with blockchain integration and AI-powered interactions.",
+      description: "Social VR platform is a project for social VR, focused on shared spaces, identity-driven interaction, and immersive social features. I focused on making advanced behavior feel practical instead of overwhelming.",
       tags: [
         "AI Developement",
         "C#",
@@ -80,7 +80,7 @@ export const siteContent: SiteContent = {
     {
       title: "Non-custodial fintech platform",
       src: "_next/bleapf146.png?url=%2Fimages%2Fbleap.png&w=3840&q=75",
-      description: "A non-custodial fintech platform for DeFi operations with smart contract integration.",
+      description: "Non-custodial fintech platform brings together self-custody finance and wallet-connected flows, smart-contract interactions, and a cleaner Web3 user journey. I used Web3 and Blockchain to make complex financial flows feel clearer and more trustworthy.",
       tags: [
         "Web3",
         "Blockchain",
@@ -97,7 +97,7 @@ export const siteContent: SiteContent = {
     {
       title: "Blockchain AI Agent",
       src: "_next/nyxci161d2.png?url=%2Fimages%2Fnyxci1.png&w=3840&q=75",
-      description: "An AI-powered agent integrated with blockchain technology for intelligent crypto operations.",
+      description: "For Blockchain AI Agent, I prioritized AI-assisted decision flows, on-chain actions, and a cleaner path through complex crypto features within a project built for AI-driven crypto operations. I focused on making advanced behavior feel practical instead of overwhelming.",
       tags: [
         "AI Developement",
         "Web3",
@@ -116,7 +116,7 @@ export const siteContent: SiteContent = {
     {
       title: "GreenTV",
       src: "_next/greentvd204.png?url=%2Fimages%2Fgreentv.png&w=3840&q=75",
-      description: "A DAO platform for green initiatives built with Solidity smart contracts.",
+      description: "With GreenTV, the main priority was community storytelling, smart-contract-backed participation, and a mission-led Web3 experience for a product built around sustainability-focused DAO initiatives. I used Web3, Blockchain, and smart contracts to make complex financial flows feel clearer and more trustworthy.",
       tags: [
         "Web3",
         "Solidity",
@@ -133,7 +133,7 @@ export const siteContent: SiteContent = {
     {
       title: "Crypto payment Gateway",
       src: "_next/nefentusb786.png?url=%2Fimages%2Fnefentus.png&w=3840&q=75",
-      description: "A cryptocurrency payment gateway platform with React frontend and Spring Boot backend.",
+      description: "Crypto payment Gateway is a project for crypto payments, focused on wallet-connected flows, smart-contract interactions, and a cleaner Web3 user journey. The experience is designed to stay modern, understandable, and easy to navigate.",
       tags: [
         "Web3",
         "React",
@@ -150,7 +150,7 @@ export const siteContent: SiteContent = {
     {
       title: "DeFi Project",
       src: "_next/dexfi1045.png?url=%2Fimages%2Fdexfi.png&w=3840&q=75",
-      description: "A decentralized finance platform for trading and managing crypto assets.",
+      description: "For DeFi Project, I prioritized community participation, on-chain coordination, and transparent governance flows within a project built for DAO governance. The experience is designed to stay modern, understandable, and easy to navigate.",
       tags: [
         "Web3",
         "Defi",
@@ -167,7 +167,7 @@ export const siteContent: SiteContent = {
     {
       title: "Pumpfun Wallet Tool",
       src: "_next/pumpski3e67.png?url=%2Fimages%2Fpumpski.png&w=3840&q=75",
-      description: "A Solana wallet tool for Pumpfun token trading with Jito bundle support.",
+      description: "Pumpfun Wallet Tool brings together Solana wallet workflows and wallet-connected flows, smart-contract interactions, and a cleaner Web3 user journey. The experience is designed to stay modern, understandable, and easy to navigate.",
       tags: [
         "TypeScript",
         "bundler",
@@ -185,7 +185,7 @@ export const siteContent: SiteContent = {
     {
       title: "NFT Game Development",
       src: "_next/france2ef7.png?url=%2Fimages%2Ffrance.png&w=3840&q=75",
-      description: "An NFT-based game development project with blockchain integration.",
+      description: "With NFT Game Development, the main priority was wallet-connected flows, smart-contract interactions, and a cleaner Web3 user journey for a product built around NFT gaming. The experience is designed to stay modern, understandable, and easy to navigate.",
       tags: [
         "Typescript",
         "Blockchain",
@@ -202,7 +202,7 @@ export const siteContent: SiteContent = {
     {
       title: "Token Launchpad",
       src: "_next/tokelaunchpad1cc1d.png?url=%2Fimages%2Ftokelaunchpad1.png&w=3840&q=75",
-      description: "A Solana-based token launchpad platform built with Rust smart contracts.",
+      description: "Token Launchpad is a project for token launches, focused on wallet-connected flows, smart-contract interactions, and a cleaner Web3 user journey. The goal was to turn technical depth into a smoother product experience.",
       tags: [
         "Solana",
         "Rust",
@@ -220,7 +220,7 @@ export const siteContent: SiteContent = {
     {
       title: "Crypto gambling",
       src: "_next/betpandae02f.png?url=%2Fimages%2Fbetpanda.png&w=3840&q=75",
-      description: "A blockchain-based gaming platform with crypto betting functionality.",
+      description: "For Crypto gambling, I prioritized wallet-connected flows, smart-contract interactions, and a cleaner Web3 user journey within a project built for crypto gaming. The goal was to turn technical depth into a smoother product experience.",
       tags: [
         "Web3",
         "Game development",
@@ -237,7 +237,7 @@ export const siteContent: SiteContent = {
     {
       title: "NFT Project",
       src: "_next/floppyaf4b.png?url=%2Fimages%2Ffloppy.png&w=3840&q=75",
-      description: "An NFT marketplace platform for creating, buying, and selling digital collectibles.",
+      description: "NFT Project brings together digital collectibles and wallet-connected flows, smart-contract interactions, and a cleaner Web3 user journey. The goal was to turn technical depth into a smoother product experience.",
       tags: [
         "Web3",
         "NFT",
@@ -254,7 +254,7 @@ export const siteContent: SiteContent = {
     {
       title: "AI Agent Development",
       src: "_next/skit16a8.png?url=%2Fimages%2Fskit.png&w=3840&q=75",
-      description: "An AI agent platform with natural language processing, speech-to-text, and text-to-speech capabilities.",
+      description: "AI Agent Development is a project for conversational AI workflows, focused on voice-ready conversations, LLM orchestration, and user journeys that feel natural instead of robotic. I focused on making the assistant feel useful in production, not just impressive in a demo.",
       tags: [
         "AI Developement",
         "AI Agent",
@@ -271,7 +271,7 @@ export const siteContent: SiteContent = {
     {
       title: "AI Agent, Full stack Development",
       src: "_next/talkie1a1f.png?url=%2Fimages%2Ftalkie.png&w=3840&q=75",
-      description: "A healthcare-focused AI agent platform with full-stack development for medical consultations.",
+      description: "For AI Agent, Full stack Development, I prioritized clear medical guidance flows, conversational UX, and trust-first interaction design within a project built for healthcare conversations. I focused on making the assistant feel useful in production, not just impressive in a demo.",
       tags: [
         "AI Developement",
         "Healthcare",
@@ -288,7 +288,7 @@ export const siteContent: SiteContent = {
     {
       title: "AI Agent Development",
       src: "_next/baltoaa41.png?url=%2Fimages%2Fbalto.png&w=3840&q=75",
-      description: "An AI agent development platform with advanced LLM integration and voice capabilities.",
+      description: "AI Agent Development brings together sales and support assistance and real-time guidance, fast agent workflows, and AI support that stays grounded in the task. I focused on making the assistant feel useful in production, not just impressive in a demo.",
       tags: [
         "AI Developement",
         "AI Agent",
@@ -305,7 +305,7 @@ export const siteContent: SiteContent = {
     {
       title: "AI Agent, Full stack development",
       src: "_next/realtyaib8bc.png?url=%2Fimages%2Frealtyai.png&w=3840&q=75",
-      description: "A real estate AI agent platform for property consultations and intelligent property matching.",
+      description: "With AI Agent, Full stack development, the main priority was property discovery, guided recommendations, and lead-friendly conversational flows for a product built around real-estate AI guidance. I focused on making the assistant feel useful in production, not just impressive in a demo.",
       tags: [
         "AI Developement",
         "AI Agent",
@@ -322,7 +322,7 @@ export const siteContent: SiteContent = {
     {
       title: "AI Agent Development",
       src: "_next/intercom5793.png?url=%2Fimages%2Fintercom.png&w=3840&q=75",
-      description: "An AI agent platform with vector search capabilities using Pinecone for intelligent customer support.",
+      description: "AI Agent Development is a project for AI customer support, focused on retrieval-aware support, conversation routing, and smoother self-serve experiences. The interface is designed to guide users quickly toward the next useful action.",
       tags: [
         "AI Developement",
         "AI Agent",
@@ -339,7 +339,7 @@ export const siteContent: SiteContent = {
     {
       title: "Trip & Road Planner: Triplix",
       src: "_next/mobile1a922.png?url=%2Fimages%2Fmobile1.png&w=3840&q=75",
-      description: "An all-in-one travel planner app with AI-powered recommendations, expense tracking, packing lists, and itinerary management for stress-free trip planning.",
+      description: "Trip & Road Planner: Triplix is a project for trip planning, focused on itineraries, recommendations, and trip organization in one mobile flow. I kept the AI layer helpful without making the app feel heavy or overcomplicated.",
       tags: [
         "iOS",
         "Mobile App",
@@ -357,7 +357,7 @@ export const siteContent: SiteContent = {
     {
       title: "Steller: Travel & Trip Planner",
       src: "_next/mobile2e1b9.png?url=%2Fimages%2Fmobile2.png&w=3840&q=75",
-      description: "A travel planning app with thousands of free itineraries, social features for planning with friends, and comprehensive destination guides.",
+      description: "Steller: Travel & Trip Planner is a project for trip planning, focused on itineraries, recommendations, and trip organization in one mobile flow. I kept the flow light, intuitive, and well suited to repeat use on mobile.",
       tags: [
         "iOS",
         "Mobile App",
@@ -374,7 +374,7 @@ export const siteContent: SiteContent = {
     {
       title: "Marketplace: Buy and Sell",
       src: "_next/mobile3e44f.png?url=%2Fimages%2Fmobile3.png&w=3840&q=75",
-      description: "A marketplace mobile app for buying and selling products across multiple categories with advanced filtering, search, and location-based features.",
+      description: "For Marketplace: Buy and Sell, I prioritized search, filters, and trust-building flows for buyers and sellers within a project built for peer-to-peer commerce. I kept the flow light, intuitive, and well suited to repeat use on mobile.",
       tags: [
         "iOS",
         "Mobile App",
@@ -391,7 +391,7 @@ export const siteContent: SiteContent = {
     {
       title: "Rightmove: Property Search",
       src: "_next/mobile4d959.png?url=%2Fimages%2Fmobile4.png&w=3840&q=75",
-      description: "A comprehensive property search app with map integration, property alerts, enquiry tracking, and detailed property listings for UK real estate.",
+      description: "Rightmove: Property Search brings together property search and listing discovery, map browsing, and fast paths to property inquiries. I kept the flow light, intuitive, and well suited to repeat use on mobile.",
       tags: [
         "iOS",
         "Mobile App",
@@ -408,7 +408,7 @@ export const siteContent: SiteContent = {
     {
       title: "Zoopla: Home Property Search UK",
       src: "_next/mobile5ec7d.png?url=%2Fimages%2Fmobile5.png&w=3840&q=75",
-      description: "A property search app with personalized recommendations, instant house price estimates, map search functionality, and comprehensive UK property listings.",
+      description: "With Zoopla: Home Property Search UK, the main priority was listing discovery, map browsing, and fast paths to property inquiries for a product built around property search. I kept the flow light, intuitive, and well suited to repeat use on mobile.",
       tags: [
         "iOS",
         "Mobile App",
@@ -425,7 +425,7 @@ export const siteContent: SiteContent = {
     {
       title: "Sports Tracker: Run Bike Hike",
       src: "_next/mobile6898b.png?url=%2Fimages%2Fmobile6.png&w=3840&q=75",
-      description: "A comprehensive sports tracking app for running, biking, and hiking with GPS tracking, route planning, heatmaps, and Apple Watch integration.",
+      description: "Sports Tracker: Run Bike Hike is a project for activity tracking, focused on GPS-backed activity logging, progress visibility, and habit-friendly UX. The app experience is built to feel fast, clear, and easy to use on the go.",
       tags: [
         "iOS",
         "Mobile App",
@@ -442,7 +442,7 @@ export const siteContent: SiteContent = {
     {
       title: "DeliveryApp: Courier Delivery",
       src: "_next/mobile77dd5.png?url=%2Fimages%2Fmobile7.png&w=3840&q=75",
-      description: "A courier delivery app for businesses and individuals with real-time tracking, driver communication, carbon-neutral deliveries, and flexible logistics solutions.",
+      description: "For DeliveryApp: Courier Delivery, I prioritized real-time tracking, operational clarity, and simpler fulfillment journeys within a project built for delivery logistics. The app experience is built to feel fast, clear, and easy to use on the go.",
       tags: [
         "iOS",
         "Mobile App",
@@ -459,7 +459,7 @@ export const siteContent: SiteContent = {
     {
       title: "Swiftee: Instant Courier",
       src: "_next/mobile8ced6.png?url=%2Fimages%2Fmobile8.png&w=3840&q=75",
-      description: "An instant courier delivery app for London with real-time tracking, multiple drop-off support, scheduled deliveries, and fast pickup within 20 minutes.",
+      description: "Swiftee: Instant Courier brings together delivery logistics and real-time tracking, operational clarity, and simpler fulfillment journeys. The app experience is built to feel fast, clear, and easy to use on the go.",
       tags: [
         "iOS",
         "Mobile App",
@@ -476,7 +476,7 @@ export const siteContent: SiteContent = {
     {
       title: "Snappy Shopper: Grocery Delivery",
       src: "_next/mobile953d7.png?url=%2Fimages%2Fmobile9.png&w=3840&q=75",
-      description: "A grocery delivery app connecting users with local stores for fast food and drink delivery, with delivery times as quick as 30 minutes.",
+      description: "With Snappy Shopper: Grocery Delivery, the main priority was real-time tracking, operational clarity, and simpler fulfillment journeys for a product built around delivery logistics. The app experience is built to feel fast, clear, and easy to use on the go.",
       tags: [
         "iOS",
         "Mobile App",
@@ -493,7 +493,7 @@ export const siteContent: SiteContent = {
     {
       title: "TradingVPS: VPS Hosting for Trading",
       src: "_next/trading13b02.png?url=%2Fimages%2Ftrading1.png&w=3840&q=75",
-      description: "A high-performance VPS hosting service optimized for trading with ultra-low latency, sub-1ms execution, and locations in major financial centers like Chicago, New York, London, and Frankfurt.",
+      description: "With TradingVPS: VPS Hosting for Trading, the main priority was speed, uptime, and infrastructure built for latency-sensitive execution for a product built around low-latency trading infrastructure. The goal was to turn technical depth into a smoother product experience.",
       tags: [
         "VPS Hosting",
         "Trading Infrastructure",
@@ -510,7 +510,7 @@ export const siteContent: SiteContent = {
     {
       title: "TurboTrade: Trading Platform",
       src: "_next/trading20a98.png?url=%2Fimages%2Ftrading2.png&w=3840&q=75",
-      description: "An advanced trading platform providing real-time market data, execution capabilities, and comprehensive trading tools for professional traders.",
+      description: "TurboTrade: Trading Platform is a project for active trading, focused on fast data handling, execution visibility, and interfaces tuned for active traders. It is built to feel fast, credible, and approachable for end users.",
       tags: [
         "Trading Platform",
         "Financial Technology",
@@ -527,7 +527,7 @@ export const siteContent: SiteContent = {
     {
       title: "Spaace: Trading Platform",
       src: "_next/trading3b972.png?url=%2Fimages%2Ftrading3.png&w=3840&q=75",
-      description: "A modern trading platform offering advanced trading tools, market analysis, and seamless execution for traders.",
+      description: "For Spaace: Trading Platform, I prioritized fast data handling, execution visibility, and interfaces tuned for active traders within a project built for active trading. It is built to feel fast, credible, and approachable for end users.",
       tags: [
         "Trading Platform",
         "Financial Technology",
@@ -544,7 +544,7 @@ export const siteContent: SiteContent = {
     {
       title: "TradoxVPS: VPS for Trading",
       src: "_next/trading4d4be.png?url=%2Fimages%2Ftrading4.png&w=3840&q=75",
-      description: "A specialized VPS hosting solution designed for traders, providing reliable, low-latency servers optimized for trading platforms and automated trading systems.",
+      description: "TradoxVPS: VPS for Trading brings together low-latency trading infrastructure and speed, uptime, and infrastructure built for latency-sensitive execution. It is built to feel fast, credible, and approachable for end users.",
       tags: [
         "VPS Hosting",
         "Trading Infrastructure",
@@ -561,7 +561,7 @@ export const siteContent: SiteContent = {
     {
       title: "Solana Sniper Bot",
       src: "_next/solana-sniperbotd1f1.png?url=%2Fimages%2Fsolana-sniper%20bot.png&w=3840&q=75",
-      description: "An advanced Solana sniper bot designed for high-speed token launches and new listing detection. Features real-time monitoring, instant execution, and automated trading strategies for Pump.fun and other Solana DEX platforms.",
+      description: "Solana Sniper Bot is a project for high-speed Solana execution, focused on wallet-connected flows, smart-contract interactions, and a cleaner Web3 user journey. I prioritized speed and reliability without turning the workflow into a black box.",
       tags: [
         "Automation",
         "Solana",
@@ -581,7 +581,7 @@ export const siteContent: SiteContent = {
     {
       title: "Arbitrage Bot",
       src: "_next/solana-arbitrage-bot9331.png?url=%2Fimages%2Fsolana-arbitrage-bot.png&w=3840&q=75",
-      description: "A sophisticated arbitrage trading bot that identifies and exploits price differences across multiple Solana DEX platforms. Features real-time price monitoring, automated execution, and risk management for profitable arbitrage opportunities.",
+      description: "For Arbitrage Bot, I prioritized wallet-connected flows, smart-contract interactions, and a cleaner Web3 user journey within a project built for DEX arbitrage. I prioritized speed and reliability without turning the workflow into a black box.",
       tags: [
         "Automation",
         "Arbitrage Trading",
@@ -601,7 +601,7 @@ export const siteContent: SiteContent = {
     {
       title: "Nordic Rooms: Scandinavian Homewares",
       src: "_next/shop1fee9.png?url=%2Fimages%2Fnordicrooms.png&w=3840&q=75",
-      description: "An e-commerce platform for Scandinavian homewares, featuring a responsive store with curated product listings, advanced filtering, and a clean UI to enhance browsing, user experience, and online sales.",
+      description: "Nordic Rooms: Scandinavian Homewares is a project for homewares, focused on merchandising, mobile shopping, and a checkout experience with less friction. I shaped the store to support product discovery, trust, and smoother conversions.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -618,7 +618,7 @@ export const siteContent: SiteContent = {
     {
       title: "Shark Eyes Global: Swimming Gear & B2B Platform",
       src: "_next/shop1fee9.png?url=%2Fimages%2Fsharkeyes.png&w=3840&q=75",
-      description: "A lead-focused, responsive website and e-commerce platform for swimming gear, featuring interactive forms, CRM integration, fantasy UI/UX, fast loading, and multiple payment options (PayPal, Apple Pay, Google Pay, Visa, Mastercard) to boost client engagement and conversion.",
+      description: "For Shark Eyes Global: Swimming Gear & B2B Platform, I prioritized merchandising, mobile shopping, and a checkout experience with less friction within a project built for swimming gear. I shaped the store to support product discovery, trust, and smoother conversions.",
       tags: [
         "Vue.js",
         "React",
@@ -636,7 +636,7 @@ export const siteContent: SiteContent = {
     {
       title: "Topify Store: Canadian Online Retail",
       src: "_next/shop1fee9.png?url=%2Fimages%2Ftopifystore.png&w=3840&q=75",
-      description: "An e-commerce platform for a Canadian online retail store, featuring a responsive design, fast-loading interactive product catalog, secure checkout, and optimized user experience for Canadian customers.",
+      description: "Topify Store: Canadian Online Retail brings together online retail and merchandising, mobile shopping, and a checkout experience with less friction. I shaped the store to support product discovery, trust, and smoother conversions.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -653,7 +653,7 @@ export const siteContent: SiteContent = {
     {
       title: "Luca Living: Homewares & Lifestyle",
       src: "_next/shop1fee9.png?url=%2Fimages%2Flucaliving.png&w=3840&q=75",
-      description: "An e-commerce platform for homewares and lifestyle products, featuring a responsive store with dynamic product listings, advanced filtering, and a clean UI to improve browsing, user experience, and online sales.",
+      description: "With Luca Living: Homewares & Lifestyle, the main priority was merchandising, mobile shopping, and a checkout experience with less friction for a product built around homewares. I shaped the store to support product discovery, trust, and smoother conversions.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -670,7 +670,7 @@ export const siteContent: SiteContent = {
     {
       title: "RSChrono: Precision Timepieces & Accessories",
       src: "_next/shop1fee9.png?url=%2Fimages%2Frschrono.png&w=3840&q=75",
-      description: "An e‑commerce platform for premium watches and accessories, featuring a responsive design, refined product presentation, seamless browsing, and an optimized user experience to boost engagement and online sales.",
+      description: "RSChrono: Precision Timepieces & Accessories is a project for premium watches, focused on merchandising, mobile shopping, and a checkout experience with less friction. The storefront is designed to balance brand presentation with a faster path to purchase.",
       tags: [
         "Shopify",
         "E‑commerce",
@@ -688,7 +688,7 @@ export const siteContent: SiteContent = {
     {
       title: "Ultima Peak: Adventure & Travel",
       src: "_next/ultimapeak123.png?url=%2Fimages%2Fultimapeak.png&w=3840&q=75",
-      description: "A dynamic adventure and travel platform showcasing curated trips and outdoor experiences, featuring responsive pages, interactive components, and optimized UX to help users explore, book, and enjoy seamless journeys across devices.",
+      description: "For Ultima Peak: Adventure & Travel, I prioritized merchandising, mobile shopping, and a checkout experience with less friction within a project built for adventure travel. The storefront is designed to balance brand presentation with a faster path to purchase.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -705,7 +705,7 @@ export const siteContent: SiteContent = {
     {
       title: "9Teen Boutique: Women's Fashion",
       src: "_next/shop1fee9.png?url=%2Fimages%2F9teenboutique.png&w=3840&q=75",
-      description: "An e-commerce platform for a women’s fashion boutique, featuring a responsive store with trendy collections, enhanced product galleries, and a streamlined checkout experience to boost engagement and conversions.",
+      description: "9Teen Boutique: Women's Fashion brings together women's fashion and merchandising, mobile shopping, and a checkout experience with less friction. The storefront is designed to balance brand presentation with a faster path to purchase.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -722,7 +722,7 @@ export const siteContent: SiteContent = {
     {
       title: "Shop Ambiance: Women's Fashion Boutique",
       src: "_next/shop1fee9.png?url=%2Fimages%2Fshopambiance.png&w=3840&q=75",
-      description: "An e-commerce platform for a women’s fashion boutique, featuring a responsive store with curated collections, seamless browsing and checkout, and a premium brand-focused shopping experience.",
+      description: "With Shop Ambiance: Women's Fashion Boutique, the main priority was merchandising, mobile shopping, and a checkout experience with less friction for a product built around women's fashion. The storefront is designed to balance brand presentation with a faster path to purchase.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -739,7 +739,7 @@ export const siteContent: SiteContent = {
     {
       title: "Knee Brace Australia: Ergonomic Knee Braces",
       src: "_next/shop1fee9.png?url=%2Fimages%2Fkneebrace.png&w=3840&q=75",
-      description: "An e-commerce platform for ergonomic knee braces, featuring a responsive store with clear product presentation, smooth browsing experience, and nationwide shipping across Australia.",
+      description: "Knee Brace Australia: Ergonomic Knee Braces is a project for orthopedic support products, focused on merchandising, mobile shopping, and a checkout experience with less friction. The result is a shopping journey that feels more polished from landing page to checkout.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -757,7 +757,7 @@ export const siteContent: SiteContent = {
     {
       title: "Fragrance.one: Premium Fragrances",
       src: "_next/shop1fee9.png?url=%2Fimages%2Fshop1.png&w=3840&q=75",
-      description: "An e-commerce platform for fitness apparel and accessories, featuring a responsive Shopify store with sleek design and a seamless shopping experience.",
+      description: "For Fragrance.one: Premium Fragrances, I prioritized merchandising, mobile shopping, and a checkout experience with less friction within a project built for premium fragrances. The result is a shopping journey that feels more polished from landing page to checkout.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -774,7 +774,7 @@ export const siteContent: SiteContent = {
     {
       title: "Gymshark: Fitness Apparel & Accessories",
       src: "_next/shop1fee9.png?url=%2Fimages%2Fshop1.png&w=3840&q=75",
-      description: "An e-commerce platform for fitness apparel and accessories, featuring a responsive Shopify store with sleek design and a seamless shopping experience.",
+      description: "Gymshark: Fitness Apparel & Accessories brings together fitness apparel and merchandising, mobile shopping, and a checkout experience with less friction. The result is a shopping journey that feels more polished from landing page to checkout.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -791,7 +791,7 @@ export const siteContent: SiteContent = {
     {
       title: "Ruggable: Washable Rugs",
       src: "_next/shop1fee9.png?url=%2Fimages%2Fshop1.png&w=3840&q=75",
-      description: "An e-commerce platform for washable rugs and home decor, featuring a responsive Shopify store with modern design and seamless shopping experience.",
+      description: "With Ruggable: Washable Rugs, the main priority was merchandising, mobile shopping, and a checkout experience with less friction for a product built around home decor. The result is a shopping journey that feels more polished from landing page to checkout.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -808,7 +808,7 @@ export const siteContent: SiteContent = {
     {
       title: "Tiny Organics: Organic Baby Food",
       src: "_next/shop2b66f.png?url=%2Fimages%2Fshop2.png&w=3840&q=75",
-      description: "A Shopify-powered e-commerce platform for organic finger foods and meals for babies and toddlers, featuring meal plans, subscriptions, and personalized recommendations.",
+      description: "Tiny Organics: Organic Baby Food is a project for baby nutrition, focused on merchandising, mobile shopping, and a checkout experience with less friction. It is built to improve browsing, mobile performance, and buying confidence.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -825,7 +825,7 @@ export const siteContent: SiteContent = {
     {
       title: "Cheekbone Beauty: Indigenous Beauty Brand",
       src: "_next/shop3f65c.png?url=%2Fimages%2Fshop3.png&w=3840&q=75",
-      description: "An Indigenous-owned beauty brand e-commerce platform built on Shopify, offering sustainable cosmetics, makeup kits, and beauty products with a focus on giving back to communities.",
+      description: "For Cheekbone Beauty: Indigenous Beauty Brand, I prioritized merchandising, mobile shopping, and a checkout experience with less friction within a project built for beauty products. It is built to improve browsing, mobile performance, and buying confidence.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -842,7 +842,7 @@ export const siteContent: SiteContent = {
     {
       title: "Pip Snacks: Premium Snacks",
       src: "_next/shop49386.png?url=%2Fimages%2Fshop4.png&w=3840&q=75",
-      description: "A Shopify e-commerce store for premium snacks and food products, featuring product catalogs, shopping cart functionality, and seamless checkout experience.",
+      description: "Pip Snacks: Premium Snacks brings together snack products and merchandising, mobile shopping, and a checkout experience with less friction. It is built to improve browsing, mobile performance, and buying confidence.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -859,7 +859,7 @@ export const siteContent: SiteContent = {
     {
       title: "Houseplant: Cannabis Lifestyle Brand",
       src: "_next/shop58b17.png?url=%2Fimages%2Fshop5.png&w=3840&q=75",
-      description: "A cannabis lifestyle brand e-commerce platform built on Shopify, offering products and accessories with a modern, design-forward shopping experience.",
+      description: "With Houseplant: Cannabis Lifestyle Brand, the main priority was merchandising, mobile shopping, and a checkout experience with less friction for a product built around lifestyle products. It is built to improve browsing, mobile performance, and buying confidence.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -876,7 +876,7 @@ export const siteContent: SiteContent = {
     {
       title: "Luxy Hair: Hair Extensions",
       src: "_next/shop643b0.png?url=%2Fimages%2Fshop6.png&w=3840&q=75",
-      description: "A Shopify-powered e-commerce platform for premium hair extensions and beauty products, featuring product customization, color matching, and seamless shopping experience.",
+      description: "Luxy Hair: Hair Extensions is a project for beauty products, focused on merchandising, mobile shopping, and a checkout experience with less friction. I shaped the store to support product discovery, trust, and smoother conversions.",
       tags: [
         "Shopify",
         "E-commerce",
@@ -893,7 +893,7 @@ export const siteContent: SiteContent = {
     {
       title: "E-commerce Order Processing Automation",
       src: "_next/11660.png?url=%2Fimages%2Fautomation%2F1.png&w=3840&q=75",
-      description: "Automated order processing workflow that syncs e-commerce orders across multiple platforms, updates inventory in real-time, and sends automated notifications to fulfillment teams.",
+      description: "E-commerce Order Processing Automation is a project for order operations, focused on order intake, fulfillment handoffs, and fewer delays between customer action and back-office processing. It helps teams move faster by turning repetitive decisions into structured workflows.",
       tags: [
         "AI Development",
         "Automation",
@@ -913,7 +913,7 @@ export const siteContent: SiteContent = {
     {
       title: "Customer Support Ticket Routing System",
       src: "_next/2f966.png?url=%2Fimages%2Fautomation%2F2.png&w=3840&q=75",
-      description: "Intelligent ticket routing system that automatically categorizes support requests, assigns them to appropriate teams based on priority and expertise, and tracks response times.",
+      description: "For Customer Support Ticket Routing System, I prioritized ticket classification, routing logic, and shorter response times for support teams within a project built for support triage. It helps teams move faster by turning repetitive decisions into structured workflows.",
       tags: [
         "AI Development",
         "Automation",
@@ -933,7 +933,7 @@ export const siteContent: SiteContent = {
     {
       title: "Social Media Content Scheduler",
       src: "_next/36543.png?url=%2Fimages%2Fautomation%2F3.png&w=3840&q=75",
-      description: "Automated social media management system that schedules posts across multiple platforms, analyzes engagement metrics, and generates performance reports for marketing teams.",
+      description: "Social Media Content Scheduler is a project for content publishing, focused on planning, scheduling, and consistent publishing across connected channels. The workflow reduces manual effort and makes handoffs between systems more dependable.",
       tags: [
         "Automation",
         "make.com",
@@ -951,7 +951,7 @@ export const siteContent: SiteContent = {
     {
       title: "Lead Generation & CRM Sync",
       src: "_next/46f6e.png?url=%2Fimages%2Fautomation%2F4.png&w=3840&q=75",
-      description: "Automated lead management workflow that captures leads from multiple sources, enriches contact data, scores prospects, and syncs seamlessly with CRM systems for sales teams.",
+      description: "For Lead Generation & CRM Sync, I prioritized capture forms, lead scoring, and reliable handoffs into the CRM within a project built for lead capture and CRM syncing. The workflow reduces manual effort and makes handoffs between systems more dependable.",
       tags: [
         "Automation",
         "n8n",
@@ -969,7 +969,7 @@ export const siteContent: SiteContent = {
     {
       title: "Invoice & Payment Processing Automation",
       src: "_next/58989.png?url=%2Fimages%2Fautomation%2F5.png&w=3840&q=75",
-      description: "End-to-end financial automation that generates invoices, processes payments, reconciles transactions, and updates accounting systems automatically to reduce manual bookkeeping tasks.",
+      description: "Invoice & Payment Processing Automation brings together billing operations and invoice creation, payment updates, and cleaner accounting handoffs. The workflow reduces manual effort and makes handoffs between systems more dependable.",
       tags: [
         "make.com",
         "Payment Gateway",
@@ -986,7 +986,7 @@ export const siteContent: SiteContent = {
     {
       title: "Data Migration & ETL Pipeline",
       src: "_next/6874b.png?url=%2Fimages%2Fautomation%2F6.png&w=3840&q=75",
-      description: "Automated data migration pipeline that extracts data from legacy systems, transforms and validates information, and loads it into modern databases with error handling and logging.",
+      description: "With Data Migration & ETL Pipeline, the main priority was data mapping, transformation rules, and dependable movement between systems for a product built around data migration. The workflow reduces manual effort and makes handoffs between systems more dependable.",
       tags: [
         "n8n",
         "ETL",
@@ -1003,7 +1003,7 @@ export const siteContent: SiteContent = {
     {
       title: "Email Marketing Campaign Automation",
       src: "_next/13e70c.png?url=%2Fimages%2Fautomation%2F13.png&w=3840&q=75",
-      description: "Intelligent email marketing automation that segments audiences based on behavior, triggers personalized campaigns, and optimizes send times for maximum engagement and conversion rates.",
+      description: "Email Marketing Campaign Automation is a project for campaign delivery, focused on segmentation, trigger-based sends, and measurable campaign execution. I built it to remove repetitive work while keeping the process visible and traceable.",
       tags: [
         "make.com",
         "Email Marketing",
@@ -1020,7 +1020,7 @@ export const siteContent: SiteContent = {
     {
       title: "Inventory Management & Reordering System",
       src: "_next/1473a7.png?url=%2Fimages%2Fautomation%2F14.png&w=3840&q=75",
-      description: "Automated inventory tracking system that monitors stock levels, predicts demand, generates purchase orders when thresholds are reached, and coordinates with suppliers for seamless restocking.",
+      description: "For Inventory Management & Reordering System, I prioritized stock visibility, reorder triggers, and fewer avoidable supply gaps within a project built for inventory control. I built it to remove repetitive work while keeping the process visible and traceable.",
       tags: [
         "n8n",
         "Inventory Management",
@@ -1037,7 +1037,7 @@ export const siteContent: SiteContent = {
     {
       title: "Document Processing & OCR Workflow",
       src: "_next/15761a.png?url=%2Fimages%2Fautomation%2F15.png&w=3840&q=75",
-      description: "Automated document processing workflow that extracts text from images and PDFs using OCR, categorizes documents, and stores them in organized cloud repositories with metadata tagging.",
+      description: "Document Processing & OCR Workflow brings together document digitization and OCR extraction, document classification, and cleaner downstream data entry. I built it to remove repetitive work while keeping the process visible and traceable.",
       tags: [
         "make.com",
         "OCR",
@@ -1054,7 +1054,7 @@ export const siteContent: SiteContent = {
     {
       title: "HR Onboarding & Employee Management",
       src: "_next/160686.png?url=%2Fimages%2Fautomation%2F16.png&w=3840&q=75",
-      description: "Comprehensive HR automation system that manages employee onboarding workflows, assigns tasks to different departments, sends welcome emails, and ensures all documentation is completed on time.",
+      description: "With HR Onboarding & Employee Management, the main priority was task sequencing, document collection, and smoother handoffs across HR steps for a product built around employee onboarding. I built it to remove repetitive work while keeping the process visible and traceable.",
       tags: [
         "n8n",
         "HR Automation",
@@ -1071,7 +1071,7 @@ export const siteContent: SiteContent = {
     {
       title: "API Monitoring & Alert System",
       src: "_next/170833.png?url=%2Fimages%2Fautomation%2F17.png&w=3840&q=75",
-      description: "Automated API health monitoring system that tracks endpoint performance, detects downtime or errors, and immediately alerts development teams through multiple channels for rapid incident response.",
+      description: "API Monitoring & Alert System is a project for API reliability, focused on status checks, error detection, and actionable alerts before issues escalate. The result is a more efficient operation with fewer avoidable bottlenecks.",
       tags: [
         "make.com",
         "API Monitoring",
@@ -1116,7 +1116,7 @@ export const siteContent: SiteContent = {
     {
       title: "VendiBean: Smart Coffee Platform",
       src: "_next/vendibean123.png?url=%2Fimages%2Fvendibean.png&w=3840&q=75",
-      description: "Interactive platform for VendiBean’s smart coffee solution in San Diego, showcasing barista-quality machines and real-time management tools. Boosted user engagement locally and nationally while supporting long-term growth and client satisfaction.",
+      description: "For VendiBean: Smart Coffee Platform, I prioritized merchandising, mobile shopping, and a checkout experience with less friction within a project built for smart coffee ordering. I shaped the store to support product discovery, trust, and smoother conversions.",
       tags: [
         "React",
         "Interactive UI",
@@ -1133,7 +1133,7 @@ export const siteContent: SiteContent = {
     {
       title: "Energym: Smart Fitness & Clean Energy",
       src: "_next/energym123.png?url=%2Fimages%2Fenergym.png&w=3840&q=75",
-      description: "Interactive platform for Energym, a Birmingham, United Kingdom–based smart fitness and clean-energy solution that converts workouts into usable electrical power. Built and optimized the digital experience to highlight product benefits, boost user engagement, satisfy clients, and support long-term growth.",
+      description: "Energym: Smart Fitness & Clean Energy brings together fitness and clean-energy products and merchandising, mobile shopping, and a checkout experience with less friction. I shaped the store to support product discovery, trust, and smoother conversions.",
       tags: [
         "E-commerce",
         "Shopify",
@@ -1151,7 +1151,7 @@ export const siteContent: SiteContent = {
     {
       title: "Jontom: Fashion & Apparel",
       src: "_next/jontom123.png?url=%2Fimages%2Fjontom.png&w=3840&q=75",
-      description: "Digital storefront for Jontom, a UK-based fashion brand showcasing stylish apparel and accessories. Developed and optimized the platform to improve browsing, boost engagement, satisfy customers, and support long-term growth.",
+      description: "With Jontom: Fashion & Apparel, the main priority was merchandising, mobile shopping, and a checkout experience with less friction for a product built around fashion retail. I shaped the store to support product discovery, trust, and smoother conversions.",
       tags: [
         "Wordpress",
         "WooCommerce",
@@ -1171,7 +1171,7 @@ export const siteContent: SiteContent = {
     {
       title: "8Hearts: Luxury Diamond Jewelry",
       src: "_next/8hearts123.png?url=%2Fimages%2F8hearts.png&w=3840&q=75",
-      description: "E-commerce platform for 8Hearts, an India-based luxury diamond jewelry brand. Developed the platform to enhance product discovery, boost engagement, satisfy clients, and support long-term growth.",
+      description: "8Hearts: Luxury Diamond Jewelry is a project for fine jewelry, focused on merchandising, mobile shopping, and a checkout experience with less friction. The storefront is designed to balance brand presentation with a faster path to purchase.",
       tags: [
         "Wordpress",
         "E-commerce",
@@ -1191,7 +1191,7 @@ export const siteContent: SiteContent = {
     {
       title: "Gorilla Competitions: Prize Draw Platform",
       src: "_next/gorilla123.png?url=%2Fimages%2Fgorilla.png&w=3840&q=75",
-      description: "Interactive platform for Gorilla Competitions, a UK-based prize draw site offering users chances to win cars, tech, and cash. Developed and optimized the site to make entering and tracking draws seamless, improve engagement, ensure participant satisfaction, and support long-term growth.",
+      description: "For Gorilla Competitions: Prize Draw Platform, I prioritized merchandising, mobile shopping, and a checkout experience with less friction within a project built for crypto gaming. The storefront is designed to balance brand presentation with a faster path to purchase.",
       tags: [
         "Vue.js",
         "Nuxt.js",
@@ -1211,7 +1211,7 @@ export const siteContent: SiteContent = {
     {
       title: "HeraldLenders: Financial Services Platform",
       src: "_next/heraldlenders123.png?url=%2Fimages%2Fheraldlenders.png&w=3840&q=75",
-      description: "Digital platform for HeraldLenders, a United States–based financial services provider. Developed and optimized the interface to simplify loan access, enhance user engagement, satisfy clients, and support long-term growth.",
+      description: "With HeraldLenders: Financial Services Platform, the main priority was performance, clarity, and a smoother end-to-end user experience for a product built around digital lending. It is built to feel fast, credible, and approachable for end users.",
       tags: [
         "React",
         "TailwindCSS",
@@ -1229,7 +1229,7 @@ export const siteContent: SiteContent = {
     {
       title: "GAIL: AI Leadership Network",
       src: "_next/gail123.png?url=%2Fimages%2Fgail.png&w=3840&q=75",
-      description: "Interactive platform for GAIL, a UK-based AI leadership network headquartered in Edinburgh. Developed and optimized the site to showcase insights, Special Interest Groups, and collaboration opportunities, while improving user engagement and supporting long-term member growth and satisfaction.",
+      description: "GAIL: AI Leadership Network is a project for AI leadership networking, focused on message clarity, stronger credibility, and smoother paths to inquiry. I treated it as a lead-generation tool, not just a brochure site.",
       tags: [
         "React",
         "AI Platform",
@@ -1246,7 +1246,7 @@ export const siteContent: SiteContent = {
     {
           title: "D2 Trading",
           src: "/assets/projects/d2trading.png",
-          description: "D2 Trading is a United States–based online retail store offering a variety of products including clothing, accessories, electronics, and lifestyle items through e-commerce channels.I developed and optimized its online storefront with updated product categories, responsive design, and improved checkout flow to enhance user experience and boost conversions.",
+          description: "D2 Trading is a project for a bold company presence, focused on performance, clarity, and a smoother end-to-end user experience. I used React, Next.js, and TailwindCSS to make complex financial flows feel clearer and more trustworthy.",
           tags: [
             "React",
             "Next.js",
@@ -1264,7 +1264,7 @@ export const siteContent: SiteContent = {
         {
           title: "Kunal Jewels",
           src: "/assets/projects/kunaljewels.png",
-          description: "I built Kunal Jewels, an India-based online jewelry store, creating a responsive platform with interactive product catalogs, inquiry forms, and optimized mobile experience to enhance customer engagement and showcase gold, silver, and diamond collections.",
+          description: "Kunal Jewels brings together online retail and merchandising, mobile shopping, and a checkout experience with less friction. The storefront is designed to balance brand presentation with a faster path to purchase.",
           tags: [
             "WooCommerce",
             "UI/UX",
@@ -1280,7 +1280,7 @@ export const siteContent: SiteContent = {
     {
           title: "Shark Eyes",
           src: "/assets/projects/sharkeyes-shop.png",
-          description: "Shark Eyes is a computer vision and AI analytics technology company based in Adelaide, South Australia, Australia, specializing in vehicle tracking, traffic monitoring, and smart city video analytics solutions.I developed and optimized its website to clearly showcase AI-powered products, improve solution descriptions and use-case pages, and enhance user engagement for technical and enterprise audiences.",
+          description: "With Shark Eyes, the main priority was merchandising, mobile shopping, and a checkout experience with less friction for a product built around online retail. The storefront is designed to balance brand presentation with a faster path to purchase.",
           tags: [
             "Shopify",
             "Ai",
@@ -1299,7 +1299,7 @@ export const siteContent: SiteContent = {
         {
           title: "The Things Between",
           src: "/assets/projects/thingsbetween-shop.png",
-          description: "The Things Between is a direct-to-consumer fashion and lifestyle brand selling elevated comfort apparel, accessories, and home goods online, mainly serving customers in Canada and the United States with a focus on casual, everyday style. I developed and optimized its online store to improve product presentation, enhance browsing and checkout flow, and support user engagement and long-term growth.",
+          description: "The Things Between is a project for fashion retail, focused on merchandising, mobile shopping, and a checkout experience with less friction. The result is a shopping journey that feels more polished from landing page to checkout.",
           tags: [
             "Shopify",
             "Fashion Retail"
@@ -1313,7 +1313,7 @@ export const siteContent: SiteContent = {
         {
           title: "Worx",
           src: "/assets/projects/worx.png",
-          description: "Worx is a global lawn and garden tools brand, headquartered in Suzhou, China, with North American HQ in Charlotte, USA.I developed and optimized its online storefront to highlight products, improve browsing, and boost engagement, supporting long-term growth.",
+          description: "For Worx, I prioritized merchandising, mobile shopping, and a checkout experience with less friction within a project built for online retail. The result is a shopping journey that feels more polished from landing page to checkout.",
           tags: [
             "Magento",
             "Design",
@@ -1330,7 +1330,7 @@ export const siteContent: SiteContent = {
     {
           title: "8Elements Technologies",
           src: "/assets/projects/portrait.png",
-          description: "8Elements Technologies is a Plano, Texas, United States–based IT consulting and staffing company providing expert technology consulting, staff augmentation, cloud services, and training across industries.",
+          description: "For 8Elements Technologies, I prioritized service clarity, credibility signals, and easier paths for inbound inquiries within a project built for technology services. I treated it as a lead-generation tool, not just a brochure site.",
           tags: [
             "WooCommerce"
           ],
@@ -1343,7 +1343,7 @@ export const siteContent: SiteContent = {
     {
           title: "Comfort Funhouse",
           src: "/assets/projects/comfortfunhouse.png",
-          description: "I developed the Comfort Funhouse website (USA), a family entertainment and party service provider, designing a vibrant, responsive interface with clear activity listings and easy booking options.",
+          description: "Comfort Funhouse brings together map-based workflows and message clarity, stronger credibility, and smoother paths to inquiry. I treated it as a lead-generation tool, not just a brochure site.",
           tags: [
             "WordPress",
             "Google Maps",
@@ -1361,7 +1361,7 @@ export const siteContent: SiteContent = {
     {
           title: "Endorse Learning",
           src: "/assets/projects/endorselearning.png",
-          description: "Endorse Learning is a UK-based education and training platform that offers accredited courses, professional development programs, and learner support services for individuals and organizations.I developed and optimized its site to clearly present course offerings, streamline enrollment flows, and improve user engagement to help learners find and access training more easily.",
+          description: "With Endorse Learning, the main priority was structured content, learner-friendly navigation, and stronger conversion into action for a product built around education. I treated it as a lead-generation tool, not just a brochure site.",
           tags: [
             "React",
             "Bootstrap",
@@ -1377,7 +1377,7 @@ export const siteContent: SiteContent = {
     {
           title: "Euro Park Hotel Bursa",
           src: "/assets/projects/europarkhotelbursa.png",
-          description: "Euro Park Hotel Bursa is a Turkey‑based hotel website showcasing accommodation, spa, dining, and event services with over 130 rooms and full hospitality features for both business and leisure guests.",
+          description: "Euro Park Hotel Bursa is a project for hospitality, focused on clear booking journeys, trust signals, and a polished presentation of the property. The structure is designed to communicate value quickly and move visitors toward inquiry.",
           tags: [
             "UI/UX",
             "WordPress",
@@ -1395,7 +1395,7 @@ export const siteContent: SiteContent = {
         {
           title: "High Ticket Solutions",
           src: "/assets/projects/highticketsolutions.png",
-          description: "High Ticket Solutions is a Montreal, Canada–based business consulting and sales scaling agency helping founders grow revenue on high-ticket offers through automated sales systems, consulting, and performance-based operations.I developed and optimized its platform to clearly showcase service offerings, streamline lead capture, highlight performance guarantees, and create an interactive, conversion-focused experience for prospective clients.",
+          description: "For High Ticket Solutions, I prioritized authority-building messaging, conversion-focused layouts, and premium lead capture within a project built for premium consulting funnels. The structure is designed to communicate value quickly and move visitors toward inquiry.",
           tags: [
             "Webflow",
             "Dark Mode",
@@ -1412,7 +1412,7 @@ export const siteContent: SiteContent = {
     {
           title: "IT-World",
           src: "/assets/projects/it-world.png",
-          description: "I developed the IT-World website (UAE), a tech solutions company offering IT consulting, software, and managed services, creating a modern, responsive design with clear service sections and smooth navigation.",
+          description: "IT-World brings together IT services and clear service presentation, stronger SEO structure, and easier lead generation. The structure is designed to communicate value quickly and move visitors toward inquiry.",
           tags: [
             "WordPress",
             "Bootstrap",
@@ -1430,7 +1430,7 @@ export const siteContent: SiteContent = {
     {
           title: "NABA Digital",
           src: "/assets/projects/nabadigital.png",
-          description: "Based in the UAE, NABA Digital is a digital marketing agency that provides SEO, content marketing, social media, influencer marketing, PPC ads, and web design to help brands grow online.I designed and developed the agency’s modern website with clear service sections, dynamic content blocks, and responsive UI to present their marketing solutions and attract potential clients.",
+          description: "With NABA Digital, the main priority was animated storytelling, service clarity, and a cleaner route to inquiry for a product built around digital agency services. The structure is designed to communicate value quickly and move visitors toward inquiry.",
           tags: [
             "WordPress",
             "Elementor",
@@ -1446,7 +1446,7 @@ export const siteContent: SiteContent = {
     {
           title: "NexMuv",
           src: "/assets/projects/nexmuv.png",
-          description: "NexMuv is a moving and relocation service company headquartered in Oklahoma City / Edmond, Oklahoma, USA, offering residential, corporate, long-distance, and interstate moving solutions with transparent pricing, tracking, and flexible payment options. I designed and implemented its website to clearly showcase service packages, simplify quote and booking flows, and improve usability for clients booking and tracking moves online.",
+          description: "NexMuv is a project for moving services, focused on message clarity, stronger credibility, and smoother paths to inquiry. The result is a stronger first impression with clearer next steps for prospects.",
           tags: [
             "React",
             "TailwindCSS",
@@ -1464,7 +1464,7 @@ export const siteContent: SiteContent = {
     {
           title: "Northwick Cyber",
           src: "/assets/projects/northwickcyber.png",
-          description: "Northwick Cyber is a cybersecurity firm based in Sydney, Australia offering managed security services, threat detection, risk assessments, incident response, and compliance support.I developed and optimized its website to clearly present service offerings, improve trust and navigation, and enhance lead generation and client engagement.",
+          description: "For Northwick Cyber, I prioritized service clarity, trust-building content, and lead-ready contact flows within a project built for cybersecurity services. The result is a stronger first impression with clearer next steps for prospects.",
           tags: [
             "WooCommerce",
             "Elementor",
@@ -1481,7 +1481,7 @@ export const siteContent: SiteContent = {
     {
           title: "Odyssey Ha Giang Loop",
           src: "/assets/projects/odysseyhagiangloop.png",
-          description: "Odyssey Ha Giang Loop is a Vietnam-based adventure travel experience focused on guided motorbike tours through the scenic Ha Giang Loop region in northern Vietnam, showcasing landscapes, routes, and tour options.I developed and optimized its website to highlight tour details, itineraries, and booking information with engaging visuals and clear navigation to enhance user experience and increase booking inquiries.",
+          description: "Odyssey Ha Giang Loop brings together travel experiences and clear storytelling, practical trip information, and smoother inquiry flows. The result is a stronger first impression with clearer next steps for prospects.",
           tags: [
             "Open Graph",
             "UI/UX",
@@ -1498,7 +1498,7 @@ export const siteContent: SiteContent = {
     {
           title: "Rolls Right Driving School",
           src: "/assets/projects/rollsrightdrivingschool.png",
-          description: "Rolls Right Driving School is a Canada-based driving school in Surrey, British Columbia, offering ICBC-certified driving lessons, road-test preparation, and defensive driving training for beginner and experienced drivers.",
+          description: "With Rolls Right Driving School, the main priority was message clarity, stronger credibility, and smoother paths to inquiry for a product built around driving lessons. The result is a stronger first impression with clearer next steps for prospects.",
           tags: [
             "WordPress",
             "Driving School",
@@ -1515,7 +1515,7 @@ export const siteContent: SiteContent = {
     {
           title: "Sea Green Hotel",
           src: "/assets/projects/seagreenhotel.png",
-          description: "Sea Green Hotel is a historic 3‑star hotel, offering sea-view rooms, modern amenities, and convenient access to local attractions for tourists and business travelers.",
+          description: "Sea Green Hotel is a project for hospitality, focused on clear booking journeys, trust signals, and a polished presentation of the property. It is built to look polished while quietly doing the job of selling the service.",
           tags: [
             "Hotel Booking",
             "Laravel",
@@ -1530,7 +1530,7 @@ export const siteContent: SiteContent = {
     {
           title: "Universal Basic Income",
           src: "/assets/projects/universalbasicincome.png",
-          description: "UniversalBasicIncome.com is a global informational site that explains the concept of universal basic income, including its benefits, challenges, and real-world examples.",
+          description: "For Universal Basic Income, I prioritized message clarity, public-facing credibility, and thoughtful content presentation within a project built for thought-leadership content. It is built to look polished while quietly doing the job of selling the service.",
           tags: [
             "UI/UX",
             "Business Site"
@@ -1544,7 +1544,7 @@ export const siteContent: SiteContent = {
     {
           title: "WebRowdy",
           src: "/assets/projects/webrowdy.png",
-          description: "WebRowdy is a US-based digital marketing agency from Texas that helps businesses grow online through SEO, social media marketing, PPC campaigns, and custom website and app development.",
+          description: "WebRowdy brings together marketing services and message clarity, stronger credibility, and smoother paths to inquiry. It is built to look polished while quietly doing the job of selling the service.",
           tags: [
             "WordPress",
             "LiteSpeed",
@@ -1560,7 +1560,7 @@ export const siteContent: SiteContent = {
        {
           title: "HubSpot",
           src: "/assets/projects/hubspot.png",
-          description: "HubSpot, a US-based cloud CRM and marketing automation platform, centralizes lead management, sales pipelines, and campaign analytics.",
+          description: "HubSpot brings together AI-driven business growth and AI product storytelling, CMS flexibility, and clear routes into demos or conversion points. I focused on making advanced behavior feel practical instead of overwhelming.",
           tags: [
             "Amazon Webstore",
             "UI/UX",
@@ -1578,7 +1578,7 @@ export const siteContent: SiteContent = {
     {
           title: "MeetWithMe.ai",
           src: "/assets/projects/MeetWithMe.png",
-          description: "MeetWithMe.ai is an AI-powered scheduling assistant that automates meeting coordination and eliminates back-and-forth communication, where I developed conversational booking flows, calendar integrations, and real-time scheduling logic to deliver a seamless user experience.",
+          description: "For MeetWithMe.ai, I prioritized guided chat flows, booking intent, and cleaner conversion from conversation to action within a project built for AI chat and booking workflows. The interface is designed to guide users quickly toward the next useful action.",
           tags: [
             "UI/UX",
             "Chat Platform",
@@ -1594,7 +1594,7 @@ export const siteContent: SiteContent = {
     {
           title: "Twym",
           src: "/assets/projects/twym.png",
-          description: "Twym is a United States–based digital networking platform (TWYM, Inc.) that offers smart digital business cards, lead capture tools, and AI-powered connection features for professionals and teams — you can share profiles via QR, NFC, and links while capturing contacts and scheduling follow-ups. I developed and optimized its site to clearly present the smart business card features and AI followup tools, improve onboarding flows, and enhance engagement for users seeking better networking and lead capture.",
+          description: "Twym brings together AI-powered communication and brand storytelling, polished UI, and communication flows that feel direct and modern. The interface is designed to guide users quickly toward the next useful action.",
           tags: [
             "React",
             "Next.js",
@@ -1611,7 +1611,7 @@ export const siteContent: SiteContent = {
     {
           title: "10X Traders",
           src: "/assets/projects/10xtraders.png",
-          description: "10X Traders is a financial technology and investment education platform focused on helping traders and investors improve performance with AI‑driven market analysis, course content, and trading strategies.",
+          description: "For 10X Traders, I prioritized fast data handling, execution visibility, and interfaces tuned for active traders within a project built for financial products. I used React to make complex financial flows feel clearer and more trustworthy.",
           tags: [
             "React",
             "Dark Mode",
@@ -1630,7 +1630,7 @@ export const siteContent: SiteContent = {
     {
           title: "Coast",
           src: "/assets/projects/coastpay.png",
-          description: "Coast is a United States–based corporate expense and fuel card platform that helps businesses manage spending, track fuel purchases, control employee card usage, and streamline expense workflows.I developed and optimized its digital interface to present card features, simplified signup flows, and intuitive dashboards to enhance user clarity, increase adoption, and support long-term business growth.",
+          description: "Coast brings together payments and spend management and clean product communication, intuitive account flows, and a stronger fintech UX layer. I used React, Next.js, and TailwindCSS to make complex financial flows feel clearer and more trustworthy.",
           tags: [
             "React",
             "Next.js",
@@ -1648,7 +1648,7 @@ export const siteContent: SiteContent = {
     {
           title: "Emergent Ventures",
           src: "/assets/projects/emergentventures.png",
-          description: "I developed the Emergent Ventures website (USA), a venture capital firm supporting startups and innovative businesses, creating a sleek, professional, and responsive design to showcase portfolio companies, investment focus, and team expertise. The new site improved visitor engagement, clearly communicated the firm’s mission, and received positive client feedback for its modern, user-friendly experience.",
+          description: "Emergent Ventures is a project for map-based workflows, focused on message clarity, stronger credibility, and smoother paths to inquiry. I used the layout to make the work feel memorable while keeping inquiries easy to start.",
           tags: [
             "WordPress",
             "Astra",
@@ -1667,7 +1667,7 @@ export const siteContent: SiteContent = {
     {
           title: "Option Premium",
           src: "/assets/projects/optionpremium.png",
-          description: "Option Premium LLC is an online notarization platform in the United States that allows users to notarize documents remotely through video calls with certified notaries, available 24/7 and legally accepted across all 50 states.",
+          description: "With Option Premium, the main priority was service positioning, trust-building structure, and better inquiry flows for a product built around financial consulting. I used WordPress to make complex financial flows feel clearer and more trustworthy.",
           tags: [
             "WordPress",
             "Elementor",
@@ -1686,7 +1686,7 @@ export const siteContent: SiteContent = {
     {
           title: "Pfida",
           src: "/assets/projects/pfida.png",
-          description: "Pfida is a London, United Kingdom–based fintech platform offering Shariah-compliant finance products such as interest-free home buying and ethical savings/investment accounts.",
+          description: "Pfida is a project for professional services, focused on clear service messaging, responsive presentation, and easy next steps for prospects. The experience is designed to stay modern, understandable, and easy to navigate.",
           tags: [
             "WordPress",
             "Home Services",
@@ -1702,7 +1702,7 @@ export const siteContent: SiteContent = {
     {
           title: "Become Unbreakable",
           src: "/assets/projects/portrait.png",
-          description: "BecomeUnbreakable.com is a US-based health and fitness platform offering expert-designed workout programs, mobility and recovery tools, and membership access to personalized training for pain-free performance and long-term results. I worked on this site building responsive pages, creating dynamic program modules, and integrating membership and payment features to ensure a smooth, interactive user experience across devices.",
+          description: "Become Unbreakable is a project for healthcare conversations, focused on performance, clarity, and a smoother end-to-end user experience. I paid close attention to tone, trust, and a calmer overall user journey.",
           tags: [
             "Healthcare",
             "Live Chat",
@@ -1718,7 +1718,7 @@ export const siteContent: SiteContent = {
     {
           title: "Jason Ruedy",
           src: "/assets/projectsportrait.png",
-          description: "I developed the Jason Ruedy website (USA), a personal/professional portfolio showcasing his fitness coaching and training programs, creating a modern, responsive design with dynamic content and clear service sections.",
+          description: "For Jason Ruedy, I prioritized personal branding, credibility, and streamlined inquiry paths for coaching clients within a project built for health and performance coaching. I used the layout to make the work feel memorable while keeping inquiries easy to start.",
           tags: [
             "UI/UX",
             "Smart & Clean",
@@ -1737,7 +1737,7 @@ export const siteContent: SiteContent = {
         {
           title: "ERA Estate",
           src: "/assets/projects/era-estate-real-estate-platform.png",
-          description: "ERA Estate is a real estate brokerage and property services platform operating primarily in the United Arab Emirates (UAE), helping clients buy, sell, and rent residential and commercial properties.I developed and optimized its interactive site to showcase property listings with clear filters and visuals, simplify search and inquiry flows, and enhance the user experience for buyers, sellers, and renters.",
+          description: "ERA Estate is a project for luxury property branding, focused on cinematic presentation, premium brand cues, and strong lead capture for real-estate audiences. I emphasized presentation quality and lead capture without sacrificing performance.",
           tags: [
             "Open Graph",
             "Three.js",
@@ -1755,7 +1755,7 @@ export const siteContent: SiteContent = {
         {
           title: "FazWaz Philippines",
           src: "/assets/projects/portrait.png",
-          description: "FazWaz Philippines is an online real estate marketplace that helps users browse, compare, and connect with property listings across the Philippines.",
+          description: "For FazWaz Philippines, I prioritized visual storytelling, lead capture, and a stronger presentation of properties or services within a project built for real estate marketing. I emphasized presentation quality and lead capture without sacrificing performance.",
           tags: [
             "Vue.js",
             "Laravel",
@@ -1771,7 +1771,7 @@ export const siteContent: SiteContent = {
     {
           title: "Lumara",
           src: "/assets/projects/portrait.png",
-          description: "Lumara is a United States–based company (headquartered in New York, NY) that specializes in custom container homes and modular living solutions, offering models built to withstand weather and meet building codes for ADUs, guest houses, and rentals.I developed and optimized its site to clearly showcase home models, features, and the custom-build process with engaging visuals and simplified navigation to improve user understanding and lead conversions.",
+          description: "Lumara brings together real estate marketing and visual storytelling, lead capture, and a stronger presentation of properties or services. I emphasized presentation quality and lead capture without sacrificing performance.",
           tags: [
             "Webflow",
             "Animation",
@@ -1789,7 +1789,7 @@ export const siteContent: SiteContent = {
     {
           title: "Mea Suna",
           src: "/assets/projects/portrait.png",
-          description: "Mea Suna is a luxury vacation villa and retreat website for a private property on Madeira Island, Portugal, showcasing premium amenities, panoramic views, and exclusive booking inquiry features.I developed and optimized the site to highlight the property’s lifestyle, improve the gallery and amenity presentation, and enhance the booking inquiry experience to attract and engage highend guests.",
+          description: "With Mea Suna, the main priority was visual storytelling, lead capture, and a stronger presentation of properties or services for a product built around hospitality. I emphasized presentation quality and lead capture without sacrificing performance.",
           tags: [
             "Webflow",
             "UI/UX",
@@ -1807,7 +1807,7 @@ export const siteContent: SiteContent = {
     {
           title: "Property Solutions Hua Hin",
           src: "/assets/projects/property-solutions-hua-hin.png",
-          description: "Property Solutions Hua Hin is a real estate agency in Thailand where I developed and maintained their website, creating an intuitive property listing platform with search, filter, and contact features to enhance user experience and lead generation.",
+          description: "Property Solutions Hua Hin is a project for regional property brokerage, focused on listing visibility, WhatsApp-first contact flows, and clear inquiry paths for buyers. The experience is designed to guide visitors smoothly from browsing to inquiry.",
           tags: [
             "WordPress",
             "WhatsApp Chat",
@@ -1826,7 +1826,7 @@ export const siteContent: SiteContent = {
     {
           title: "Stay Parker Chase",
           src: "/assets/projects/portrait.png",
-          description: "Parker Chase Properties operates in Park City, United States, providing luxury vacation rentals and hospitality services in the area.",
+          description: "For Stay Parker Chase, I prioritized visual storytelling, lead capture, and a stronger presentation of properties or services within a project built for hospitality. The experience is designed to guide visitors smoothly from browsing to inquiry.",
           tags: [
             "Hotel Booking",
             "Squarespace",
@@ -1842,7 +1842,7 @@ export const siteContent: SiteContent = {
     {
           title: "VAM Construction",
           src: "/assets/projects/vam-construction-inc.png",
-          description: "VAM Construction Inc is a South Bay–based general contractor specializing in home construction, remodeling, and renovation services, where I developed and maintained their website with service pages, portfolio sections, and lead-generation features to improve user engagement and client inquiries.",
+          description: "VAM Construction brings together construction portfolios and visual proof of work, project storytelling, and a more credible portfolio presentation. The experience is designed to guide visitors smoothly from browsing to inquiry.",
           tags: [
             "Aipine.Js",
             "Real-Estate Business Company",
@@ -1858,7 +1858,7 @@ export const siteContent: SiteContent = {
     {
           title: "Vita Architecture",
           src: "/assets/projects/portrait.png",
-          description: "Vita Architecture is an architecture and design firm based in London, United Kingdom, specializing in residential and commercial architectural services with a focus on thoughtful design, sustainability, and client-centric solutions.I developed and polished its website to highlight project portfolios, communicate service expertise, improve navigation, and help attract and engage potential clients online.",
+          description: "With Vita Architecture, the main priority was typography-led presentation, visual pacing, and elegant project storytelling for a product built around architecture showcases. The experience is designed to guide visitors smoothly from browsing to inquiry.",
           tags: [
             "Vue.js",
             "Nuxt.js",
@@ -1877,7 +1877,7 @@ export const siteContent: SiteContent = {
     {
           title: "Aqua Forge Buddy",
           src: "/assets/projects/Aqua Forge Buddy.png",
-          description: "Aqua Forge Buddy is a lightweight web application where I developed a responsive UI and dynamic features to deliver a fast, user-friendly experience for real-time interactions.",
+          description: "Aqua Forge Buddy is a project for map-based workflows, focused on location-aware flows, clean navigation, and practical task support. I focused on making richer functionality feel simple at the point of use.",
           tags: [
             "React",
             "Maps",
@@ -1895,7 +1895,7 @@ export const siteContent: SiteContent = {
     {
           title: "IMVU Retro Server Platform",
           src: "/assets/projects/imvu.png",
-          description: "A Habbo-style retro server platform built with PHP, MySQL, and JavaScript, combining interactive virtual world gameplay with robust backend systems and intuitive UI.",
+          description: "For IMVU Retro Server Platform, I prioritized performance, clarity, and a smoother end-to-end user experience within a project built for game community tools. I focused on making richer functionality feel simple at the point of use.",
           tags: [
             "Oscommerce",
             "Svelte",
@@ -1913,7 +1913,7 @@ export const siteContent: SiteContent = {
     {
           title: "SBX Cars",
           src: "/assets/projects/sbxcars.png",
-          description: "SBX Cars is a US-based online auction platform for rare and luxury vehicles, connecting global buyers and sellers with live auctions, dynamic program pages, and responsive layouts.",
+          description: "SBX Cars brings together automotive listings and performance, clarity, and a smoother end-to-end user experience. I focused on making richer functionality feel simple at the point of use.",
           tags: [
             "ASP.NET",
             "AWS",
@@ -1932,7 +1932,7 @@ export const siteContent: SiteContent = {
     {
           title: "Volex",
           src: "/assets/projects/volex.png",
-          description: "Volex is a UK-based global manufacturer of power and connectivity solutions where I contributed as a developer, building and maintaining internal web platforms and dashboards to streamline production monitoring, inventory management, and operational workflows across their global facilities.",
+          description: "With Volex, the main priority was clear information architecture, product communication, and a stronger corporate web presence for a product built around corporate product communication. I focused on making richer functionality feel simple at the point of use.",
           tags: [
             "Umbraco CMS",
             "UI/UX",
@@ -1948,7 +1948,7 @@ export const siteContent: SiteContent = {
     {
           title: "Watch Wise",
           src: "/assets/projects/Watch Wise.png",
-          description: "Watch Wise is a fast, modern web app built with React, Vite, and Supabase that delivers seamless performance and real-time data interactions for users.",
+          description: "Watch Wise is a project for watch tracking, focused on performance, clarity, and a smoother end-to-end user experience. The interface is designed to stay clean even as the workflow gets more capable.",
           tags: [
             "React",
             "Next.js",
@@ -1966,7 +1966,7 @@ export const siteContent: SiteContent = {
     {
           title: "8 Ball Pool",
           src: "/assets/projects/8 Ball Pool.png",
-          description: "A multiplayer billiards game featuring real-time PvP duels, physics-based ball interactions, cross-platform play, and leaderboard systems.",
+          description: "8 Ball Pool is a project for mobile gaming, focused on responsive play sessions, competitive features, and retention-oriented mobile UX. The result is a mobile journey that stays simple even when the workflow gets deeper.",
           tags: [
             "Mobile Game",
             "Multiplayer",
@@ -1983,7 +1983,7 @@ export const siteContent: SiteContent = {
     {
           title: "Bigo Live",
           src: "/assets/projects/Bigo Live.png",
-          description: "A global live-streaming app featuring real-time video and voice streaming, multi-guest live rooms, and interactive mobile broadcasting experiences.",
+          description: "For Bigo Live, I prioritized real-time communication, creator engagement, and stable cross-device interaction within a project built for live streaming. The result is a mobile journey that stays simple even when the workflow gets deeper.",
           tags: [
             "Mobile App",
             "Live Streaming",
@@ -2000,7 +2000,7 @@ export const siteContent: SiteContent = {
     {
           title: "Chess.com",
           src: "/assets/projects/Chess.com.png",
-          description: "A competitive online chess platform with real-time matchmaking, PvP duels, synchronized play, and dynamic ranking systems.",
+          description: "Chess.com brings together mobile gaming and responsive play sessions, competitive features, and retention-oriented mobile UX. The result is a mobile journey that stays simple even when the workflow gets deeper.",
           tags: [
             "Mobile Game",
             "Chess",
@@ -2017,7 +2017,7 @@ export const siteContent: SiteContent = {
     {
           title: "Colorex Trade",
           src: "/assets/projects/Colorex Trade.png",
-          description: "A shopping and trade-ordering app for browsing catalogs, placing supply orders, viewing app-only promotions, and tracking local deliveries.",
+          description: "With Colorex Trade, the main priority was catalog browsing, repeat ordering, and smoother logistics support for trade customers for a product built around mobile ordering. The result is a mobile journey that stays simple even when the workflow gets deeper.",
           tags: [
             "Mobile App",
             "Ordering",
@@ -2034,7 +2034,7 @@ export const siteContent: SiteContent = {
     {
           title: "Mazoom",
           src: "/assets/projects/Mazoom.png",
-          description: "A cross-platform Flutter app for creating, sending, and managing interactive invitations with RSVP tracking, push notifications, and a Node.js + Firebase backend.",
+          description: "Mazoom is a project for event invitations, focused on performance, clarity, and a smoother end-to-end user experience. It is designed for everyday use, with speed and clarity doing most of the work.",
           tags: [
             "Flutter",
             "Mobile App",
@@ -2051,7 +2051,7 @@ export const siteContent: SiteContent = {
     {
           title: "MemoNeet",
           src: "/assets/projects/MemoNeet.png",
-          description: "A mobile learning app for NEET exam preparation with interactive practice questions and structured revision based on NCERT content.",
+          description: "For MemoNeet, I prioritized performance, clarity, and a smoother end-to-end user experience within a project built for education. It is designed for everyday use, with speed and clarity doing most of the work.",
           tags: [
             "Mobile App",
             "Education",
@@ -2068,7 +2068,7 @@ export const siteContent: SiteContent = {
     {
           title: "SUGO: Voice Chat Party",
           src: "/assets/projects/SUGO Voice Chat Party.png",
-          description: "A voice-chat platform with real-time voice rooms, interactive party features, and a seamless cross-platform social audio experience.",
+          description: "SUGO: Voice Chat Party brings together mobile experiences and real-time communication, creator engagement, and stable cross-device interaction. It is designed for everyday use, with speed and clarity doing most of the work.",
           tags: [
             "Flutter",
             "Mobile App",
@@ -2085,7 +2085,7 @@ export const siteContent: SiteContent = {
     {
           title: "WhatSub",
           src: "/assets/projects/WhatSub.png",
-          description: "A subscription-management app with real-time tracking, reminders, and an intuitive UI for monitoring recurring payments across devices.",
+          description: "With WhatSub, the main priority was performance, clarity, and a smoother end-to-end user experience for a product built around subscription tracking. It is designed for everyday use, with speed and clarity doing most of the work.",
           tags: [
             "Mobile App",
             "Subscriptions",
@@ -2102,7 +2102,7 @@ export const siteContent: SiteContent = {
     {
           title: "Rev Video Productions",
           src: "/assets/projects/revvideoproductions.png",
-          description: "Rev Video Productions is a United States–based video production company specializing in corporate videos, promotional content, event coverage, and storytelling for brands.I developed and optimized its website to highlight portfolio work, clarify service offerings, and create smooth contact and booking flows to increase engagement and client inquiries.",
+          description: "Rev Video Productions brings together creative portfolios and message clarity, stronger credibility, and smoother paths to inquiry. I used the layout to make the work feel memorable while keeping inquiries easy to start.",
           tags: [
             "React",
             "Next.js",
