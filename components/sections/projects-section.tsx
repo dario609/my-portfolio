@@ -656,6 +656,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [detailTagSearch, setDetailTagSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
 
   const availableDetailTags = useMemo(() => {
     const tags = new Set<string>();
@@ -690,6 +691,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_PROJECTS);
+    setExpandedDetailTags({});
   }, [activeCategory, selectedDetailTags, detailTagSearch]);
 
   useEffect(() => {
@@ -853,7 +855,10 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     const links = getProjectLinks(project);
                     const primaryLink = links[0];
                     const visibleStackTags = stackTags.slice(0, 2);
-                    const visibleDetailTags = detailTags.slice(0, 2);
+                    const projectCardKey = `${project.title}-${project.image}`;
+                    const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
+                    const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 2);
+                    const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
                     const primaryCategory = project.categories[0] ?? "Project";
 
                     const openProject = () => setSelectedProject(project);
@@ -951,6 +956,50 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                                         {tag}
                                       </span>
                                     ))}
+
+                                    {!areDetailTagsExpanded && hiddenDetailTagCount > 0 ? (
+                                      <button
+                                        type="button"
+                                        onClick={(event) => {
+                                          event.preventDefault();
+                                          event.stopPropagation();
+                                          setExpandedDetailTags((current) => ({
+                                            ...current,
+                                            [projectCardKey]: true,
+                                          }));
+                                        }}
+                                        onKeyDown={(event) => {
+                                          event.stopPropagation();
+                                        }}
+                                        data-cursor="interactive"
+                                        className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
+                                        aria-label={`Show ${hiddenDetailTagCount} more subcategories for ${project.title}`}
+                                      >
+                                        +{hiddenDetailTagCount} more
+                                      </button>
+                                    ) : null}
+
+                                    {areDetailTagsExpanded && detailTags.length > 2 ? (
+                                      <button
+                                        type="button"
+                                        onClick={(event) => {
+                                          event.preventDefault();
+                                          event.stopPropagation();
+                                          setExpandedDetailTags((current) => ({
+                                            ...current,
+                                            [projectCardKey]: false,
+                                          }));
+                                        }}
+                                        onKeyDown={(event) => {
+                                          event.stopPropagation();
+                                        }}
+                                        data-cursor="interactive"
+                                        className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                                        aria-label={`Show fewer subcategories for ${project.title}`}
+                                      >
+                                        Show less
+                                      </button>
+                                    ) : null}
                                   </div>
                                 </div>
                               ) : null}
