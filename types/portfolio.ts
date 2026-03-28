@@ -36,6 +36,7 @@ export interface Project {
   stackTags?: string[];
   overview?: string;
   details?: string[];
+  developmentDate?: string;
   badge?: string;
   rating?: number;
 

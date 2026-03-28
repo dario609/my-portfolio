@@ -15,6 +15,7 @@ The existing `href` and `tags` fields still work, so older entries do not need t
   detailTags: ["Travel", "Booking", "Mobile App"],
   stackTags: ["React Native", "TypeScript", "Firebase", "Google Maps"],
   overview: "Built a cross-platform travel app with live itinerary sync, route previews, and booking steps.",
+  developmentDate: "Mar 2024",
   details: [
     "Created a reusable booking and itinerary flow for both platforms.",
     "Integrated maps, trip search, and saved favorites.",
@@ -43,4 +44,5 @@ The existing `href` and `tags` fields still work, so older entries do not need t
 - `detailTags` are used for the detail-category filter.
 - `stackTags` are used for the core-tech filter.
 - The `More` button expands `overview`, `details`, and the full tag groups.
+- `developmentDate` is optional. Use short values like `Mar 2024`, `Oct 2021`, or `Q4 2023` to keep the card compact.
 - `rating` is optional. Use any value from `0.5` to `5` in half-step increments, or omit it entirely when no stars should be shown.

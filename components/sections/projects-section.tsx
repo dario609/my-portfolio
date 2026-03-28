@@ -249,6 +249,10 @@ function isValidUrl(url?: string | null) {
   return !!url && /^https?:\/\//i.test(url.trim());
 }
 
+function getProjectDevelopmentDate(project: Project) {
+  return project.developmentDate?.trim() || "Jan 2024";
+}
+
 function inferPlatformFromUrl(url: string): ProjectLink["platform"] {
   if (/apps\.apple\.com/i.test(url)) return "iOS";
   if (/play\.google\.com/i.test(url)) return "Android";
@@ -395,13 +399,20 @@ function getStarFillPercent(rating: number, starIndex: number) {
   return Math.max(0, Math.min(100, rawFill));
 }
 
-function ProjectRatingStars({ rating }: { rating?: number | null }) {
+function ProjectRatingStars({
+  rating,
+  developmentDate,
+}: {
+  rating?: number | null;
+  developmentDate?: string | null;
+}) {
   const normalizedRating = normalizeProjectRating(rating);
+  const normalizedDevelopmentDate = developmentDate?.trim();
 
   return (
     <div
       className="ml-auto flex shrink-0 flex-col items-end justify-center rounded-lg border border-amber-300/20 bg-amber-300/8 px-3 py-2 text-right shadow-[0_0_24px_rgba(251,191,36,0.08)]"
-      aria-label={`${formatProjectRating(normalizedRating)} star rating`}
+      aria-label={`${formatProjectRating(normalizedRating)} star rating${normalizedDevelopmentDate ? `, built ${normalizedDevelopmentDate}` : ""}`}
     >
       <div className="flex items-center gap-1" aria-hidden="true">
         {Array.from({ length: 5 }, (_, index) => {
@@ -425,8 +436,8 @@ function ProjectRatingStars({ rating }: { rating?: number | null }) {
           );
         })}
       </div>
-      <span className="mt-1 text-[11px] font-medium text-amber-100/72">
-        {formatProjectRating(normalizedRating)} / 5
+      <span className="mt-1 whitespace-nowrap text-[11px] font-medium text-amber-100/72">
+        {formatProjectRating(normalizedRating)} / 5{normalizedDevelopmentDate ? ` · ${normalizedDevelopmentDate}` : ""}
       </span>
     </div>
   );
@@ -1069,6 +1080,14 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               </div>
             </Reveal>
 
+            <Reveal className="w-full" delay={0.14}>
+              <div className="flex items-center justify-between gap-3 px-1">
+                <div className="inline-flex min-h-[28px] items-center rounded-full border border-cyan-400/20 bg-cyan-400/8 px-3 py-1 text-xs font-medium text-cyan-100/90 shadow-[0_0_18px_rgba(34,211,238,0.08)]">
+                  {filteredProjects.length} suitable {filteredProjects.length === 1 ? "project" : "projects"}
+                </div>
+              </div>
+            </Reveal>
+
             {filteredProjects.length === 0 ? (
               <Reveal className="w-full" delay={0.16}>
                 <div className="w-full rounded-[30px] border border-dashed border-white/10 bg-white/[0.04] px-6 py-14 text-center backdrop-blur-md">
@@ -1131,7 +1150,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                                   ))}
                                 </div>
 
-                                <ProjectRatingStars rating={projectRating} />
+                                <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
                               </div>
 
                               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/8 bg-[#09111f]">
@@ -1292,6 +1311,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                                   </div>
                                 </div>
                               ) : null}
+
                             </div>
                           </SpotlightCard>
                         </div>
@@ -1355,7 +1375,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               ))}
             </div>
 
-            <ProjectRatingStars rating={modalProject.rating} />
+            <ProjectRatingStars rating={modalProject.rating} developmentDate={getProjectDevelopmentDate(modalProject)} />
           </div>
 
           <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">
@@ -1535,17 +1555,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 </div>
               ) : null}
             </div>
-
-            {modalProject.developmentDate?.trim() ? (
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
-                  Delivery timeline
-                </p>
-                <p className="mt-3 text-sm leading-7 text-white/75">
-                  {modalProject.developmentDate}
-                </p>
-              </div>
-            ) : null}
 
             {modalProject.details && modalProject.details.length > 0 ? (
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
