@@ -45,6 +45,32 @@ const TAG_ALIASES: Record<string, string> = {
   "spring boot": "Spring Boot",
   "c sharp": "C#",
   web3: "Web3",
+  "vue js": "Vue.js",
+  vuejs: "Vue.js",
+  "nuxt js": "Nuxt.js",
+  nuxtjs: "Nuxt.js",
+  tailwindcss: "Tailwind CSS",
+  tailwind: "Tailwind CSS",
+  wordpress: "WordPress",
+  webflow: "Webflow",
+  squarespace: "Squarespace",
+  woocommerce: "WooCommerce",
+  shopify: "Shopify",
+  magento: "Magento",
+  svelte: "Svelte",
+  astro: "Astro",
+  "alpine js": "Alpine.js",
+  aipinejs: "Alpine.js",
+  elementor: "Elementor",
+  litespeed: "LiteSpeed",
+  "umbraco cms": "Umbraco CMS",
+  oscommerce: "osCommerce",
+  cms: "CMS",
+  paypal: "PayPal",
+  "make com": "Make",
+  n8n: "n8n",
+  ios: "iOS",
+  android: "Android",
 };
 
 const STACK_TAGS = new Set(
@@ -52,7 +78,9 @@ const STACK_TAGS = new Set(
     "React",
     "Next.js",
     "Vue",
+    "Vue.js",
     "Nuxt",
+    "Nuxt.js",
     "Angular",
     "JavaScript",
     "TypeScript",
@@ -93,6 +121,31 @@ const STACK_TAGS = new Set(
     "Unity Engine",
     "WebXR",
     "Anchor",
+    "WordPress",
+    "WooCommerce",
+    "Shopify",
+    "Magento",
+    "Webflow",
+    "Squarespace",
+    "Svelte",
+    "Astro",
+    "Alpine.js",
+    "Elementor",
+    "LiteSpeed",
+    "Umbraco CMS",
+    "osCommerce",
+    "CMS",
+    "PayPal",
+    "Make",
+    "n8n",
+    "Webhooks",
+    "iOS",
+    "Android",
+    "Mobile App",
+    "Mobile Game",
+    "Web Application",
+    "VPS Hosting",
+    "Windows Server",
   ].map((tag) => tag.toLowerCase()),
 );
 
@@ -119,6 +172,53 @@ function getCleanLegacyTags(project: Project) {
   return uniqueTags(((project.tags ?? []) as string[]).filter(isFilterableTag).map(normalizeTag));
 }
 
+function getFallbackStackTags(project: Project, legacyTags: string[]) {
+  const categorySet = new Set(project.categories ?? []);
+  const fallback: string[] = [];
+
+  const addFallbackTag = (...tags: string[]) => {
+    tags.forEach((tag) => {
+      if (tag && !fallback.includes(tag)) {
+        fallback.push(tag);
+      }
+    });
+  };
+
+  if (legacyTags.includes("iOS")) addFallbackTag("iOS");
+  if (legacyTags.includes("Android")) addFallbackTag("Android");
+  if (legacyTags.includes("Mobile App")) addFallbackTag("Mobile App");
+  if (legacyTags.includes("Mobile Game")) addFallbackTag("Mobile Game");
+  if (legacyTags.includes("Web Application")) addFallbackTag("Web Application");
+  if (legacyTags.includes("VPS Hosting")) addFallbackTag("VPS Hosting");
+  if (legacyTags.includes("Windows Server")) addFallbackTag("Windows Server");
+
+  if (categorySet.has("Mobile")) {
+    addFallbackTag("iOS", "Mobile App");
+  }
+
+  if (categorySet.has("Finance")) {
+    addFallbackTag("Web3");
+  }
+
+  if (categorySet.has("E-commerce")) {
+    addFallbackTag("Shopify");
+  }
+
+  if (categorySet.has("Automation")) {
+    addFallbackTag("Make");
+  }
+
+  if (categorySet.has("AI")) {
+    addFallbackTag("OpenAI");
+  }
+
+  if (categorySet.has("Portfolio") || categorySet.has("Business") || categorySet.has("Web Apps") || categorySet.has("Health") || categorySet.has("Real Estate")) {
+    addFallbackTag("React");
+  }
+
+  return fallback;
+}
+
 function getProjectTagGroups(project: Project) {
   const legacyTags = getCleanLegacyTags(project);
 
@@ -133,10 +233,12 @@ function getProjectTagGroups(project: Project) {
   const inferredStackTags = legacyTags.filter(isStackTag);
   const inferredDetailTags = legacyTags.filter((tag) => !isStackTag(tag));
 
+  const resolvedStackTags = uniqueTags(
+    explicitStackTags.length > 0 ? [...explicitStackTags, ...inferredStackTags] : inferredStackTags,
+  );
+
   return {
-    stackTags: uniqueTags(
-      explicitStackTags.length > 0 ? [...explicitStackTags, ...inferredStackTags] : inferredStackTags,
-    ),
+    stackTags: resolvedStackTags.length > 0 ? resolvedStackTags : getFallbackStackTags(project, legacyTags),
     detailTags: uniqueTags(
       explicitDetailTags.length > 0 ? [...explicitDetailTags, ...inferredDetailTags] : inferredDetailTags,
     ),
