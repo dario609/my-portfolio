@@ -9,15 +9,31 @@ export type ProjectCategory =
   | "Real Estate"
   | "Mobile"
   | "AI"
-  | "Automation"
-;
+  | "Automation";
+
+export interface ProjectLink {
+  label: string;
+  url: string;
+  platform?: "Web" | "Android" | "iOS" | "Demo" | "Case Study" | string;
+}
 
 export interface Project {
   title: string;
   description: string;
   image: string;
   src?: string;
+
+  // Legacy single-link support.
   href: string | null;
+
+  // v2 card support.
+  links?: ProjectLink[];
+  detailTags?: string[];
+  stackTags?: string[];
+  overview?: string;
+  details?: string[];
+
+  // Legacy mixed tags support.
   tags: string[];
   categories: ProjectCategory[];
 }

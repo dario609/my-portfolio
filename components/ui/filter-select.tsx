@@ -180,7 +180,7 @@ export function FilterSelect({
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={handleTriggerKeyDown}
         className={cn(
-          "group flex h-[56px] w-full items-center justify-between gap-3 rounded-[22px]",
+          "group flex h-[56px] w-full items-center justify-between gap-3 rounded-xl",
           "border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))]",
           "px-4 text-left text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06),0_18px_45px_rgba(0,0,0,0.35)]",
           "backdrop-blur-xl transition duration-300 hover:border-cyan-300/55 hover:shadow-[0_0_0_1px_rgba(34,211,238,0.1),0_18px_55px_rgba(0,0,0,0.45)]",
@@ -192,7 +192,7 @@ export function FilterSelect({
           {selectedOption?.label ?? value}
         </span>
 
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/10 bg-white/5 text-cyan-200/90 transition duration-300 group-hover:border-cyan-300/30 group-hover:bg-cyan-400/10">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-cyan-200/90 transition duration-300 group-hover:border-cyan-300/30 group-hover:bg-cyan-400/10">
           <ChevronDown
             className={cn("h-4 w-4 transition duration-300", open && "rotate-180")}
           />
@@ -239,7 +239,7 @@ export function FilterSelect({
                     handleOptionKeyDown(event, optionIndex, option.value)
                   }
                   className={cn(
-                    "flex w-full items-center justify-between gap-3 rounded-[18px] px-3.5 py-3 text-left text-sm transition duration-200",
+                    "flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left text-sm transition duration-200",
                     active
                       ? "border border-cyan-300/25 bg-cyan-400/16 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                       : "border border-transparent text-white/78",
