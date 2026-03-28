@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Search, Sparkles, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { ArrowUpRight, ChevronDown, Search, Sparkles, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Reveal } from "@/components/ui/reveal";
@@ -20,6 +20,23 @@ type ExtendedProject = Project & {
   overview?: string;
   details?: string[];
 };
+
+type ProjectSortOption =
+  | "latest"
+  | "oldest"
+  | "top-badge"
+  | "low-badge"
+  | "title-asc"
+  | "title-desc";
+
+const PROJECT_SORT_OPTIONS: Array<{ value: ProjectSortOption; label: string }> = [
+  { value: "latest", label: "Latest" },
+  { value: "oldest", label: "Oldest" },
+  { value: "top-badge", label: "Top badge" },
+  { value: "low-badge", label: "Low badge" },
+  { value: "title-asc", label: "Title A–Z" },
+  { value: "title-desc", label: "Title Z–A" },
+];
 
 const EXTRA_TAG_PATTERN = /^\+\s*\d+$/i;
 const INITIAL_VISIBLE_PROJECTS = 6;
@@ -257,6 +274,123 @@ function inferPlatformFromUrl(url: string): ProjectLink["platform"] {
   if (/apps\.apple\.com/i.test(url)) return "iOS";
   if (/play\.google\.com/i.test(url)) return "Android";
   return "Web";
+}
+
+const MONTH_INDEX: Record<string, number> = {
+  jan: 0,
+  january: 0,
+  feb: 1,
+  february: 1,
+  mar: 2,
+  march: 2,
+  apr: 3,
+  april: 3,
+  may: 4,
+  jun: 5,
+  june: 5,
+  jul: 6,
+  july: 6,
+  aug: 7,
+  august: 7,
+  sep: 8,
+  sept: 8,
+  september: 8,
+  oct: 9,
+  october: 9,
+  nov: 10,
+  november: 10,
+  dec: 11,
+  december: 11,
+};
+
+function getDevelopmentDateSortValue(project: Project) {
+  const rawDate = getProjectDevelopmentDate(project).trim();
+
+  const quarterMatch = rawDate.match(/^Q([1-4])\s+(\d{4})$/i);
+  if (quarterMatch) {
+    const quarter = Number(quarterMatch[1]);
+    const year = Number(quarterMatch[2]);
+    return year * 12 + (quarter - 1) * 3;
+  }
+
+  const monthYearMatch = rawDate.match(/^([A-Za-z]{3,9})\s+(\d{4})$/);
+  if (monthYearMatch) {
+    const month = MONTH_INDEX[monthYearMatch[1].toLowerCase()];
+    const year = Number(monthYearMatch[2]);
+
+    if (Number.isFinite(month) && Number.isFinite(year)) {
+      return year * 12 + month;
+    }
+  }
+
+  const yearMatch = rawDate.match(/^(\d{4})$/);
+  if (yearMatch) {
+    return Number(yearMatch[1]) * 12;
+  }
+
+  const parsedTimestamp = Date.parse(rawDate);
+  if (Number.isFinite(parsedTimestamp)) {
+    const parsedDate = new Date(parsedTimestamp);
+    return parsedDate.getUTCFullYear() * 12 + parsedDate.getUTCMonth();
+  }
+
+  return 0;
+}
+
+function compareProjectsByDate(left: Project, right: Project) {
+  return getDevelopmentDateSortValue(left) - getDevelopmentDateSortValue(right);
+}
+
+function compareProjectsByRating(left: Project, right: Project) {
+  return normalizeProjectRating(left.rating) - normalizeProjectRating(right.rating);
+}
+
+function compareProjectsByTitle(left: Project, right: Project) {
+  return left.title.localeCompare(right.title, undefined, { sensitivity: "base" });
+}
+
+function sortProjects(projects: Project[], sortOption: ProjectSortOption) {
+  const sorted = [...projects];
+
+  switch (sortOption) {
+    case "latest":
+      return sorted.sort((left, right) => {
+        const byDate = compareProjectsByDate(right, left);
+        if (byDate !== 0) return byDate;
+        const byRating = compareProjectsByRating(right, left);
+        if (byRating !== 0) return byRating;
+        return compareProjectsByTitle(left, right);
+      });
+    case "oldest":
+      return sorted.sort((left, right) => {
+        const byDate = compareProjectsByDate(left, right);
+        if (byDate !== 0) return byDate;
+        const byRating = compareProjectsByRating(right, left);
+        if (byRating !== 0) return byRating;
+        return compareProjectsByTitle(left, right);
+      });
+    case "top-badge":
+      return sorted.sort((left, right) => {
+        const byRating = compareProjectsByRating(right, left);
+        if (byRating !== 0) return byRating;
+        const byDate = compareProjectsByDate(right, left);
+        if (byDate !== 0) return byDate;
+        return compareProjectsByTitle(left, right);
+      });
+    case "low-badge":
+      return sorted.sort((left, right) => {
+        const byRating = compareProjectsByRating(left, right);
+        if (byRating !== 0) return byRating;
+        const byDate = compareProjectsByDate(right, left);
+        if (byDate !== 0) return byDate;
+        return compareProjectsByTitle(left, right);
+      });
+    case "title-desc":
+      return sorted.sort((left, right) => compareProjectsByTitle(right, left));
+    case "title-asc":
+    default:
+      return sorted.sort((left, right) => compareProjectsByTitle(left, right));
+  }
 }
 
 function sortProjectLinks(links: ProjectLink[]) {
@@ -897,6 +1031,10 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [selectedDetailTags, setSelectedDetailTags] = useState<string[]>([]);
   const [detailTagSearch, setDetailTagSearch] = useState("");
+  const [projectSort, setProjectSort] = useState<ProjectSortOption>("latest");
+  const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
+  const [isSubcategoryMenuOpen, setIsSubcategoryMenuOpen] = useState(false);
+  const sortMenuRef = useRef<HTMLDivElement | null>(null);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
@@ -931,10 +1069,27 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     });
   }, [activeCategory, content.projects, detailTagSearch, selectedDetailTags]);
 
+  const sortedProjects = useMemo(
+    () => sortProjects(filteredProjects, projectSort),
+    [filteredProjects, projectSort],
+  );
+
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_PROJECTS);
     setExpandedDetailTags({});
-  }, [activeCategory, selectedDetailTags, detailTagSearch]);
+    setExpandedStackTags({});
+  }, [activeCategory, selectedDetailTags, detailTagSearch, projectSort]);
+
+  useEffect(() => {
+    function handleSortMenuPointerDown(event: MouseEvent) {
+      if (!sortMenuRef.current?.contains(event.target as Node)) {
+        setIsSortMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleSortMenuPointerDown);
+    return () => document.removeEventListener("mousedown", handleSortMenuPointerDown);
+  }, []);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -956,8 +1111,8 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     };
   }, [selectedProject]);
 
-  const visibleProjects = filteredProjects.slice(0, visibleCount);
-  const remainingProjects = Math.max(filteredProjects.length - visibleProjects.length, 0);
+  const visibleProjects = sortedProjects.slice(0, visibleCount);
+  const remainingProjects = Math.max(sortedProjects.length - visibleProjects.length, 0);
   const hasMoreProjects = remainingProjects > 0;
 
   const modalProject = selectedProject as ExtendedProject | null;
@@ -976,12 +1131,12 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     <>
       <section
         id="projects"
-        className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[var(--bgColor)]"
+        className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-visible bg-[var(--bgColor)]"
       >
         <div className="absolute inset-0 bg-[url('/stars.svg')] bg-cover bg-center opacity-20" />
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/10 via-blue-900/10 to-pink-900/10" />
 
-        <div className="constrained-width relative z-20 flex w-full flex-col overflow-hidden px-4 py-20">
+        <div className="constrained-width relative z-20 flex w-full flex-col overflow-visible px-4 py-20">
           <div className="relative flex w-full flex-col items-start gap-10">
             <Reveal className="relative flex w-full flex-col gap-5 md:flex-row md:items-end md:justify-between">
               <div className="max-w-3xl space-y-4">
@@ -1030,14 +1185,20 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               </div>
             </Reveal>
 
-            <Reveal className="w-full" delay={0.12}>
-              <div className="rounded-[30px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.025))] p-4 shadow-[0_18px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl md:p-5 lg:p-6">
+            <Reveal className="relative z-[320] w-full" delay={0.12}>
+              <div
+                className="overflow-visible rounded-[30px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.025))] p-4 shadow-[0_18px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl md:p-5 lg:p-6"
+              >
                 <div className="grid gap-4 xl:grid-cols-[minmax(280px,340px)_minmax(0,1fr)] xl:items-stretch">
                   <div>
                     <FilterSelect
                       label="Subcategory tag"
                       values={selectedDetailTags}
                       onValuesChange={setSelectedDetailTags}
+                      onOpenChange={(open) => {
+                        setIsSubcategoryMenuOpen(open);
+                        if (open) setIsSortMenuOpen(false);
+                      }}
                       options={availableDetailTags}
                       searchable
                       multiple
@@ -1069,26 +1230,85 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           setActiveCategory("All");
                           setSelectedDetailTags([]);
                           setDetailTagSearch("");
+                          setProjectSort("latest");
+                          setIsSubcategoryMenuOpen(false);
+                          setIsSortMenuOpen(false);
                         }}
                         className="flex h-[56px] items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white"
                       >
                         Reset filters
                       </button>
                     </div>
+
+
                   </div>
                 </div>
               </div>
             </Reveal>
 
-            <Reveal className="w-full" delay={0.14}>
-              <div className="flex items-center justify-between gap-3 px-1">
-                <div className="inline-flex min-h-[28px] items-center rounded-full border border-cyan-400/20 bg-cyan-400/8 px-3 py-1 text-xs font-medium text-cyan-100/90 shadow-[0_0_18px_rgba(34,211,238,0.08)]">
-                  {filteredProjects.length} suitable {filteredProjects.length === 1 ? "project" : "projects"}
-                </div>
-              </div>
-            </Reveal>
 
-            {filteredProjects.length === 0 ? (
+            <div className="relative z-[130] flex w-full flex-col gap-3 sm:-mt-1 sm:flex-row sm:items-start sm:justify-between">
+              <div className="min-h-[28px] text-base font-semibold tracking-[0.01em] text-white/92 sm:text-lg">
+                {sortedProjects.length} suitable {sortedProjects.length === 1 ? "project" : "projects"}
+              </div>
+
+              <div className="relative z-[240] self-start sm:ml-auto" ref={sortMenuRef}>
+                <div className="inline-flex items-center gap-3 rounded-[18px] border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-3 py-3 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+                  <span className="shrink-0 text-sm font-semibold text-white/88">Sort by</span>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setIsSortMenuOpen((current) => {
+                        const next = !current;
+                        if (next) setIsSubcategoryMenuOpen(false);
+                        return next;
+                      });
+                    }}
+                    className="flex min-w-[148px] items-center justify-between gap-3 rounded-[14px] border border-cyan-400/45 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-4 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)] transition duration-300 hover:border-cyan-300/60 hover:text-cyan-50"
+                    aria-haspopup="listbox"
+                    aria-expanded={isSortMenuOpen}
+                  >
+                    <span>{PROJECT_SORT_OPTIONS.find((option) => option.value === projectSort)?.label ?? "Latest"}</span>
+                    <ChevronDown className={`h-4 w-4 shrink-0 transition duration-300 ${isSortMenuOpen ? "rotate-180 text-cyan-200" : "text-white/70"}`} />
+                  </button>
+                </div>
+
+                {isSortMenuOpen ? (
+                  <div className="absolute right-0 top-[calc(100%+8px)] z-[320] w-[170px] overflow-hidden rounded-[14px] border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+                    <div className="flex flex-col gap-0.5">
+                      {PROJECT_SORT_OPTIONS.map((option) => {
+                        const isSelected = option.value === projectSort;
+
+                        return (
+                          <button
+                            key={option.value}
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setProjectSort(option.value);
+                              setIsSortMenuOpen(false);
+                            }}
+                            className={`flex w-full items-center rounded-[10px] px-3 py-2.5 text-left text-sm font-semibold transition duration-200 ${
+                              isSelected
+                                ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
+                                : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white"
+                            }`}
+                            role="option"
+                            aria-selected={isSelected}
+                          >
+                            {option.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
+
+            {sortedProjects.length === 0 ? (
               <Reveal className="w-full" delay={0.16}>
                 <div className="w-full rounded-[30px] border border-dashed border-white/10 bg-white/[0.04] px-6 py-14 text-center backdrop-blur-md">
                   <p className="text-lg font-semibold text-white">No projects match the current filters.</p>
@@ -1099,7 +1319,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               </Reveal>
             ) : (
               <>
-                <div className="relative mt-1 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                <div className="relative z-10 mt-1 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                   {visibleProjects.map((project, index) => {
                     const { detailTags, stackTags } = getProjectTagGroups(project);
                     const links = getProjectLinks(project);

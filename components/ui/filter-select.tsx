@@ -304,7 +304,7 @@ export function FilterSelect({
   };
 
   return (
-    <div ref={rootRef} className={cn("flex flex-col gap-2", className)}>
+    <div ref={rootRef} className={cn("relative z-[320] flex flex-col gap-2 overflow-visible", open && "z-[520]", className)}>
       <label htmlFor={id} className="text-sm font-semibold text-white/92">
         {label}
       </label>
@@ -337,114 +337,116 @@ export function FilterSelect({
 
       <div
         className={cn(
-          "grid overflow-hidden transition-[grid-template-rows,opacity,margin] duration-200 ease-out",
-          open ? "mt-3 grid-rows-[1fr] opacity-100" : "mt-0 grid-rows-[0fr] opacity-0",
+          "pointer-events-none absolute left-0 top-[calc(100%+8px)] z-[560] w-full origin-top transition duration-200 ease-out",
+          open ? "translate-y-0 scale-100 opacity-100" : "translate-y-1 scale-[0.98] opacity-0",
         )}
         aria-hidden={!open}
       >
-        <div className="min-h-0">
-          <div
-            id={listboxId}
-            role="listbox"
-            aria-label={label}
-            aria-multiselectable={multiple || undefined}
-            className={cn(
-              "custom-scrollbar max-h-[320px] space-y-2 overflow-y-auto rounded-[24px] border border-cyan-400/20",
-              "bg-[linear-gradient(180deg,rgba(7,11,23,0.98),rgba(4,8,18,0.98))] p-2.5",
-              "shadow-[0_26px_70px_rgba(0,0,0,0.42)] backdrop-blur-2xl",
-              menuClassName,
-            )}
-          >
-            {searchable ? (
-              <div className="sticky top-0 z-10 rounded-[18px] border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.98),rgba(6,10,20,0.96))] px-3.5 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
-                <div className="group flex items-center gap-3 rounded-xl border border-cyan-400/20 bg-white/[0.02] px-3.5 py-3 transition duration-300 focus-within:border-cyan-300/50 focus-within:bg-cyan-400/[0.03]">
-                  <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
-                  <input
-                    id={searchInputId}
-                    ref={inputRef}
-                    type="text"
-                    role="combobox"
-                    aria-expanded={open}
-                    aria-controls={listboxId}
-                    aria-autocomplete="list"
-                    value={query}
-                    onChange={(event) => {
-                      setQuery(event.target.value);
-                      setHighlightedIndex(0);
+        <div
+          id={listboxId}
+          role="listbox"
+          aria-label={label}
+          aria-multiselectable={multiple || undefined}
+          className={cn(
+            "pointer-events-auto overflow-hidden rounded-[16px] border border-cyan-400/35",
+            "bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-2",
+            "shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl",
+            menuClassName,
+          )}
+        >
+          {searchable ? (
+            <div className="mb-2">
+              <div className="group flex items-center gap-3 rounded-[12px] border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-3 py-3 transition duration-300 focus-within:border-cyan-300/55">
+                <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
+                <input
+                  id={searchInputId}
+                  ref={inputRef}
+                  type="text"
+                  role="combobox"
+                  aria-expanded={open}
+                  aria-controls={listboxId}
+                  aria-autocomplete="list"
+                  value={query}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setHighlightedIndex(0);
+                  }}
+                  onKeyDown={handleInputKeyDown}
+                  placeholder={searchPlaceholder ?? "Type to search subcategories"}
+                  className="h-full w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/35"
+                />
+                {multiple && selectedValues.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      clearMultiSelection();
                     }}
-                    onKeyDown={handleInputKeyDown}
-                    placeholder={searchPlaceholder ?? "Type to search subcategories"}
-                    className="h-full w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/35"
-                  />
-                  {multiple && selectedValues.length > 0 ? (
-                    <button
-                      type="button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        clearMultiSelection();
-                      }}
-                      className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2 text-[11px] font-semibold text-white/70 transition duration-200 hover:border-cyan-300/35 hover:text-cyan-200"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                      Clear
-                    </button>
-                  ) : null}
-                </div>
+                    className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2 text-[11px] font-semibold text-white/70 transition duration-200 hover:border-cyan-300/35 hover:text-cyan-200"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                    Clear
+                  </button>
+                ) : null}
               </div>
-            ) : null}
+            </div>
+          ) : null}
 
+          <div className="custom-scrollbar max-h-[260px] overflow-y-auto">
             {filteredOptions.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-white/10 px-3.5 py-4 text-sm text-white/55">
+              <div className="rounded-[10px] border border-dashed border-white/10 px-3 py-4 text-sm text-white/55">
                 No matching subcategories found.
               </div>
             ) : (
-              filteredOptions.map((option, optionIndex) => {
-                const active = multiple
-                  ? option.value === allOptionValue
-                    ? selectedValues.length === 0
-                    : selectedSet.has(option.value)
-                  : option.value === value;
-                const highlighted = optionIndex === highlightedIndex;
+              <div className="flex flex-col gap-0.5">
+                {filteredOptions.map((option, optionIndex) => {
+                  const active = multiple
+                    ? option.value === allOptionValue
+                      ? selectedValues.length === 0
+                      : selectedSet.has(option.value)
+                    : option.value === value;
+                  const highlighted = optionIndex === highlightedIndex;
 
-                return (
-                  <button
-                    key={`${label}-${option.value}`}
-                    ref={(element) => {
-                      optionRefs.current[optionIndex] = element;
-                    }}
-                    type="button"
-                    role="option"
-                    aria-selected={active}
-                    tabIndex={open ? 0 : -1}
-                    onMouseEnter={() => setHighlightedIndex(optionIndex)}
-                    onFocus={() => setHighlightedIndex(optionIndex)}
-                    onClick={() => commitValue(option.value)}
-                    onKeyDown={(event) => handleOptionKeyDown(event, optionIndex, option.value)}
-                    className={cn(
-                      "flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left text-sm transition duration-200",
-                      active
-                        ? "border border-cyan-300/25 bg-cyan-400/16 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                        : "border border-transparent text-white/78",
-                      highlighted && !active && "border-white/10 bg-white/6 text-white",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/25",
-                    )}
-                  >
-                    <span className="truncate font-medium">{option.label}</span>
-                    <span
+                  return (
+                    <button
+                      key={`${label}-${option.value}`}
+                      ref={(element) => {
+                        optionRefs.current[optionIndex] = element;
+                      }}
+                      type="button"
+                      role="option"
+                      aria-selected={active}
+                      tabIndex={open ? 0 : -1}
+                      onMouseEnter={() => setHighlightedIndex(optionIndex)}
+                      onFocus={() => setHighlightedIndex(optionIndex)}
+                      onClick={() => commitValue(option.value)}
+                      onKeyDown={(event) => handleOptionKeyDown(event, optionIndex, option.value)}
                       className={cn(
-                        "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition duration-200",
+                        "flex w-full items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
                         active
-                          ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
-                          : highlighted
-                            ? "border-cyan-300/40 bg-cyan-300/30"
-                            : "border-white/20 bg-transparent",
+                          ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
+                          : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white",
+                        highlighted && !active && "bg-white/[0.05] text-white",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/25",
                       )}
                     >
-                      {active ? <span className="h-1.5 w-1.5 rounded-full bg-slate-950" /> : null}
-                    </span>
-                  </button>
-                );
-              })
+                      <span className="truncate">{option.label}</span>
+                      <span
+                        className={cn(
+                          "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition duration-200",
+                          active
+                            ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
+                            : highlighted
+                              ? "border-cyan-300/40 bg-cyan-300/30"
+                              : "border-white/20 bg-transparent",
+                        )}
+                      >
+                        {active ? <span className="h-1.5 w-1.5 rounded-full bg-slate-950" /> : null}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             )}
           </div>
         </div>
