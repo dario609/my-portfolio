@@ -1078,7 +1078,7 @@ function ProjectGridCard({
       className="block h-full cursor-pointer outline-none"
     >
       <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
-        <div className="border-b border-white/8 p-4">
+        <div className="border-b border-white/10 p-4">
           <div className="mb-3 flex items-start justify-between gap-3">
             <div className="flex flex-wrap gap-2">
               {projectCategories.map((category) => (
@@ -1094,7 +1094,7 @@ function ProjectGridCard({
             <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
           </div>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/8 bg-[#09111f]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
             <Image
               src={project.image}
               alt={project.title}
@@ -1292,7 +1292,7 @@ function ProjectListCard({
     >
       <SpotlightCard className="group overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.018))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
         <div className="flex flex-col md:flex-row">
-          <div className="border-b border-white/8 p-4 md:w-[280px] md:shrink-0 md:border-b-0 md:border-r">
+          <div className="border-b border-white/10 p-4 md:w-[280px] md:shrink-0 md:border-b-0 md:border-r">
             <div className="mb-3 flex flex-wrap gap-2">
               {projectCategories.map((category) => (
                 <span
@@ -1304,7 +1304,7 @@ function ProjectListCard({
               ))}
             </div>
 
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/8 bg-[#09111f]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
               <Image
                 src={project.image}
                 alt={project.title}
@@ -1756,7 +1756,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
                 <div className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-2 py-2 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl">
                   <span className="px-2 text-sm font-semibold text-white/88">View</span>
-                  <div className="inline-flex items-center gap-1 rounded-lg border border-white/8 bg-black/15 p-1">
+                  <div className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-black/15 p-1">
                     <button
                       type="button"
                       onClick={() => setProjectView("cards")}
@@ -1894,7 +1894,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
       </button>
 
       <div className="grid gap-0 lg:grid-cols-[minmax(340px,430px)_minmax(0,1fr)]">
-        <div className="border-r border-white/8 bg-[#071120] p-6">
+        <div className="border-r border-white/10 bg-[#071120] p-6">
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-wrap gap-2">
               {modalProject.categories.map((category) => (
@@ -1911,7 +1911,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           </div>
 
           <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/8 bg-[#0d1628]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#0d1628]">
               <Image
                 src={modalProject.image}
                 alt={modalProject.title}
@@ -2098,7 +2098,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   {modalProject.details.map((detail, detailIndex) => (
                     <li
                       key={`${modalProject.title}-detail-line-${detailIndex}`}
-                      className="rounded-lg border border-white/8 bg-black/10 px-4 py-3"
+                      className="rounded-lg border border-white/10 bg-black/10 px-4 py-3"
                     >
                       {detail}
                     </li>
