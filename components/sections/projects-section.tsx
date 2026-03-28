@@ -884,7 +884,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
                     const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 2);
                     const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
-                    const primaryCategory = project.categories[0] ?? "Project";
+                    const projectCategories = project.categories?.length ? project.categories : ["Project"];
 
                     const openProject = () => setSelectedProject(project);
                     const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -911,9 +911,16 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
                             <div className="border-b border-white/8 p-4">
                               <div className="mb-3 flex items-start justify-between gap-3">
-                                <span className="inline-flex rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200">
-                                  {primaryCategory}
-                                </span>
+                                <div className="flex flex-wrap gap-2">
+                                  {projectCategories.map((category) => (
+                                    <span
+                                      key={`${project.title}-category-${category}`}
+                                      className="inline-flex rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+                                    >
+                                      {category}
+                                    </span>
+                                  ))}
+                                </div>
 
                                 {project.badge?.trim() ? (
                                   <span
