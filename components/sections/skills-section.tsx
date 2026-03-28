@@ -38,7 +38,7 @@ export function SkillsSection({ content }: SkillsSectionProps) {
                           className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center rounded-full bg-cyan-400/20 text-sm font-semibold text-cyan-300">
+                        <div className="flex h-full w-full items-center justify-center rounded-lg bg-cyan-400/20 text-sm font-semibold text-cyan-300">
                           {skill.name.slice(0, 2).toUpperCase()}
                         </div>
                       )}

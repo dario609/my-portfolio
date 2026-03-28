@@ -318,7 +318,7 @@ export function FilterSelect({
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={handleTriggerKeyDown}
         className={cn(
-          "group flex h-[56px] w-full items-center justify-between gap-3 rounded-xl",
+          "group flex h-[56px] w-full items-center justify-between gap-3 rounded-lg",
           "border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))]",
           "px-4 text-left text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06),0_18px_45px_rgba(0,0,0,0.35)]",
           "backdrop-blur-xl transition duration-300 hover:border-cyan-300/55 hover:shadow-[0_0_0_1px_rgba(34,211,238,0.1),0_18px_55px_rgba(0,0,0,0.45)]",
@@ -330,7 +330,7 @@ export function FilterSelect({
           {triggerLabel}
         </span>
 
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-cyan-200/90 transition duration-300 group-hover:border-cyan-300/30 group-hover:bg-cyan-400/10">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-cyan-200/90 transition duration-300 group-hover:border-cyan-300/30 group-hover:bg-cyan-400/10">
           <ChevronDown className={cn("h-4 w-4 transition duration-300", open && "rotate-180")} />
         </span>
       </button>
@@ -348,7 +348,7 @@ export function FilterSelect({
           aria-label={label}
           aria-multiselectable={multiple || undefined}
           className={cn(
-            "pointer-events-auto overflow-hidden rounded-[16px] border border-cyan-400/35",
+            "pointer-events-auto overflow-hidden rounded-lg border border-cyan-400/35",
             "bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-2",
             "shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl",
             menuClassName,
@@ -356,7 +356,7 @@ export function FilterSelect({
         >
           {searchable ? (
             <div className="mb-2">
-              <div className="group flex items-center gap-3 rounded-[12px] border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-3 py-3 transition duration-300 focus-within:border-cyan-300/55">
+              <div className="group flex items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-3 py-3 transition duration-300 focus-within:border-cyan-300/55">
                 <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
                 <input
                   id={searchInputId}
@@ -394,7 +394,7 @@ export function FilterSelect({
 
           <div className="custom-scrollbar max-h-[260px] overflow-y-auto">
             {filteredOptions.length === 0 ? (
-              <div className="rounded-[10px] border border-dashed border-white/10 px-3 py-4 text-sm text-white/55">
+              <div className="rounded-lg border border-dashed border-white/10 px-3 py-4 text-sm text-white/55">
                 No matching subcategories found.
               </div>
             ) : (
@@ -422,7 +422,7 @@ export function FilterSelect({
                       onClick={() => commitValue(option.value)}
                       onKeyDown={(event) => handleOptionKeyDown(event, optionIndex, option.value)}
                       className={cn(
-                        "flex w-full items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
+                        "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
                         active
                           ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
                           : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white",
@@ -433,7 +433,7 @@ export function FilterSelect({
                       <span className="truncate">{option.label}</span>
                       <span
                         className={cn(
-                          "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition duration-200",
+                          "flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border transition duration-200",
                           active
                             ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
                             : highlighted

@@ -1187,7 +1187,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
             <Reveal className="relative z-[320] w-full" delay={0.12}>
               <div
-                className="overflow-visible rounded-[30px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.025))] p-4 shadow-[0_18px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl md:p-5 lg:p-6"
+                className="overflow-visible rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.025))] p-4 shadow-[0_18px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl md:p-5 lg:p-6"
               >
                 <div className="grid gap-4 xl:grid-cols-[minmax(280px,340px)_minmax(0,1fr)] xl:items-stretch">
                   <div>
@@ -1213,7 +1213,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         <span className="text-sm font-semibold text-white/92">
                           Search subcategory tags
                         </span>
-                        <div className="group flex h-[56px] items-center gap-3 rounded-xl border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
+                        <div className="group flex h-[56px] items-center gap-3 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
                           <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
                           <input
                             value={detailTagSearch}
@@ -1234,7 +1234,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           setIsSubcategoryMenuOpen(false);
                           setIsSortMenuOpen(false);
                         }}
-                        className="flex h-[56px] items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white"
+                        className="flex h-[56px] items-center justify-center rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white"
                       >
                         Reset filters
                       </button>
@@ -1253,7 +1253,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               </div>
 
               <div className="relative z-[240] self-start sm:ml-auto" ref={sortMenuRef}>
-                <div className="inline-flex items-center gap-3 rounded-[18px] border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-3 py-3 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+                <div className="inline-flex items-center gap-3 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-3 py-3 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl">
                   <span className="shrink-0 text-sm font-semibold text-white/88">Sort by</span>
                   <button
                     type="button"
@@ -1265,7 +1265,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         return next;
                       });
                     }}
-                    className="flex min-w-[148px] items-center justify-between gap-3 rounded-[14px] border border-cyan-400/45 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-4 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)] transition duration-300 hover:border-cyan-300/60 hover:text-cyan-50"
+                    className="flex min-w-[148px] items-center justify-between gap-3 rounded-lg border border-cyan-400/45 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-4 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)] transition duration-300 hover:border-cyan-300/60 hover:text-cyan-50"
                     aria-haspopup="listbox"
                     aria-expanded={isSortMenuOpen}
                   >
@@ -1275,7 +1275,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 </div>
 
                 {isSortMenuOpen ? (
-                  <div className="absolute right-0 top-[calc(100%+8px)] z-[320] w-[170px] overflow-hidden rounded-[14px] border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+                  <div className="absolute right-0 top-[calc(100%+8px)] z-[320] w-[170px] overflow-hidden rounded-lg border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl">
                     <div className="flex flex-col gap-0.5">
                       {PROJECT_SORT_OPTIONS.map((option) => {
                         const isSelected = option.value === projectSort;
@@ -1289,7 +1289,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                               setProjectSort(option.value);
                               setIsSortMenuOpen(false);
                             }}
-                            className={`flex w-full items-center rounded-[10px] px-3 py-2.5 text-left text-sm font-semibold transition duration-200 ${
+                            className={`flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200 ${
                               isSelected
                                 ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
                                 : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white"
@@ -1310,7 +1310,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
             {sortedProjects.length === 0 ? (
               <Reveal className="w-full" delay={0.16}>
-                <div className="w-full rounded-[30px] border border-dashed border-white/10 bg-white/[0.04] px-6 py-14 text-center backdrop-blur-md">
+                <div className="w-full rounded-lg border border-dashed border-white/10 bg-white/[0.04] px-6 py-14 text-center backdrop-blur-md">
                   <p className="text-lg font-semibold text-white">No projects match the current filters.</p>
                   <p className="mt-3 text-sm text-white/60">
                     Try another keyword, adjust the selected subcategories, or reset the filters.
@@ -1570,13 +1570,13 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
       aria-modal="true"
       aria-label={`${modalProject.title} details`}
       onClick={(event) => event.stopPropagation()}
-      className="custom-scrollbar relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.98),rgba(5,9,18,0.98))] shadow-[0_30px_120px_rgba(0,0,0,0.5)]"
+      className="custom-scrollbar relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.98),rgba(5,9,18,0.98))] shadow-[0_30px_120px_rgba(0,0,0,0.5)]"
     >
       <button
         type="button"
         aria-label="Close details"
         onClick={() => setSelectedProject(null)}
-        className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
+        className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
       >
         <X className="h-5 w-5" />
       </button>
@@ -1588,7 +1588,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               {modalProject.categories.map((category) => (
                 <span
                   key={`${modalProject.title}-${category}`}
-                  className="rounded-md border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+                  className="rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
                 >
                   {category}
                 </span>
@@ -1599,7 +1599,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           </div>
 
           <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-white/8 bg-[#0d1628]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/8 bg-[#0d1628]">
               <Image
                 src={modalProject.image}
                 alt={modalProject.title}
@@ -1611,7 +1611,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           </div>
 
           {(modalIsMobileProject || modalLinks.length > 0) ? (
-            <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="mt-5 rounded-lg border border-white/10 bg-white/[0.03] p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                 Live URLs
               </p>
@@ -1716,7 +1716,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+              <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                   Business overview
                 </p>
@@ -1727,7 +1727,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+              <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                   Development contribution
                 </p>
@@ -1740,7 +1740,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
             <div className="grid gap-4 md:grid-cols-2">
               {modalTags.stackTags.length > 0 ? (
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+                <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                     Core tech stack
                   </p>
@@ -1748,7 +1748,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     {modalTags.stackTags.map((tag) => (
                       <span
                         key={`${modalProject.title}-stack-${tag}`}
-                        className="rounded-md border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/82"
+                        className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/82"
                       >
                         {tag}
                       </span>
@@ -1758,7 +1758,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               ) : null}
 
               {modalTags.detailTags.length > 0 ? (
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+                <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                     Solution categories
                   </p>
@@ -1766,7 +1766,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     {modalTags.detailTags.map((tag) => (
                       <span
                         key={`${modalProject.title}-detail-${tag}`}
-                        className="rounded-md border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
+                        className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
                       >
                         {tag}
                       </span>
@@ -1777,7 +1777,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             </div>
 
             {modalProject.details && modalProject.details.length > 0 ? (
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+              <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                   Project highlights
                 </p>
