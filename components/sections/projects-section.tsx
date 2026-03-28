@@ -593,7 +593,7 @@ function getCategoryPillClass(active: boolean) {
 
 export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
-  const [selectedDetailTag, setSelectedDetailTag] = useState<string>("All subcategories");
+  const [selectedDetailTags, setSelectedDetailTags] = useState<string[]>([]);
   const [detailTagSearch, setDetailTagSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -618,7 +618,8 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
         activeCategory === "All" || project.categories.includes(activeCategory);
 
       const matchesSelectedDetailTag =
-        selectedDetailTag === "All subcategories" || detailTags.includes(selectedDetailTag);
+        selectedDetailTags.length === 0 ||
+        selectedDetailTags.some((selectedTag) => detailTags.includes(selectedTag));
 
       const matchesSearch =
         normalizedQuery.length === 0 ||
@@ -626,11 +627,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       return matchesCategory && matchesSelectedDetailTag && matchesSearch;
     });
-  }, [activeCategory, content.projects, detailTagSearch, selectedDetailTag]);
+  }, [activeCategory, content.projects, detailTagSearch, selectedDetailTags]);
 
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_PROJECTS);
-  }, [activeCategory, selectedDetailTag, detailTagSearch]);
+  }, [activeCategory, selectedDetailTags, detailTagSearch]);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -726,10 +727,12 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   <div>
                     <FilterSelect
                       label="Subcategory tag"
-                      value={selectedDetailTag}
-                      onChange={setSelectedDetailTag}
+                      values={selectedDetailTags}
+                      onValuesChange={setSelectedDetailTags}
                       options={availableDetailTags}
                       searchable
+                      multiple
+                      allOptionValue="All subcategories"
                       searchPlaceholder="Type to search subcategories..."
                     />
                   </div>
@@ -755,7 +758,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         type="button"
                         onClick={() => {
                           setActiveCategory("All");
-                          setSelectedDetailTag("All subcategories");
+                          setSelectedDetailTags([]);
                           setDetailTagSearch("");
                         }}
                         className="flex h-[56px] items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white"
@@ -798,7 +801,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
                     return (
                       <Reveal
-                        key={`${activeCategory}-${selectedDetailTag}-${project.title}-${project.image}`}
+                        key={`${activeCategory}-${selectedDetailTags.join("|")}-${project.title}-${project.image}`}
                         delay={Math.min(index * 0.04, 0.2)}
                       >
                         <div

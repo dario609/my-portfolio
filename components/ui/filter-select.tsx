@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import {
   useEffect,
   useId,
@@ -18,14 +18,18 @@ interface FilterSelectOption {
 
 interface FilterSelectProps {
   label: string;
-  value: string;
+  value?: string;
+  values?: string[];
   options: Array<string | FilterSelectOption>;
-  onChange: (value: string) => void;
+  onChange?: (value: string) => void;
+  onValuesChange?: (values: string[]) => void;
   onOpenChange?: (open: boolean) => void;
   className?: string;
   menuClassName?: string;
   searchable?: boolean;
   searchPlaceholder?: string;
+  multiple?: boolean;
+  allOptionValue?: string;
 }
 
 function normalizeOptions(options: Array<string | FilterSelectOption>): FilterSelectOption[] {
@@ -36,14 +40,18 @@ function normalizeOptions(options: Array<string | FilterSelectOption>): FilterSe
 
 export function FilterSelect({
   label,
-  value,
+  value = "",
+  values,
   options,
   onChange,
+  onValuesChange,
   onOpenChange,
   className,
   menuClassName,
   searchable = false,
   searchPlaceholder,
+  multiple = false,
+  allOptionValue,
 }: FilterSelectProps) {
   const id = useId();
   const listboxId = `${id}-listbox`;
@@ -56,6 +64,9 @@ export function FilterSelect({
   const [query, setQuery] = useState("");
 
   const normalizedOptions = useMemo(() => normalizeOptions(options), [options]);
+  const selectedValues = multiple ? values ?? [] : value ? [value] : [];
+  const selectedSet = useMemo(() => new Set(selectedValues), [selectedValues]);
+
   const selectedIndex = Math.max(
     normalizedOptions.findIndex((option) => option.value === value),
     0,
@@ -78,6 +89,32 @@ export function FilterSelect({
     filteredOptions.findIndex((option) => option.value === value),
     0,
   );
+
+  const triggerLabel = useMemo(() => {
+    if (!multiple) {
+      return selectedOption?.label ?? value;
+    }
+
+    if (selectedValues.length === 0) {
+      const allOption = normalizedOptions.find((option) => option.value === allOptionValue);
+      return allOption?.label ?? allOptionValue ?? "All";
+    }
+
+    if (selectedValues.length === 1) {
+      const matched = normalizedOptions.find((option) => option.value === selectedValues[0]);
+      return matched?.label ?? selectedValues[0];
+    }
+
+    const labels = selectedValues
+      .map((selectedValue) => normalizedOptions.find((option) => option.value === selectedValue)?.label ?? selectedValue)
+      .filter(Boolean);
+
+    if (labels.length <= 2) {
+      return labels.join(", ");
+    }
+
+    return `${labels.slice(0, 2).join(", ")} +${labels.length - 2}`;
+  }, [allOptionValue, multiple, normalizedOptions, selectedOption, selectedValues, value]);
 
   useEffect(() => {
     setHighlightedIndex(selectedFilteredIndex);
@@ -127,9 +164,43 @@ export function FilterSelect({
     target?.focus();
   }, [highlightedIndex, open, searchable, selectedFilteredIndex]);
 
-  const commitValue = (nextValue: string) => {
-    onChange(nextValue);
+  const commitSingleValue = (nextValue: string) => {
+    onChange?.(nextValue);
     setOpen(false);
+  };
+
+  const toggleMultiValue = (nextValue: string) => {
+    if (!onValuesChange) return;
+
+    if (allOptionValue && nextValue === allOptionValue) {
+      onValuesChange([]);
+      return;
+    }
+
+    const nextSet = new Set(selectedValues);
+
+    if (nextSet.has(nextValue)) {
+      nextSet.delete(nextValue);
+    } else {
+      nextSet.add(nextValue);
+    }
+
+    const nextValues = Array.from(nextSet).filter((currentValue) => currentValue !== allOptionValue);
+    onValuesChange(nextValues);
+  };
+
+  const commitValue = (nextValue: string) => {
+    if (multiple) {
+      toggleMultiValue(nextValue);
+      return;
+    }
+
+    commitSingleValue(nextValue);
+  };
+
+  const clearMultiSelection = () => {
+    if (!multiple) return;
+    onValuesChange?.([]);
   };
 
   const openMenu = () => {
@@ -256,7 +327,7 @@ export function FilterSelect({
         )}
       >
         <span className="min-w-0 truncate text-[15px] font-semibold text-white">
-          {selectedOption?.label ?? value}
+          {triggerLabel}
         </span>
 
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-cyan-200/90 transition duration-300 group-hover:border-cyan-300/30 group-hover:bg-cyan-400/10">
@@ -276,6 +347,7 @@ export function FilterSelect({
             id={listboxId}
             role="listbox"
             aria-label={label}
+            aria-multiselectable={multiple || undefined}
             className={cn(
               "custom-scrollbar max-h-[320px] space-y-2 overflow-y-auto rounded-[24px] border border-cyan-400/20",
               "bg-[linear-gradient(180deg,rgba(7,11,23,0.98),rgba(4,8,18,0.98))] p-2.5",
@@ -304,6 +376,19 @@ export function FilterSelect({
                     placeholder={searchPlaceholder ?? "Type to search subcategories"}
                     className="h-full w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/35"
                   />
+                  {multiple && selectedValues.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        clearMultiSelection();
+                      }}
+                      className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2 text-[11px] font-semibold text-white/70 transition duration-200 hover:border-cyan-300/35 hover:text-cyan-200"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                      Clear
+                    </button>
+                  ) : null}
                 </div>
               </div>
             ) : null}
@@ -314,7 +399,11 @@ export function FilterSelect({
               </div>
             ) : (
               filteredOptions.map((option, optionIndex) => {
-                const active = option.value === value;
+                const active = multiple
+                  ? option.value === allOptionValue
+                    ? selectedValues.length === 0
+                    : selectedSet.has(option.value)
+                  : option.value === value;
                 const highlighted = optionIndex === highlightedIndex;
 
                 return (
@@ -343,14 +432,16 @@ export function FilterSelect({
                     <span className="truncate font-medium">{option.label}</span>
                     <span
                       className={cn(
-                        "h-2.5 w-2.5 shrink-0 rounded-full border transition duration-200",
+                        "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition duration-200",
                         active
                           ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
                           : highlighted
                             ? "border-cyan-300/40 bg-cyan-300/30"
                             : "border-white/20 bg-transparent",
                       )}
-                    />
+                    >
+                      {active ? <span className="h-1.5 w-1.5 rounded-full bg-slate-950" /> : null}
+                    </span>
                   </button>
                 );
               })
