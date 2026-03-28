@@ -729,6 +729,8 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       value={selectedDetailTag}
                       onChange={setSelectedDetailTag}
                       options={availableDetailTags}
+                      searchable
+                      searchPlaceholder="Type to search subcategories..."
                     />
                   </div>
 

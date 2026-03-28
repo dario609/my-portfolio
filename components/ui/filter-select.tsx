@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import {
   useEffect,
   useId,
@@ -24,6 +24,8 @@ interface FilterSelectProps {
   onOpenChange?: (open: boolean) => void;
   className?: string;
   menuClassName?: string;
+  searchable?: boolean;
+  searchPlaceholder?: string;
 }
 
 function normalizeOptions(options: Array<string | FilterSelectOption>): FilterSelectOption[] {
@@ -40,13 +42,18 @@ export function FilterSelect({
   onOpenChange,
   className,
   menuClassName,
+  searchable = false,
+  searchPlaceholder,
 }: FilterSelectProps) {
   const id = useId();
   const listboxId = `${id}-listbox`;
+  const searchInputId = `${id}-search`;
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [open, setOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(0);
+  const [query, setQuery] = useState("");
 
   const normalizedOptions = useMemo(() => normalizeOptions(options), [options]);
   const selectedIndex = Math.max(
@@ -55,13 +62,36 @@ export function FilterSelect({
   );
   const selectedOption = normalizedOptions[selectedIndex] ?? normalizedOptions[0];
 
+  const filteredOptions = useMemo(() => {
+    if (!searchable) return normalizedOptions;
+
+    const normalizedQuery = query.trim().toLowerCase();
+    if (!normalizedQuery) return normalizedOptions;
+
+    return normalizedOptions.filter((option) => {
+      const haystack = `${option.label} ${option.value}`.toLowerCase();
+      return haystack.includes(normalizedQuery);
+    });
+  }, [normalizedOptions, query, searchable]);
+
+  const selectedFilteredIndex = Math.max(
+    filteredOptions.findIndex((option) => option.value === value),
+    0,
+  );
+
   useEffect(() => {
-    setHighlightedIndex(selectedIndex);
-  }, [selectedIndex]);
+    setHighlightedIndex(selectedFilteredIndex);
+  }, [selectedFilteredIndex]);
 
   useEffect(() => {
     onOpenChange?.(open);
   }, [onOpenChange, open]);
+
+  useEffect(() => {
+    if (!open) {
+      setQuery("");
+    }
+  }, [open]);
 
   useEffect(() => {
     function handlePointerDown(event: MouseEvent) {
@@ -88,9 +118,14 @@ export function FilterSelect({
   useEffect(() => {
     if (!open) return;
 
-    const target = optionRefs.current[highlightedIndex] ?? optionRefs.current[selectedIndex];
+    if (searchable) {
+      inputRef.current?.focus();
+      return;
+    }
+
+    const target = optionRefs.current[highlightedIndex] ?? optionRefs.current[selectedFilteredIndex];
     target?.focus();
-  }, [highlightedIndex, open, selectedIndex]);
+  }, [highlightedIndex, open, searchable, selectedFilteredIndex]);
 
   const commitValue = (nextValue: string) => {
     onChange(nextValue);
@@ -98,7 +133,7 @@ export function FilterSelect({
   };
 
   const openMenu = () => {
-    setHighlightedIndex(selectedIndex);
+    setHighlightedIndex(selectedFilteredIndex);
     setOpen(true);
   };
 
@@ -112,7 +147,39 @@ export function FilterSelect({
     if (event.key === "ArrowUp") {
       event.preventDefault();
       openMenu();
-      setHighlightedIndex(Math.max(selectedIndex - 1, 0));
+      setHighlightedIndex(Math.max(selectedFilteredIndex - 1, 0));
+    }
+  };
+
+  const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setHighlightedIndex((current) => Math.min(current + 1, filteredOptions.length - 1));
+      return;
+    }
+
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setHighlightedIndex((current) => Math.max(current - 1, 0));
+      return;
+    }
+
+    if (event.key === "Enter") {
+      if (filteredOptions[highlightedIndex]) {
+        event.preventDefault();
+        commitValue(filteredOptions[highlightedIndex].value);
+      }
+      return;
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      return;
+    }
+
+    if (event.key === "Tab") {
+      setOpen(false);
     }
   };
 
@@ -123,7 +190,7 @@ export function FilterSelect({
   ) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setHighlightedIndex((current) => Math.min(current + 1, normalizedOptions.length - 1));
+      setHighlightedIndex((current) => Math.min(current + 1, filteredOptions.length - 1));
       return;
     }
 
@@ -141,7 +208,7 @@ export function FilterSelect({
 
     if (event.key === "End") {
       event.preventDefault();
-      setHighlightedIndex(normalizedOptions.length - 1);
+      setHighlightedIndex(filteredOptions.length - 1);
       return;
     }
 
@@ -193,9 +260,7 @@ export function FilterSelect({
         </span>
 
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-cyan-200/90 transition duration-300 group-hover:border-cyan-300/30 group-hover:bg-cyan-400/10">
-          <ChevronDown
-            className={cn("h-4 w-4 transition duration-300", open && "rotate-180")}
-          />
+          <ChevronDown className={cn("h-4 w-4 transition duration-300", open && "rotate-180")} />
         </span>
       </button>
 
@@ -212,55 +277,84 @@ export function FilterSelect({
             role="listbox"
             aria-label={label}
             className={cn(
-              "custom-scrollbar max-h-[264px] space-y-1 overflow-y-auto rounded-[24px] border border-cyan-400/20",
+              "custom-scrollbar max-h-[320px] space-y-2 overflow-y-auto rounded-[24px] border border-cyan-400/20",
               "bg-[linear-gradient(180deg,rgba(7,11,23,0.98),rgba(4,8,18,0.98))] p-2.5",
               "shadow-[0_26px_70px_rgba(0,0,0,0.42)] backdrop-blur-2xl",
               menuClassName,
             )}
           >
-            {normalizedOptions.map((option, optionIndex) => {
-              const active = option.value === value;
-              const highlighted = optionIndex === highlightedIndex;
-
-              return (
-                <button
-                  key={`${label}-${option.value}`}
-                  ref={(element) => {
-                    optionRefs.current[optionIndex] = element;
-                  }}
-                  type="button"
-                  role="option"
-                  aria-selected={active}
-                  tabIndex={open ? 0 : -1}
-                  onMouseEnter={() => setHighlightedIndex(optionIndex)}
-                  onFocus={() => setHighlightedIndex(optionIndex)}
-                  onClick={() => commitValue(option.value)}
-                  onKeyDown={(event) =>
-                    handleOptionKeyDown(event, optionIndex, option.value)
-                  }
-                  className={cn(
-                    "flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left text-sm transition duration-200",
-                    active
-                      ? "border border-cyan-300/25 bg-cyan-400/16 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                      : "border border-transparent text-white/78",
-                    highlighted && !active && "border-white/10 bg-white/6 text-white",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/25",
-                  )}
-                >
-                  <span className="truncate font-medium">{option.label}</span>
-                  <span
-                    className={cn(
-                      "h-2.5 w-2.5 shrink-0 rounded-full border transition duration-200",
-                      active
-                        ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
-                        : highlighted
-                          ? "border-cyan-300/40 bg-cyan-300/30"
-                          : "border-white/20 bg-transparent",
-                    )}
+            {searchable ? (
+              <div className="sticky top-0 z-10 rounded-[18px] border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.98),rgba(6,10,20,0.96))] px-3.5 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
+                <div className="group flex items-center gap-3 rounded-xl border border-cyan-400/20 bg-white/[0.02] px-3.5 py-3 transition duration-300 focus-within:border-cyan-300/50 focus-within:bg-cyan-400/[0.03]">
+                  <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
+                  <input
+                    id={searchInputId}
+                    ref={inputRef}
+                    type="text"
+                    role="combobox"
+                    aria-expanded={open}
+                    aria-controls={listboxId}
+                    aria-autocomplete="list"
+                    value={query}
+                    onChange={(event) => {
+                      setQuery(event.target.value);
+                      setHighlightedIndex(0);
+                    }}
+                    onKeyDown={handleInputKeyDown}
+                    placeholder={searchPlaceholder ?? "Type to search subcategories"}
+                    className="h-full w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/35"
                   />
-                </button>
-              );
-            })}
+                </div>
+              </div>
+            ) : null}
+
+            {filteredOptions.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-white/10 px-3.5 py-4 text-sm text-white/55">
+                No matching subcategories found.
+              </div>
+            ) : (
+              filteredOptions.map((option, optionIndex) => {
+                const active = option.value === value;
+                const highlighted = optionIndex === highlightedIndex;
+
+                return (
+                  <button
+                    key={`${label}-${option.value}`}
+                    ref={(element) => {
+                      optionRefs.current[optionIndex] = element;
+                    }}
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    tabIndex={open ? 0 : -1}
+                    onMouseEnter={() => setHighlightedIndex(optionIndex)}
+                    onFocus={() => setHighlightedIndex(optionIndex)}
+                    onClick={() => commitValue(option.value)}
+                    onKeyDown={(event) => handleOptionKeyDown(event, optionIndex, option.value)}
+                    className={cn(
+                      "flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left text-sm transition duration-200",
+                      active
+                        ? "border border-cyan-300/25 bg-cyan-400/16 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                        : "border border-transparent text-white/78",
+                      highlighted && !active && "border-white/10 bg-white/6 text-white",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/25",
+                    )}
+                  >
+                    <span className="truncate font-medium">{option.label}</span>
+                    <span
+                      className={cn(
+                        "h-2.5 w-2.5 shrink-0 rounded-full border transition duration-200",
+                        active
+                          ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
+                          : highlighted
+                            ? "border-cyan-300/40 bg-cyan-300/30"
+                            : "border-white/20 bg-transparent",
+                      )}
+                    />
+                  </button>
+                );
+              })
+            )}
           </div>
         </div>
       </div>
