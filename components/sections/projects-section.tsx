@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown, Search, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, LayoutGrid, Rows3, Search, Sparkles, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -28,6 +28,8 @@ type ProjectSortOption =
   | "low-badge"
   | "title-asc"
   | "title-desc";
+
+type ProjectViewMode = "cards" | "list";
 
 const PROJECT_SORT_OPTIONS: Array<{ value: ProjectSortOption; label: string }> = [
   { value: "latest", label: "Latest" },
@@ -1027,11 +1029,456 @@ function getCategoryPillClass(active: boolean) {
     : "rounded-lg border border-white/10 bg-white/[0.08] px-4 py-2 text-sm font-semibold text-white transition-all duration-300 hover:border-white/20 hover:bg-white/[0.12]";
 }
 
+function getViewToggleButtonClass(active: boolean) {
+  return active
+    ? "border-cyan-300/55 bg-cyan-400/16 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)]"
+    : "border-transparent bg-transparent text-white/65 hover:border-white/10 hover:bg-white/[0.04] hover:text-white";
+}
+
+type ProjectCardViewProps = {
+  project: Project;
+  onOpen: () => void;
+  onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => void;
+  expandedDetailTags: Record<string, boolean>;
+  expandedStackTags: Record<string, boolean>;
+  setExpandedDetailTags: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
+  setExpandedStackTags: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
+};
+
+function ProjectGridCard({
+  project,
+  onOpen,
+  onKeyDown,
+  expandedDetailTags,
+  expandedStackTags,
+  setExpandedDetailTags,
+  setExpandedStackTags,
+}: ProjectCardViewProps) {
+  const { detailTags, stackTags } = getProjectTagGroups(project);
+  const links = getProjectLinks(project);
+  const primaryLink = links[0];
+  const projectCardKey = `${project.title}-${project.image}`;
+  const areStackTagsExpanded = !!expandedStackTags[projectCardKey];
+  const visibleStackTags = areStackTagsExpanded ? stackTags : stackTags.slice(0, 2);
+  const hiddenStackTagCount = Math.max(stackTags.length - 2, 0);
+  const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
+  const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 2);
+  const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
+  const projectCategories = project.categories?.length ? project.categories : ["Project"];
+  const projectRating = normalizeProjectRating(project.rating);
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onOpen}
+      onKeyDown={onKeyDown}
+      data-cursor="interactive"
+      aria-label={`Open ${project.title} details`}
+      className="block h-full cursor-pointer outline-none"
+    >
+      <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
+        <div className="border-b border-white/8 p-4">
+          <div className="mb-3 flex items-start justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              {projectCategories.map((category) => (
+                <span
+                  key={`${project.title}-category-${category}`}
+                  className="inline-flex rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+                >
+                  {category}
+                </span>
+              ))}
+            </div>
+
+            <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
+          </div>
+
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/8 bg-[#09111f]">
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+              className="object-contain object-center p-2 transition-transform duration-500 group-hover:scale-[1.01]"
+            />
+          </div>
+        </div>
+
+        <div className="flex min-h-[320px] flex-col p-6">
+          <div className="space-y-3">
+            <h3 className="line-clamp-2 text-[1.35rem] font-semibold leading-tight text-white">
+              {project.title}
+            </h3>
+
+            <p className="line-clamp-3 text-sm leading-7 text-white/68">
+              {project.description}
+            </p>
+          </div>
+
+          {primaryLink ? (
+            <div className="mt-5 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                  Live URL
+                </p>
+                <p className="mt-1 truncate text-sm font-medium text-white/90">
+                  {getDisplayUrl(primaryLink.url)}
+                </p>
+              </div>
+            </div>
+          ) : null}
+
+          {visibleStackTags.length > 0 ? (
+            <div className="mt-5">
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38">
+                Core stack
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {visibleStackTags.map((tag) => (
+                  <span
+                    key={`${project.title}-stack-${tag}`}
+                    className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/82"
+                  >
+                    {tag}
+                  </span>
+                ))}
+
+                {!areStackTagsExpanded && hiddenStackTagCount > 0 ? (
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      setExpandedStackTags((current) => ({
+                        ...current,
+                        [projectCardKey]: true,
+                      }));
+                    }}
+                    onKeyDown={(event) => {
+                      event.stopPropagation();
+                    }}
+                    data-cursor="interactive"
+                    className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
+                    aria-label={`Show ${hiddenStackTagCount} more core stack items for ${project.title}`}
+                  >
+                    +{hiddenStackTagCount} more
+                  </button>
+                ) : null}
+
+                {areStackTagsExpanded && stackTags.length > 2 ? (
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      setExpandedStackTags((current) => ({
+                        ...current,
+                        [projectCardKey]: false,
+                      }));
+                    }}
+                    onKeyDown={(event) => {
+                      event.stopPropagation();
+                    }}
+                    data-cursor="interactive"
+                    className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                    aria-label={`Show fewer core stack items for ${project.title}`}
+                  >
+                    Show less
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+
+          {visibleDetailTags.length > 0 ? (
+            <div className="mt-4">
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38">
+                Subcategories
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {visibleDetailTags.map((tag) => (
+                  <span
+                    key={`${project.title}-detail-${tag}`}
+                    className="rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
+                  >
+                    {tag}
+                  </span>
+                ))}
+
+                {!areDetailTagsExpanded && hiddenDetailTagCount > 0 ? (
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      setExpandedDetailTags((current) => ({
+                        ...current,
+                        [projectCardKey]: true,
+                      }));
+                    }}
+                    onKeyDown={(event) => {
+                      event.stopPropagation();
+                    }}
+                    data-cursor="interactive"
+                    className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
+                    aria-label={`Show ${hiddenDetailTagCount} more subcategories for ${project.title}`}
+                  >
+                    +{hiddenDetailTagCount} more
+                  </button>
+                ) : null}
+
+                {areDetailTagsExpanded && detailTags.length > 2 ? (
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      setExpandedDetailTags((current) => ({
+                        ...current,
+                        [projectCardKey]: false,
+                      }));
+                    }}
+                    onKeyDown={(event) => {
+                      event.stopPropagation();
+                    }}
+                    data-cursor="interactive"
+                    className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                    aria-label={`Show fewer subcategories for ${project.title}`}
+                  >
+                    Show less
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </SpotlightCard>
+    </div>
+  );
+}
+
+function ProjectListCard({
+  project,
+  onOpen,
+  onKeyDown,
+  expandedDetailTags,
+  expandedStackTags,
+  setExpandedDetailTags,
+  setExpandedStackTags,
+}: ProjectCardViewProps) {
+  const { detailTags, stackTags } = getProjectTagGroups(project);
+  const links = getProjectLinks(project);
+  const primaryLink = links[0];
+  const projectCardKey = `${project.title}-${project.image}`;
+  const areStackTagsExpanded = !!expandedStackTags[projectCardKey];
+  const visibleStackTags = areStackTagsExpanded ? stackTags : stackTags.slice(0, 3);
+  const hiddenStackTagCount = Math.max(stackTags.length - 3, 0);
+  const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
+  const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 3);
+  const hiddenDetailTagCount = Math.max(detailTags.length - 3, 0);
+  const projectCategories = project.categories?.length ? project.categories : ["Project"];
+  const projectRating = normalizeProjectRating(project.rating);
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onOpen}
+      onKeyDown={onKeyDown}
+      data-cursor="interactive"
+      aria-label={`Open ${project.title} details`}
+      className="block cursor-pointer outline-none"
+    >
+      <SpotlightCard className="group overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.018))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
+        <div className="flex flex-col md:flex-row">
+          <div className="border-b border-white/8 p-4 md:w-[280px] md:shrink-0 md:border-b-0 md:border-r">
+            <div className="mb-3 flex flex-wrap gap-2">
+              {projectCategories.map((category) => (
+                <span
+                  key={`${project.title}-list-category-${category}`}
+                  className="inline-flex rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+                >
+                  {category}
+                </span>
+              ))}
+            </div>
+
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/8 bg-[#09111f]">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 280px"
+                className="object-contain object-center p-2 transition-transform duration-500 group-hover:scale-[1.01]"
+              />
+            </div>
+          </div>
+
+          <div className="flex min-w-0 flex-1 flex-col gap-5 p-5">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div className="min-w-0 space-y-3">
+                <h3 className="text-[1.25rem] font-semibold leading-tight text-white md:text-[1.45rem]">
+                  {project.title}
+                </h3>
+                <p className="line-clamp-3 max-w-3xl text-sm leading-7 text-white/68">
+                  {project.description}
+                </p>
+              </div>
+
+              <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
+            </div>
+
+            <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(260px,0.85fr)]">
+              <div className="grid gap-4 lg:grid-cols-2">
+                {primaryLink ? (
+                  <div className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                      Live URL
+                    </p>
+                    <p className="mt-1 truncate text-sm font-medium text-white/90">
+                      {getDisplayUrl(primaryLink.url)}
+                    </p>
+                  </div>
+                ) : null}
+
+                {visibleStackTags.length > 0 ? (
+                  <div className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38">
+                      Core stack
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {visibleStackTags.map((tag) => (
+                        <span
+                          key={`${project.title}-list-stack-${tag}`}
+                          className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/82"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                      {!areStackTagsExpanded && hiddenStackTagCount > 0 ? (
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            setExpandedStackTags((current) => ({
+                              ...current,
+                              [projectCardKey]: true,
+                            }));
+                          }}
+                          onKeyDown={(event) => {
+                            event.stopPropagation();
+                          }}
+                          data-cursor="interactive"
+                          className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
+                          aria-label={`Show ${hiddenStackTagCount} more core stack items for ${project.title}`}
+                        >
+                          +{hiddenStackTagCount} more
+                        </button>
+                      ) : null}
+
+                      {areStackTagsExpanded && stackTags.length > 3 ? (
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            setExpandedStackTags((current) => ({
+                              ...current,
+                              [projectCardKey]: false,
+                            }));
+                          }}
+                          onKeyDown={(event) => {
+                            event.stopPropagation();
+                          }}
+                          data-cursor="interactive"
+                          className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                          aria-label={`Show fewer core stack items for ${project.title}`}
+                        >
+                          Show less
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+
+              {visibleDetailTags.length > 0 ? (
+                <div className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38">
+                    Subcategories
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {visibleDetailTags.map((tag) => (
+                      <span
+                        key={`${project.title}-list-detail-${tag}`}
+                        className="rounded-lg border border-cyan-400/28 bg-cyan-400/12 px-3 py-1 text-xs font-semibold text-cyan-200"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+
+                    {!areDetailTagsExpanded && hiddenDetailTagCount > 0 ? (
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          setExpandedDetailTags((current) => ({
+                            ...current,
+                            [projectCardKey]: true,
+                          }));
+                        }}
+                        onKeyDown={(event) => {
+                          event.stopPropagation();
+                        }}
+                        data-cursor="interactive"
+                        className="rounded-lg border border-white/25 bg-white/[0.02] px-3 py-1 text-xs font-semibold text-white/90 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
+                        aria-label={`Show ${hiddenDetailTagCount} more subcategories for ${project.title}`}
+                      >
+                        +{hiddenDetailTagCount} more
+                      </button>
+                    ) : null}
+
+                    {areDetailTagsExpanded && detailTags.length > 3 ? (
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          setExpandedDetailTags((current) => ({
+                            ...current,
+                            [projectCardKey]: false,
+                          }));
+                        }}
+                        onKeyDown={(event) => {
+                          event.stopPropagation();
+                        }}
+                        data-cursor="interactive"
+                        className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                        aria-label={`Show fewer subcategories for ${project.title}`}
+                      >
+                        Show less
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </SpotlightCard>
+    </div>
+  );
+}
+
 export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [selectedDetailTags, setSelectedDetailTags] = useState<string[]>([]);
   const [detailTagSearch, setDetailTagSearch] = useState("");
   const [projectSort, setProjectSort] = useState<ProjectSortOption>("latest");
+  const [projectView, setProjectView] = useState<ProjectViewMode>("cards");
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
   const [isSubcategoryMenuOpen, setIsSubcategoryMenuOpen] = useState(false);
   const sortMenuRef = useRef<HTMLDivElement | null>(null);
@@ -1252,58 +1699,84 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 {sortedProjects.length} suitable {sortedProjects.length === 1 ? "project" : "projects"}
               </div>
 
-              <div className="relative z-[240] self-start sm:ml-auto" ref={sortMenuRef}>
-                <div className="inline-flex items-center gap-3 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-3 py-3 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl">
-                  <span className="shrink-0 text-sm font-semibold text-white/88">Sort by</span>
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setIsSortMenuOpen((current) => {
-                        const next = !current;
-                        if (next) setIsSubcategoryMenuOpen(false);
-                        return next;
-                      });
-                    }}
-                    className="flex min-w-[148px] items-center justify-between gap-3 rounded-lg border border-cyan-400/45 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-4 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)] transition duration-300 hover:border-cyan-300/60 hover:text-cyan-50"
-                    aria-haspopup="listbox"
-                    aria-expanded={isSortMenuOpen}
-                  >
-                    <span>{PROJECT_SORT_OPTIONS.find((option) => option.value === projectSort)?.label ?? "Latest"}</span>
-                    <ChevronDown className={`h-4 w-4 shrink-0 transition duration-300 ${isSortMenuOpen ? "rotate-180 text-cyan-200" : "text-white/70"}`} />
-                  </button>
+              <div className="flex flex-wrap items-start gap-3 self-start sm:ml-auto">
+                <div className="relative z-[240] self-start" ref={sortMenuRef}>
+                  <div className="inline-flex items-center gap-3 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-3 py-3 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+                    <span className="shrink-0 text-sm font-semibold text-white/88">Sort by</span>
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setIsSortMenuOpen((current) => {
+                          const next = !current;
+                          if (next) setIsSubcategoryMenuOpen(false);
+                          return next;
+                        });
+                      }}
+                      className="flex min-w-[148px] items-center justify-between gap-3 rounded-lg border border-cyan-400/45 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-4 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)] transition duration-300 hover:border-cyan-300/60 hover:text-cyan-50"
+                      aria-haspopup="listbox"
+                      aria-expanded={isSortMenuOpen}
+                    >
+                      <span>{PROJECT_SORT_OPTIONS.find((option) => option.value === projectSort)?.label ?? "Latest"}</span>
+                      <ChevronDown className={`h-4 w-4 shrink-0 transition duration-300 ${isSortMenuOpen ? "rotate-180 text-cyan-200" : "text-white/70"}`} />
+                    </button>
+                  </div>
+
+                  {isSortMenuOpen ? (
+                    <div className="absolute right-0 top-[calc(100%+8px)] z-[320] w-[170px] overflow-hidden rounded-lg border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+                      <div className="flex flex-col gap-0.5">
+                        {PROJECT_SORT_OPTIONS.map((option) => {
+                          const isSelected = option.value === projectSort;
+
+                          return (
+                            <button
+                              key={option.value}
+                              type="button"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                setProjectSort(option.value);
+                                setIsSortMenuOpen(false);
+                              }}
+                              className={`flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200 ${
+                                isSelected
+                                  ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
+                                  : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white"
+                              }`}
+                              role="option"
+                              aria-selected={isSelected}
+                            >
+                              {option.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
 
-                {isSortMenuOpen ? (
-                  <div className="absolute right-0 top-[calc(100%+8px)] z-[320] w-[170px] overflow-hidden rounded-lg border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl">
-                    <div className="flex flex-col gap-0.5">
-                      {PROJECT_SORT_OPTIONS.map((option) => {
-                        const isSelected = option.value === projectSort;
-
-                        return (
-                          <button
-                            key={option.value}
-                            type="button"
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              setProjectSort(option.value);
-                              setIsSortMenuOpen(false);
-                            }}
-                            className={`flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200 ${
-                              isSelected
-                                ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
-                                : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white"
-                            }`}
-                            role="option"
-                            aria-selected={isSelected}
-                          >
-                            {option.label}
-                          </button>
-                        );
-                      })}
-                    </div>
+                <div className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-2 py-2 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+                  <span className="px-2 text-sm font-semibold text-white/88">View</span>
+                  <div className="inline-flex items-center gap-1 rounded-lg border border-white/8 bg-black/15 p-1">
+                    <button
+                      type="button"
+                      onClick={() => setProjectView("cards")}
+                      aria-label="Show project cards view"
+                      aria-pressed={projectView === "cards"}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition duration-300 ${getViewToggleButtonClass(projectView === "cards")}`}
+                    >
+                      <LayoutGrid className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setProjectView("list")}
+                      aria-label="Show project list view"
+                      aria-pressed={projectView === "list"}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition duration-300 ${getViewToggleButtonClass(projectView === "list")}`}
+                    >
+                      <Rows3 className="h-4 w-4" />
+                    </button>
                   </div>
-                ) : null}
+                </div>
               </div>
             </div>
 
@@ -1319,226 +1792,65 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               </Reveal>
             ) : (
               <>
-                <div className="relative z-10 mt-1 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                  {visibleProjects.map((project, index) => {
-                    const { detailTags, stackTags } = getProjectTagGroups(project);
-                    const links = getProjectLinks(project);
-                    const primaryLink = links[0];
-                    const projectCardKey = `${project.title}-${project.image}`;
-                    const areStackTagsExpanded = !!expandedStackTags[projectCardKey];
-                    const visibleStackTags = areStackTagsExpanded ? stackTags : stackTags.slice(0, 2);
-                    const hiddenStackTagCount = Math.max(stackTags.length - 2, 0);
-                    const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
-                    const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 2);
-                    const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
-                    const projectCategories = project.categories?.length ? project.categories : ["Project"];
-                    const projectRating = normalizeProjectRating(project.rating);
+                {projectView === "list" ? (
+                  <div className="relative z-10 mt-1 flex w-full flex-col gap-4">
+                    {visibleProjects.map((project, index) => {
+                      const openProject = () => setSelectedProject(project);
+                      const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          openProject();
+                        }
+                      };
 
-                    const openProject = () => setSelectedProject(project);
-                    const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        openProject();
-                      }
-                    };
-
-                    return (
-                      <Reveal
-                        key={`${activeCategory}-${selectedDetailTags.join("|")}-${project.title}-${project.image}`}
-                        delay={Math.min(index * 0.04, 0.2)}
-                      >
-                        <div
-                          role="button"
-                          tabIndex={0}
-                          onClick={openProject}
-                          onKeyDown={handleCardKeyDown}
-                          data-cursor="interactive"
-                          aria-label={`Open ${project.title} details`}
-                          className="block h-full cursor-pointer outline-none"
+                      return (
+                        <Reveal
+                          key={`list-${activeCategory}-${selectedDetailTags.join("|")}-${project.title}-${project.image}`}
+                          delay={Math.min(index * 0.04, 0.2)}
                         >
-                          <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
-                            <div className="border-b border-white/8 p-4">
-                              <div className="mb-3 flex items-start justify-between gap-3">
-                                <div className="flex flex-wrap gap-2">
-                                  {projectCategories.map((category) => (
-                                    <span
-                                      key={`${project.title}-category-${category}`}
-                                      className="inline-flex rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
-                                    >
-                                      {category}
-                                    </span>
-                                  ))}
-                                </div>
+                          <ProjectListCard
+                            project={project}
+                            onOpen={openProject}
+                            onKeyDown={handleCardKeyDown}
+                            expandedDetailTags={expandedDetailTags}
+                            expandedStackTags={expandedStackTags}
+                            setExpandedDetailTags={setExpandedDetailTags}
+                            setExpandedStackTags={setExpandedStackTags}
+                          />
+                        </Reveal>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="relative z-10 mt-1 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                    {visibleProjects.map((project, index) => {
+                      const openProject = () => setSelectedProject(project);
+                      const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          openProject();
+                        }
+                      };
 
-                                <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
-                              </div>
-
-                              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/8 bg-[#09111f]">
-                                <Image
-                                  src={project.image}
-                                  alt={project.title}
-                                  fill
-                                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                                  className="object-contain object-center p-2 transition-transform duration-500 group-hover:scale-[1.01]"
-                                />
-                              </div>
-                            </div>
-
-                            <div className="flex min-h-[320px] flex-col p-6">
-                              <div className="space-y-3">
-                                <h3 className="line-clamp-2 text-[1.35rem] font-semibold leading-tight text-white">
-                                  {project.title}
-                                </h3>
-
-                                <p className="line-clamp-3 text-sm leading-7 text-white/68">
-                                  {project.description}
-                                </p>
-                              </div>
-
-                              {primaryLink ? (
-                                <div className="mt-5 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
-                                  <div className="min-w-0 flex-1">
-                                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
-                                      Live URL
-                                    </p>
-                                    <p className="mt-1 truncate text-sm font-medium text-white/90">
-                                      {getDisplayUrl(primaryLink.url)}
-                                    </p>
-                                  </div>
-                                </div>
-                              ) : null}
-
-                              {visibleStackTags.length > 0 ? (
-                                <div className="mt-5">
-                                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38">
-                                    Core stack
-                                  </p>
-                                  <div className="flex flex-wrap gap-2">
-                                    {visibleStackTags.map((tag) => (
-                                      <span
-                                        key={`${project.title}-stack-${tag}`}
-                                        className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/82"
-                                      >
-                                        {tag}
-                                      </span>
-                                    ))}
-
-                                    {!areStackTagsExpanded && hiddenStackTagCount > 0 ? (
-                                      <button
-                                        type="button"
-                                        onClick={(event) => {
-                                          event.preventDefault();
-                                          event.stopPropagation();
-                                          setExpandedStackTags((current) => ({
-                                            ...current,
-                                            [projectCardKey]: true,
-                                          }));
-                                        }}
-                                        onKeyDown={(event) => {
-                                          event.stopPropagation();
-                                        }}
-                                        data-cursor="interactive"
-                                        className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
-                                        aria-label={`Show ${hiddenStackTagCount} more core stack items for ${project.title}`}
-                                      >
-                                        +{hiddenStackTagCount} more
-                                      </button>
-                                    ) : null}
-
-                                    {areStackTagsExpanded && stackTags.length > 2 ? (
-                                      <button
-                                        type="button"
-                                        onClick={(event) => {
-                                          event.preventDefault();
-                                          event.stopPropagation();
-                                          setExpandedStackTags((current) => ({
-                                            ...current,
-                                            [projectCardKey]: false,
-                                          }));
-                                        }}
-                                        onKeyDown={(event) => {
-                                          event.stopPropagation();
-                                        }}
-                                        data-cursor="interactive"
-                                        className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
-                                        aria-label={`Show fewer core stack items for ${project.title}`}
-                                      >
-                                        Show less
-                                      </button>
-                                    ) : null}
-                                  </div>
-                                </div>
-                              ) : null}
-
-                              {visibleDetailTags.length > 0 ? (
-                                <div className="mt-4">
-                                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38">
-                                    Subcategories
-                                  </p>
-                                  <div className="flex flex-wrap gap-2">
-                                    {visibleDetailTags.map((tag) => (
-                                      <span
-                                        key={`${project.title}-detail-${tag}`}
-                                        className="rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
-                                      >
-                                        {tag}
-                                      </span>
-                                    ))}
-
-                                    {!areDetailTagsExpanded && hiddenDetailTagCount > 0 ? (
-                                      <button
-                                        type="button"
-                                        onClick={(event) => {
-                                          event.preventDefault();
-                                          event.stopPropagation();
-                                          setExpandedDetailTags((current) => ({
-                                            ...current,
-                                            [projectCardKey]: true,
-                                          }));
-                                        }}
-                                        onKeyDown={(event) => {
-                                          event.stopPropagation();
-                                        }}
-                                        data-cursor="interactive"
-                                        className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
-                                        aria-label={`Show ${hiddenDetailTagCount} more subcategories for ${project.title}`}
-                                      >
-                                        +{hiddenDetailTagCount} more
-                                      </button>
-                                    ) : null}
-
-                                    {areDetailTagsExpanded && detailTags.length > 2 ? (
-                                      <button
-                                        type="button"
-                                        onClick={(event) => {
-                                          event.preventDefault();
-                                          event.stopPropagation();
-                                          setExpandedDetailTags((current) => ({
-                                            ...current,
-                                            [projectCardKey]: false,
-                                          }));
-                                        }}
-                                        onKeyDown={(event) => {
-                                          event.stopPropagation();
-                                        }}
-                                        data-cursor="interactive"
-                                        className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
-                                        aria-label={`Show fewer subcategories for ${project.title}`}
-                                      >
-                                        Show less
-                                      </button>
-                                    ) : null}
-                                  </div>
-                                </div>
-                              ) : null}
-
-                            </div>
-                          </SpotlightCard>
-                        </div>
-                      </Reveal>
-                    );
-                  })}
-                </div>
+                      return (
+                        <Reveal
+                          key={`grid-${activeCategory}-${selectedDetailTags.join("|")}-${project.title}-${project.image}`}
+                          delay={Math.min(index * 0.04, 0.2)}
+                        >
+                          <ProjectGridCard
+                            project={project}
+                            onOpen={openProject}
+                            onKeyDown={handleCardKeyDown}
+                            expandedDetailTags={expandedDetailTags}
+                            expandedStackTags={expandedStackTags}
+                            setExpandedDetailTags={setExpandedDetailTags}
+                            setExpandedStackTags={setExpandedStackTags}
+                          />
+                        </Reveal>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {hasMoreProjects ? (
                   <Reveal className="flex w-full justify-center" delay={0.2}>
