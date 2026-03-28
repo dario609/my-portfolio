@@ -37,6 +37,7 @@ export interface Project {
   overview?: string;
   details?: string[];
   badge?: string;
+  rating?: number;
 
   // Legacy mixed tags support.
   tags: string[];

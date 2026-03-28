@@ -20,6 +20,7 @@ The existing `href` and `tags` fields still work, so older entries do not need t
     "Integrated maps, trip search, and saved favorites.",
     "Optimized performance for large lists and date-based itinerary screens."
   ],
+  rating: 4.5,
   links: [
     {
       label: "Android",
@@ -42,3 +43,4 @@ The existing `href` and `tags` fields still work, so older entries do not need t
 - `detailTags` are used for the detail-category filter.
 - `stackTags` are used for the core-tech filter.
 - The `More` button expands `overview`, `details`, and the full tag groups.
+- `rating` is optional. Use any value from `0.5` to `5` in half-step increments, or omit it entirely when no stars should be shown.

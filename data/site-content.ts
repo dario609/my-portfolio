@@ -36,6 +36,7 @@ export const siteContent: SiteContent = {
         "+ 2"
       ],
       href: "https://www.vitadao.com/",
+      rating: 5,
       badge: "Top",
       categories: [
         "Finance"
@@ -90,6 +91,7 @@ export const siteContent: SiteContent = {
         "+ 2"
       ],
       href: "https://www.bleap.finance/",
+      rating: 4.5,
       badge: "Popular",
       categories: [
         "Finance"
@@ -109,6 +111,7 @@ export const siteContent: SiteContent = {
         "+ 3"
       ],
       href: "https://nyxcipher.ai/",
+      rating: 4.5,
       badge: "Top",
       categories: [
         "AI",
@@ -370,6 +373,7 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/gb/app/steller-travel-trip-planner/id785128002",
+      rating: 4.5,
       iosUrl: "https://apps.apple.com/gb/app/steller-travel-trip-planner/id785128002",
       categories: [
         "Mobile"
@@ -406,6 +410,7 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/us/app/rightmove-property-search/id323822803",
+      rating: 4.5,
       iosUrl: "https://apps.apple.com/us/app/rightmove-property-search/id323822803",
       androidUrl: "https://play.google.com/store/apps/details?id=com.rightmove.android",
       categories: [
@@ -445,6 +450,7 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/gb/app/sports-tracker-run-bike-hike/id426684873",
+      rating: 4,
       iosUrl: "https://apps.apple.com/gb/app/sports-tracker-run-bike-hike/id426684873",
       androidUrl: "https://play.google.com/store/apps/details?id=com.stt.android",
       categories: [
@@ -464,6 +470,7 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/gb/app/deliveryapp-courier-delivery/id1309637944",
+      rating: 3.5,
       iosUrl: "https://apps.apple.com/gb/app/deliveryapp-courier-delivery/id1309637944",
       categories: [
         "Mobile"
@@ -535,6 +542,7 @@ export const siteContent: SiteContent = {
         "+ 3"
       ],
       href: "https://turbotrade.tech/",
+      rating: 4,
       categories: [
         "Finance"
       ],
@@ -588,6 +596,7 @@ export const siteContent: SiteContent = {
         "+ 6"
       ],
       href: "index.html",
+      rating: 3.5,
       categories: [
         "Automation",
         "Finance"
@@ -626,6 +635,7 @@ export const siteContent: SiteContent = {
         "+ 3"
       ],
       href: "https://www.nordicrooms.com.au/",
+      rating: 4,
       categories: [
         "E-commerce"
       ],
@@ -1199,6 +1209,7 @@ export const siteContent: SiteContent = {
         "+ 2"
       ],
       href: "https://8hearts.com/",
+      rating: 5,
       categories: [
         "E-commerce"
       ],
@@ -1585,6 +1596,7 @@ export const siteContent: SiteContent = {
             "AI Chatbot"
           ],
           href: "https://www.hubspot.com/",
+      rating: 4.5,
           categories: [
             "AI",
             "Finance"
@@ -1601,6 +1613,7 @@ export const siteContent: SiteContent = {
             "AI Chatbot"
           ],
           href: "https://www.meetwithme.ai/",
+      rating: 4,
           categories: [
             "AI",
             "Web Apps"
@@ -1762,6 +1775,7 @@ export const siteContent: SiteContent = {
             "Housing"
           ],
           href: "https://era.estate/",
+      rating: 3.5,
           categories: [
             "Real Estate",
             "Business"
@@ -2010,6 +2024,7 @@ export const siteContent: SiteContent = {
             "Real-time"
           ],
           href: "https://play.google.com/store/apps/details?id=sg.bigo.live&hl=en",
+      rating: 2.5,
       androidUrl: "https://play.google.com/store/apps/details?id=sg.bigo.live&hl=en",
       iosUrl: "https://apps.apple.com/us/app/bigo-live-live-stream-go-live/id1077137248",
           categories: [
