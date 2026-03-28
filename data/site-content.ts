@@ -348,6 +348,7 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/us/app/trip-road-planner-triplix/id6739223248",
+      iosUrl: "https://apps.apple.com/us/app/trip-road-planner-triplix/id6739223248",
       categories: [
         "AI",
         "Mobile"
@@ -366,6 +367,7 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/gb/app/steller-travel-trip-planner/id785128002",
+      iosUrl: "https://apps.apple.com/gb/app/steller-travel-trip-planner/id785128002",
       categories: [
         "Mobile"
       ],
@@ -383,6 +385,7 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/gb/app/marketplace-buy-and-sell/id1212024479",
+      iosUrl: "https://apps.apple.com/gb/app/marketplace-buy-and-sell/id1212024479",
       categories: [
         "Mobile"
       ],
@@ -400,6 +403,8 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/us/app/rightmove-property-search/id323822803",
+      iosUrl: "https://apps.apple.com/us/app/rightmove-property-search/id323822803",
+      androidUrl: "https://play.google.com/store/apps/details?id=com.rightmove.android",
       categories: [
         "Mobile"
       ],
@@ -417,6 +422,8 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/us/app/zoopla-home-property-search-uk/id380932800",
+      iosUrl: "https://apps.apple.com/us/app/zoopla-home-property-search-uk/id380932800",
+      androidUrl: "https://play.google.com/store/apps/details?id=com.zoopla.activity",
       categories: [
         "Mobile"
       ],
@@ -434,6 +441,8 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/gb/app/sports-tracker-run-bike-hike/id426684873",
+      iosUrl: "https://apps.apple.com/gb/app/sports-tracker-run-bike-hike/id426684873",
+      androidUrl: "https://play.google.com/store/apps/details?id=com.stt.android",
       categories: [
         "Mobile"
       ],
@@ -451,6 +460,7 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/gb/app/deliveryapp-courier-delivery/id1309637944",
+      iosUrl: "https://apps.apple.com/gb/app/deliveryapp-courier-delivery/id1309637944",
       categories: [
         "Mobile"
       ],
@@ -468,6 +478,7 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/gb/app/swiftee-instant-courier/id1333513159",
+      iosUrl: "https://apps.apple.com/gb/app/swiftee-instant-courier/id1333513159",
       categories: [
         "Mobile"
       ],
@@ -485,6 +496,7 @@ export const siteContent: SiteContent = {
         "+ 4"
       ],
       href: "https://apps.apple.com/gb/app/snappyshopper-grocery-delivery/id1089652370",
+      iosUrl: "https://apps.apple.com/gb/app/snappyshopper-grocery-delivery/id1089652370",
       categories: [
         "Mobile"
       ],
@@ -1975,6 +1987,8 @@ export const siteContent: SiteContent = {
             "Real-time"
           ],
           href: "https://play.google.com/store/apps/details?id=com.miniclip.eightballpool",
+      androidUrl: "https://play.google.com/store/apps/details?id=com.miniclip.eightballpool",
+      iosUrl: "https://apps.apple.com/us/app/8-ball-pool/id543186831",
           categories: [
             "Mobile"
           ],
@@ -1992,6 +2006,8 @@ export const siteContent: SiteContent = {
             "Real-time"
           ],
           href: "https://play.google.com/store/apps/details?id=sg.bigo.live&hl=en",
+      androidUrl: "https://play.google.com/store/apps/details?id=sg.bigo.live&hl=en",
+      iosUrl: "https://apps.apple.com/us/app/bigo-live-live-stream-go-live/id1077137248",
           categories: [
             "Mobile"
           ],
@@ -2009,6 +2025,8 @@ export const siteContent: SiteContent = {
             "Ranking"
           ],
           href: "https://play.google.com/store/apps/details?id=com.chess",
+      androidUrl: "https://play.google.com/store/apps/details?id=com.chess",
+      iosUrl: "https://apps.apple.com/us/app/chess-play-learn-online/id329218549",
           categories: [
             "Mobile"
           ],
@@ -2026,6 +2044,7 @@ export const siteContent: SiteContent = {
             "E-commerce"
           ],
           href: "https://apps.apple.com/in/app/colorex-trade/id6474099865",
+      iosUrl: "https://apps.apple.com/in/app/colorex-trade/id6474099865",
           categories: [
             "Mobile",
           ],
@@ -2043,6 +2062,7 @@ export const siteContent: SiteContent = {
             "Firebase"
           ],
           href: "https://play.google.com/store/apps/details?id=com.app.mazoom",
+      androidUrl: "https://play.google.com/store/apps/details?id=com.app.mazoom",
           categories: [
             "Mobile"
           ],
@@ -2060,6 +2080,7 @@ export const siteContent: SiteContent = {
             "Flutter"
           ],
           href: "https://play.google.com/store/apps/details?id=com.adithya.memoneet&pcampaignid=web_share",
+      androidUrl: "https://play.google.com/store/apps/details?id=com.adithya.memoneet&pcampaignid=web_share",
           categories: [
             "Mobile"
           ],
@@ -2077,6 +2098,7 @@ export const siteContent: SiteContent = {
             "Social"
           ],
           href: "https://play.google.com/store/apps/details?id=com.voicemaker.android&hl=en",
+      androidUrl: "https://play.google.com/store/apps/details?id=com.voicemaker.android&hl=en",
           categories: [
             "Mobile"
           ],
@@ -2094,6 +2116,7 @@ export const siteContent: SiteContent = {
             "Tracking"
           ],
           href: "https://play.google.com/store/apps/details?id=org.grow90.whatsub",
+      androidUrl: "https://play.google.com/store/apps/details?id=org.grow90.whatsub",
           categories: [
             "Mobile"
           ],

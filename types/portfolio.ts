@@ -26,6 +26,10 @@ export interface Project {
   // Legacy single-link support.
   href: string | null;
 
+  // Optional mobile store URLs.
+  iosUrl?: string;
+  androidUrl?: string;
+
   // v2 card support.
   links?: ProjectLink[];
   detailTags?: string[];

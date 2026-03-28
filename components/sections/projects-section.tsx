@@ -147,32 +147,89 @@ function isValidUrl(url?: string | null) {
   return !!url && /^https?:\/\//i.test(url.trim());
 }
 
+function inferPlatformFromUrl(url: string): ProjectLink["platform"] {
+  if (/apps\.apple\.com/i.test(url)) return "iOS";
+  if (/play\.google\.com/i.test(url)) return "Android";
+  return "Web";
+}
+
+function sortProjectLinks(links: ProjectLink[]) {
+  const order: Record<string, number> = {
+    iOS: 0,
+    Android: 1,
+    Web: 2,
+    Demo: 3,
+    "Case Study": 4,
+  };
+
+  return [...links].sort((left, right) => {
+    const leftOrder = order[left.platform ?? "Web"] ?? 99;
+    const rightOrder = order[right.platform ?? "Web"] ?? 99;
+
+    if (leftOrder !== rightOrder) {
+      return leftOrder - rightOrder;
+    }
+
+    return left.label.localeCompare(right.label);
+  });
+}
+
+function dedupeProjectLinks(links: ProjectLink[]) {
+  const seen = new Set<string>();
+
+  return links.filter((link) => {
+    if (seen.has(link.url)) return false;
+    seen.add(link.url);
+    return true;
+  });
+}
+
 function getProjectLinks(project: Project): ProjectLink[] {
+  const mobileStoreLinks: ProjectLink[] = [
+    isValidUrl(project.iosUrl)
+      ? {
+          label: "iOS App Store",
+          url: project.iosUrl!.trim(),
+          platform: "iOS",
+        }
+      : null,
+    isValidUrl(project.androidUrl)
+      ? {
+          label: "Android Play Store",
+          url: project.androidUrl!.trim(),
+          platform: "Android",
+        }
+      : null,
+  ].filter(Boolean) as ProjectLink[];
+
   const normalizedLinks =
     (project.links ?? [])
       .filter((link) => link && isValidUrl(link.url))
       .map((link) => ({
         label: link.label?.trim() || link.platform?.trim() || "Visit site",
         url: link.url.trim(),
-        platform: link.platform,
+        platform: link.platform?.trim() || inferPlatformFromUrl(link.url.trim()),
       })) ?? [];
 
-  if (normalizedLinks.length > 0) {
-    const seen = new Set<string>();
+  const combinedLinks = dedupeProjectLinks(sortProjectLinks([...mobileStoreLinks, ...normalizedLinks]));
 
-    return normalizedLinks.filter((link) => {
-      if (seen.has(link.url)) return false;
-      seen.add(link.url);
-      return true;
-    });
+  if (combinedLinks.length > 0) {
+    return combinedLinks;
   }
 
   if (isValidUrl(project.href)) {
+    const normalizedHref = project.href!.trim();
+
     return [
       {
-        label: "Visit site",
-        url: project.href!.trim(),
-        platform: "Web",
+        label:
+          inferPlatformFromUrl(normalizedHref) === "iOS"
+            ? "iOS App Store"
+            : inferPlatformFromUrl(normalizedHref) === "Android"
+              ? "Android Play Store"
+              : "Visit site",
+        url: normalizedHref,
+        platform: inferPlatformFromUrl(normalizedHref),
       },
     ];
   }
@@ -213,6 +270,8 @@ function getProjectSearchText(project: Project) {
     ...(project.tags ?? []),
     ...(project.categories ?? []),
     project.href ?? "",
+    project.iosUrl ?? "",
+    project.androidUrl ?? "",
   ]
     .join(" ")
     .toLowerCase();
@@ -662,6 +721,12 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const modalTags = modalProject
     ? getProjectTagGroups(modalProject)
     : { stackTags: [], detailTags: [] };
+  const modalIosLink = modalLinks.find((link) => link.platform === "iOS");
+  const modalAndroidLink = modalLinks.find((link) => link.platform === "Android");
+  const modalOtherLinks = modalLinks.filter(
+    (link) => link.platform !== "iOS" && link.platform !== "Android",
+  );
+  const modalIsMobileProject = !!modalProject?.categories.includes("Mobile");
 
   return (
     <>
@@ -963,30 +1028,93 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             </div>
           </div>
 
-          {modalLinks.length > 0 ? (
+          {(modalIsMobileProject || modalLinks.length > 0) ? (
             <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                 Live URLs
               </p>
 
-              <div className="mt-3 space-y-3">
-                {modalLinks.map((link) => (
-                  <a
-                    key={`${modalProject.title}-${link.label}-${link.url}`}
-                    href={link.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-cursor="interactive"
-                    className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-white">{link.label}</p>
-                      <p className="truncate text-xs text-white/55">{link.url}</p>
+              {modalIsMobileProject ? (
+                <div className="mt-3 space-y-3">
+                  {[
+                    {
+                      key: "ios",
+                      label: "iOS App Store",
+                      link: modalIosLink,
+                    },
+                    {
+                      key: "android",
+                      label: "Android Play Store",
+                      link: modalAndroidLink,
+                    },
+                  ].map((item) =>
+                    item.link ? (
+                      <a
+                        key={`${modalProject.title}-${item.key}-${item.link.url}`}
+                        href={item.link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        data-cursor="interactive"
+                        className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-white">{item.label}</p>
+                          <p className="truncate text-xs text-white/55">{item.link.url}</p>
+                        </div>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-white/55" />
+                      </a>
+                    ) : (
+                      <div
+                        key={`${modalProject.title}-${item.key}-missing`}
+                        className="rounded-lg border border-dashed border-white/12 bg-white/[0.025] px-4 py-3"
+                      >
+                        <p className="text-sm font-semibold text-white">{item.label}</p>
+                        <p className="mt-1 text-xs text-white/45">Not added yet</p>
+                      </div>
+                    ),
+                  )}
+
+                  {modalOtherLinks.length > 0 ? (
+                    <div className="space-y-3 pt-1">
+                      {modalOtherLinks.map((link) => (
+                        <a
+                          key={`${modalProject.title}-${link.label}-${link.url}`}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-cursor="interactive"
+                          className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-white">{link.label}</p>
+                            <p className="truncate text-xs text-white/55">{link.url}</p>
+                          </div>
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-white/55" />
+                        </a>
+                      ))}
                     </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-white/55" />
-                  </a>
-                ))}
-              </div>
+                  ) : null}
+                </div>
+              ) : modalLinks.length > 0 ? (
+                <div className="mt-3 space-y-3">
+                  {modalLinks.map((link) => (
+                    <a
+                      key={`${modalProject.title}-${link.label}-${link.url}`}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor="interactive"
+                      className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-white">{link.label}</p>
+                        <p className="truncate text-xs text-white/55">{link.url}</p>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-white/55" />
+                    </a>
+                  ))}
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>
