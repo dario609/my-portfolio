@@ -378,26 +378,21 @@ function getProjectBadgeLabel(badge?: string | null) {
   return normalizedBadge ? normalizedBadge : DEFAULT_PROJECT_BADGE;
 }
 
-function normalizeProjectRating(_rating?: number | null) {
-  return FIVE_STAR_BADGE_RATING;
+function normalizeProjectRating(rating?: number | null) {
+  if (typeof rating !== "number" || Number.isNaN(rating)) {
+    return FIVE_STAR_BADGE_RATING;
+  }
+
+  return Math.max(0, Math.min(FIVE_STAR_BADGE_RATING, rating));
 }
 
 function formatProjectRating(rating: number) {
   return Number.isInteger(rating) ? `${rating.toFixed(0)}.0` : rating.toFixed(1);
 }
 
-function getStarFillType(rating: number, starIndex: number) {
-  const threshold = starIndex + 1;
-
-  if (rating >= threshold) {
-    return "full";
-  }
-
-  if (rating >= threshold - 0.5) {
-    return "half";
-  }
-
-  return "empty";
+function getStarFillPercent(rating: number, starIndex: number) {
+  const rawFill = (rating - starIndex) * 100;
+  return Math.max(0, Math.min(100, rawFill));
 }
 
 function ProjectRatingStars({ rating }: { rating?: number | null }) {
@@ -409,20 +404,29 @@ function ProjectRatingStars({ rating }: { rating?: number | null }) {
       aria-label={`${formatProjectRating(normalizedRating)} star rating`}
     >
       <div className="flex items-center gap-1" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, index) => (
-          <span
-            key={`project-rating-star-${index}`}
-            className="relative inline-flex h-4 w-4 items-center justify-center text-[14px] leading-none"
-          >
-            <span className="text-white/14">★</span>
-            <span className="absolute inset-0 flex items-center justify-center text-amber-300 drop-shadow-[0_0_10px_rgba(251,191,36,0.32)]">
-              ★
+        {Array.from({ length: 5 }, (_, index) => {
+          const fillPercent = getStarFillPercent(normalizedRating, index);
+
+          return (
+            <span
+              key={`project-rating-star-${index}`}
+              className="relative inline-flex h-4 w-4 items-center justify-center overflow-hidden text-[14px] leading-none"
+            >
+              <span className="text-white/14">★</span>
+              {fillPercent > 0 ? (
+                <span
+                  className="absolute inset-y-0 left-0 flex items-center justify-start overflow-hidden text-amber-300 drop-shadow-[0_0_10px_rgba(251,191,36,0.32)]"
+                  style={{ width: `${fillPercent}%` }}
+                >
+                  <span className="flex h-full w-4 items-center justify-center">★</span>
+                </span>
+              ) : null}
             </span>
-          </span>
-        ))}
+          );
+        })}
       </div>
       <span className="mt-1 text-[11px] font-medium text-amber-100/72">
-        5.0 / 5
+        {formatProjectRating(normalizedRating)} / 5
       </span>
     </div>
   );
@@ -457,6 +461,52 @@ function getProjectSearchText(project: Project) {
   ]
     .join(" ")
     .toLowerCase();
+}
+
+function getProjectFilterSearchText(project: Project) {
+  const { detailTags, stackTags } = getProjectTagGroups(project);
+  const links = getProjectLinks(project);
+  const generatedProfile = inferProjectProfile(project);
+
+  return [
+    project.title,
+    project.description,
+    ...(project.categories ?? []),
+    ...(project.tags ?? []),
+    ...(project.detailTags ?? []),
+    ...(project.stackTags ?? []),
+    ...detailTags,
+    ...stackTags,
+    project.href ?? "",
+    project.iosUrl ?? "",
+    project.androidUrl ?? "",
+    project.overview ?? "",
+    ...(project.details ?? []),
+    ...links.flatMap((link) => [link.label, link.platform ?? "", link.url]),
+    generatedProfile.label,
+    generatedProfile.audience,
+    ...generatedProfile.goals,
+    ...generatedProfile.contribution,
+    getGeneratedBusinessOverview(project),
+    getGeneratedContribution(project),
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+function matchesProjectKeywordSearch(project: Project, query: string) {
+  const normalizedTerms = query
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (normalizedTerms.length === 0) {
+    return true;
+  }
+
+  const searchableText = getProjectFilterSearchText(project);
+  return normalizedTerms.every((term) => searchableText.includes(term));
 }
 
 function getProjectPrimaryCategory(project: Project) {
@@ -864,9 +914,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
         selectedDetailTags.length === 0 ||
         selectedDetailTags.some((selectedTag) => detailTags.includes(selectedTag));
 
-      const matchesSearch =
-        normalizedQuery.length === 0 ||
-        detailTags.some((tag) => tag.toLowerCase().includes(normalizedQuery));
+      const matchesSearch = matchesProjectKeywordSearch(project, normalizedQuery);
 
       return matchesCategory && matchesSelectedDetailTag && matchesSearch;
     });
@@ -1026,7 +1074,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 <div className="w-full rounded-[30px] border border-dashed border-white/10 bg-white/[0.04] px-6 py-14 text-center backdrop-blur-md">
                   <p className="text-lg font-semibold text-white">No projects match the current filters.</p>
                   <p className="mt-3 text-sm text-white/60">
-                    Try another subcategory tag or reset the filters.
+                    Try another keyword, adjust the selected subcategories, or reset the filters.
                   </p>
                 </div>
               </Reveal>
@@ -1046,7 +1094,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
                     const projectCategories = project.categories?.length ? project.categories : ["Project"];
                     const projectRating = normalizeProjectRating(project.rating);
-                    const projectBadgeLabel = getProjectBadgeLabel(project.badge);
 
                     const openProject = () => setSelectedProject(project);
                     const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -1084,11 +1131,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                                   ))}
                                 </div>
 
-                                <span
-                                  className={`inline-flex shrink-0 rounded-lg border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] shadow-[0_0_18px_rgba(0,0,0,0.18)] ${getProjectBadgeTone(projectBadgeLabel)}`}
-                                >
-                                  {projectBadgeLabel}
-                                </span>
+                                <ProjectRatingStars rating={projectRating} />
                               </div>
 
                               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/8 bg-[#09111f]">
@@ -1113,30 +1156,15 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                                 </p>
                               </div>
 
-                              {primaryLink || projectRating ? (
+                              {primaryLink ? (
                                 <div className="mt-5 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
-                                  <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap sm:justify-between">
-                                    {primaryLink ? (
-                                      <div className="min-w-0 flex-1">
-                                        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
-                                          Live URL
-                                        </p>
-                                        <p className="mt-1 truncate text-sm font-medium text-white/90">
-                                          {getDisplayUrl(primaryLink.url)}
-                                        </p>
-                                      </div>
-                                    ) : (
-                                      <div className="min-w-0 flex-1">
-                                        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
-                                          Project rating
-                                        </p>
-                                        <p className="mt-1 text-sm font-medium text-white/55">
-                                          Highlighted project score
-                                        </p>
-                                      </div>
-                                    )}
-
-                                    <ProjectRatingStars rating={projectRating} />
+                                  <div className="min-w-0 flex-1">
+                                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                                      Live URL
+                                    </p>
+                                    <p className="mt-1 truncate text-sm font-medium text-white/90">
+                                      {getDisplayUrl(primaryLink.url)}
+                                    </p>
                                   </div>
                                 </div>
                               ) : null}
@@ -1315,7 +1343,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       <div className="grid gap-0 lg:grid-cols-[minmax(340px,430px)_minmax(0,1fr)]">
         <div className="border-r border-white/8 bg-[#071120] p-6">
-          <div className="mb-4 flex items-start justify-between gap-3">
+          <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-wrap gap-2">
               {modalProject.categories.map((category) => (
                 <span
@@ -1327,11 +1355,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               ))}
             </div>
 
-            <span
-              className={`inline-flex shrink-0 rounded-md border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] shadow-[0_0_18px_rgba(0,0,0,0.18)] ${getProjectBadgeTone(getProjectBadgeLabel(modalProject.badge))}`}
-            >
-              {getProjectBadgeLabel(modalProject.badge)}
-            </span>
+            <ProjectRatingStars rating={modalProject.rating} />
           </div>
 
           <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">
@@ -1440,11 +1464,10 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
         <div className="p-6 md:p-8">
           <div className="space-y-6">
             <div className="space-y-4 pr-12">
-              <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
                 <h3 className="text-3xl font-bold leading-tight text-white md:text-4xl">
                   {modalProject.title}
                 </h3>
-                <ProjectRatingStars rating={modalProject.rating} />
               </div>
 
               <p className="text-base leading-8 text-white/72">
