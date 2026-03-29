@@ -41,8 +41,10 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/vitdao.png",
       "stackTags": [
-        "Web3",
         "Next.js",
+        "Node.js",
+        "MongoDB",
+        "Web3",
         "TailwindCSS"
       ],
       "detailTags": [
@@ -224,9 +226,10 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/crypto-payment-gateway.png",
       "stackTags": [
-        "Web3",
         "React",
-        "Spring Boot"
+        "Spring Boot",
+        "PostgreSQL",
+        "Web3"
       ],
       "rating": 5,
       "detailTags": [
@@ -286,6 +289,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/pumpfun-wallet-tool.png",
       "stackTags": [
         "TypeScript",
+        "Node.js",
+        "PostgreSQL",
         "anchor",
         "Web3"
       ],
@@ -317,6 +322,7 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/nft-game-development.png",
       "stackTags": [
         "TypeScript",
+        "Node.js",
         "MongoDB",
         "Web3"
       ],
@@ -380,8 +386,10 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/crypto-gambling.png",
       "stackTags": [
-        "Web3",
-        "Next.js"
+        "Next.js",
+        "Node.js",
+        "MongoDB",
+        "Web3"
       ],
       "rating": 5,
       "detailTags": [
@@ -410,8 +418,10 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/nft-project.png",
       "stackTags": [
-        "Web3",
-        "Next.js"
+        "Next.js",
+        "Node.js",
+        "MongoDB",
+        "Web3"
       ],
       "rating": 5,
       "detailTags": [
@@ -440,7 +450,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/ai-agent-development.png",
       "stackTags": [
-        "Next.js"
+        "Next.js",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -468,7 +480,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/ai-agent-full-stack-development.png",
       "stackTags": [
-        "Next.js"
+        "Next.js",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -497,7 +511,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/ai-agent-development-2.png",
       "stackTags": [
-        "Next.js"
+        "Next.js",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -525,7 +541,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/ai-agent-full-stack-development-2.png",
       "stackTags": [
-        "Next.js"
+        "Next.js",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -554,7 +572,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/ai-agent-development-3.png",
       "stackTags": [
-        "Next.js"
+        "Next.js",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -585,7 +605,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/trip-road-planner-triplix.png",
       "stackTags": [
-        "iOS"
+        "iOS",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "links": [
@@ -623,7 +645,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/steller-travel-trip-planner.png",
       "stackTags": [
-        "iOS"
+        "iOS",
+        "Node.js",
+        "MongoDB"
       ],
       "links": [
         {
@@ -660,7 +684,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/marketplace-buy-and-sell.png",
       "stackTags": [
-        "iOS"
+        "iOS",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "links": [
@@ -701,6 +727,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/rightmove-property-search.png",
       "stackTags": [
         "iOS",
+        "Node.js",
+        "MongoDB",
         "Android"
       ],
       "links": [
@@ -745,6 +773,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/zoopla-home-property-search-uk.png",
       "stackTags": [
         "iOS",
+        "Node.js",
+        "MongoDB",
         "Android"
       ],
       "rating": 5,
@@ -791,6 +821,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/sports-tracker-run-bike-hike.png",
       "stackTags": [
         "iOS",
+        "Node.js",
+        "MongoDB",
         "Android"
       ],
       "links": [
@@ -834,7 +866,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/deliveryapp-courier-delivery.png",
       "stackTags": [
-        "iOS"
+        "iOS",
+        "Node.js",
+        "MongoDB"
       ],
       "links": [
         {
@@ -870,7 +904,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/swiftee-instant-courier.png",
       "stackTags": [
-        "iOS"
+        "iOS",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "links": [
@@ -907,7 +943,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/snappy-shopper-grocery-delivery.png",
       "stackTags": [
-        "iOS"
+        "iOS",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "links": [
@@ -971,7 +1009,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/turbotrade-trading-platform.png",
       "stackTags": [
-        "Web Application"
+        "Web Application",
+        "Node.js",
+        "PostgreSQL"
       ],
       "detailTags": [
         "Trading",
@@ -997,7 +1037,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/spaace-trading-platform.png",
       "stackTags": [
-        "Web Application"
+        "Web Application",
+        "Node.js",
+        "PostgreSQL"
       ],
       "rating": 4.9,
       "detailTags": [
@@ -1953,7 +1995,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/vendibean-smart-coffee.png",
       "stackTags": [
-        "React"
+        "React",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -2085,6 +2129,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/gorilla-prize-draw.png",
       "stackTags": [
         "Vue.js",
+        "Node.js",
+        "MongoDB",
         "Nuxt.js",
         "Tailwind CSS"
       ],
@@ -2116,6 +2162,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/heraldlenders-finance.png",
       "stackTags": [
         "React",
+        "Node.js",
+        "PostgreSQL",
         "Tailwind CSS"
       ],
       "rating": 5,
@@ -2144,7 +2192,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/gail-ai-network.png",
       "stackTags": [
-        "React"
+        "React",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -2173,8 +2223,10 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/d2trading.png",
       "stackTags": [
-        "React",
         "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "React",
         "Tailwind CSS"
       ],
       "rating": 4.9,
@@ -2365,6 +2417,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/endorselearning.png",
       "stackTags": [
         "React",
+        "Node.js",
+        "MongoDB",
         "Bootstrap"
       ],
       "rating": 5,
@@ -2509,6 +2563,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/nexmuv.png",
       "stackTags": [
         "React",
+        "Node.js",
+        "MongoDB",
         "Tailwind CSS"
       ],
       "rating": 5,
@@ -2566,7 +2622,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/odysseyhagiangloop.png",
       "stackTags": [
-        "React"
+        "React",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -2621,7 +2679,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/seagreenhotel.png",
       "stackTags": [
         "Laravel",
-        "Php"
+        "PHP",
+        "MySQL"
       ],
       "rating": 5,
       "detailTags": [
@@ -2646,7 +2705,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/universalbasicincome.png",
       "stackTags": [
-        "React"
+        "React",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -2731,8 +2792,10 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/MeetWithMe.png",
       "stackTags": [
-        "OpenAI",
-        "React"
+        "React",
+        "Node.js",
+        "MongoDB",
+        "OpenAI"
       ],
       "detailTags": [
         "AI Product",
@@ -2760,8 +2823,10 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/twym.png",
       "stackTags": [
-        "React",
-        "Next.js"
+        "Next.js",
+        "Node.js",
+        "MongoDB",
+        "React"
       ],
       "rating": 5,
       "detailTags": [
@@ -2792,7 +2857,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/10xtraders.png",
       "stackTags": [
-        "React"
+        "React",
+        "Node.js",
+        "PostgreSQL"
       ],
       "rating": 5,
       "detailTags": [
@@ -2822,6 +2889,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/coastpay.png",
       "stackTags": [
         "Next.js",
+        "Node.js",
+        "PostgreSQL",
         "React",
         "Stripe",
         "AWS"
@@ -2915,6 +2984,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/pfida.png",
       "stackTags": [
         "Web Platform",
+        "Node.js",
+        "MongoDB",
         "HubSpot"
       ],
       "rating": 5,
@@ -2943,7 +3014,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/becomeunbreakable.png",
       "stackTags": [
-        "Mobile App"
+        "Mobile App",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -3236,7 +3309,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/Aqua Forge Buddy.png",
       "stackTags": [
-        "React"
+        "React",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "detailTags": [
@@ -3265,8 +3340,10 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/imvu.png",
       "stackTags": [
-        "osCommerce",
-        "Svelte"
+        "Svelte",
+        "Node.js",
+        "MongoDB",
+        "osCommerce"
       ],
       "rating": 5,
       "detailTags": [
@@ -3296,7 +3373,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/sbxcars.png",
       "stackTags": [
-        "Web Platform"
+        "Web Platform",
+        "Node.js",
+        "PostgreSQL"
       ],
       "rating": 5,
       "detailTags": [
@@ -3353,8 +3432,10 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/Watch Wise.png",
       "stackTags": [
-        "React",
         "Next.js",
+        "Node.js",
+        "MongoDB",
+        "React",
         "Tailwind CSS"
       ],
       "rating": 5,
@@ -3518,6 +3599,8 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/Colorex Trade.png",
       "stackTags": [
         "Flutter",
+        "Node.js",
+        "MongoDB",
         "iOS"
       ],
       "rating": 5,
@@ -3556,7 +3639,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/Mazoom.png",
       "stackTags": [
-        "Android"
+        "Android",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "links": [
@@ -3593,7 +3678,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/MemoNeet.png",
       "stackTags": [
-        "Android"
+        "Android",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "links": [
@@ -3630,7 +3717,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/SUGO Voice Chat Party.png",
       "stackTags": [
-        "Android"
+        "Android",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "links": [
@@ -3668,7 +3757,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/WhatSub.png",
       "stackTags": [
-        "Android"
+        "Android",
+        "Node.js",
+        "MongoDB"
       ],
       "rating": 5,
       "links": [

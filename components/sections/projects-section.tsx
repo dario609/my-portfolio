@@ -1426,8 +1426,8 @@ function ProjectGridCard({
   const primaryLink = links[0];
   const projectCardKey = `${project.title}-${project.image}`;
   const areStackTagsExpanded = !!expandedStackTags[projectCardKey];
-  const visibleStackTags = areStackTagsExpanded ? stackTags : stackTags.slice(0, 2);
-  const hiddenStackTagCount = Math.max(stackTags.length - 2, 0);
+  const visibleStackTags = areStackTagsExpanded ? stackTags : stackTags.slice(0, 3);
+  const hiddenStackTagCount = Math.max(stackTags.length - 3, 0);
   const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
   const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 2);
   const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
