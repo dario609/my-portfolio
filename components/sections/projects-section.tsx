@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown, LayoutGrid, Rows3, Search, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, Cloud, Gamepad2, HeartPulse, Hexagon, Landmark, LayoutGrid, MessageCircle, Palette, PenTool, Rows3, Search, Smartphone, Sparkles, Store, Users, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -486,6 +486,204 @@ function getDisplayUrl(url: string) {
   } catch {
     return url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
   }
+}
+
+function getProjectBadgeVisual(badge?: string | null) {
+  const normalizedBadge = badge?.trim().toLowerCase();
+
+  if (!normalizedBadge) {
+    return null;
+  }
+
+  if (normalizedBadge.includes("ui") || normalizedBadge.includes("ux")) {
+    return {
+      label: "UI/UX",
+      Icon: Palette,
+      containerClassName: "border-fuchsia-300/35 bg-fuchsia-400/14 text-fuchsia-100 shadow-[0_12px_34px_rgba(217,70,239,0.18)]",
+      iconClassName: "text-fuchsia-100",
+    };
+  }
+
+  if (normalizedBadge.includes("seo")) {
+    return {
+      label: "SEO",
+      Icon: Search,
+      containerClassName: "border-emerald-300/35 bg-emerald-400/14 text-emerald-100 shadow-[0_12px_34px_rgba(52,211,153,0.18)]",
+      iconClassName: "text-emerald-100",
+    };
+  }
+
+  if (normalizedBadge.includes("automation")) {
+    return {
+      label: "Automation",
+      Icon: Bot,
+      containerClassName: "border-cyan-300/35 bg-cyan-400/14 text-cyan-100 shadow-[0_12px_34px_rgba(34,211,238,0.18)]",
+      iconClassName: "text-cyan-100",
+    };
+  }
+
+  if (normalizedBadge.includes("ai")) {
+    return {
+      label: "AI",
+      Icon: Sparkles,
+      containerClassName: "border-violet-300/35 bg-violet-400/14 text-violet-100 shadow-[0_12px_34px_rgba(167,139,250,0.2)]",
+      iconClassName: "text-violet-100",
+    };
+  }
+
+  if (normalizedBadge.includes("fintech")) {
+    return {
+      label: "Fintech",
+      Icon: Landmark,
+      containerClassName: "border-amber-300/35 bg-amber-300/12 text-amber-100 shadow-[0_12px_34px_rgba(251,191,36,0.18)]",
+      iconClassName: "text-amber-100",
+    };
+  }
+
+  if (normalizedBadge.includes("marketplace")) {
+    return {
+      label: "Marketplace",
+      Icon: Store,
+      containerClassName: "border-sky-300/35 bg-sky-400/14 text-sky-100 shadow-[0_12px_34px_rgba(56,189,248,0.18)]",
+      iconClassName: "text-sky-100",
+    };
+  }
+
+  if (normalizedBadge.includes("dashboard")) {
+    return {
+      label: "Dashboard",
+      Icon: BarChart3,
+      containerClassName: "border-blue-300/35 bg-blue-400/14 text-blue-100 shadow-[0_12px_34px_rgba(96,165,250,0.18)]",
+      iconClassName: "text-blue-100",
+    };
+  }
+
+  if (normalizedBadge.includes("health")) {
+    return {
+      label: "HealthTech",
+      Icon: HeartPulse,
+      containerClassName: "border-rose-300/35 bg-rose-400/14 text-rose-100 shadow-[0_12px_34px_rgba(251,113,133,0.2)]",
+      iconClassName: "text-rose-100",
+    };
+  }
+
+  if (normalizedBadge.includes("saas")) {
+    return {
+      label: "SaaS",
+      Icon: Cloud,
+      containerClassName: "border-indigo-300/35 bg-indigo-400/14 text-indigo-100 shadow-[0_12px_34px_rgba(129,140,248,0.18)]",
+      iconClassName: "text-indigo-100",
+    };
+  }
+
+  if (normalizedBadge.includes("b2b")) {
+    return {
+      label: "B2B",
+      Icon: Briefcase,
+      containerClassName: "border-slate-200/30 bg-slate-200/10 text-slate-100 shadow-[0_12px_34px_rgba(148,163,184,0.16)]",
+      iconClassName: "text-slate-100",
+    };
+  }
+
+  if (normalizedBadge.includes("gaming")) {
+    return {
+      label: "Gaming",
+      Icon: Gamepad2,
+      containerClassName: "border-orange-300/35 bg-orange-400/14 text-orange-100 shadow-[0_12px_34px_rgba(251,146,60,0.18)]",
+      iconClassName: "text-orange-100",
+    };
+  }
+
+  if (normalizedBadge.includes("social")) {
+    return {
+      label: "Social",
+      Icon: MessageCircle,
+      containerClassName: "border-pink-300/35 bg-pink-400/14 text-pink-100 shadow-[0_12px_34px_rgba(244,114,182,0.2)]",
+      iconClassName: "text-pink-100",
+    };
+  }
+
+  if (normalizedBadge.includes("community")) {
+    return {
+      label: "Community",
+      Icon: Users,
+      containerClassName: "border-teal-300/35 bg-teal-400/14 text-teal-100 shadow-[0_12px_34px_rgba(45,212,191,0.18)]",
+      iconClassName: "text-teal-100",
+    };
+  }
+
+  if (normalizedBadge.includes("branding")) {
+    return {
+      label: "Branding",
+      Icon: PenTool,
+      containerClassName: "border-purple-300/35 bg-purple-400/14 text-purple-100 shadow-[0_12px_34px_rgba(192,132,252,0.18)]",
+      iconClassName: "text-purple-100",
+    };
+  }
+
+  if (normalizedBadge.includes("enterprise")) {
+    return {
+      label: "Enterprise",
+      Icon: Building2,
+      containerClassName: "border-stone-300/35 bg-stone-300/12 text-stone-100 shadow-[0_12px_34px_rgba(214,211,209,0.16)]",
+      iconClassName: "text-stone-100",
+    };
+  }
+
+  if (normalizedBadge.includes("portfolio")) {
+    return {
+      label: "Portfolio",
+      Icon: LayoutGrid,
+      containerClassName: "border-violet-300/30 bg-violet-400/12 text-violet-100 shadow-[0_12px_34px_rgba(139,92,246,0.16)]",
+      iconClassName: "text-violet-100",
+    };
+  }
+
+  if (normalizedBadge.includes("mobile")) {
+    return {
+      label: "Mobile App",
+      Icon: Smartphone,
+      containerClassName: "border-cyan-300/35 bg-cyan-400/14 text-cyan-100 shadow-[0_12px_34px_rgba(34,211,238,0.18)]",
+      iconClassName: "text-cyan-100",
+    };
+  }
+
+  if (normalizedBadge.includes("web3")) {
+    return {
+      label: "Web3",
+      Icon: Hexagon,
+      containerClassName: "border-lime-300/35 bg-lime-400/14 text-lime-100 shadow-[0_12px_34px_rgba(163,230,53,0.18)]",
+      iconClassName: "text-lime-100",
+    };
+  }
+
+  return {
+    label: badge?.trim() || DEFAULT_PROJECT_BADGE,
+    Icon: Sparkles,
+    containerClassName: "border-cyan-400/25 bg-cyan-400/10 text-cyan-100 shadow-[0_12px_34px_rgba(34,211,238,0.16)]",
+    iconClassName: "text-cyan-100",
+  };
+}
+
+function ProjectFeatureBadge({ badge }: { badge?: string | null }) {
+  const badgeVisual = getProjectBadgeVisual(badge);
+
+  if (!badgeVisual) {
+    return null;
+  }
+
+  const { Icon, label, containerClassName, iconClassName } = badgeVisual;
+
+  return (
+    <div
+      className={`absolute right-3 top-3 z-[2] inline-flex h-11 w-11 items-center justify-center rounded-xl border backdrop-blur-md transition duration-300 group-hover:scale-[1.04] ${containerClassName}`}
+      title={label}
+      aria-label={`${label} featured project badge`}
+    >
+      <Icon className={`h-[18px] w-[18px] ${iconClassName}`} strokeWidth={1.9} />
+      <span className="sr-only">{label}</span>
+    </div>
+  );
 }
 
 const DEFAULT_PROJECT_BADGE = "Featured";
@@ -1095,6 +1293,7 @@ function ProjectGridCard({
           </div>
 
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
+            <ProjectFeatureBadge badge={project.badge} />
             <Image
               src={project.image}
               alt={project.title}
@@ -1305,6 +1504,7 @@ function ProjectListCard({
             </div>
 
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
+              <ProjectFeatureBadge badge={project.badge} />
               <Image
                 src={project.image}
                 alt={project.title}
@@ -1912,6 +2112,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
           <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#0d1628]">
+              <ProjectFeatureBadge badge={modalProject.badge} />
               <Image
                 src={modalProject.image}
                 alt={modalProject.title}

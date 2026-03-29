@@ -35,7 +35,7 @@ export const siteContent: SiteContent = {
       ],
       "href": "https://www.vitadao.com/",
       "rating": 5,
-      "badge": "Top",
+      "badge": "Web3",
       "categories": [
         "Finance"
       ],
@@ -126,7 +126,7 @@ export const siteContent: SiteContent = {
       ],
       "href": "https://www.bleap.finance/",
       "rating": 5,
-      "badge": "Popular",
+      "badge": "Fintech",
       "categories": [
         "Finance"
       ],
@@ -156,7 +156,7 @@ export const siteContent: SiteContent = {
       ],
       "href": "https://nyxcipher.ai/",
       "rating": 5,
-      "badge": "Top",
+      "badge": "AI",
       "categories": [
         "AI",
         "Finance"
@@ -438,7 +438,8 @@ export const siteContent: SiteContent = {
         "Automation",
         "Conversational UX"
       ],
-      "developmentDate": "2023"
+      "developmentDate": "2023",
+      "badge": "Automation"
     },
     {
       "title": "AI Agent, Full stack Development",
@@ -466,7 +467,8 @@ export const siteContent: SiteContent = {
         "Conversational UX",
         "Healthcare"
       ],
-      "developmentDate": "2018"
+      "developmentDate": "2018",
+      "badge": "AI"
     },
     {
       "title": "AI Agent Development",
@@ -493,7 +495,8 @@ export const siteContent: SiteContent = {
         "Automation",
         "Conversational UX"
       ],
-      "developmentDate": "2023"
+      "developmentDate": "2023",
+      "badge": "Automation"
     },
     {
       "title": "AI Agent, Full stack development",
@@ -521,7 +524,8 @@ export const siteContent: SiteContent = {
         "Conversational UX",
         "Property"
       ],
-      "developmentDate": "2022"
+      "developmentDate": "2022",
+      "badge": "AI"
     },
     {
       "title": "AI Agent Development",
@@ -549,7 +553,8 @@ export const siteContent: SiteContent = {
         "Conversational UX",
         "Customer Support"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "Automation"
     },
     {
       "title": "Trip & Road Planner: Triplix",
@@ -586,7 +591,8 @@ export const siteContent: SiteContent = {
         "AI Itineraries",
         "Expense Tracking"
       ],
-      "developmentDate": "2025"
+      "developmentDate": "2025",
+      "badge": "UI/UX"
     },
     {
       "title": "Steller: Travel & Trip Planner",
@@ -703,7 +709,8 @@ export const siteContent: SiteContent = {
         "Rentals",
         "Home Buying"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "UI/UX"
     },
     {
       "title": "Zoopla: Home Property Search UK",
@@ -751,7 +758,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Sports Tracker: Run Bike Hike",
-      "badge": "Popular",
       "src": "_next/mobile6898b.png?url=%2Fimages%2Fmobile6.png&w=3840&q=75",
       "description": "Sports Tracker: Run Bike Hike is a project for activity tracking, focused on GPS-backed activity logging, progress visibility, and habit-friendly UX. The app experience is built to feel fast, clear, and easy to use on the go.",
       "tags": [
@@ -900,7 +906,8 @@ export const siteContent: SiteContent = {
         "Convenience Retail",
         "Local Shopping"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "Mobile App"
     },
     {
       "title": "TradingVPS: VPS Hosting for Trading",
@@ -1129,7 +1136,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2020"
+      "developmentDate": "2020",
+      "badge": "B2B"
     },
     {
       "title": "Topify Store: Canadian Online Retail",
@@ -1377,7 +1385,8 @@ export const siteContent: SiteContent = {
         "Tracking",
         "Outdoor Sports"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "SEO"
     },
     {
       "title": "Ruggable: Washable Rugs",
@@ -1404,7 +1413,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "SEO"
     },
     {
       "title": "Tiny Organics: Organic Baby Food",
@@ -1431,7 +1441,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2018"
+      "developmentDate": "2018",
+      "badge": "Branding"
     },
     {
       "title": "Cheekbone Beauty: Indigenous Beauty Brand",
@@ -1539,7 +1550,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "Branding"
     },
     {
       "title": "E-commerce Order Processing Automation",
@@ -1571,7 +1583,8 @@ export const siteContent: SiteContent = {
         "Conversational UX",
         "Workflow Automation"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Automation"
     },
     {
       "title": "Customer Support Ticket Routing System",
@@ -1602,7 +1615,8 @@ export const siteContent: SiteContent = {
         "Conversational UX",
         "Workflow Automation"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Automation"
     },
     {
       "title": "Social Media Content Scheduler",
@@ -1848,7 +1862,8 @@ export const siteContent: SiteContent = {
         "Workflow Automation",
         "Integrations"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Dashboard"
     },
     {
       "title": "NextCare Health Platform",
@@ -1887,7 +1902,8 @@ export const siteContent: SiteContent = {
         "Patient Experience",
         "Wellness"
       ],
-      "developmentDate": "2020"
+      "developmentDate": "2020",
+      "badge": "HealthTech"
     },
     {
       "title": "VendiBean: Smart Coffee Platform",
@@ -2099,7 +2115,8 @@ export const siteContent: SiteContent = {
         "Lead Generation",
         "Service Business"
       ],
-      "developmentDate": "2020"
+      "developmentDate": "2020",
+      "badge": "Branding"
     },
     {
       "title": "D2 Trading",
@@ -2425,7 +2442,8 @@ export const siteContent: SiteContent = {
         "Lead Generation",
         "Service Business"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "SEO"
     },
     {
       "title": "NexMuv",
@@ -2454,7 +2472,8 @@ export const siteContent: SiteContent = {
         "Lead Generation",
         "Service Business"
       ],
-      "developmentDate": "2024"
+      "developmentDate": "2024",
+      "badge": "UI/UX"
     },
     {
       "title": "Northwick Cyber",
@@ -2642,7 +2661,8 @@ export const siteContent: SiteContent = {
         "Conversational UX",
         "Fintech"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "SaaS"
     },
     {
       "title": "MeetWithMe.ai",
@@ -2670,7 +2690,8 @@ export const siteContent: SiteContent = {
         "Conversational UX",
         "SaaS"
       ],
-      "developmentDate": "2022"
+      "developmentDate": "2022",
+      "badge": "AI"
     },
     {
       "title": "Twym",
@@ -2760,7 +2781,8 @@ export const siteContent: SiteContent = {
         "Fuel Cards",
         "Fleet Operations"
       ],
-      "developmentDate": "2020"
+      "developmentDate": "2020",
+      "badge": "Dashboard"
     },
     {
       "title": "Emergent Ventures",
@@ -2791,7 +2813,8 @@ export const siteContent: SiteContent = {
         "Startup Investment",
         "AI Investment"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Branding"
     },
     {
       "title": "Option Premium",
@@ -2849,7 +2872,8 @@ export const siteContent: SiteContent = {
         "Home Finance",
         "Savings & Investment"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Fintech"
     },
     {
       "title": "Become Unbreakable",
@@ -2906,7 +2930,8 @@ export const siteContent: SiteContent = {
         "Creators",
         "Healthcare"
       ],
-      "developmentDate": "2022"
+      "developmentDate": "2022",
+      "badge": "SEO"
     },
     {
       "title": "ERA Estate",
@@ -2933,7 +2958,8 @@ export const siteContent: SiteContent = {
         "Property Showcase",
         "Art Deco Residences"
       ],
-      "developmentDate": "2018"
+      "developmentDate": "2018",
+      "badge": "UI/UX"
     },
     {
       "title": "FazWaz Philippines",
@@ -2963,7 +2989,8 @@ export const siteContent: SiteContent = {
         "Brokerage",
         "Market Data"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "Marketplace"
     },
     {
       "title": "Lumara",
@@ -3163,7 +3190,8 @@ export const siteContent: SiteContent = {
         "Workflow Tools",
         "Dashboard UX"
       ],
-      "developmentDate": "2025"
+      "developmentDate": "2025",
+      "badge": "Dashboard"
     },
     {
       "title": "IMVU Retro Server Platform",
@@ -3223,7 +3251,8 @@ export const siteContent: SiteContent = {
         "Luxury Vehicles",
         "Collectibles"
       ],
-      "developmentDate": "2024"
+      "developmentDate": "2024",
+      "badge": "Marketplace"
     },
     {
       "title": "Volex",
@@ -3249,7 +3278,8 @@ export const siteContent: SiteContent = {
         "Design",
         "Showcase"
       ],
-      "developmentDate": "2020"
+      "developmentDate": "2020",
+      "badge": "Enterprise"
     },
     {
       "title": "Watch Wise",
@@ -3322,7 +3352,8 @@ export const siteContent: SiteContent = {
         "Multiplayer",
         "Competitive Multiplayer"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "Gaming"
     },
     {
       "title": "Bigo Live",
@@ -3365,7 +3396,8 @@ export const siteContent: SiteContent = {
         "Voice & Video",
         "Creator Platform"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Social"
     },
     {
       "title": "Chess.com",
@@ -3408,7 +3440,8 @@ export const siteContent: SiteContent = {
         "Multiplayer",
         "Learning"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "Community"
     },
     {
       "title": "Colorex Trade",
@@ -3446,7 +3479,8 @@ export const siteContent: SiteContent = {
         "Catalog",
         "Promotions"
       ],
-      "developmentDate": "2024"
+      "developmentDate": "2024",
+      "badge": "B2B"
     },
     {
       "title": "Mazoom",
@@ -3622,7 +3656,8 @@ export const siteContent: SiteContent = {
         "Personal Brand",
         "Lead Generation"
       ],
-      "developmentDate": "2023"
+      "developmentDate": "2023",
+      "badge": "Portfolio"
     }
   ],
   "skills": [
