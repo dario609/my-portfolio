@@ -1465,7 +1465,7 @@ function ProjectGridCard({
 
           <div className="relative pt-1">
             {project.badge ? (
-              <div className="pointer-events-none absolute right-4 top-0 z-[4] origin-top-right translate-y-[-28%] sm:right-5 sm:translate-y-[-30%]">
+              <div className="pointer-events-none absolute right-2 -top-5 z-[4] origin-top-right">
                 <ProjectFeatureBadge badge={project.badge} />
               </div>
             ) : null}
@@ -1683,7 +1683,7 @@ function ProjectListCard({
 
             <div className="relative pt-1">
               {project.badge ? (
-                <div className="pointer-events-none absolute right-3 top-0 z-[3] origin-top-right scale-[0.92] translate-y-[-24%] sm:right-4 sm:translate-y-[-26%]">
+                <div className="pointer-events-none absolute right-2 -top-4 z-[3] scale-[0.92] origin-top-right">
                   <ProjectFeatureBadge badge={project.badge} />
                 </div>
               ) : null}
@@ -1860,46 +1860,46 @@ function ProjectListCard({
 
 export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
-  const [selectedDetailTags, setSelectedDetailTags] = useState<string[]>([]);
-  const [detailTagSearch, setDetailTagSearch] = useState("");
+  const [selectedStackFilters, setSelectedStackFilters] = useState<string[]>([]);
+  const [projectSearch, setProjectSearch] = useState("");
   const [projectSort, setProjectSort] = useState<ProjectSortOption>("latest");
   const [projectView, setProjectView] = useState<ProjectViewMode>("cards");
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
-  const [isSubcategoryMenuOpen, setIsSubcategoryMenuOpen] = useState(false);
+  const [isCoreStackMenuOpen, setIsCoreStackMenuOpen] = useState(false);
   const sortMenuRef = useRef<HTMLDivElement | null>(null);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
   const [expandedStackTags, setExpandedStackTags] = useState<Record<string, boolean>>({});
 
-  const availableDetailTags = useMemo(() => {
+  const availableStackTags = useMemo(() => {
     const tags = new Set<string>();
 
     content.projects.forEach((project) => {
-      getProjectTagGroups(project).detailTags.forEach((tag) => tags.add(tag));
+      getProjectTagGroups(project).stackTags.forEach((tag) => tags.add(tag));
     });
 
-    return ["All subcategories", ...Array.from(tags).sort((a, b) => a.localeCompare(b))];
+    return ["All core stacks", ...Array.from(tags).sort((a, b) => a.localeCompare(b))];
   }, [content.projects]);
 
   const filteredProjects = useMemo(() => {
-    const normalizedQuery = detailTagSearch.trim().toLowerCase();
+    const normalizedQuery = projectSearch.trim().toLowerCase();
 
     return content.projects.filter((project) => {
-      const { detailTags } = getProjectTagGroups(project);
+      const { stackTags } = getProjectTagGroups(project);
 
       const matchesCategory =
         activeCategory === "All" || project.categories.includes(activeCategory);
 
-      const matchesSelectedDetailTag =
-        selectedDetailTags.length === 0 ||
-        selectedDetailTags.some((selectedTag) => detailTags.includes(selectedTag));
+      const matchesSelectedStack =
+        selectedStackFilters.length === 0 ||
+        selectedStackFilters.some((selectedTag) => stackTags.includes(selectedTag));
 
       const matchesSearch = matchesProjectKeywordSearch(project, normalizedQuery);
 
-      return matchesCategory && matchesSelectedDetailTag && matchesSearch;
+      return matchesCategory && matchesSelectedStack && matchesSearch;
     });
-  }, [activeCategory, content.projects, detailTagSearch, selectedDetailTags]);
+  }, [activeCategory, content.projects, projectSearch, selectedStackFilters]);
 
   const sortedProjects = useMemo(
     () => sortProjects(filteredProjects, projectSort),
@@ -1910,7 +1910,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     setVisibleCount(INITIAL_VISIBLE_PROJECTS);
     setExpandedDetailTags({});
     setExpandedStackTags({});
-  }, [activeCategory, selectedDetailTags, detailTagSearch, projectSort]);
+  }, [activeCategory, selectedStackFilters, projectSearch, projectSort]);
 
   useEffect(() => {
     function handleSortMenuPointerDown(event: MouseEvent) {
@@ -2024,18 +2024,18 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 <div className="grid gap-4 xl:grid-cols-[minmax(280px,340px)_minmax(0,1fr)] xl:items-stretch">
                   <div>
                     <FilterSelect
-                      label="Subcategory tag"
-                      values={selectedDetailTags}
-                      onValuesChange={setSelectedDetailTags}
+                      label="Core stack"
+                      values={selectedStackFilters}
+                      onValuesChange={setSelectedStackFilters}
                       onOpenChange={(open) => {
-                        setIsSubcategoryMenuOpen(open);
+                        setIsCoreStackMenuOpen(open);
                         if (open) setIsSortMenuOpen(false);
                       }}
-                      options={availableDetailTags}
+                      options={availableStackTags}
                       searchable
                       multiple
-                      allOptionValue="All subcategories"
-                      searchPlaceholder="Type to search subcategories..."
+                      allOptionValue="All core stacks"
+                      searchPlaceholder="Type to search core stacks..."
                     />
                   </div>
 
@@ -2043,14 +2043,14 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
                       <label className="flex flex-col gap-2 text-sm text-white/70">
                         <span className="text-sm font-semibold text-white/92">
-                          Search subcategory tags
+                          Search projects
                         </span>
                         <div className="group flex h-[56px] items-center gap-3 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
                           <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
                           <input
-                            value={detailTagSearch}
-                            onChange={(event) => setDetailTagSearch(event.target.value)}
-                            placeholder="Search WooCommerce, blockchain, trading..."
+                            value={projectSearch}
+                            onChange={(event) => setProjectSearch(event.target.value)}
+                            placeholder="Search React, Shopify, automation..."
                             className="h-full w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35"
                           />
                         </div>
@@ -2060,10 +2060,10 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         type="button"
                         onClick={() => {
                           setActiveCategory("All");
-                          setSelectedDetailTags([]);
-                          setDetailTagSearch("");
+                          setSelectedStackFilters([]);
+                          setProjectSearch("");
                           setProjectSort("latest");
-                          setIsSubcategoryMenuOpen(false);
+                          setIsCoreStackMenuOpen(false);
                           setIsSortMenuOpen(false);
                         }}
                         className="flex h-[56px] items-center justify-center rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white"
@@ -2094,7 +2094,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         event.stopPropagation();
                         setIsSortMenuOpen((current) => {
                           const next = !current;
-                          if (next) setIsSubcategoryMenuOpen(false);
+                          if (next) setIsCoreStackMenuOpen(false);
                           return next;
                         });
                       }}
@@ -2171,7 +2171,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 <div className="w-full rounded-lg border border-dashed border-white/10 bg-white/[0.04] px-6 py-14 text-center backdrop-blur-md">
                   <p className="text-lg font-semibold text-white">No projects match the current filters.</p>
                   <p className="mt-3 text-sm text-white/60">
-                    Try another keyword, adjust the selected subcategories, or reset the filters.
+                    Try another keyword, adjust the selected core stacks, or reset the filters.
                   </p>
                 </div>
               </Reveal>
@@ -2190,7 +2190,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
                       return (
                         <Reveal
-                          key={`list-${activeCategory}-${selectedDetailTags.join("|")}-${project.title}-${project.image}`}
+                          key={`list-${activeCategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
                           delay={Math.min(index * 0.04, 0.2)}
                         >
                           <ProjectListCard
@@ -2219,7 +2219,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
                       return (
                         <Reveal
-                          key={`grid-${activeCategory}-${selectedDetailTags.join("|")}-${project.title}-${project.image}`}
+                          key={`grid-${activeCategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
                           delay={Math.min(index * 0.04, 0.2)}
                         >
                           <ProjectGridCard
@@ -2300,7 +2300,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">
             <div className="relative pt-1">
               {modalProject.badge ? (
-                <div className="pointer-events-none absolute right-4 top-0 z-[4] origin-top-right scale-[0.98] translate-y-[-30%] sm:right-5">
+                <div className="pointer-events-none absolute right-2 -top-5 z-[4] scale-[0.98] origin-top-right">
                   <ProjectFeatureBadge badge={modalProject.badge} />
                 </div>
               ) : null}

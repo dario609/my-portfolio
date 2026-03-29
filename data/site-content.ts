@@ -80,7 +80,8 @@ export const siteContent: SiteContent = {
         "Immersive 3D",
         "Blockchain"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "Web3"
     },
     {
       "title": "Social VR platform",
@@ -111,7 +112,8 @@ export const siteContent: SiteContent = {
         "VR",
         "Immersive 3D"
       ],
-      "developmentDate": "2023"
+      "developmentDate": "2023",
+      "badge": "Web3"
     },
     {
       "title": "Non-custodial fintech platform",
@@ -202,7 +204,8 @@ export const siteContent: SiteContent = {
         "Web3",
         "Blockchain"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "Web3"
     },
     {
       "title": "Crypto payment Gateway",
@@ -232,7 +235,8 @@ export const siteContent: SiteContent = {
         "On-chain UX",
         "Wallets"
       ],
-      "developmentDate": "2020"
+      "developmentDate": "2020",
+      "badge": "Web3"
     },
     {
       "title": "DeFi Project",
@@ -260,7 +264,8 @@ export const siteContent: SiteContent = {
         "Web3",
         "DeFi"
       ],
-      "developmentDate": "2019"
+      "developmentDate": "2019",
+      "badge": "Web3"
     },
     {
       "title": "Pumpfun Wallet Tool",
@@ -291,7 +296,8 @@ export const siteContent: SiteContent = {
         "On-chain UX",
         "Wallets"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "Web3"
     },
     {
       "title": "NFT Game Development",
@@ -321,7 +327,8 @@ export const siteContent: SiteContent = {
         "On-chain UX",
         "Wallets"
       ],
-      "developmentDate": "2022"
+      "developmentDate": "2022",
+      "badge": "Web3"
     },
     {
       "title": "Token Launchpad",
@@ -353,7 +360,8 @@ export const siteContent: SiteContent = {
         "On-chain UX",
         "Wallets"
       ],
-      "developmentDate": "2022"
+      "developmentDate": "2022",
+      "badge": "Web3"
     },
     {
       "title": "Crypto gambling",
@@ -382,7 +390,8 @@ export const siteContent: SiteContent = {
         "On-chain UX",
         "Wallets"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Web3"
     },
     {
       "title": "NFT Project",
@@ -411,7 +420,8 @@ export const siteContent: SiteContent = {
         "On-chain UX",
         "Wallets"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "Web3"
     },
     {
       "title": "AI Agent Development",
@@ -628,7 +638,8 @@ export const siteContent: SiteContent = {
         "Bookings",
         "Video Guides"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "UI/UX"
     },
     {
       "title": "Marketplace: Buy and Sell",
@@ -665,7 +676,8 @@ export const siteContent: SiteContent = {
         "Local Commerce",
         "Classifieds"
       ],
-      "developmentDate": "2021"
+      "developmentDate": "2021",
+      "badge": "Marketplace"
     },
     {
       "title": "Rightmove: Property Search",
@@ -754,7 +766,8 @@ export const siteContent: SiteContent = {
         "UK Housing",
         "Market Data"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "UI/UX"
     },
     {
       "title": "Sports Tracker: Run Bike Hike",
@@ -798,7 +811,8 @@ export const siteContent: SiteContent = {
         "Cycling",
         "Hiking"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "HealthTech"
     },
     {
       "title": "DeliveryApp: Courier Delivery",
@@ -834,7 +848,8 @@ export const siteContent: SiteContent = {
         "On-demand Delivery",
         "Logistics"
       ],
-      "developmentDate": "2019"
+      "developmentDate": "2019",
+      "badge": "Mobile App"
     },
     {
       "title": "Swiftee: Instant Courier",
@@ -870,7 +885,8 @@ export const siteContent: SiteContent = {
         "Same-day Delivery",
         "Logistics"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "Mobile App"
     },
     {
       "title": "Snappy Shopper: Grocery Delivery",
@@ -1048,7 +1064,8 @@ export const siteContent: SiteContent = {
         "On-chain UX",
         "Wallets"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Web3"
     },
     {
       "title": "Arbitrage Bot",
@@ -1079,7 +1096,8 @@ export const siteContent: SiteContent = {
         "On-chain UX",
         "Wallets"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Web3"
     },
     {
       "title": "Nordic Rooms: Scandinavian Homewares",
@@ -1106,7 +1124,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2020"
+      "developmentDate": "2020",
+      "badge": "Branding"
     },
     {
       "title": "Shark Eyes Global: Swimming Gear & B2B Platform",
@@ -1164,7 +1183,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2018"
+      "developmentDate": "2018",
+      "badge": "Branding"
     },
     {
       "title": "Luca Living: Homewares & Lifestyle",
@@ -1191,7 +1211,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Branding"
     },
     {
       "title": "RSChrono: Precision Timepieces & Accessories",
@@ -1219,7 +1240,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2021"
+      "developmentDate": "2021",
+      "badge": "Branding"
     },
     {
       "title": "Ultima Peak: Adventure & Travel",
@@ -1247,7 +1269,8 @@ export const siteContent: SiteContent = {
         "Planning",
         "Bookings"
       ],
-      "developmentDate": "2024"
+      "developmentDate": "2024",
+      "badge": "UI/UX"
     },
     {
       "title": "9Teen Boutique: Women's Fashion",
@@ -1276,7 +1299,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2025"
+      "developmentDate": "2025",
+      "badge": "Branding"
     },
     {
       "title": "Shop Ambiance: Women's Fashion Boutique",
@@ -1303,7 +1327,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2021"
+      "developmentDate": "2021",
+      "badge": "Branding"
     },
     {
       "title": "Knee Brace Australia: Ergonomic Knee Braces",
@@ -1331,7 +1356,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "Branding"
     },
     {
       "title": "Fragrance.one: Premium Fragrances",
@@ -1358,7 +1384,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2021"
+      "developmentDate": "2021",
+      "badge": "Branding"
     },
     {
       "title": "Gymshark: Fitness Apparel & Accessories",
@@ -1469,7 +1496,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Branding"
     },
     {
       "title": "Pip Snacks: Premium Snacks",
@@ -1496,7 +1524,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2015"
+      "developmentDate": "2015",
+      "badge": "Branding"
     },
     {
       "title": "Houseplant: Cannabis Lifestyle Brand",
@@ -1523,7 +1552,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2019"
+      "developmentDate": "2019",
+      "badge": "Branding"
     },
     {
       "title": "Luxy Hair: Hair Extensions",
@@ -1781,7 +1811,8 @@ export const siteContent: SiteContent = {
         "Workflow Automation",
         "Integrations"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Dashboard"
     },
     {
       "title": "Document Processing & OCR Workflow",
@@ -1930,7 +1961,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2023"
+      "developmentDate": "2023",
+      "badge": "UI/UX"
     },
     {
       "title": "Energym: Smart Fitness & Clean Energy",
@@ -1959,7 +1991,8 @@ export const siteContent: SiteContent = {
         "Tracking",
         "Outdoor Sports"
       ],
-      "developmentDate": "2023"
+      "developmentDate": "2023",
+      "badge": "SEO"
     },
     {
       "title": "Jontom: Fashion & Apparel",
@@ -1993,7 +2026,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2019"
+      "developmentDate": "2019",
+      "badge": "UI/UX"
     },
     {
       "title": "8Hearts: Luxury Diamond Jewelry",
@@ -2027,7 +2061,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2022"
+      "developmentDate": "2022",
+      "badge": "Branding"
     },
     {
       "title": "Gorilla Competitions: Prize Draw Platform",
@@ -2059,7 +2094,8 @@ export const siteContent: SiteContent = {
         "Fintech",
         "Transactions"
       ],
-      "developmentDate": "2021"
+      "developmentDate": "2021",
+      "badge": "Fintech"
     },
     {
       "title": "HeraldLenders: Financial Services Platform",
@@ -2088,7 +2124,8 @@ export const siteContent: SiteContent = {
         "Financial Services",
         "Transactions"
       ],
-      "developmentDate": "2024"
+      "developmentDate": "2024",
+      "badge": "Fintech"
     },
     {
       "title": "GAIL: AI Leadership Network",
@@ -2146,7 +2183,8 @@ export const siteContent: SiteContent = {
         "Financial Services",
         "Transactions"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "Fintech"
     },
     {
       "title": "Kunal Jewels",
@@ -2172,7 +2210,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "Branding"
     },
     {
       "title": "Shark Eyes",
@@ -2202,7 +2241,8 @@ export const siteContent: SiteContent = {
         "Conversion-Focused",
         "AI Product"
       ],
-      "developmentDate": "2019"
+      "developmentDate": "2019",
+      "badge": "AI"
     },
     {
       "title": "The Things Between",
@@ -2226,7 +2266,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2024"
+      "developmentDate": "2024",
+      "badge": "Branding"
     },
     {
       "title": "Worx",
@@ -2253,7 +2294,8 @@ export const siteContent: SiteContent = {
         "Online Store",
         "Conversion-Focused"
       ],
-      "developmentDate": "2024"
+      "developmentDate": "2024",
+      "badge": "Branding"
     },
     {
       "title": "8Elements Technologies",
@@ -2331,7 +2373,8 @@ export const siteContent: SiteContent = {
         "Lead Generation",
         "Service Business"
       ],
-      "developmentDate": "2021"
+      "developmentDate": "2021",
+      "badge": "UI/UX"
     },
     {
       "title": "Euro Park Hotel Bursa",
@@ -2359,7 +2402,8 @@ export const siteContent: SiteContent = {
         "Real Estate",
         "Lead Capture"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "UI/UX"
     },
     {
       "title": "High Ticket Solutions",
@@ -2386,7 +2430,8 @@ export const siteContent: SiteContent = {
         "Lead Generation",
         "Service Business"
       ],
-      "developmentDate": "2023"
+      "developmentDate": "2023",
+      "badge": "UI/UX"
     },
     {
       "title": "IT-World",
@@ -2501,7 +2546,8 @@ export const siteContent: SiteContent = {
         "Lead Generation",
         "Service Business"
       ],
-      "developmentDate": "2022"
+      "developmentDate": "2022",
+      "badge": "Enterprise"
     },
     {
       "title": "Odyssey Ha Giang Loop",
@@ -2528,7 +2574,8 @@ export const siteContent: SiteContent = {
         "Planning",
         "Bookings"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "UI/UX"
     },
     {
       "title": "Rolls Right Driving School",
@@ -2555,7 +2602,8 @@ export const siteContent: SiteContent = {
         "Lead Generation",
         "Service Business"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "Branding"
     },
     {
       "title": "Sea Green Hotel",
@@ -2581,7 +2629,8 @@ export const siteContent: SiteContent = {
         "Real Estate",
         "Lead Capture"
       ],
-      "developmentDate": "2021"
+      "developmentDate": "2021",
+      "badge": "UI/UX"
     },
     {
       "title": "Universal Basic Income",
@@ -2605,7 +2654,8 @@ export const siteContent: SiteContent = {
         "Lead Generation",
         "Service Business"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "UI/UX"
     },
     {
       "title": "WebRowdy",
@@ -2720,7 +2770,8 @@ export const siteContent: SiteContent = {
         "Conversational UX",
         "Marketing Site"
       ],
-      "developmentDate": "2023"
+      "developmentDate": "2023",
+      "badge": "Automation"
     },
     {
       "title": "10X Traders",
@@ -2749,7 +2800,8 @@ export const siteContent: SiteContent = {
         "Finance",
         "Execution"
       ],
-      "developmentDate": "2018"
+      "developmentDate": "2018",
+      "badge": "Fintech"
     },
     {
       "title": "Coast",
@@ -3132,7 +3184,8 @@ export const siteContent: SiteContent = {
         "Lead Generation",
         "Construction"
       ],
-      "developmentDate": "2025"
+      "developmentDate": "2025",
+      "badge": "UI/UX"
     },
     {
       "title": "Vita Architecture",
@@ -3162,7 +3215,8 @@ export const siteContent: SiteContent = {
         "Design",
         "Showcase"
       ],
-      "developmentDate": "2017"
+      "developmentDate": "2017",
+      "badge": "UI/UX"
     },
     {
       "title": "Aqua Forge Buddy",
@@ -3309,7 +3363,8 @@ export const siteContent: SiteContent = {
         "Workflow Tools",
         "Dashboard UX"
       ],
-      "developmentDate": "2018"
+      "developmentDate": "2018",
+      "badge": "Dashboard"
     },
     {
       "title": "8 Ball Pool",
@@ -3517,7 +3572,8 @@ export const siteContent: SiteContent = {
         "RSVP",
         "Guest Management"
       ],
-      "developmentDate": "2016"
+      "developmentDate": "2016",
+      "badge": "UI/UX"
     },
     {
       "title": "MemoNeet",
@@ -3553,7 +3609,8 @@ export const siteContent: SiteContent = {
         "Flashcards",
         "Test Practice"
       ],
-      "developmentDate": "2021"
+      "developmentDate": "2021",
+      "badge": "Community"
     },
     {
       "title": "SUGO: Voice Chat Party",
@@ -3589,7 +3646,8 @@ export const siteContent: SiteContent = {
         "Community",
         "Video Calls"
       ],
-      "developmentDate": "2025"
+      "developmentDate": "2025",
+      "badge": "Social"
     },
     {
       "title": "WhatSub",
@@ -3626,7 +3684,8 @@ export const siteContent: SiteContent = {
         "Rentals",
         "Deals"
       ],
-      "developmentDate": "2025"
+      "developmentDate": "2025",
+      "badge": "UI/UX"
     },
     {
       "title": "Rev Video Productions",
