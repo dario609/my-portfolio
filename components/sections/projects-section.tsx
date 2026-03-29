@@ -1465,7 +1465,7 @@ function ProjectGridCard({
 
           <div className="relative pt-1">
             {project.badge ? (
-              <div className="pointer-events-none absolute right-2 -top-5 z-[4] origin-top-right">
+              <div className="pointer-events-none absolute right-4 top-0 z-[4] origin-top-right translate-y-[-28%] sm:right-5 sm:translate-y-[-30%]">
                 <ProjectFeatureBadge badge={project.badge} />
               </div>
             ) : null}
@@ -1683,7 +1683,7 @@ function ProjectListCard({
 
             <div className="relative pt-1">
               {project.badge ? (
-                <div className="pointer-events-none absolute right-2 -top-4 z-[3] scale-[0.92] origin-top-right">
+                <div className="pointer-events-none absolute right-3 top-0 z-[3] origin-top-right scale-[0.92] translate-y-[-24%] sm:right-4 sm:translate-y-[-26%]">
                   <ProjectFeatureBadge badge={project.badge} />
                 </div>
               ) : null}
@@ -2300,7 +2300,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">
             <div className="relative pt-1">
               {modalProject.badge ? (
-                <div className="pointer-events-none absolute right-2 -top-5 z-[4] scale-[0.98] origin-top-right">
+                <div className="pointer-events-none absolute right-4 top-0 z-[4] origin-top-right scale-[0.98] translate-y-[-30%] sm:right-5">
                   <ProjectFeatureBadge badge={modalProject.badge} />
                 </div>
               ) : null}
