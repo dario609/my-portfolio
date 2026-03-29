@@ -30,8 +30,6 @@ export const siteContent: SiteContent = {
       "description": "VitDao is a project for DAO governance, focused on community participation, on-chain coordination, and transparent governance flows. I used Blockchain and Web3 to make complex financial flows feel clearer and more trustworthy.",
       "tags": [
         "Blockchain",
-        "DAO",
-        "Web3:",
         "CryptoCurrency",
         "+ 2"
       ],
@@ -43,9 +41,11 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/vitdao.png",
       "stackTags": [
-        "Web3"
+        "Web3",
+        "Next.js",
+        "TailwindCSS"
       ],
-      "developmentDate": "Jan 2019"
+      "developmentDate": "Mar 2021"
     },
     {
       "title": "Metaverse Blockchain",
@@ -437,7 +437,7 @@ export const siteContent: SiteContent = {
       ],
       "href": "https://www.intercom.com/",
       "categories": [
-        "UI/UX"
+        "AI"
       ],
       "image": "/assets/projects/ai-agent-development-3.png",
       "stackTags": [
@@ -930,7 +930,8 @@ export const siteContent: SiteContent = {
         "E-commerce",
         "Adventure",
         "UltimaPeak",
-        "+ 3"
+        "Payment",
+        "SEO"
       ],
       "href": "https://ultimapeak.com/",
       "categories": [
@@ -941,7 +942,7 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Nov 2018"
+      "developmentDate": "Dev 2024"
     },
     {
       "title": "9Teen Boutique: Women's Fashion",
@@ -951,8 +952,10 @@ export const siteContent: SiteContent = {
         "Shopify",
         "E-commerce",
         "Women's Fashion",
-        "9teenboutique",
-        "+ 3"
+        "Amazon Web services",
+        "Shop Pay",
+        "Apple Pay",
+        "Conversion Bear theme"
       ],
       "href": "https://9teenboutique.com/",
       "categories": [
@@ -962,8 +965,8 @@ export const siteContent: SiteContent = {
       "stackTags": [
         "Shopify"
       ],
-      "rating": 4.6,
-      "developmentDate": "Jun 2023"
+      "rating": 5.0,
+      "developmentDate": "Jun 2025"
     },
     {
       "title": "Shop Ambiance: Women's Fashion Boutique",
@@ -1548,7 +1551,7 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "8Hearts: Luxury Diamond Jewelry",
-      "src": "_next/8hearts123.png?url=%2Fimages%2F8hearts.png&w=3840&q=75",
+      "src": "/assets/projects/8hearts-luxury-jewelry.png",
       "description": "8Hearts: Luxury Diamond Jewelry is a project for fine jewelry, focused on merchandising, mobile shopping, and a checkout experience with less friction. The storefront is designed to balance brand presentation with a faster path to purchase.",
       "tags": [
         "Wordpress",
@@ -1558,7 +1561,10 @@ export const siteContent: SiteContent = {
         "LiteSpeed",
         "Yoast SEO",
         "Hostinger",
-        "+ 2"
+        "Divi",
+        "Yoast SEO",
+        "Site Kit",
+        "TablePress"
       ],
       "href": "https://8hearts.com/",
       "rating": 5,
@@ -1568,7 +1574,7 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/8hearts-luxury-jewelry.png",
       "stackTags": [
         "WordPress",
-        "LiteSpeed"
+        "Woocommerce"
       ],
       "developmentDate": "Mar 2022"
     },
@@ -2646,7 +2652,7 @@ export const siteContent: SiteContent = {
       "stackTags": [
         "Mobile App"
       ],
-      "developmentDate": "Nov 2025"
+      "developmentDate": "Feb 2016"
     },
     {
       "title": "Chess.com",
@@ -2795,12 +2801,11 @@ export const siteContent: SiteContent = {
       "src": "/assets/projects/revvideoproductions.png",
       "description": "Rev Video Productions brings together creative portfolios and message clarity, stronger credibility, and smoother paths to inquiry. I used the layout to make the work feel memorable while keeping inquiries easy to start.",
       "tags": [
-        "React",
-        "Next.js",
-        "Three.js",
-        "Video Production",
-        "Dark Mode",
-        "+ 2"
+        "Dark Mode UI",
+        "Hostinger",
+        "LiteSpeed",
+        "Animation Effect",
+        "Company portfolio"
       ],
       "href": "https://www.revvideoproductions.com/",
       "categories": [
@@ -2810,10 +2815,11 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/revvideoproductions.png",
       "stackTags": [
         "React",
-        "Next.js"
+        "Next.js",
+        "three.js"
       ],
       "rating": 4.6,
-      "developmentDate": "Dec 2025"
+      "developmentDate": "March 2024"
     }
   ],
   "skills": [
