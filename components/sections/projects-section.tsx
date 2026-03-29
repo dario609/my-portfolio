@@ -794,14 +794,14 @@ function ProjectFeatureBadge({ badge }: { badge?: string | null }) {
         title={label}
         aria-label={`${label} featured project badge`}
       >
-        <div className="project-medal relative flex h-[96px] w-[84px] items-start justify-center transition duration-300 group-hover:scale-[1.03]">
-          <span className={`absolute inset-x-2 top-1 h-[62px] rounded-full blur-xl opacity-70 ${glowClassName}`} />
-          <span className="absolute inset-x-[7px] top-[2px] h-[66px] rounded-full border border-white/10 bg-white/[0.02] blur-[1px]" />
+        <div className="project-medal relative flex h-[90px] w-[80px] items-start justify-center transition duration-300 group-hover:scale-[1.03]">
+          <span className={`absolute inset-x-2 top-1 h-[58px] rounded-full blur-xl opacity-70 ${glowClassName}`} />
+          <span className="absolute inset-x-[7px] top-[2px] h-[62px] rounded-full border border-white/10 bg-white/[0.02] blur-[1px]" />
 
-          <span className={`absolute bottom-[6px] left-[17px] h-[30px] w-[18px] origin-top rotate-[9deg] rounded-b-[5px] [clip-path:polygon(0_0,100%_0,88%_100%,50%_76%,12%_100%)] bg-gradient-to-b ${ribbonGradientClassName} shadow-[0_10px_20px_rgba(0,0,0,0.28)]`} />
-          <span className={`absolute bottom-[6px] right-[17px] h-[30px] w-[18px] origin-top -rotate-[9deg] rounded-b-[5px] [clip-path:polygon(0_0,100%_0,88%_100%,50%_76%,12%_100%)] bg-gradient-to-b ${ribbonGradientClassName} shadow-[0_10px_20px_rgba(0,0,0,0.28)]`} />
+          <span className={`absolute bottom-[6px] left-[17px] h-[28px] w-[17px] origin-top rotate-[9deg] rounded-b-[5px] [clip-path:polygon(0_0,100%_0,88%_100%,50%_76%,12%_100%)] bg-gradient-to-b ${ribbonGradientClassName} shadow-[0_10px_20px_rgba(0,0,0,0.28)]`} />
+          <span className={`absolute bottom-[6px] right-[17px] h-[28px] w-[17px] origin-top -rotate-[9deg] rounded-b-[5px] [clip-path:polygon(0_0,100%_0,88%_100%,50%_76%,12%_100%)] bg-gradient-to-b ${ribbonGradientClassName} shadow-[0_10px_20px_rgba(0,0,0,0.28)]`} />
 
-          <div className={`relative flex h-[66px] w-[66px] flex-col items-center justify-center overflow-hidden rounded-full border border-white/35 bg-gradient-to-br ${medalGradientClassName} px-1.5 text-center shadow-[0_14px_32px_rgba(0,0,0,0.28)] ring-4 ring-white/12 backdrop-blur-md`}>
+          <div className={`relative flex h-[62px] w-[62px] flex-col items-center justify-center overflow-hidden rounded-full border border-white/35 bg-gradient-to-br ${medalGradientClassName} px-1.5 text-center shadow-[0_14px_32px_rgba(0,0,0,0.28)] ring-4 ring-white/12 backdrop-blur-md`}>
             <span className="absolute inset-[5px] rounded-full border border-white/60" />
             <span className="absolute inset-[10px] rounded-full border border-white/18" />
             <span className="absolute inset-0 bg-[radial-gradient(circle_at_30%_24%,rgba(255,255,255,0.45),transparent_34%),radial-gradient(circle_at_72%_76%,rgba(255,255,255,0.18),transparent_38%)] opacity-95" />
@@ -1446,8 +1446,8 @@ function ProjectGridCard({
     >
       <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
         <div className="border-b border-white/10 p-4">
-          <div className="mb-3 flex items-start justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
+          <div className="mb-5 flex min-h-[54px] items-start justify-between gap-4">
+            <div className="flex flex-wrap gap-2 pr-3">
               {projectCategories.map((category) => (
                 <span
                   key={`${project.title}-category-${category}`}
@@ -1458,17 +1458,18 @@ function ProjectGridCard({
               ))}
             </div>
 
-            <div className="relative flex shrink-0 flex-col items-end">
+            <div className="shrink-0 self-start">
               <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
-              {project.badge ? (
-                <div className="pointer-events-none absolute right-2 top-[calc(100%+8px)] z-[4] origin-top-right">
-                  <ProjectFeatureBadge badge={project.badge} />
-                </div>
-              ) : null}
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative pt-1">
+            {project.badge ? (
+              <div className="pointer-events-none absolute right-2 -top-5 z-[4] origin-top-right">
+                <ProjectFeatureBadge badge={project.badge} />
+              </div>
+            ) : null}
+
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
               <Image
                 src={project.image}
@@ -1669,7 +1670,7 @@ function ProjectListCard({
       <SpotlightCard className="group overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.018))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
         <div className="flex flex-col md:flex-row">
           <div className="border-b border-white/10 p-4 md:w-[280px] md:shrink-0 md:border-b-0 md:border-r">
-            <div className="mb-3 flex flex-wrap gap-2">
+            <div className="mb-5 flex min-h-[46px] flex-wrap gap-2">
               {projectCategories.map((category) => (
                 <span
                   key={`${project.title}-list-category-${category}`}
@@ -1680,9 +1681,9 @@ function ProjectListCard({
               ))}
             </div>
 
-            <div className="relative">
+            <div className="relative pt-1">
               {project.badge ? (
-                <div className="pointer-events-none absolute right-2 top-2 z-[3] scale-[0.9] origin-top-right">
+                <div className="pointer-events-none absolute right-2 -top-4 z-[3] scale-[0.92] origin-top-right">
                   <ProjectFeatureBadge badge={project.badge} />
                 </div>
               ) : null}
@@ -2279,8 +2280,8 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       <div className="grid gap-0 lg:grid-cols-[minmax(340px,430px)_minmax(0,1fr)]">
         <div className="border-r border-white/10 bg-[#071120] p-6">
-          <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
+          <div className="mb-5 flex min-h-[56px] flex-wrap items-start justify-between gap-4">
+            <div className="flex flex-wrap gap-2 pr-3">
               {modalProject.categories.map((category) => (
                 <span
                   key={`${modalProject.title}-${category}`}
@@ -2291,18 +2292,19 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               ))}
             </div>
 
-            <div className="relative flex shrink-0 flex-col items-end">
+            <div className="shrink-0 self-start">
               <ProjectRatingStars rating={modalProject.rating} developmentDate={getProjectDevelopmentDate(modalProject)} />
-              {modalProject.badge ? (
-                <div className="pointer-events-none absolute right-2 top-[calc(100%+8px)] z-[4] scale-[0.98] origin-top-right">
-                  <ProjectFeatureBadge badge={modalProject.badge} />
-                </div>
-              ) : null}
             </div>
           </div>
 
           <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">
-            <div className="relative">
+            <div className="relative pt-1">
+              {modalProject.badge ? (
+                <div className="pointer-events-none absolute right-2 -top-5 z-[4] scale-[0.98] origin-top-right">
+                  <ProjectFeatureBadge badge={modalProject.badge} />
+                </div>
+              ) : null}
+
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#0d1628]">
                 <Image
                   src={modalProject.image}
