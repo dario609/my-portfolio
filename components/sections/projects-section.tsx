@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, Cloud, Gamepad2, HeartPulse, Hexagon, Landmark, LayoutGrid, MessageCircle, Palette, PenTool, Rows3, Search, Smartphone, Sparkles, Store, Users, X } from "lucide-react";
+import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, Cloud, Gamepad2, HeartPulse, Hexagon, Landmark, LayoutGrid, MessageCircle, Palette, PenTool, Rows3, Search, Smartphone, Sparkles, Star, Store, Users, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -488,6 +488,7 @@ function getDisplayUrl(url: string) {
   }
 }
 
+
 function getProjectBadgeVisual(badge?: string | null) {
   const normalizedBadge = badge?.trim().toLowerCase();
 
@@ -495,174 +496,279 @@ function getProjectBadgeVisual(badge?: string | null) {
     return null;
   }
 
+  const createBadgeVisual = ({
+    label,
+    shortLabel,
+    Icon,
+    medalGradientClassName,
+    ribbonGradientClassName,
+    glowClassName,
+    iconClassName,
+    textClassName,
+  }: {
+    label: string;
+    shortLabel: string;
+    Icon: typeof Sparkles;
+    medalGradientClassName: string;
+    ribbonGradientClassName: string;
+    glowClassName: string;
+    iconClassName: string;
+    textClassName: string;
+  }) => ({
+    label,
+    shortLabel,
+    Icon,
+    medalGradientClassName,
+    ribbonGradientClassName,
+    glowClassName,
+    iconClassName,
+    textClassName,
+  });
+
   if (normalizedBadge.includes("ui") || normalizedBadge.includes("ux")) {
-    return {
+    return createBadgeVisual({
       label: "UI/UX",
+      shortLabel: "UI/UX",
       Icon: Palette,
-      containerClassName: "border-fuchsia-300/35 bg-fuchsia-400/14 text-fuchsia-100 shadow-[0_12px_34px_rgba(217,70,239,0.18)]",
-      iconClassName: "text-fuchsia-100",
-    };
+      medalGradientClassName: "from-fuchsia-400 via-pink-500 to-violet-600",
+      ribbonGradientClassName: "from-rose-500 via-pink-600 to-red-600",
+      glowClassName: "shadow-[0_0_42px_rgba(217,70,239,0.42)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("seo")) {
-    return {
+    return createBadgeVisual({
       label: "SEO",
+      shortLabel: "SEO",
       Icon: Search,
-      containerClassName: "border-emerald-300/35 bg-emerald-400/14 text-emerald-100 shadow-[0_12px_34px_rgba(52,211,153,0.18)]",
-      iconClassName: "text-emerald-100",
-    };
+      medalGradientClassName: "from-emerald-300 via-green-400 to-cyan-500",
+      ribbonGradientClassName: "from-emerald-500 via-teal-500 to-cyan-600",
+      glowClassName: "shadow-[0_0_40px_rgba(16,185,129,0.42)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("automation")) {
-    return {
+    return createBadgeVisual({
       label: "Automation",
+      shortLabel: "AUTO",
       Icon: Bot,
-      containerClassName: "border-cyan-300/35 bg-cyan-400/14 text-cyan-100 shadow-[0_12px_34px_rgba(34,211,238,0.18)]",
-      iconClassName: "text-cyan-100",
-    };
+      medalGradientClassName: "from-cyan-300 via-sky-400 to-blue-600",
+      ribbonGradientClassName: "from-sky-500 via-cyan-500 to-blue-700",
+      glowClassName: "shadow-[0_0_40px_rgba(34,211,238,0.42)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("ai")) {
-    return {
+    return createBadgeVisual({
       label: "AI",
+      shortLabel: "AI",
       Icon: Sparkles,
-      containerClassName: "border-violet-300/35 bg-violet-400/14 text-violet-100 shadow-[0_12px_34px_rgba(167,139,250,0.2)]",
-      iconClassName: "text-violet-100",
-    };
+      medalGradientClassName: "from-violet-300 via-fuchsia-500 to-purple-700",
+      ribbonGradientClassName: "from-violet-500 via-fuchsia-600 to-purple-700",
+      glowClassName: "shadow-[0_0_42px_rgba(167,139,250,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("fintech")) {
-    return {
+    return createBadgeVisual({
       label: "Fintech",
+      shortLabel: "FIN",
       Icon: Landmark,
-      containerClassName: "border-amber-300/35 bg-amber-300/12 text-amber-100 shadow-[0_12px_34px_rgba(251,191,36,0.18)]",
-      iconClassName: "text-amber-100",
-    };
+      medalGradientClassName: "from-amber-300 via-yellow-400 to-orange-500",
+      ribbonGradientClassName: "from-orange-500 via-amber-500 to-red-500",
+      glowClassName: "shadow-[0_0_42px_rgba(251,191,36,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("marketplace")) {
-    return {
+    return createBadgeVisual({
       label: "Marketplace",
+      shortLabel: "SHOP",
       Icon: Store,
-      containerClassName: "border-sky-300/35 bg-sky-400/14 text-sky-100 shadow-[0_12px_34px_rgba(56,189,248,0.18)]",
-      iconClassName: "text-sky-100",
-    };
+      medalGradientClassName: "from-sky-300 via-blue-400 to-indigo-600",
+      ribbonGradientClassName: "from-sky-500 via-blue-600 to-indigo-700",
+      glowClassName: "shadow-[0_0_42px_rgba(56,189,248,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("dashboard")) {
-    return {
+    return createBadgeVisual({
       label: "Dashboard",
+      shortLabel: "DASH",
       Icon: BarChart3,
-      containerClassName: "border-blue-300/35 bg-blue-400/14 text-blue-100 shadow-[0_12px_34px_rgba(96,165,250,0.18)]",
-      iconClassName: "text-blue-100",
-    };
+      medalGradientClassName: "from-blue-300 via-sky-500 to-cyan-600",
+      ribbonGradientClassName: "from-blue-500 via-sky-600 to-cyan-700",
+      glowClassName: "shadow-[0_0_42px_rgba(96,165,250,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("health")) {
-    return {
+    return createBadgeVisual({
       label: "HealthTech",
+      shortLabel: "HEALTH",
       Icon: HeartPulse,
-      containerClassName: "border-rose-300/35 bg-rose-400/14 text-rose-100 shadow-[0_12px_34px_rgba(251,113,133,0.2)]",
-      iconClassName: "text-rose-100",
-    };
+      medalGradientClassName: "from-rose-300 via-pink-500 to-red-600",
+      ribbonGradientClassName: "from-rose-500 via-pink-600 to-red-700",
+      glowClassName: "shadow-[0_0_42px_rgba(251,113,133,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("saas")) {
-    return {
+    return createBadgeVisual({
       label: "SaaS",
+      shortLabel: "SAAS",
       Icon: Cloud,
-      containerClassName: "border-indigo-300/35 bg-indigo-400/14 text-indigo-100 shadow-[0_12px_34px_rgba(129,140,248,0.18)]",
-      iconClassName: "text-indigo-100",
-    };
+      medalGradientClassName: "from-indigo-300 via-blue-500 to-violet-700",
+      ribbonGradientClassName: "from-indigo-500 via-blue-600 to-violet-700",
+      glowClassName: "shadow-[0_0_42px_rgba(129,140,248,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("b2b")) {
-    return {
+    return createBadgeVisual({
       label: "B2B",
+      shortLabel: "B2B",
       Icon: Briefcase,
-      containerClassName: "border-slate-200/30 bg-slate-200/10 text-slate-100 shadow-[0_12px_34px_rgba(148,163,184,0.16)]",
-      iconClassName: "text-slate-100",
-    };
+      medalGradientClassName: "from-slate-300 via-slate-500 to-slate-700",
+      ribbonGradientClassName: "from-slate-500 via-slate-600 to-slate-800",
+      glowClassName: "shadow-[0_0_38px_rgba(148,163,184,0.42)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.28)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("gaming")) {
-    return {
+    return createBadgeVisual({
       label: "Gaming",
+      shortLabel: "GAME",
       Icon: Gamepad2,
-      containerClassName: "border-orange-300/35 bg-orange-400/14 text-orange-100 shadow-[0_12px_34px_rgba(251,146,60,0.18)]",
-      iconClassName: "text-orange-100",
-    };
+      medalGradientClassName: "from-orange-300 via-amber-400 to-red-500",
+      ribbonGradientClassName: "from-orange-500 via-amber-500 to-red-600",
+      glowClassName: "shadow-[0_0_42px_rgba(251,146,60,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("social")) {
-    return {
+    return createBadgeVisual({
       label: "Social",
+      shortLabel: "SOCIAL",
       Icon: MessageCircle,
-      containerClassName: "border-pink-300/35 bg-pink-400/14 text-pink-100 shadow-[0_12px_34px_rgba(244,114,182,0.2)]",
-      iconClassName: "text-pink-100",
-    };
+      medalGradientClassName: "from-pink-300 via-fuchsia-500 to-rose-600",
+      ribbonGradientClassName: "from-pink-500 via-fuchsia-600 to-rose-700",
+      glowClassName: "shadow-[0_0_42px_rgba(244,114,182,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("community")) {
-    return {
+    return createBadgeVisual({
       label: "Community",
+      shortLabel: "GROUP",
       Icon: Users,
-      containerClassName: "border-teal-300/35 bg-teal-400/14 text-teal-100 shadow-[0_12px_34px_rgba(45,212,191,0.18)]",
-      iconClassName: "text-teal-100",
-    };
+      medalGradientClassName: "from-teal-300 via-emerald-400 to-cyan-600",
+      ribbonGradientClassName: "from-teal-500 via-emerald-500 to-cyan-700",
+      glowClassName: "shadow-[0_0_42px_rgba(45,212,191,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("branding")) {
-    return {
+    return createBadgeVisual({
       label: "Branding",
+      shortLabel: "BRAND",
       Icon: PenTool,
-      containerClassName: "border-purple-300/35 bg-purple-400/14 text-purple-100 shadow-[0_12px_34px_rgba(192,132,252,0.18)]",
-      iconClassName: "text-purple-100",
-    };
+      medalGradientClassName: "from-purple-300 via-violet-500 to-fuchsia-600",
+      ribbonGradientClassName: "from-purple-500 via-violet-600 to-fuchsia-700",
+      glowClassName: "shadow-[0_0_42px_rgba(192,132,252,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("enterprise")) {
-    return {
+    return createBadgeVisual({
       label: "Enterprise",
+      shortLabel: "ENTER",
       Icon: Building2,
-      containerClassName: "border-stone-300/35 bg-stone-300/12 text-stone-100 shadow-[0_12px_34px_rgba(214,211,209,0.16)]",
-      iconClassName: "text-stone-100",
-    };
+      medalGradientClassName: "from-stone-300 via-amber-300 to-orange-500",
+      ribbonGradientClassName: "from-stone-500 via-amber-600 to-orange-700",
+      glowClassName: "shadow-[0_0_40px_rgba(214,211,209,0.42)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("portfolio")) {
-    return {
+    return createBadgeVisual({
       label: "Portfolio",
+      shortLabel: "PORT",
       Icon: LayoutGrid,
-      containerClassName: "border-violet-300/30 bg-violet-400/12 text-violet-100 shadow-[0_12px_34px_rgba(139,92,246,0.16)]",
-      iconClassName: "text-violet-100",
-    };
+      medalGradientClassName: "from-violet-300 via-indigo-500 to-blue-600",
+      ribbonGradientClassName: "from-violet-500 via-indigo-600 to-blue-700",
+      glowClassName: "shadow-[0_0_42px_rgba(139,92,246,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("mobile")) {
-    return {
+    return createBadgeVisual({
       label: "Mobile App",
+      shortLabel: "MOBILE",
       Icon: Smartphone,
-      containerClassName: "border-cyan-300/35 bg-cyan-400/14 text-cyan-100 shadow-[0_12px_34px_rgba(34,211,238,0.18)]",
-      iconClassName: "text-cyan-100",
-    };
+      medalGradientClassName: "from-cyan-300 via-sky-500 to-blue-600",
+      ribbonGradientClassName: "from-cyan-500 via-sky-600 to-blue-700",
+      glowClassName: "shadow-[0_0_42px_rgba(34,211,238,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
   if (normalizedBadge.includes("web3")) {
-    return {
+    return createBadgeVisual({
       label: "Web3",
+      shortLabel: "WEB3",
       Icon: Hexagon,
-      containerClassName: "border-lime-300/35 bg-lime-400/14 text-lime-100 shadow-[0_12px_34px_rgba(163,230,53,0.18)]",
-      iconClassName: "text-lime-100",
-    };
+      medalGradientClassName: "from-lime-300 via-green-400 to-emerald-600",
+      ribbonGradientClassName: "from-lime-500 via-green-600 to-emerald-700",
+      glowClassName: "shadow-[0_0_42px_rgba(163,230,53,0.44)]",
+      iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+      textClassName: "text-white",
+    });
   }
 
-  return {
+  return createBadgeVisual({
     label: badge?.trim() || DEFAULT_PROJECT_BADGE,
+    shortLabel: "BEST",
     Icon: Sparkles,
-    containerClassName: "border-cyan-400/25 bg-cyan-400/10 text-cyan-100 shadow-[0_12px_34px_rgba(34,211,238,0.16)]",
-    iconClassName: "text-cyan-100",
-  };
+    medalGradientClassName: "from-cyan-300 via-sky-500 to-blue-600",
+    ribbonGradientClassName: "from-cyan-500 via-sky-600 to-blue-700",
+    glowClassName: "shadow-[0_0_40px_rgba(34,211,238,0.42)]",
+    iconClassName: "text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.35)]",
+    textClassName: "text-white",
+  });
 }
 
 function ProjectFeatureBadge({ badge }: { badge?: string | null }) {
@@ -672,20 +778,83 @@ function ProjectFeatureBadge({ badge }: { badge?: string | null }) {
     return null;
   }
 
-  const { Icon, label, containerClassName, iconClassName } = badgeVisual;
+  const {
+    label,
+    shortLabel,
+    medalGradientClassName,
+    ribbonGradientClassName,
+    glowClassName,
+    textClassName,
+  } = badgeVisual;
 
   return (
-    <div
-      className={`absolute right-3 top-3 z-[2] inline-flex h-11 w-11 items-center justify-center rounded-xl border backdrop-blur-md transition duration-300 group-hover:scale-[1.04] ${containerClassName}`}
-      title={label}
-      aria-label={`${label} featured project badge`}
-    >
-      <Icon className={`h-[18px] w-[18px] ${iconClassName}`} strokeWidth={1.9} />
-      <span className="sr-only">{label}</span>
-    </div>
+    <>
+      <div
+        className="pointer-events-none relative z-[3] inline-flex select-none"
+        title={label}
+        aria-label={`${label} featured project badge`}
+      >
+        <div className="project-medal relative flex h-[96px] w-[84px] items-start justify-center transition duration-300 group-hover:scale-[1.03]">
+          <span className={`absolute inset-x-2 top-1 h-[62px] rounded-full blur-xl opacity-70 ${glowClassName}`} />
+          <span className="absolute inset-x-[7px] top-[2px] h-[66px] rounded-full border border-white/10 bg-white/[0.02] blur-[1px]" />
+
+          <span className={`absolute bottom-[6px] left-[17px] h-[30px] w-[18px] origin-top rotate-[9deg] rounded-b-[5px] [clip-path:polygon(0_0,100%_0,88%_100%,50%_76%,12%_100%)] bg-gradient-to-b ${ribbonGradientClassName} shadow-[0_10px_20px_rgba(0,0,0,0.28)]`} />
+          <span className={`absolute bottom-[6px] right-[17px] h-[30px] w-[18px] origin-top -rotate-[9deg] rounded-b-[5px] [clip-path:polygon(0_0,100%_0,88%_100%,50%_76%,12%_100%)] bg-gradient-to-b ${ribbonGradientClassName} shadow-[0_10px_20px_rgba(0,0,0,0.28)]`} />
+
+          <div className={`relative flex h-[66px] w-[66px] flex-col items-center justify-center overflow-hidden rounded-full border border-white/35 bg-gradient-to-br ${medalGradientClassName} px-1.5 text-center shadow-[0_14px_32px_rgba(0,0,0,0.28)] ring-4 ring-white/12 backdrop-blur-md`}>
+            <span className="absolute inset-[5px] rounded-full border border-white/60" />
+            <span className="absolute inset-[10px] rounded-full border border-white/18" />
+            <span className="absolute inset-0 bg-[radial-gradient(circle_at_30%_24%,rgba(255,255,255,0.45),transparent_34%),radial-gradient(circle_at_72%_76%,rgba(255,255,255,0.18),transparent_38%)] opacity-95" />
+            <span className="absolute inset-x-3 top-2 h-3 rounded-full bg-white/18 blur-sm" />
+
+            <span className="relative z-[1] text-[7px] font-black uppercase tracking-[0.3em] text-white/92">
+              Best
+            </span>
+            <span className={`relative z-[1] mt-1 max-w-full text-[10px] font-black uppercase leading-none tracking-[0.14em] ${textClassName}`}>
+              {shortLabel}
+            </span>
+            <span className="relative z-[1] mt-1.5 flex items-center gap-0.5 text-white/95">
+              <Star className="h-[8px] w-[8px] fill-current" strokeWidth={2.15} />
+              <Star className="h-[8px] w-[8px] fill-current" strokeWidth={2.15} />
+              <Star className="h-[8px] w-[8px] fill-current" strokeWidth={2.15} />
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        .project-medal {
+          animation: projectMedalFloat 5s ease-in-out infinite, projectMedalGlow 3.4s ease-in-out infinite;
+          transform-origin: center top;
+        }
+
+        :global(.group:hover) .project-medal {
+          animation-duration: 3.1s, 2.2s;
+        }
+
+        @keyframes projectMedalFloat {
+          0%,
+          100% {
+            transform: translateY(0px) rotate(0deg);
+          }
+          50% {
+            transform: translateY(-4px) rotate(0.8deg);
+          }
+        }
+
+        @keyframes projectMedalGlow {
+          0%,
+          100% {
+            filter: saturate(1) brightness(1);
+          }
+          50% {
+            filter: saturate(1.12) brightness(1.06);
+          }
+        }
+      `}</style>
+    </>
   );
 }
-
 const DEFAULT_PROJECT_BADGE = "Featured";
 const FIVE_STAR_BADGE_RATING = 5;
 
@@ -1289,18 +1458,26 @@ function ProjectGridCard({
               ))}
             </div>
 
-            <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
+            <div className="relative flex shrink-0 flex-col items-end">
+              <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
+              {project.badge ? (
+                <div className="pointer-events-none absolute right-2 top-[calc(100%+8px)] z-[4] origin-top-right">
+                  <ProjectFeatureBadge badge={project.badge} />
+                </div>
+              ) : null}
+            </div>
           </div>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
-            <ProjectFeatureBadge badge={project.badge} />
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-              className="object-contain object-center p-2 transition-transform duration-500 group-hover:scale-[1.01]"
-            />
+          <div className="relative">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                className="object-contain object-center p-2 transition-transform duration-500 group-hover:scale-[1.01]"
+              />
+            </div>
           </div>
         </div>
 
@@ -1503,15 +1680,22 @@ function ProjectListCard({
               ))}
             </div>
 
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
-              <ProjectFeatureBadge badge={project.badge} />
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 280px"
-                className="object-contain object-center p-2 transition-transform duration-500 group-hover:scale-[1.01]"
-              />
+            <div className="relative">
+              {project.badge ? (
+                <div className="pointer-events-none absolute right-2 top-2 z-[3] scale-[0.9] origin-top-right">
+                  <ProjectFeatureBadge badge={project.badge} />
+                </div>
+              ) : null}
+
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 280px"
+                  className="object-contain object-center p-2 transition-transform duration-500 group-hover:scale-[1.01]"
+                />
+              </div>
             </div>
           </div>
 
@@ -2107,19 +2291,27 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               ))}
             </div>
 
-            <ProjectRatingStars rating={modalProject.rating} developmentDate={getProjectDevelopmentDate(modalProject)} />
+            <div className="relative flex shrink-0 flex-col items-end">
+              <ProjectRatingStars rating={modalProject.rating} developmentDate={getProjectDevelopmentDate(modalProject)} />
+              {modalProject.badge ? (
+                <div className="pointer-events-none absolute right-2 top-[calc(100%+8px)] z-[4] scale-[0.98] origin-top-right">
+                  <ProjectFeatureBadge badge={modalProject.badge} />
+                </div>
+              ) : null}
+            </div>
           </div>
 
           <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#0d1628]">
-              <ProjectFeatureBadge badge={modalProject.badge} />
-              <Image
-                src={modalProject.image}
-                alt={modalProject.title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 430px"
-                className="object-contain object-center p-2"
-              />
+            <div className="relative">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#0d1628]">
+                <Image
+                  src={modalProject.image}
+                  alt={modalProject.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 430px"
+                  className="object-contain object-center p-2"
+                />
+              </div>
             </div>
           </div>
 
