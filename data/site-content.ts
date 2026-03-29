@@ -45,7 +45,13 @@ export const siteContent: SiteContent = {
         "Next.js",
         "TailwindCSS"
       ],
-      "developmentDate": "Mar 2021"
+      "detailTags": [
+        "DAO",
+        "Governance",
+        "Web3",
+        "Blockchain"
+      ],
+      "developmentDate": "2021"
     },
     {
       "title": "Metaverse Blockchain",
@@ -68,7 +74,13 @@ export const siteContent: SiteContent = {
         "Unity Engine"
       ],
       "rating": 5,
-      "developmentDate": "Mar 2025"
+      "detailTags": [
+        "Metaverse",
+        "VR",
+        "Immersive 3D",
+        "Blockchain"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Social VR platform",
@@ -94,7 +106,12 @@ export const siteContent: SiteContent = {
         "Rust"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2022"
+      "detailTags": [
+        "Metaverse",
+        "VR",
+        "Immersive 3D"
+      ],
+      "developmentDate": "2023"
     },
     {
       "title": "Non-custodial fintech platform",
@@ -117,7 +134,13 @@ export const siteContent: SiteContent = {
       "stackTags": [
         "Web3"
       ],
-      "developmentDate": "Apr 2021"
+      "detailTags": [
+        "Blockchain",
+        "Web3",
+        "On-chain UX",
+        "Wallets"
+      ],
+      "developmentDate": "2023"
     },
     {
       "title": "Blockchain AI Agent",
@@ -143,7 +166,13 @@ export const siteContent: SiteContent = {
         "Web3",
         "Smart Contracts"
       ],
-      "developmentDate": "Jul 2019"
+      "detailTags": [
+        "Blockchain",
+        "Web3",
+        "On-chain UX",
+        "Crypto Payments"
+      ],
+      "developmentDate": "2019"
     },
     {
       "title": "GreenTV",
@@ -167,7 +196,13 @@ export const siteContent: SiteContent = {
         "Smart Contracts"
       ],
       "rating": 5,
-      "developmentDate": "Jul 2017"
+      "detailTags": [
+        "DAO",
+        "Governance",
+        "Web3",
+        "Blockchain"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Crypto payment Gateway",
@@ -191,7 +226,13 @@ export const siteContent: SiteContent = {
         "Spring Boot"
       ],
       "rating": 5,
-      "developmentDate": "Apr 2020"
+      "detailTags": [
+        "Blockchain",
+        "Web3",
+        "On-chain UX",
+        "Wallets"
+      ],
+      "developmentDate": "2020"
     },
     {
       "title": "DeFi Project",
@@ -213,7 +254,13 @@ export const siteContent: SiteContent = {
         "Web3"
       ],
       "rating": 5,
-      "developmentDate": "May 2019"
+      "detailTags": [
+        "DAO",
+        "Governance",
+        "Web3",
+        "DeFi"
+      ],
+      "developmentDate": "2019"
     },
     {
       "title": "Pumpfun Wallet Tool",
@@ -238,7 +285,13 @@ export const siteContent: SiteContent = {
         "Web3"
       ],
       "rating": 5,
-      "developmentDate": "Sep 2017"
+      "detailTags": [
+        "Blockchain",
+        "Web3",
+        "On-chain UX",
+        "Wallets"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "NFT Game Development",
@@ -262,7 +315,13 @@ export const siteContent: SiteContent = {
         "Web3"
       ],
       "rating": 4.8,
-      "developmentDate": "Jan 2022"
+      "detailTags": [
+        "Blockchain",
+        "Web3",
+        "On-chain UX",
+        "Wallets"
+      ],
+      "developmentDate": "2022"
     },
     {
       "title": "Token Launchpad",
@@ -288,7 +347,13 @@ export const siteContent: SiteContent = {
         "Web3"
       ],
       "rating": 5,
-      "developmentDate": "Jul 2022"
+      "detailTags": [
+        "Blockchain",
+        "Web3",
+        "On-chain UX",
+        "Wallets"
+      ],
+      "developmentDate": "2022"
     },
     {
       "title": "Crypto gambling",
@@ -311,7 +376,13 @@ export const siteContent: SiteContent = {
         "Next.js"
       ],
       "rating": 5,
-      "developmentDate": "Feb 2016"
+      "detailTags": [
+        "Blockchain",
+        "Web3",
+        "On-chain UX",
+        "Wallets"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "NFT Project",
@@ -334,7 +405,13 @@ export const siteContent: SiteContent = {
         "Next.js"
       ],
       "rating": 5,
-      "developmentDate": "Sep 2017"
+      "detailTags": [
+        "Blockchain",
+        "Web3",
+        "On-chain UX",
+        "Wallets"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "AI Agent Development",
@@ -356,7 +433,12 @@ export const siteContent: SiteContent = {
         "Next.js"
       ],
       "rating": 5,
-      "developmentDate": "Nov 2023"
+      "detailTags": [
+        "AI Agents",
+        "Automation",
+        "Conversational UX"
+      ],
+      "developmentDate": "2023"
     },
     {
       "title": "AI Agent, Full stack Development",
@@ -378,7 +460,13 @@ export const siteContent: SiteContent = {
         "Next.js"
       ],
       "rating": 5,
-      "developmentDate": "Nov 2018"
+      "detailTags": [
+        "AI Agents",
+        "Automation",
+        "Conversational UX",
+        "Healthcare"
+      ],
+      "developmentDate": "2018"
     },
     {
       "title": "AI Agent Development",
@@ -400,7 +488,12 @@ export const siteContent: SiteContent = {
         "Next.js"
       ],
       "rating": 5,
-      "developmentDate": "Jan 2023"
+      "detailTags": [
+        "AI Agents",
+        "Automation",
+        "Conversational UX"
+      ],
+      "developmentDate": "2023"
     },
     {
       "title": "AI Agent, Full stack development",
@@ -422,7 +515,13 @@ export const siteContent: SiteContent = {
         "Next.js"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2022"
+      "detailTags": [
+        "AI Agents",
+        "Automation",
+        "Conversational UX",
+        "Property"
+      ],
+      "developmentDate": "2022"
     },
     {
       "title": "AI Agent Development",
@@ -444,7 +543,13 @@ export const siteContent: SiteContent = {
         "Next.js"
       ],
       "rating": 5,
-      "developmentDate": "Mar 2023"
+      "detailTags": [
+        "AI Agents",
+        "Automation",
+        "Conversational UX",
+        "Customer Support"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Trip & Road Planner: Triplix",
@@ -460,16 +565,28 @@ export const siteContent: SiteContent = {
       "href": "https://apps.apple.com/us/app/trip-road-planner-triplix/id6739223248",
       "iosUrl": "https://apps.apple.com/us/app/trip-road-planner-triplix/id6739223248",
       "categories": [
-        "AI",
-        "Mobile"
+        "Mobile",
+        "AI"
       ],
       "image": "/assets/projects/trip-road-planner-triplix.png",
       "stackTags": [
-        "iOS",
-        "Mobile App"
+        "iOS"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2018"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/us/app/trip-road-planner-triplix/id6739223248",
+          "platform": "iOS"
+        }
+      ],
+      "detailTags": [
+        "Travel",
+        "Trip Planning",
+        "AI Itineraries",
+        "Expense Tracking"
+      ],
+      "developmentDate": "2025"
     },
     {
       "title": "Steller: Travel & Trip Planner",
@@ -490,10 +607,22 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/steller-travel-trip-planner.png",
       "stackTags": [
-        "iOS",
-        "Mobile App"
+        "iOS"
       ],
-      "developmentDate": "Jul 2016"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/gb/app/steller-travel-trip-planner/id785128002",
+          "platform": "iOS"
+        }
+      ],
+      "detailTags": [
+        "Travel",
+        "Trip Planning",
+        "Bookings",
+        "Video Guides"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Marketplace: Buy and Sell",
@@ -509,15 +638,28 @@ export const siteContent: SiteContent = {
       "href": "https://apps.apple.com/gb/app/marketplace-buy-and-sell/id1212024479",
       "iosUrl": "https://apps.apple.com/gb/app/marketplace-buy-and-sell/id1212024479",
       "categories": [
-        "Mobile"
+        "Mobile",
+        "E-commerce"
       ],
       "image": "/assets/projects/marketplace-buy-and-sell.png",
       "stackTags": [
-        "iOS",
-        "Mobile App"
+        "iOS"
       ],
       "rating": 5,
-      "developmentDate": "Apr 2025"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/gb/app/marketplace-buy-and-sell/id1212024479",
+          "platform": "iOS"
+        }
+      ],
+      "detailTags": [
+        "Marketplace",
+        "Buy & Sell",
+        "Local Commerce",
+        "Classifieds"
+      ],
+      "developmentDate": "2021"
     },
     {
       "title": "Rightmove: Property Search",
@@ -535,14 +677,33 @@ export const siteContent: SiteContent = {
       "iosUrl": "https://apps.apple.com/us/app/rightmove-property-search/id323822803",
       "androidUrl": "https://play.google.com/store/apps/details?id=com.rightmove.android",
       "categories": [
-        "Mobile"
+        "Mobile",
+        "Real Estate"
       ],
       "image": "/assets/projects/rightmove-property-search.png",
       "stackTags": [
         "iOS",
-        "Mobile App"
+        "Android"
       ],
-      "developmentDate": "Jul 2016"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/us/app/rightmove-property-search/id323822803",
+          "platform": "iOS"
+        },
+        {
+          "label": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.rightmove.android",
+          "platform": "Android"
+        }
+      ],
+      "detailTags": [
+        "Property Search",
+        "Real Estate",
+        "Rentals",
+        "Home Buying"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Zoopla: Home Property Search UK",
@@ -559,15 +720,34 @@ export const siteContent: SiteContent = {
       "iosUrl": "https://apps.apple.com/us/app/zoopla-home-property-search-uk/id380932800",
       "androidUrl": "https://play.google.com/store/apps/details?id=com.zoopla.activity",
       "categories": [
-        "Mobile"
+        "Mobile",
+        "Real Estate"
       ],
       "image": "/assets/projects/zoopla-home-property-search-uk.png",
       "stackTags": [
         "iOS",
-        "Mobile App"
+        "Android"
       ],
       "rating": 5,
-      "developmentDate": "Nov 2020"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/us/app/zoopla-home-property-search-uk/id380932800",
+          "platform": "iOS"
+        },
+        {
+          "label": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.zoopla.activity",
+          "platform": "Android"
+        }
+      ],
+      "detailTags": [
+        "Property Search",
+        "Real Estate",
+        "UK Housing",
+        "Market Data"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Sports Tracker: Run Bike Hike",
@@ -586,14 +766,33 @@ export const siteContent: SiteContent = {
       "iosUrl": "https://apps.apple.com/gb/app/sports-tracker-run-bike-hike/id426684873",
       "androidUrl": "https://play.google.com/store/apps/details?id=com.stt.android",
       "categories": [
-        "Mobile"
+        "Mobile",
+        "Health"
       ],
       "image": "/assets/projects/sports-tracker-run-bike-hike.png",
       "stackTags": [
         "iOS",
-        "Mobile App"
+        "Android"
       ],
-      "developmentDate": "Jun 2021"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/gb/app/sports-tracker-run-bike-hike/id426684873",
+          "platform": "iOS"
+        },
+        {
+          "label": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.stt.android",
+          "platform": "Android"
+        }
+      ],
+      "detailTags": [
+        "Fitness Tracking",
+        "Running",
+        "Cycling",
+        "Hiking"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "DeliveryApp: Courier Delivery",
@@ -610,14 +809,26 @@ export const siteContent: SiteContent = {
       "rating": 5,
       "iosUrl": "https://apps.apple.com/gb/app/deliveryapp-courier-delivery/id1309637944",
       "categories": [
-        "Mobile"
+        "Mobile",
+        "Business"
       ],
       "image": "/assets/projects/deliveryapp-courier-delivery.png",
       "stackTags": [
-        "iOS",
-        "Mobile App"
+        "iOS"
       ],
-      "developmentDate": "May 2023"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/gb/app/deliveryapp-courier-delivery/id1309637944",
+          "platform": "iOS"
+        }
+      ],
+      "detailTags": [
+        "Courier Delivery",
+        "On-demand Delivery",
+        "Logistics"
+      ],
+      "developmentDate": "2019"
     },
     {
       "title": "Swiftee: Instant Courier",
@@ -633,15 +844,27 @@ export const siteContent: SiteContent = {
       "href": "https://apps.apple.com/gb/app/swiftee-instant-courier/id1333513159",
       "iosUrl": "https://apps.apple.com/gb/app/swiftee-instant-courier/id1333513159",
       "categories": [
-        "Mobile"
+        "Mobile",
+        "Business"
       ],
       "image": "/assets/projects/swiftee-instant-courier.png",
       "stackTags": [
-        "iOS",
-        "Mobile App"
+        "iOS"
       ],
       "rating": 5,
-      "developmentDate": "Mar 2020"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/gb/app/swiftee-instant-courier/id1333513159",
+          "platform": "iOS"
+        }
+      ],
+      "detailTags": [
+        "Courier Delivery",
+        "Same-day Delivery",
+        "Logistics"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Snappy Shopper: Grocery Delivery",
@@ -657,15 +880,27 @@ export const siteContent: SiteContent = {
       "href": "https://apps.apple.com/gb/app/snappyshopper-grocery-delivery/id1089652370",
       "iosUrl": "https://apps.apple.com/gb/app/snappyshopper-grocery-delivery/id1089652370",
       "categories": [
-        "Mobile"
+        "Mobile",
+        "E-commerce"
       ],
       "image": "/assets/projects/snappy-shopper-grocery-delivery.png",
       "stackTags": [
-        "iOS",
-        "Mobile App"
+        "iOS"
       ],
       "rating": 5,
-      "developmentDate": "Jul 2020"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/gb/app/snappyshopper-grocery-delivery/id1089652370",
+          "platform": "iOS"
+        }
+      ],
+      "detailTags": [
+        "Grocery Delivery",
+        "Convenience Retail",
+        "Local Shopping"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "TradingVPS: VPS Hosting for Trading",
@@ -688,7 +923,12 @@ export const siteContent: SiteContent = {
         "Windows Server"
       ],
       "rating": 5,
-      "developmentDate": "Feb 2023"
+      "detailTags": [
+        "Trading Infrastructure",
+        "Hosting",
+        "Low Latency"
+      ],
+      "developmentDate": "2023"
     },
     {
       "title": "TurboTrade: Trading Platform",
@@ -710,7 +950,12 @@ export const siteContent: SiteContent = {
       "stackTags": [
         "Web Application"
       ],
-      "developmentDate": "Jul 2017"
+      "detailTags": [
+        "Trading",
+        "Finance",
+        "Execution"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Spaace: Trading Platform",
@@ -732,7 +977,12 @@ export const siteContent: SiteContent = {
         "Web Application"
       ],
       "rating": 4.9,
-      "developmentDate": "Jun 2025"
+      "detailTags": [
+        "Trading",
+        "Finance",
+        "Execution"
+      ],
+      "developmentDate": "2025"
     },
     {
       "title": "TradoxVPS: VPS for Trading",
@@ -754,7 +1004,12 @@ export const siteContent: SiteContent = {
         "VPS Hosting"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2017"
+      "detailTags": [
+        "Trading Infrastructure",
+        "Hosting",
+        "Low Latency"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Solana Sniper Bot",
@@ -780,7 +1035,13 @@ export const siteContent: SiteContent = {
         "Solana",
         "Web3"
       ],
-      "developmentDate": "Jul 2025"
+      "detailTags": [
+        "Blockchain",
+        "Web3",
+        "On-chain UX",
+        "Wallets"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Arbitrage Bot",
@@ -805,7 +1066,13 @@ export const siteContent: SiteContent = {
         "Solana"
       ],
       "rating": 5,
-      "developmentDate": "Nov 2024"
+      "detailTags": [
+        "Blockchain",
+        "Web3",
+        "On-chain UX",
+        "Wallets"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Nordic Rooms: Scandinavian Homewares",
@@ -827,7 +1094,12 @@ export const siteContent: SiteContent = {
       "stackTags": [
         "Shopify"
       ],
-      "developmentDate": "Nov 2020"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2020"
     },
     {
       "title": "Shark Eyes Global: Swimming Gear & B2B Platform",
@@ -852,7 +1124,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "May 2020"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2020"
     },
     {
       "title": "Topify Store: Canadian Online Retail",
@@ -874,7 +1151,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Jun 2018"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2018"
     },
     {
       "title": "Luca Living: Homewares & Lifestyle",
@@ -896,7 +1178,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Jun 2016"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "RSChrono: Precision Timepieces & Accessories",
@@ -919,7 +1206,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "May 2021"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2021"
     },
     {
       "title": "Ultima Peak: Adventure & Travel",
@@ -942,7 +1234,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Dev 2024"
+      "detailTags": [
+        "Travel",
+        "Planning",
+        "Bookings"
+      ],
+      "developmentDate": "2024"
     },
     {
       "title": "9Teen Boutique: Women's Fashion",
@@ -965,8 +1262,13 @@ export const siteContent: SiteContent = {
       "stackTags": [
         "Shopify"
       ],
-      "rating": 5.0,
-      "developmentDate": "Jun 2025"
+      "rating": 5,
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2025"
     },
     {
       "title": "Shop Ambiance: Women's Fashion Boutique",
@@ -988,7 +1290,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Dec 2021"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2021"
     },
     {
       "title": "Knee Brace Australia: Ergonomic Knee Braces",
@@ -1011,7 +1318,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Jun 2017"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Fragrance.one: Premium Fragrances",
@@ -1033,7 +1345,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Nov 2021"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2021"
     },
     {
       "title": "Gymshark: Fitness Apparel & Accessories",
@@ -1055,7 +1372,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Feb 2021"
+      "detailTags": [
+        "Fitness",
+        "Tracking",
+        "Outdoor Sports"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Ruggable: Washable Rugs",
@@ -1077,7 +1399,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Mar 2016"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Tiny Organics: Organic Baby Food",
@@ -1099,7 +1426,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Jul 2017"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2018"
     },
     {
       "title": "Cheekbone Beauty: Indigenous Beauty Brand",
@@ -1121,7 +1453,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Jan 2020"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Pip Snacks: Premium Snacks",
@@ -1143,7 +1480,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Feb 2020"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Houseplant: Cannabis Lifestyle Brand",
@@ -1165,7 +1507,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Feb 2019"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2019"
     },
     {
       "title": "Luxy Hair: Hair Extensions",
@@ -1187,7 +1534,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 4.8,
-      "developmentDate": "Jun 2020"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "E-commerce Order Processing Automation",
@@ -1213,7 +1565,13 @@ export const siteContent: SiteContent = {
         "Webhooks"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2023"
+      "detailTags": [
+        "AI Product",
+        "Automation",
+        "Conversational UX",
+        "Workflow Automation"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Customer Support Ticket Routing System",
@@ -1238,7 +1596,13 @@ export const siteContent: SiteContent = {
         "n8n"
       ],
       "rating": 5,
-      "developmentDate": "Sep 2020"
+      "detailTags": [
+        "AI Product",
+        "Automation",
+        "Conversational UX",
+        "Workflow Automation"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Social Media Content Scheduler",
@@ -1261,7 +1625,12 @@ export const siteContent: SiteContent = {
         "Make"
       ],
       "rating": 5,
-      "developmentDate": "Mar 2025"
+      "detailTags": [
+        "Automation",
+        "Workflow Automation",
+        "Integrations"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Lead Generation & CRM Sync",
@@ -1284,7 +1653,12 @@ export const siteContent: SiteContent = {
         "n8n"
       ],
       "rating": 5,
-      "developmentDate": "Nov 2017"
+      "detailTags": [
+        "Automation",
+        "Workflow Automation",
+        "Integrations"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Invoice & Payment Processing Automation",
@@ -1306,7 +1680,12 @@ export const siteContent: SiteContent = {
         "Make"
       ],
       "rating": 5,
-      "developmentDate": "Jan 2021"
+      "detailTags": [
+        "Crypto Payments",
+        "Fintech",
+        "Transactions"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Data Migration & ETL Pipeline",
@@ -1328,7 +1707,12 @@ export const siteContent: SiteContent = {
         "n8n"
       ],
       "rating": 5,
-      "developmentDate": "Oct 2019"
+      "detailTags": [
+        "Automation",
+        "Workflow Automation",
+        "Integrations"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Email Marketing Campaign Automation",
@@ -1350,7 +1734,13 @@ export const siteContent: SiteContent = {
         "Make"
       ],
       "rating": 5,
-      "developmentDate": "Oct 2016"
+      "detailTags": [
+        "Delivery",
+        "Logistics",
+        "Mobile",
+        "Live Streaming"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Inventory Management & Reordering System",
@@ -1372,7 +1762,12 @@ export const siteContent: SiteContent = {
         "n8n"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2016"
+      "detailTags": [
+        "Automation",
+        "Workflow Automation",
+        "Integrations"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Document Processing & OCR Workflow",
@@ -1394,7 +1789,12 @@ export const siteContent: SiteContent = {
         "Make"
       ],
       "rating": 5,
-      "developmentDate": "Dec 2021"
+      "detailTags": [
+        "Live Streaming",
+        "Social",
+        "Creators"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "HR Onboarding & Employee Management",
@@ -1416,7 +1816,12 @@ export const siteContent: SiteContent = {
         "n8n"
       ],
       "rating": 4.7,
-      "developmentDate": "Apr 2023"
+      "detailTags": [
+        "Automation",
+        "Workflow Automation",
+        "Integrations"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "API Monitoring & Alert System",
@@ -1438,7 +1843,12 @@ export const siteContent: SiteContent = {
         "Make"
       ],
       "rating": 5,
-      "developmentDate": "Jun 2016"
+      "detailTags": [
+        "Automation",
+        "Workflow Automation",
+        "Integrations"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "NextCare Health Platform",
@@ -1472,7 +1882,12 @@ export const siteContent: SiteContent = {
         "JavaScript"
       ],
       "rating": 5,
-      "developmentDate": "Oct 2020"
+      "detailTags": [
+        "Healthcare",
+        "Patient Experience",
+        "Wellness"
+      ],
+      "developmentDate": "2020"
     },
     {
       "title": "VendiBean: Smart Coffee Platform",
@@ -1494,7 +1909,12 @@ export const siteContent: SiteContent = {
         "React"
       ],
       "rating": 5,
-      "developmentDate": "Apr 2023"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2023"
     },
     {
       "title": "Energym: Smart Fitness & Clean Energy",
@@ -1518,7 +1938,12 @@ export const siteContent: SiteContent = {
         "PayPal"
       ],
       "rating": 5,
-      "developmentDate": "Feb 2023"
+      "detailTags": [
+        "Fitness",
+        "Tracking",
+        "Outdoor Sports"
+      ],
+      "developmentDate": "2023"
     },
     {
       "title": "Jontom: Fashion & Apparel",
@@ -1547,7 +1972,12 @@ export const siteContent: SiteContent = {
         "LiteSpeed"
       ],
       "rating": 5,
-      "developmentDate": "Oct 2019"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2019"
     },
     {
       "title": "8Hearts: Luxury Diamond Jewelry",
@@ -1576,7 +2006,12 @@ export const siteContent: SiteContent = {
         "WordPress",
         "Woocommerce"
       ],
-      "developmentDate": "Mar 2022"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2022"
     },
     {
       "title": "Gorilla Competitions: Prize Draw Platform",
@@ -1603,7 +2038,12 @@ export const siteContent: SiteContent = {
         "Tailwind CSS"
       ],
       "rating": 5,
-      "developmentDate": "Oct 2021"
+      "detailTags": [
+        "Crypto Payments",
+        "Fintech",
+        "Transactions"
+      ],
+      "developmentDate": "2021"
     },
     {
       "title": "HeraldLenders: Financial Services Platform",
@@ -1627,7 +2067,12 @@ export const siteContent: SiteContent = {
         "Tailwind CSS"
       ],
       "rating": 5,
-      "developmentDate": "Jul 2024"
+      "detailTags": [
+        "Fintech",
+        "Financial Services",
+        "Transactions"
+      ],
+      "developmentDate": "2024"
     },
     {
       "title": "GAIL: AI Leadership Network",
@@ -1649,7 +2094,12 @@ export const siteContent: SiteContent = {
         "React"
       ],
       "rating": 5,
-      "developmentDate": "May 2020"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2020"
     },
     {
       "title": "D2 Trading",
@@ -1674,7 +2124,12 @@ export const siteContent: SiteContent = {
         "Tailwind CSS"
       ],
       "rating": 4.9,
-      "developmentDate": "Dec 2017"
+      "detailTags": [
+        "Fintech",
+        "Financial Services",
+        "Transactions"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Kunal Jewels",
@@ -1695,7 +2150,12 @@ export const siteContent: SiteContent = {
         "WooCommerce"
       ],
       "rating": 5,
-      "developmentDate": "Jun 2016"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Shark Eyes",
@@ -1719,7 +2179,13 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2019"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused",
+        "AI Product"
+      ],
+      "developmentDate": "2019"
     },
     {
       "title": "The Things Between",
@@ -1738,7 +2204,12 @@ export const siteContent: SiteContent = {
         "Shopify"
       ],
       "rating": 5,
-      "developmentDate": "Feb 2024"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2024"
     },
     {
       "title": "Worx",
@@ -1760,7 +2231,12 @@ export const siteContent: SiteContent = {
         "Magento"
       ],
       "rating": 5,
-      "developmentDate": "Apr 2024"
+      "detailTags": [
+        "DTC",
+        "Online Store",
+        "Conversion-Focused"
+      ],
+      "developmentDate": "2024"
     },
     {
       "title": "8Elements Technologies",
@@ -1778,7 +2254,12 @@ export const siteContent: SiteContent = {
         "WooCommerce"
       ],
       "rating": 5,
-      "developmentDate": "Dec 2017"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Comfort Funhouse",
@@ -1801,7 +2282,12 @@ export const siteContent: SiteContent = {
         "WordPress"
       ],
       "rating": 5,
-      "developmentDate": "Jul 2019"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2019"
     },
     {
       "title": "Endorse Learning",
@@ -1823,7 +2309,12 @@ export const siteContent: SiteContent = {
         "Bootstrap"
       ],
       "rating": 5,
-      "developmentDate": "Mar 2021"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2021"
     },
     {
       "title": "Euro Park Hotel Bursa",
@@ -1846,7 +2337,12 @@ export const siteContent: SiteContent = {
         "WordPress"
       ],
       "rating": 5,
-      "developmentDate": "Nov 2016"
+      "detailTags": [
+        "Property",
+        "Real Estate",
+        "Lead Capture"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "High Ticket Solutions",
@@ -1868,7 +2364,12 @@ export const siteContent: SiteContent = {
         "Webflow"
       ],
       "rating": 5,
-      "developmentDate": "Feb 2023"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2023"
     },
     {
       "title": "IT-World",
@@ -1892,7 +2393,12 @@ export const siteContent: SiteContent = {
         "Bootstrap"
       ],
       "rating": 4.6,
-      "developmentDate": "Feb 2018"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2018"
     },
     {
       "title": "NABA Digital",
@@ -1914,7 +2420,12 @@ export const siteContent: SiteContent = {
         "Elementor"
       ],
       "rating": 5,
-      "developmentDate": "Jun 2017"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "NexMuv",
@@ -1938,7 +2449,12 @@ export const siteContent: SiteContent = {
         "Tailwind CSS"
       ],
       "rating": 5,
-      "developmentDate": "Dec 2024"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2024"
     },
     {
       "title": "Northwick Cyber",
@@ -1961,7 +2477,12 @@ export const siteContent: SiteContent = {
         "Elementor"
       ],
       "rating": 5,
-      "developmentDate": "Dec 2022"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2022"
     },
     {
       "title": "Odyssey Ha Giang Loop",
@@ -1983,7 +2504,12 @@ export const siteContent: SiteContent = {
         "React"
       ],
       "rating": 5,
-      "developmentDate": "Jun 2016"
+      "detailTags": [
+        "Travel",
+        "Planning",
+        "Bookings"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Rolls Right Driving School",
@@ -2005,7 +2531,12 @@ export const siteContent: SiteContent = {
         "WordPress"
       ],
       "rating": 5,
-      "developmentDate": "Jan 2017"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Sea Green Hotel",
@@ -2026,7 +2557,12 @@ export const siteContent: SiteContent = {
         "Php"
       ],
       "rating": 5,
-      "developmentDate": "Nov 2021"
+      "detailTags": [
+        "Property",
+        "Real Estate",
+        "Lead Capture"
+      ],
+      "developmentDate": "2021"
     },
     {
       "title": "Universal Basic Income",
@@ -2045,7 +2581,12 @@ export const siteContent: SiteContent = {
         "React"
       ],
       "rating": 5,
-      "developmentDate": "Jul 2017"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "WebRowdy",
@@ -2067,7 +2608,12 @@ export const siteContent: SiteContent = {
         "LiteSpeed"
       ],
       "rating": 5,
-      "developmentDate": "May 2025"
+      "detailTags": [
+        "Marketing Site",
+        "Lead Generation",
+        "Service Business"
+      ],
+      "developmentDate": "2025"
     },
     {
       "title": "HubSpot",
@@ -2090,7 +2636,13 @@ export const siteContent: SiteContent = {
       "stackTags": [
         "CMS"
       ],
-      "developmentDate": "Apr 2024"
+      "detailTags": [
+        "AI Product",
+        "Automation",
+        "Conversational UX",
+        "Fintech"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "MeetWithMe.ai",
@@ -2112,7 +2664,13 @@ export const siteContent: SiteContent = {
         "OpenAI",
         "React"
       ],
-      "developmentDate": "Nov 2022"
+      "detailTags": [
+        "AI Product",
+        "Automation",
+        "Conversational UX",
+        "SaaS"
+      ],
+      "developmentDate": "2022"
     },
     {
       "title": "Twym",
@@ -2135,7 +2693,13 @@ export const siteContent: SiteContent = {
         "Next.js"
       ],
       "rating": 5,
-      "developmentDate": "Nov 2023"
+      "detailTags": [
+        "AI Product",
+        "Automation",
+        "Conversational UX",
+        "Marketing Site"
+      ],
+      "developmentDate": "2023"
     },
     {
       "title": "10X Traders",
@@ -2159,7 +2723,12 @@ export const siteContent: SiteContent = {
         "React"
       ],
       "rating": 5,
-      "developmentDate": "Oct 2018"
+      "detailTags": [
+        "Trading",
+        "Finance",
+        "Execution"
+      ],
+      "developmentDate": "2018"
     },
     {
       "title": "Coast",
@@ -2179,12 +2748,19 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/coastpay.png",
       "stackTags": [
-        "React",
         "Next.js",
-        "Tailwind CSS"
+        "React",
+        "Stripe",
+        "AWS"
       ],
       "rating": 5,
-      "developmentDate": "Jul 2024"
+      "detailTags": [
+        "B2B Fintech",
+        "Expense Management",
+        "Fuel Cards",
+        "Fleet Operations"
+      ],
+      "developmentDate": "2020"
     },
     {
       "title": "Emergent Ventures",
@@ -2201,15 +2777,21 @@ export const siteContent: SiteContent = {
       "href": "https://emergentventures.vc/",
       "categories": [
         "Finance",
-        "Portfolio"
+        "Business"
       ],
       "image": "/assets/projects/emergentventures.png",
       "stackTags": [
-        "WordPress",
-        "Elementor"
+        "Bootstrap",
+        "jQuery",
+        "Nginx"
       ],
       "rating": 5,
-      "developmentDate": "May 2018"
+      "detailTags": [
+        "Corporate Venture Capital",
+        "Startup Investment",
+        "AI Investment"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Option Premium",
@@ -2234,7 +2816,13 @@ export const siteContent: SiteContent = {
         "Elementor"
       ],
       "rating": 5,
-      "developmentDate": "Apr 2017"
+      "detailTags": [
+        "Fintech",
+        "Financial Services",
+        "Transactions",
+        "Marketing Site"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Pfida",
@@ -2247,15 +2835,21 @@ export const siteContent: SiteContent = {
       ],
       "href": "https://www.pfida.com/",
       "categories": [
-        "Finance",
-        "Business"
+        "Finance"
       ],
       "image": "/assets/projects/pfida.png",
       "stackTags": [
-        "WordPress"
+        "Web Platform",
+        "HubSpot"
       ],
       "rating": 5,
-      "developmentDate": "Jun 2025"
+      "detailTags": [
+        "Ethical Finance",
+        "Shariah-Compliant Finance",
+        "Home Finance",
+        "Savings & Investment"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Become Unbreakable",
@@ -2276,7 +2870,12 @@ export const siteContent: SiteContent = {
         "Mobile App"
       ],
       "rating": 5,
-      "developmentDate": "Apr 2023"
+      "detailTags": [
+        "Healthcare",
+        "Patient Experience",
+        "Wellness"
+      ],
+      "developmentDate": "2023"
     },
     {
       "title": "Jason Ruedy",
@@ -2301,7 +2900,13 @@ export const siteContent: SiteContent = {
         "Elementor"
       ],
       "rating": 5,
-      "developmentDate": "Jun 2022"
+      "detailTags": [
+        "Live Streaming",
+        "Social",
+        "Creators",
+        "Healthcare"
+      ],
+      "developmentDate": "2022"
     },
     {
       "title": "ERA Estate",
@@ -2317,14 +2922,18 @@ export const siteContent: SiteContent = {
       "href": "https://era.estate/",
       "rating": 5,
       "categories": [
-        "Real Estate",
-        "Business"
+        "Real Estate"
       ],
       "image": "/assets/projects/era-estate-real-estate-platform.png",
       "stackTags": [
-        "React"
+        "Web Platform"
       ],
-      "developmentDate": "Jan 2018"
+      "detailTags": [
+        "Luxury Residential Development",
+        "Property Showcase",
+        "Art Deco Residences"
+      ],
+      "developmentDate": "2018"
     },
     {
       "title": "FazWaz Philippines",
@@ -2338,15 +2947,23 @@ export const siteContent: SiteContent = {
       ],
       "href": "https://www.fazwaz.ph/",
       "categories": [
-        "Real Estate"
+        "Real Estate",
+        "Web Apps"
       ],
       "image": "/assets/projects/fazwaz.png",
       "stackTags": [
-        "Vue.js",
-        "Laravel"
+        "Laravel",
+        "Livewire",
+        "MySQL"
       ],
       "rating": 4.7,
-      "developmentDate": "Nov 2019"
+      "detailTags": [
+        "Property Marketplace",
+        "PropTech",
+        "Brokerage",
+        "Market Data"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Lumara",
@@ -2369,7 +2986,12 @@ export const siteContent: SiteContent = {
         "Webflow"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2018"
+      "detailTags": [
+        "Property",
+        "Real Estate",
+        "Lead Capture"
+      ],
+      "developmentDate": "2018"
     },
     {
       "title": "Mea Suna",
@@ -2392,7 +3014,13 @@ export const siteContent: SiteContent = {
         "Webflow"
       ],
       "rating": 5,
-      "developmentDate": "Jan 2016"
+      "detailTags": [
+        "Property Search",
+        "Listings",
+        "Lead Generation",
+        "Marketing Site"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Property Solutions Hua Hin",
@@ -2418,7 +3046,12 @@ export const siteContent: SiteContent = {
         "Bootstrap"
       ],
       "rating": 5,
-      "developmentDate": "Jul 2017"
+      "detailTags": [
+        "Property",
+        "Real Estate",
+        "Lead Capture"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Stay Parker Chase",
@@ -2439,7 +3072,13 @@ export const siteContent: SiteContent = {
         "Squarespace"
       ],
       "rating": 5,
-      "developmentDate": "Jul 2019"
+      "detailTags": [
+        "Property Search",
+        "Listings",
+        "Lead Generation",
+        "Marketing Site"
+      ],
+      "developmentDate": "2019"
     },
     {
       "title": "VAM Construction",
@@ -2460,7 +3099,13 @@ export const siteContent: SiteContent = {
         "React"
       ],
       "rating": 5,
-      "developmentDate": "May 2025"
+      "detailTags": [
+        "Portfolio",
+        "Personal Brand",
+        "Lead Generation",
+        "Construction"
+      ],
+      "developmentDate": "2025"
     },
     {
       "title": "Vita Architecture",
@@ -2485,7 +3130,12 @@ export const siteContent: SiteContent = {
         "Nuxt.js"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2017"
+      "detailTags": [
+        "Architecture",
+        "Design",
+        "Showcase"
+      ],
+      "developmentDate": "2017"
     },
     {
       "title": "Aqua Forge Buddy",
@@ -2508,7 +3158,12 @@ export const siteContent: SiteContent = {
         "React"
       ],
       "rating": 5,
-      "developmentDate": "Feb 2025"
+      "detailTags": [
+        "SaaS",
+        "Workflow Tools",
+        "Dashboard UX"
+      ],
+      "developmentDate": "2025"
     },
     {
       "title": "IMVU Retro Server Platform",
@@ -2532,7 +3187,13 @@ export const siteContent: SiteContent = {
         "Svelte"
       ],
       "rating": 5,
-      "developmentDate": "Mar 2016"
+      "detailTags": [
+        "SaaS",
+        "Workflow Tools",
+        "Dashboard UX",
+        "Marketing Site"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "SBX Cars",
@@ -2553,12 +3214,16 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/sbxcars.png",
       "stackTags": [
-        "React",
-        "Next.js",
-        "Tailwind CSS"
+        "Web Platform"
       ],
       "rating": 5,
-      "developmentDate": "Sep 2020"
+      "detailTags": [
+        "Online Auctions",
+        "Automotive Marketplace",
+        "Luxury Vehicles",
+        "Collectibles"
+      ],
+      "developmentDate": "2024"
     },
     {
       "title": "Volex",
@@ -2579,7 +3244,12 @@ export const siteContent: SiteContent = {
         "Umbraco CMS"
       ],
       "rating": 4.9,
-      "developmentDate": "Dec 2020"
+      "detailTags": [
+        "Architecture",
+        "Design",
+        "Showcase"
+      ],
+      "developmentDate": "2020"
     },
     {
       "title": "Watch Wise",
@@ -2604,7 +3274,12 @@ export const siteContent: SiteContent = {
         "Tailwind CSS"
       ],
       "rating": 5,
-      "developmentDate": "Mar 2018"
+      "detailTags": [
+        "SaaS",
+        "Workflow Tools",
+        "Dashboard UX"
+      ],
+      "developmentDate": "2018"
     },
     {
       "title": "8 Ball Pool",
@@ -2625,10 +3300,29 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/8 Ball Pool.png",
       "stackTags": [
-        "Mobile Game"
+        "iOS",
+        "Android"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2021"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/us/app/8-ball-pool/id543186831",
+          "platform": "iOS"
+        },
+        {
+          "label": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.miniclip.eightballpool",
+          "platform": "Android"
+        }
+      ],
+      "detailTags": [
+        "Sports Game",
+        "Billiards",
+        "Multiplayer",
+        "Competitive Multiplayer"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Bigo Live",
@@ -2650,9 +3344,28 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/Bigo Live.png",
       "stackTags": [
-        "Mobile App"
+        "iOS",
+        "Android"
       ],
-      "developmentDate": "Feb 2016"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/us/app/bigo-live-live-stream-go-live/id1077137248",
+          "platform": "iOS"
+        },
+        {
+          "label": "Android",
+          "url": "https://play.google.com/store/apps/details?id=sg.bigo.live&hl=en",
+          "platform": "Android"
+        }
+      ],
+      "detailTags": [
+        "Live Streaming",
+        "Social",
+        "Voice & Video",
+        "Creator Platform"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "Chess.com",
@@ -2673,10 +3386,29 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/Chess.com.png",
       "stackTags": [
-        "Mobile Game"
+        "iOS",
+        "Android"
       ],
       "rating": 5,
-      "developmentDate": "Dec 2019"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/us/app/chess-play-learn-online/id329218549",
+          "platform": "iOS"
+        },
+        {
+          "label": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.chess",
+          "platform": "Android"
+        }
+      ],
+      "detailTags": [
+        "Board Game",
+        "Chess",
+        "Multiplayer",
+        "Learning"
+      ],
+      "developmentDate": "2015"
     },
     {
       "title": "Colorex Trade",
@@ -2692,14 +3424,29 @@ export const siteContent: SiteContent = {
       "href": "https://apps.apple.com/in/app/colorex-trade/id6474099865",
       "iosUrl": "https://apps.apple.com/in/app/colorex-trade/id6474099865",
       "categories": [
-        "Mobile"
+        "Mobile",
+        "E-commerce"
       ],
       "image": "/assets/projects/Colorex Trade.png",
       "stackTags": [
-        "Mobile App"
+        "Flutter",
+        "iOS"
       ],
       "rating": 5,
-      "developmentDate": "Feb 2018"
+      "links": [
+        {
+          "label": "iOS",
+          "url": "https://apps.apple.com/in/app/colorex-trade/id6474099865",
+          "platform": "iOS"
+        }
+      ],
+      "detailTags": [
+        "Shopping",
+        "Trade Ordering",
+        "Catalog",
+        "Promotions"
+      ],
+      "developmentDate": "2024"
     },
     {
       "title": "Mazoom",
@@ -2715,15 +3462,28 @@ export const siteContent: SiteContent = {
       "href": "https://play.google.com/store/apps/details?id=com.app.mazoom",
       "androidUrl": "https://play.google.com/store/apps/details?id=com.app.mazoom",
       "categories": [
-        "Mobile"
+        "Mobile",
+        "Business"
       ],
       "image": "/assets/projects/Mazoom.png",
       "stackTags": [
-        "Flutter",
-        "Mobile App"
+        "Android"
       ],
       "rating": 5,
-      "developmentDate": "Aug 2021"
+      "links": [
+        {
+          "label": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.app.mazoom",
+          "platform": "Android"
+        }
+      ],
+      "detailTags": [
+        "Events",
+        "Invitations",
+        "RSVP",
+        "Guest Management"
+      ],
+      "developmentDate": "2016"
     },
     {
       "title": "MemoNeet",
@@ -2743,11 +3503,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/MemoNeet.png",
       "stackTags": [
-        "Mobile App",
-        "Flutter"
+        "Android"
       ],
       "rating": 5,
-      "developmentDate": "Jan 2017"
+      "links": [
+        {
+          "label": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.adithya.memoneet&pcampaignid=web_share",
+          "platform": "Android"
+        }
+      ],
+      "detailTags": [
+        "Education",
+        "NEET Prep",
+        "Flashcards",
+        "Test Practice"
+      ],
+      "developmentDate": "2021"
     },
     {
       "title": "SUGO: Voice Chat Party",
@@ -2767,11 +3539,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/SUGO Voice Chat Party.png",
       "stackTags": [
-        "Flutter",
-        "Mobile App"
+        "Android"
       ],
       "rating": 5,
-      "developmentDate": "Mar 2025"
+      "links": [
+        {
+          "label": "Android",
+          "url": "https://play.google.com/store/apps/details?id=com.voicemaker.android&hl=en",
+          "platform": "Android"
+        }
+      ],
+      "detailTags": [
+        "Social",
+        "Voice Chat",
+        "Community",
+        "Video Calls"
+      ],
+      "developmentDate": "2025"
     },
     {
       "title": "WhatSub",
@@ -2787,14 +3571,28 @@ export const siteContent: SiteContent = {
       "href": "https://play.google.com/store/apps/details?id=org.grow90.whatsub",
       "androidUrl": "https://play.google.com/store/apps/details?id=org.grow90.whatsub",
       "categories": [
-        "Mobile"
+        "Mobile",
+        "Finance"
       ],
       "image": "/assets/projects/WhatSub.png",
       "stackTags": [
-        "Mobile App"
+        "Android"
       ],
       "rating": 5,
-      "developmentDate": "May 2019"
+      "links": [
+        {
+          "label": "Android",
+          "url": "https://play.google.com/store/apps/details?id=org.grow90.whatsub",
+          "platform": "Android"
+        }
+      ],
+      "detailTags": [
+        "Subscriptions",
+        "Cost Sharing",
+        "Rentals",
+        "Deals"
+      ],
+      "developmentDate": "2025"
     },
     {
       "title": "Rev Video Productions",
@@ -2819,7 +3617,12 @@ export const siteContent: SiteContent = {
         "three.js"
       ],
       "rating": 4.6,
-      "developmentDate": "March 2024"
+      "detailTags": [
+        "Portfolio",
+        "Personal Brand",
+        "Lead Generation"
+      ],
+      "developmentDate": "2023"
     }
   ],
   "skills": [
