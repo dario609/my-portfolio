@@ -1229,34 +1229,6 @@ export const siteContent: SiteContent = {
       "badge": "Branding"
     },
     {
-      "title": "Luca Living: Homewares & Lifestyle",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2Flucaliving.png&w=3840&q=75",
-      "description": "With Luca Living: Homewares & Lifestyle, the main priority was merchandising, mobile shopping, and a checkout experience with less friction for a product built around homewares. I shaped the store to support product discovery, trust, and smoother conversions.",
-      "tags": [
-        "Shopify",
-        "E-commerce",
-        "Homewares",
-        "lucaliving",
-        "+ 3"
-      ],
-      "href": "https://www.lucaliving.com.au/",
-      "categories": [
-        "E-commerce"
-      ],
-      "image": "/assets/projects/lucaliving-shop.png",
-      "stackTags": [
-        "Shopify"
-      ],
-      "rating": 5,
-      "detailTags": [
-        "DTC",
-        "Online Store",
-        "Conversion-Focused"
-      ],
-      "developmentDate": "2016",
-      "badge": "Branding"
-    },
-    {
       "title": "RSChrono: Precision Timepieces & Accessories",
       "src": "_next/shop1fee9.png?url=%2Fimages%2Frschrono.png&w=3840&q=75",
       "description": "RSChrono: Precision Timepieces & Accessories is a project for premium watches, focused on merchandising, mobile shopping, and a checkout experience with less friction. The storefront is designed to balance brand presentation with a faster path to purchase.",
