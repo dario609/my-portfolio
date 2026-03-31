@@ -330,7 +330,7 @@ export function FilterSelect({
           {triggerLabel}
         </span>
 
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/5 text-cyan-200/90 transition duration-300 group-hover:bg-cyan-400/10">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan-400/35 bg-white/5 text-cyan-200/90 transition duration-300 group-hover:bg-cyan-400/10">
           <ChevronDown className={cn("h-4 w-4 transition duration-300", open && "rotate-180")} />
         </span>
       </button>

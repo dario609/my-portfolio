@@ -952,7 +952,7 @@ function ProjectRatingStars({
 
   return (
     <div
-      className="project-rating-badge ml-auto flex shrink-0 flex-col items-end justify-center rounded-[12px] border border-slate-200/90 px-3.5 py-2 text-right shadow-[0_8px_18px_rgba(15,23,42,0.05)]"
+      className="project-rating-badge ml-auto flex shrink-0 flex-col items-end justify-center rounded-[12px] border border-cyan-400/30 px-3.5 py-2 text-right shadow-[0_8px_18px_rgba(15,23,42,0.05)]"
       aria-label={`${formatProjectRating(normalizedRating)} star rating${normalizedDevelopmentDate ? `, built ${normalizedDevelopmentDate}` : ""}`}
     >
       <div className="flex items-center gap-1" aria-hidden="true">
@@ -2273,13 +2273,13 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         <span className="text-sm font-semibold text-white/92">
                           Search projects
                         </span>
-                        <div className="group flex h-[56px] items-center gap-3 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
+                        <div className="group flex h-[56px] items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
                           <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
                           <input
                             value={projectSearch}
                             onChange={(event) => setProjectSearch(event.target.value)}
                             placeholder="Search React, Shopify, automation..."
-                            className="h-full w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35"
+                            className="h-full w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35 "
                           />
                         </div>
                       </label>
