@@ -1,15 +1,13 @@
-export type ProjectCategory =
-  | "All"
-  | "E-commerce"
-  | "Finance"
-  | "Web Apps"
-  | "Portfolio"
-  | "Business"
-  | "Health"
-  | "Real Estate"
-  | "Mobile"
-  | "AI"
-  | "Automation";
+export type ProjectCategory = string;
+
+export interface ProjectCategoryDefinition {
+  id: string;
+  label: string;
+  description?: string;
+  group?: string;
+  order?: number;
+  aliases?: string[];
+}
 
 export interface ProjectLink {
   label: string;
@@ -40,7 +38,8 @@ export interface Project {
   badge?: string;
   rating?: number;
 
-  // Legacy mixed tags support.
+  // Flexible category support.
+  // Categories may use either taxonomy IDs (recommended) or legacy labels.
   tags: string[];
   categories: ProjectCategory[];
 }
@@ -65,7 +64,7 @@ export interface SiteContent {
   aboutTitle: string;
   about: string[];
   availability: string;
-  projectCategories: ProjectCategory[];
+  projectCategories: ProjectCategoryDefinition[];
   projects: Project[];
   skills: Skill[];
   contact: ContactLinks;

@@ -11,17 +11,61 @@ export const siteContent: SiteContent = {
   ],
   "availability": "I'm available for freelancing.",
   "projectCategories": [
-    "All",
-    "E-commerce",
-    "Finance",
-    "Web Apps",
-    "Portfolio",
-    "Business",
-    "Health",
-    "Real Estate",
-    "AI",
-    "Automation",
-    "Mobile"
+    {
+      "id": "all",
+      "label": "All",
+      "description": "Browse every project"
+    },
+    {
+      "id": "e-commerce",
+      "label": "E-commerce",
+      "description": "Storefronts, marketplaces, and conversion-focused commerce experiences"
+    },
+    {
+      "id": "finance",
+      "label": "Finance",
+      "description": "Fintech, payments, lending, and Web3 finance platforms"
+    },
+    {
+      "id": "web-apps",
+      "label": "Web Apps",
+      "description": "Interactive SaaS products, dashboards, and custom web applications"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "description": "Brand-forward portfolio, agency, and showcase experiences"
+    },
+    {
+      "id": "business",
+      "label": "Business",
+      "description": "Corporate sites, service businesses, and company platforms"
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "description": "Healthcare, wellness, and medical service experiences"
+    },
+    {
+      "id": "real-estate",
+      "label": "Real Estate",
+      "description": "Property marketplaces, brokers, builders, and hospitality stays"
+    },
+    {
+      "id": "ai",
+      "label": "AI",
+      "description": "AI products, assistants, and intelligent automation interfaces"
+    },
+    {
+      "id": "automation",
+      "label": "Automation",
+      "description": "Workflow automation, integrations, and process tooling"
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile",
+      "description": "Cross-platform mobile apps, store builds, and app products"
+    }
   ],
   "projects": [
     {

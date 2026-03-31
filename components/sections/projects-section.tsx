@@ -7,7 +7,8 @@ import { FilterSelect } from "@/components/ui/filter-select";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Reveal } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
-import type { Project, ProjectCategory, ProjectLink, SiteContent } from "@/types/portfolio";
+import { DEFAULT_PROJECT_CATEGORY_ID, buildProjectCategoryDefinitions, getProjectPrimaryCategoryLabel, resolveProjectCategoryIds, resolveProjectCategoryLabels } from "@/lib/portfolio-taxonomy";
+import type { Project, ProjectCategory, ProjectCategoryDefinition, ProjectLink, SiteContent } from "@/types/portfolio";
 
 interface ProjectsSectionProps {
   content: SiteContent;
@@ -43,6 +44,20 @@ const PROJECT_SORT_OPTIONS: Array<{ value: ProjectSortOption; label: string }> =
 const EXTRA_TAG_PATTERN = /^\+\s*\d+$/i;
 const INITIAL_VISIBLE_PROJECTS = 6;
 const LOAD_MORE_STEP = 3;
+
+const DEFAULT_PROJECT_CATEGORY_DEFINITIONS = buildProjectCategoryDefinitions([
+  { id: "all", label: "All" },
+  { id: "e-commerce", label: "E-commerce", aliases: ["ecommerce"] },
+  { id: "finance", label: "Finance" },
+  { id: "web-apps", label: "Web Apps", aliases: ["web apps"] },
+  { id: "portfolio", label: "Portfolio" },
+  { id: "business", label: "Business" },
+  { id: "health", label: "Health" },
+  { id: "real-estate", label: "Real Estate", aliases: ["real estate"] },
+  { id: "ai", label: "AI" },
+  { id: "automation", label: "Automation" },
+  { id: "mobile", label: "Mobile" },
+]);
 
 const TAG_ALIASES: Record<string, string> = {
   aiagent: "AI Agent",
@@ -192,7 +207,7 @@ function getCleanLegacyTags(project: Project) {
 }
 
 function getFallbackStackTags(project: Project, legacyTags: string[]) {
-  const categorySet = new Set(project.categories ?? []);
+  const categorySet = new Set((project.categories ?? []).map((category) => category.toLowerCase()));
   const fallback: string[] = [];
 
   const addFallbackTag = (...tags: string[]) => {
@@ -211,27 +226,27 @@ function getFallbackStackTags(project: Project, legacyTags: string[]) {
   if (legacyTags.includes("VPS Hosting")) addFallbackTag("VPS Hosting");
   if (legacyTags.includes("Windows Server")) addFallbackTag("Windows Server");
 
-  if (categorySet.has("Mobile")) {
+  if (categorySet.has("mobile")) {
     addFallbackTag("iOS", "Mobile App");
   }
 
-  if (categorySet.has("Finance")) {
+  if (categorySet.has("finance")) {
     addFallbackTag("Web3");
   }
 
-  if (categorySet.has("E-commerce")) {
+  if (categorySet.has("e-commerce")) {
     addFallbackTag("Shopify");
   }
 
-  if (categorySet.has("Automation")) {
+  if (categorySet.has("automation")) {
     addFallbackTag("Make");
   }
 
-  if (categorySet.has("AI")) {
+  if (categorySet.has("ai")) {
     addFallbackTag("OpenAI");
   }
 
-  if (categorySet.has("Portfolio") || categorySet.has("Business") || categorySet.has("Web Apps") || categorySet.has("Health") || categorySet.has("Real Estate")) {
+  if (categorySet.has("portfolio") || categorySet.has("business") || categorySet.has("web apps") || categorySet.has("health") || categorySet.has("real estate") || categorySet.has("web-apps") || categorySet.has("real-estate")) {
     addFallbackTag("React");
   }
 
@@ -963,12 +978,12 @@ function getStableIndex(input: string, size: number) {
   return size > 0 ? hash % size : 0;
 }
 
-function getProjectSearchText(project: Project) {
+function getProjectSearchText(project: Project, categoryDefinitions: ProjectCategoryDefinition[]) {
   return [
     project.title,
     project.description,
     ...(project.tags ?? []),
-    ...(project.categories ?? []),
+    ...resolveProjectCategoryLabels(project.categories, categoryDefinitions),
     project.href ?? "",
     project.iosUrl ?? "",
     project.androidUrl ?? "",
@@ -977,7 +992,7 @@ function getProjectSearchText(project: Project) {
     .toLowerCase();
 }
 
-function getProjectFilterSearchText(project: Project) {
+function getProjectFilterSearchText(project: Project, categoryDefinitions: ProjectCategoryDefinition[]) {
   const { detailTags, stackTags } = getProjectTagGroups(project);
   const links = getProjectLinks(project);
   const generatedProfile = inferProjectProfile(project);
@@ -985,7 +1000,7 @@ function getProjectFilterSearchText(project: Project) {
   return [
     project.title,
     project.description,
-    ...(project.categories ?? []),
+    ...resolveProjectCategoryLabels(project.categories, categoryDefinitions),
     ...(project.tags ?? []),
     ...(project.detailTags ?? []),
     ...(project.stackTags ?? []),
@@ -1008,7 +1023,7 @@ function getProjectFilterSearchText(project: Project) {
     .toLowerCase();
 }
 
-function matchesProjectKeywordSearch(project: Project, query: string) {
+function matchesProjectKeywordSearch(project: Project, query: string, categoryDefinitions: ProjectCategoryDefinition[]) {
   const normalizedTerms = query
     .trim()
     .toLowerCase()
@@ -1019,12 +1034,12 @@ function matchesProjectKeywordSearch(project: Project, query: string) {
     return true;
   }
 
-  const searchableText = getProjectFilterSearchText(project);
+  const searchableText = getProjectFilterSearchText(project, categoryDefinitions);
   return normalizedTerms.every((term) => searchableText.includes(term));
 }
 
-function getProjectPrimaryCategory(project: Project) {
-  return project.categories?.[0] ?? "Business";
+function getProjectPrimaryCategory(project: Project, categoryDefinitions: ProjectCategoryDefinition[]) {
+  return getProjectPrimaryCategoryLabel(project, categoryDefinitions, "Business");
 }
 
 function getProjectStackSummary(project: Project) {
@@ -1082,8 +1097,8 @@ function getRetailProfile(text: string): ProjectProfile {
 }
 
 function inferProjectProfile(project: Project): ProjectProfile {
-  const text = getProjectSearchText(project);
-  const primaryCategory = getProjectPrimaryCategory(project);
+  const text = getProjectSearchText(project, DEFAULT_PROJECT_CATEGORY_DEFINITIONS);
+  const primaryCategory = getProjectPrimaryCategory(project, DEFAULT_PROJECT_CATEGORY_DEFINITIONS);
 
   if (/(dao|governance|proposal)/.test(text)) {
     return {
@@ -1404,6 +1419,7 @@ function getViewToggleButtonClass(active: boolean) {
 
 type ProjectCardViewProps = {
   project: Project;
+  categoryDefinitions: ProjectCategoryDefinition[];
   onOpen: () => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => void;
   expandedDetailTags: Record<string, boolean>;
@@ -1414,6 +1430,7 @@ type ProjectCardViewProps = {
 
 function ProjectGridCard({
   project,
+  categoryDefinitions,
   onOpen,
   onKeyDown,
   expandedDetailTags,
@@ -1431,7 +1448,7 @@ function ProjectGridCard({
   const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
   const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 2);
   const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
-  const projectCategories = project.categories?.length ? project.categories : ["Project"];
+  const projectCategories = resolveProjectCategoryLabels(project.categories, categoryDefinitions);
   const projectRating = normalizeProjectRating(project.rating);
 
   return (
@@ -1637,6 +1654,7 @@ function ProjectGridCard({
 
 function ProjectListCard({
   project,
+  categoryDefinitions,
   onOpen,
   onKeyDown,
   expandedDetailTags,
@@ -1654,7 +1672,7 @@ function ProjectListCard({
   const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
   const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 3);
   const hiddenDetailTagCount = Math.max(detailTags.length - 3, 0);
-  const projectCategories = project.categories?.length ? project.categories : ["Project"];
+  const projectCategories = resolveProjectCategoryLabels(project.categories, categoryDefinitions);
   const projectRating = normalizeProjectRating(project.rating);
 
   return (
@@ -1859,7 +1877,11 @@ function ProjectListCard({
 }
 
 export function ProjectsSection({ content }: ProjectsSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+  const projectCategoryDefinitions = useMemo(
+    () => buildProjectCategoryDefinitions(content.projectCategories),
+    [content.projectCategories],
+  );
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>(DEFAULT_PROJECT_CATEGORY_ID);
   const [selectedStackFilters, setSelectedStackFilters] = useState<string[]>([]);
   const [projectSearch, setProjectSearch] = useState("");
   const [projectSort, setProjectSort] = useState<ProjectSortOption>("latest");
@@ -1888,18 +1910,19 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     return content.projects.filter((project) => {
       const { stackTags } = getProjectTagGroups(project);
 
+      const resolvedCategoryIds = resolveProjectCategoryIds(project.categories, projectCategoryDefinitions);
       const matchesCategory =
-        activeCategory === "All" || project.categories.includes(activeCategory);
+        activeCategory === DEFAULT_PROJECT_CATEGORY_ID || resolvedCategoryIds.includes(activeCategory);
 
       const matchesSelectedStack =
         selectedStackFilters.length === 0 ||
         selectedStackFilters.some((selectedTag) => stackTags.includes(selectedTag));
 
-      const matchesSearch = matchesProjectKeywordSearch(project, normalizedQuery);
+      const matchesSearch = matchesProjectKeywordSearch(project, normalizedQuery, projectCategoryDefinitions);
 
       return matchesCategory && matchesSelectedStack && matchesSearch;
     });
-  }, [activeCategory, content.projects, projectSearch, selectedStackFilters]);
+  }, [activeCategory, content.projects, projectCategoryDefinitions, projectSearch, selectedStackFilters]);
 
   const sortedProjects = useMemo(
     () => sortProjects(filteredProjects, projectSort),
@@ -1957,7 +1980,12 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const modalOtherLinks = modalLinks.filter(
     (link) => link.platform !== "iOS" && link.platform !== "Android",
   );
-  const modalIsMobileProject = !!modalProject?.categories.includes("Mobile");
+  const modalCategoryLabels = modalProject
+    ? resolveProjectCategoryLabels(modalProject.categories, projectCategoryDefinitions)
+    : [];
+  const modalIsMobileProject = modalProject
+    ? resolveProjectCategoryIds(modalProject.categories, projectCategoryDefinitions).includes("mobile")
+    : false;
 
   return (
     <>
@@ -1998,18 +2026,19 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
             <Reveal className="relative w-full" delay={0.08}>
               <div className="custom-scrollbar flex w-full gap-3 overflow-x-auto pb-2">
-                {content.projectCategories.map((category) => {
-                  const active = activeCategory === category;
+                {projectCategoryDefinitions.map((category) => {
+                  const active = activeCategory === category.id;
 
                   return (
-                    <Magnetic key={category} className="inline-flex shrink-0">
+                    <Magnetic key={category.id} className="inline-flex shrink-0">
                       <button
                         type="button"
-                        onClick={() => setActiveCategory(category)}
+                        onClick={() => setActiveCategory(category.id)}
                         data-cursor="interactive"
                         className={getCategoryPillClass(active)}
+                        title={category.description}
                       >
-                        {category}
+                        {category.label}
                       </button>
                     </Magnetic>
                   );
@@ -2195,6 +2224,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         >
                           <ProjectListCard
                             project={project}
+                            categoryDefinitions={projectCategoryDefinitions}
                             onOpen={openProject}
                             onKeyDown={handleCardKeyDown}
                             expandedDetailTags={expandedDetailTags}
@@ -2224,6 +2254,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         >
                           <ProjectGridCard
                             project={project}
+                            categoryDefinitions={projectCategoryDefinitions}
                             onOpen={openProject}
                             onKeyDown={handleCardKeyDown}
                             expandedDetailTags={expandedDetailTags}
@@ -2282,7 +2313,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
         <div className="border-r border-white/10 bg-[#071120] p-6">
           <div className="mb-5 flex min-h-[56px] flex-wrap items-start justify-between gap-4">
             <div className="flex flex-wrap gap-2 pr-3">
-              {modalProject.categories.map((category) => (
+              {modalCategoryLabels.map((category) => (
                 <span
                   key={`${modalProject.title}-${category}`}
                   className="rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
