@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, ChevronLeft, ChevronRight, Cloud, Gamepad2, HeartPulse, Hexagon, Landmark, LayoutGrid, MessageCircle, Palette, PenTool, Rows3, Search, Smartphone, Sparkles, Star, Store, Users, X } from "lucide-react";
+import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, ChevronLeft, ChevronRight, Cloud, Gamepad2, HeartPulse, Hexagon, Landmark, LayoutGrid, MessageCircle, Palette, PenTool, Rows3, Search, Smartphone, Sparkles, Star, Store, Users, X, ImageIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -33,7 +33,7 @@ type ProjectSortOption =
   | "title-asc"
   | "title-desc";
 
-type ProjectViewMode = "cards" | "list";
+type ProjectViewMode = "cards" | "list" | "image";
 
 const PROJECT_SORT_OPTIONS: Array<{ value: ProjectSortOption; label: string }> = [
   { value: "latest", label: "Latest" },
@@ -1687,6 +1687,56 @@ function ProjectGridCard({
   );
 }
 
+
+function ProjectImageCard({
+  project,
+  onOpen,
+  onKeyDown,
+}: Pick<ProjectCardViewProps, "project" | "onOpen" | "onKeyDown">) {
+  const projectCategories = project.categories?.length ? project.categories : ["Project"];
+  const primaryCategory = projectCategories[0];
+  const projectRating = normalizeProjectRating(project.rating);
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onOpen}
+      onKeyDown={onKeyDown}
+      data-cursor="interactive"
+      aria-label={`Open ${project.title} details`}
+      className="block h-full cursor-pointer outline-none"
+    >
+      <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-4">
+          <span className="inline-flex rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200">
+            {primaryCategory}
+          </span>
+          <div className="shrink-0 scale-[0.94] origin-right">
+            <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
+          </div>
+        </div>
+
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#09111f]">
+          {project.badge ? (
+            <div className="pointer-events-none absolute right-3 top-3 z-[4] origin-top-right scale-[0.88]">
+              <ProjectFeatureBadge badge={project.badge} />
+            </div>
+          ) : null}
+
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-contain object-center p-3 transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </div>
+      </SpotlightCard>
+    </div>
+  );
+}
+
 function ProjectListCard({
   project,
   onOpen,
@@ -2338,6 +2388,15 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     >
                       <Rows3 className="h-4 w-4" />
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => setProjectView("image")}
+                      aria-label="Show project image-only view"
+                      aria-pressed={projectView === "image"}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition duration-300 ${getViewToggleButtonClass(projectView === "image")}`}
+                    >
+                      <ImageIcon className="h-4 w-4" />
+                    </button>
                   </div>
                 </div>
               </div>
@@ -2384,6 +2443,31 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       );
                     })}
                   </div>
+                ) : projectView === "image" ? (
+                  <div className="relative z-10 mt-1 grid w-full grid-cols-2 gap-5 lg:grid-cols-3 xl:grid-cols-4">
+                    {visibleProjects.map((project, index) => {
+                      const openProject = () => setSelectedProject(project);
+                      const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          openProject();
+                        }
+                      };
+
+                      return (
+                        <Reveal
+                          key={`image-${activeCategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
+                          delay={Math.min(index * 0.035, 0.18)}
+                        >
+                          <ProjectImageCard
+                            project={project}
+                            onOpen={openProject}
+                            onKeyDown={handleCardKeyDown}
+                          />
+                        </Reveal>
+                      );
+                    })}
+                  </div>
                 ) : (
                   <div className="relative z-10 mt-1 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                     {visibleProjects.map((project, index) => {
@@ -2395,9 +2479,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         }
                       };
 
-                      
-
-return (
+                      return (
                         <Reveal
                           key={`grid-${activeCategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
                           delay={Math.min(index * 0.04, 0.2)}
