@@ -33,13 +33,15 @@ export interface Project {
   detailTags?: string[];
   stackTags?: string[];
   overview?: string;
+  contribution?: string;
   details?: string[];
   developmentDate?: string;
   badge?: string;
   rating?: number;
+  entryType?: "project" | "theme" | "reference";
+  recommended?: boolean;
 
   // Flexible category support.
-  // Categories may use either taxonomy IDs (recommended) or legacy labels.
   tags: string[];
   categories: ProjectCategory[];
 }

@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, Cloud, Gamepad2, HeartPulse, Hexagon, Landmark, LayoutGrid, MessageCircle, Palette, PenTool, Rows3, Search, Smartphone, Sparkles, Star, Store, Users, X } from "lucide-react";
+import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, ChevronLeft, ChevronRight, Cloud, Gamepad2, HeartPulse, Hexagon, Landmark, LayoutGrid, MessageCircle, Palette, PenTool, Rows3, Search, Smartphone, Sparkles, Star, Store, Users, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Reveal } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
-import { DEFAULT_PROJECT_CATEGORY_ID, buildProjectCategoryDefinitions, getProjectPrimaryCategoryLabel, resolveProjectCategoryIds, resolveProjectCategoryLabels } from "@/lib/portfolio-taxonomy";
-import type { Project, ProjectCategory, ProjectCategoryDefinition, ProjectLink, SiteContent } from "@/types/portfolio";
+import { DEFAULT_PROJECT_CATEGORY_ID, buildProjectCategoryDefinitions, resolveProjectCategoryIds } from "@/lib/portfolio-taxonomy";
+import type { Project, ProjectCategory, ProjectLink, SiteContent } from "@/types/portfolio";
 
 interface ProjectsSectionProps {
   content: SiteContent;
@@ -19,7 +19,10 @@ type ExtendedProject = Project & {
   experienceSummary?: string;
   developmentDate?: string;
   overview?: string;
+  contribution?: string;
   details?: string[];
+  entryType?: "project" | "theme" | "reference";
+  recommended?: boolean;
 };
 
 type ProjectSortOption =
@@ -44,20 +47,6 @@ const PROJECT_SORT_OPTIONS: Array<{ value: ProjectSortOption; label: string }> =
 const EXTRA_TAG_PATTERN = /^\+\s*\d+$/i;
 const INITIAL_VISIBLE_PROJECTS = 6;
 const LOAD_MORE_STEP = 3;
-
-const DEFAULT_PROJECT_CATEGORY_DEFINITIONS = buildProjectCategoryDefinitions([
-  { id: "all", label: "All" },
-  { id: "e-commerce", label: "E-commerce", aliases: ["ecommerce"] },
-  { id: "finance", label: "Finance" },
-  { id: "web-apps", label: "Web Apps", aliases: ["web apps"] },
-  { id: "portfolio", label: "Portfolio" },
-  { id: "business", label: "Business" },
-  { id: "health", label: "Health" },
-  { id: "real-estate", label: "Real Estate", aliases: ["real estate"] },
-  { id: "ai", label: "AI" },
-  { id: "automation", label: "Automation" },
-  { id: "mobile", label: "Mobile" },
-]);
 
 const TAG_ALIASES: Record<string, string> = {
   aiagent: "AI Agent",
@@ -207,7 +196,7 @@ function getCleanLegacyTags(project: Project) {
 }
 
 function getFallbackStackTags(project: Project, legacyTags: string[]) {
-  const categorySet = new Set((project.categories ?? []).map((category) => category.toLowerCase()));
+  const categorySet = new Set(project.categories ?? []);
   const fallback: string[] = [];
 
   const addFallbackTag = (...tags: string[]) => {
@@ -226,27 +215,27 @@ function getFallbackStackTags(project: Project, legacyTags: string[]) {
   if (legacyTags.includes("VPS Hosting")) addFallbackTag("VPS Hosting");
   if (legacyTags.includes("Windows Server")) addFallbackTag("Windows Server");
 
-  if (categorySet.has("mobile")) {
+  if (categorySet.has("Mobile")) {
     addFallbackTag("iOS", "Mobile App");
   }
 
-  if (categorySet.has("finance")) {
+  if (categorySet.has("Finance")) {
     addFallbackTag("Web3");
   }
 
-  if (categorySet.has("e-commerce")) {
+  if (categorySet.has("E-commerce")) {
     addFallbackTag("Shopify");
   }
 
-  if (categorySet.has("automation")) {
+  if (categorySet.has("Automation")) {
     addFallbackTag("Make");
   }
 
-  if (categorySet.has("ai")) {
+  if (categorySet.has("AI")) {
     addFallbackTag("OpenAI");
   }
 
-  if (categorySet.has("portfolio") || categorySet.has("business") || categorySet.has("web apps") || categorySet.has("health") || categorySet.has("real estate") || categorySet.has("web-apps") || categorySet.has("real-estate")) {
+  if (categorySet.has("Portfolio") || categorySet.has("Business") || categorySet.has("Web Apps") || categorySet.has("Health") || categorySet.has("Real Estate")) {
     addFallbackTag("React");
   }
 
@@ -497,7 +486,43 @@ function getProjectLinks(project: Project): ProjectLink[] {
 function getDisplayUrl(url: string) {
   try {
     const parsed = new URL(url);
-    return parsed.hostname.replace(/^www\./, "");
+    const host = parsed.hostname.replace(/^www\./, "");
+    const path = parsed.pathname.replace(/\/+$/, "").replace(/^\/+/, "");
+    const query = parsed.searchParams;
+    const sharedHosts = new Set([
+      "play.google.com",
+      "apps.apple.com",
+      "demo.creativeitem.com",
+      "themes.shopify.com",
+      "no.pinterest.com",
+      "bootstrapdash.com",
+      "creativetim.herokuapp.com",
+      "wordpress.zozothemes.com",
+      "theme-dawn-demo.myshopify.com",
+    ]);
+
+    if (host === "play.google.com") {
+      const appId = query.get("id");
+      return appId ? `${host} · ${appId}` : `${host}${path ? `/${path}` : ""}`;
+    }
+
+    if (host === "apps.apple.com") {
+      const segments = path.split("/").filter(Boolean);
+      const appSlug = segments.find(
+        (segment) => !/^id\d+$/i.test(segment) && !["us", "in", "app"].includes(segment.toLowerCase()),
+      );
+
+      return appSlug ? `${host} · ${appSlug}` : `${host}${path ? `/${path}` : ""}`;
+    }
+
+    if (sharedHosts.has(host) || query.get("product") || query.get("marketplace")) {
+      const product = query.get("product");
+      const meaningfulPath = path ? `/${path}` : "";
+      const suffix = product ? `/${product}` : meaningfulPath;
+      return `${host}${suffix || ""}`;
+    }
+
+    return host;
   } catch {
     return url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
   }
@@ -978,12 +1003,12 @@ function getStableIndex(input: string, size: number) {
   return size > 0 ? hash % size : 0;
 }
 
-function getProjectSearchText(project: Project, categoryDefinitions: ProjectCategoryDefinition[]) {
+function getProjectSearchText(project: Project) {
   return [
     project.title,
     project.description,
     ...(project.tags ?? []),
-    ...resolveProjectCategoryLabels(project.categories, categoryDefinitions),
+    ...(project.categories ?? []),
     project.href ?? "",
     project.iosUrl ?? "",
     project.androidUrl ?? "",
@@ -992,7 +1017,7 @@ function getProjectSearchText(project: Project, categoryDefinitions: ProjectCate
     .toLowerCase();
 }
 
-function getProjectFilterSearchText(project: Project, categoryDefinitions: ProjectCategoryDefinition[]) {
+function getProjectFilterSearchText(project: Project) {
   const { detailTags, stackTags } = getProjectTagGroups(project);
   const links = getProjectLinks(project);
   const generatedProfile = inferProjectProfile(project);
@@ -1000,7 +1025,7 @@ function getProjectFilterSearchText(project: Project, categoryDefinitions: Proje
   return [
     project.title,
     project.description,
-    ...resolveProjectCategoryLabels(project.categories, categoryDefinitions),
+    ...(project.categories ?? []),
     ...(project.tags ?? []),
     ...(project.detailTags ?? []),
     ...(project.stackTags ?? []),
@@ -1023,7 +1048,7 @@ function getProjectFilterSearchText(project: Project, categoryDefinitions: Proje
     .toLowerCase();
 }
 
-function matchesProjectKeywordSearch(project: Project, query: string, categoryDefinitions: ProjectCategoryDefinition[]) {
+function matchesProjectKeywordSearch(project: Project, query: string) {
   const normalizedTerms = query
     .trim()
     .toLowerCase()
@@ -1034,12 +1059,12 @@ function matchesProjectKeywordSearch(project: Project, query: string, categoryDe
     return true;
   }
 
-  const searchableText = getProjectFilterSearchText(project, categoryDefinitions);
+  const searchableText = getProjectFilterSearchText(project);
   return normalizedTerms.every((term) => searchableText.includes(term));
 }
 
-function getProjectPrimaryCategory(project: Project, categoryDefinitions: ProjectCategoryDefinition[]) {
-  return getProjectPrimaryCategoryLabel(project, categoryDefinitions, "Business");
+function getProjectPrimaryCategory(project: Project) {
+  return project.categories?.[0] ?? "Business";
 }
 
 function getProjectStackSummary(project: Project) {
@@ -1097,8 +1122,8 @@ function getRetailProfile(text: string): ProjectProfile {
 }
 
 function inferProjectProfile(project: Project): ProjectProfile {
-  const text = getProjectSearchText(project, DEFAULT_PROJECT_CATEGORY_DEFINITIONS);
-  const primaryCategory = getProjectPrimaryCategory(project, DEFAULT_PROJECT_CATEGORY_DEFINITIONS);
+  const text = getProjectSearchText(project);
+  const primaryCategory = getProjectPrimaryCategory(project);
 
   if (/(dao|governance|proposal)/.test(text)) {
     return {
@@ -1364,7 +1389,15 @@ function inferProjectProfile(project: Project): ProjectProfile {
   };
 }
 
+function isReferenceEntry(project: Project) {
+  return project.entryType === "theme" || project.entryType === "reference" || project.recommended === true;
+}
+
 function getGeneratedBusinessOverview(project: Project) {
+  if (isReferenceEntry(project)) {
+    return `${project.title} is included as a recommended reference entry rather than shipped client work. It is kept here to study structure, interaction patterns, and reusable visual decisions that can inform future builds.`;
+  }
+
   const profile = inferProjectProfile(project);
   const variant = getStableIndex(`${project.title}-${project.href ?? project.description}-overview`, 6);
 
@@ -1385,6 +1418,10 @@ function getGeneratedBusinessOverview(project: Project) {
 }
 
 function getGeneratedContribution(project: Project) {
+  if (isReferenceEntry(project)) {
+    return `I did not ship ${project.title} as client work. I keep it as a curated inspiration source for layout choices, navigation patterns, and implementation ideas that can be translated into original production work later.`;
+  }
+
   const profile = inferProjectProfile(project);
   const stackSummary = getProjectStackSummary(project);
   const variant = getStableIndex(`${project.title}-${project.href ?? project.description}-contribution`, 6);
@@ -1407,8 +1444,8 @@ function getGeneratedContribution(project: Project) {
 
 function getCategoryPillClass(active: boolean) {
   return active
-    ? "rounded-lg border border-cyan-300/45 bg-cyan-400 px-4 py-2 text-sm font-semibold text-black shadow-[0_0_26px_rgba(34,211,238,0.28)] transition-all duration-300"
-    : "rounded-lg border border-white/10 bg-white/[0.08] px-4 py-2 text-sm font-semibold text-white transition-all duration-300 hover:border-white/20 hover:bg-white/[0.12]";
+    ? "inline-flex items-center rounded-[10px] border border-white/18 bg-[linear-gradient(180deg,rgba(248,249,251,0.96),rgba(228,231,236,0.92))] px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_10px_22px_rgba(0,0,0,0.16)] transition-all duration-300"
+    : "inline-flex items-center rounded-[10px] border border-white/14 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.025))] px-5 py-2.5 text-sm font-medium text-white/88 shadow-[0_8px_18px_rgba(0,0,0,0.10)] transition-all duration-300 hover:border-white/22 hover:bg-white/[0.08] hover:text-white";
 }
 
 function getViewToggleButtonClass(active: boolean) {
@@ -1419,7 +1456,6 @@ function getViewToggleButtonClass(active: boolean) {
 
 type ProjectCardViewProps = {
   project: Project;
-  categoryDefinitions: ProjectCategoryDefinition[];
   onOpen: () => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => void;
   expandedDetailTags: Record<string, boolean>;
@@ -1430,7 +1466,6 @@ type ProjectCardViewProps = {
 
 function ProjectGridCard({
   project,
-  categoryDefinitions,
   onOpen,
   onKeyDown,
   expandedDetailTags,
@@ -1448,7 +1483,7 @@ function ProjectGridCard({
   const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
   const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 2);
   const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
-  const projectCategories = resolveProjectCategoryLabels(project.categories, categoryDefinitions);
+  const projectCategories = project.categories?.length ? project.categories : ["Project"];
   const projectRating = normalizeProjectRating(project.rating);
 
   return (
@@ -1654,7 +1689,6 @@ function ProjectGridCard({
 
 function ProjectListCard({
   project,
-  categoryDefinitions,
   onOpen,
   onKeyDown,
   expandedDetailTags,
@@ -1672,7 +1706,7 @@ function ProjectListCard({
   const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
   const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 3);
   const hiddenDetailTagCount = Math.max(detailTags.length - 3, 0);
-  const projectCategories = resolveProjectCategoryLabels(project.categories, categoryDefinitions);
+  const projectCategories = project.categories?.length ? project.categories : ["Project"];
   const projectRating = normalizeProjectRating(project.rating);
 
   return (
@@ -1877,10 +1911,16 @@ function ProjectListCard({
 }
 
 export function ProjectsSection({ content }: ProjectsSectionProps) {
-  const projectCategoryDefinitions = useMemo(
+  const categoryDefinitions = useMemo(
     () => buildProjectCategoryDefinitions(content.projectCategories),
     [content.projectCategories],
   );
+  const shippedProjectCount = useMemo(
+    () => content.projects.filter((project) => !isReferenceEntry(project)).length,
+    [content.projects],
+  );
+  const referenceProjectCount = content.projects.length - shippedProjectCount;
+
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>(DEFAULT_PROJECT_CATEGORY_ID);
   const [selectedStackFilters, setSelectedStackFilters] = useState<string[]>([]);
   const [projectSearch, setProjectSearch] = useState("");
@@ -1888,7 +1928,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [projectView, setProjectView] = useState<ProjectViewMode>("cards");
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
   const [isCoreStackMenuOpen, setIsCoreStackMenuOpen] = useState(false);
+  const categoryRailRef = useRef<HTMLDivElement | null>(null);
+  const categoryCarouselRef = useRef<HTMLDivElement | null>(null);
   const sortMenuRef = useRef<HTMLDivElement | null>(null);
+  const [categorySnapPoints, setCategorySnapPoints] = useState<number[]>([0]);
+  const [activeCategorySlide, setActiveCategorySlide] = useState(0);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
@@ -1904,25 +1948,97 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     return ["All core stacks", ...Array.from(tags).sort((a, b) => a.localeCompare(b))];
   }, [content.projects]);
 
+  useEffect(() => {
+    const rail = categoryRailRef.current;
+    const track = categoryCarouselRef.current;
+    if (!rail || !track) return;
+
+    const updateCategoryCarousel = () => {
+      const items = Array.from(track.children) as HTMLElement[];
+      const maxTranslate = Math.max(0, track.scrollWidth - rail.clientWidth);
+
+      if (items.length === 0) {
+        setCategorySnapPoints([0]);
+        setActiveCategorySlide(0);
+        return;
+      }
+
+      const snapPoints = Array.from(
+        new Set(
+          items.map((item) => Math.min(item.offsetLeft, maxTranslate)).map((value) => Math.round(value)),
+        ),
+      ).sort((a, b) => a - b);
+
+      const normalizedSnapPoints = snapPoints.length > 0 ? snapPoints : [0];
+      setCategorySnapPoints(normalizedSnapPoints);
+      setActiveCategorySlide((current) => Math.min(current, Math.max(0, normalizedSnapPoints.length - 1)));
+    };
+
+    updateCategoryCarousel();
+    window.addEventListener("resize", updateCategoryCarousel);
+
+    return () => {
+      window.removeEventListener("resize", updateCategoryCarousel);
+    };
+  }, [categoryDefinitions.length]);
+
+  const scrollCategoryRail = (direction: "left" | "right") => {
+    setActiveCategorySlide((current) => {
+      if (direction === "right") {
+        return Math.min(current + 1, Math.max(0, categorySnapPoints.length - 1));
+      }
+
+      return Math.max(current - 1, 0);
+    });
+  };
+
+
+  const activeCategoryIndex = useMemo(
+    () => categoryDefinitions.findIndex((category) => category.id === activeCategory),
+    [activeCategory, categoryDefinitions],
+  );
+
+  useEffect(() => {
+    const rail = categoryRailRef.current;
+    const track = categoryCarouselRef.current;
+    if (!rail || !track || activeCategoryIndex < 0) return;
+
+    const items = Array.from(track.children) as HTMLElement[];
+    const activeItem = items[activeCategoryIndex];
+    if (!activeItem) return;
+
+    const maxTranslate = Math.max(0, track.scrollWidth - rail.clientWidth);
+    const targetOffset = Math.min(activeItem.offsetLeft, maxTranslate);
+
+    const closestSnapIndex = categorySnapPoints.reduce((closestIndex, snapPoint, index) => {
+      const currentDistance = Math.abs(snapPoint - targetOffset);
+      const closestDistance = Math.abs(categorySnapPoints[closestIndex] - targetOffset);
+      return currentDistance < closestDistance ? index : closestIndex;
+    }, 0);
+
+    setActiveCategorySlide(closestSnapIndex);
+  }, [activeCategory, activeCategoryIndex, categorySnapPoints]);
+
   const filteredProjects = useMemo(() => {
     const normalizedQuery = projectSearch.trim().toLowerCase();
 
     return content.projects.filter((project) => {
       const { stackTags } = getProjectTagGroups(project);
 
-      const resolvedCategoryIds = resolveProjectCategoryIds(project.categories, projectCategoryDefinitions);
+      const projectCategoryIds = resolveProjectCategoryIds(project.categories, categoryDefinitions);
+
       const matchesCategory =
-        activeCategory === DEFAULT_PROJECT_CATEGORY_ID || resolvedCategoryIds.includes(activeCategory);
+        activeCategory === DEFAULT_PROJECT_CATEGORY_ID || projectCategoryIds.includes(activeCategory);
 
       const matchesSelectedStack =
         selectedStackFilters.length === 0 ||
         selectedStackFilters.some((selectedTag) => stackTags.includes(selectedTag));
 
-      const matchesSearch = matchesProjectKeywordSearch(project, normalizedQuery, projectCategoryDefinitions);
+      const matchesSearch = matchesProjectKeywordSearch(project, normalizedQuery);
 
       return matchesCategory && matchesSelectedStack && matchesSearch;
     });
-  }, [activeCategory, content.projects, projectCategoryDefinitions, projectSearch, selectedStackFilters]);
+  }, [activeCategory, categoryDefinitions, content.projects, projectSearch, selectedStackFilters]);
 
   const sortedProjects = useMemo(
     () => sortProjects(filteredProjects, projectSort),
@@ -1972,6 +2088,9 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
   const modalProject = selectedProject as ExtendedProject | null;
   const modalLinks = modalProject ? getProjectLinks(modalProject) : [];
+  const modalIsReferenceEntry = modalProject ? isReferenceEntry(modalProject) : false;
+  const modalOverviewLabel = modalIsReferenceEntry ? "Reference summary" : "Business overview";
+  const modalContributionLabel = modalIsReferenceEntry ? "Why I saved it" : "Development contribution";
   const modalTags = modalProject
     ? getProjectTagGroups(modalProject)
     : { stackTags: [], detailTags: [] };
@@ -1980,12 +2099,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const modalOtherLinks = modalLinks.filter(
     (link) => link.platform !== "iOS" && link.platform !== "Android",
   );
-  const modalCategoryLabels = modalProject
-    ? resolveProjectCategoryLabels(modalProject.categories, projectCategoryDefinitions)
-    : [];
-  const modalIsMobileProject = modalProject
-    ? resolveProjectCategoryIds(modalProject.categories, projectCategoryDefinitions).includes("mobile")
-    : false;
+  const modalIsMobileProject = !!modalProject?.categories.includes("Mobile");
 
   return (
     <>
@@ -2020,29 +2134,66 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               </div>
 
               <div className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white/60 backdrop-blur-xl">
-                <span className="text-white">{content.projects.length}+</span> shipped project examples
+                <span className="text-white">{shippedProjectCount}+</span> shipped projects
+                {referenceProjectCount > 0 ? (
+                  <span className="mt-1 block text-xs text-white/42">
+                    + {referenceProjectCount} theme/reference entries
+                  </span>
+                ) : null}
               </div>
             </Reveal>
 
             <Reveal className="relative w-full" delay={0.08}>
-              <div className="custom-scrollbar flex w-full gap-3 overflow-x-auto pb-2">
-                {projectCategoryDefinitions.map((category) => {
-                  const active = activeCategory === category.id;
+              <div className="relative px-14 py-1">
+                <button
+                  type="button"
+                  onClick={() => scrollCategoryRail("left")}
+                  data-cursor="interactive"
+                  aria-label="Previous category"
+                  disabled={activeCategorySlide <= 0}
+                  className="absolute left-0 top-1/2 z-[5] flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-[linear-gradient(180deg,rgba(24,29,38,0.98),rgba(12,16,24,0.98))] text-white shadow-[0_14px_30px_rgba(0,0,0,0.24)] transition duration-300 hover:border-white/28 hover:bg-[linear-gradient(180deg,rgba(36,41,50,0.98),rgba(18,22,30,0.98))] hover:text-white disabled:cursor-default disabled:opacity-35"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
 
-                  return (
-                    <Magnetic key={category.id} className="inline-flex shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => setActiveCategory(category.id)}
-                        data-cursor="interactive"
-                        className={getCategoryPillClass(active)}
-                        title={category.description}
-                      >
-                        {category.label}
-                      </button>
-                    </Magnetic>
-                  );
-                })}
+                <div
+                  ref={categoryRailRef}
+                  className="w-full overflow-hidden"
+                >
+                  <div
+                    ref={categoryCarouselRef}
+                    className="inline-flex min-w-full gap-3 transition-transform duration-500 ease-out will-change-transform"
+                    style={{ transform: `translate3d(-${categorySnapPoints[activeCategorySlide] ?? 0}px, 0, 0)` }}
+                  >
+                    {categoryDefinitions.map((category) => {
+                      const active = activeCategory === category.id;
+
+                      return (
+                        <Magnetic key={category.id} className="inline-flex shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setActiveCategory(category.id)}
+                            data-cursor="interactive"
+                            className={getCategoryPillClass(active)}
+                          >
+                            {category.label}
+                          </button>
+                        </Magnetic>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => scrollCategoryRail("right")}
+                  data-cursor="interactive"
+                  aria-label="Next category"
+                  disabled={activeCategorySlide >= categorySnapPoints.length - 1}
+                  className="absolute right-0 top-1/2 z-[5] flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-[linear-gradient(180deg,rgba(24,29,38,0.98),rgba(12,16,24,0.98))] text-white shadow-[0_14px_30px_rgba(0,0,0,0.24)] transition duration-300 hover:border-white/28 hover:bg-[linear-gradient(180deg,rgba(36,41,50,0.98),rgba(18,22,30,0.98))] hover:text-white disabled:cursor-default disabled:opacity-35"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
               </div>
             </Reveal>
 
@@ -2088,7 +2239,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       <button
                         type="button"
                         onClick={() => {
-                          setActiveCategory("All");
+                          setActiveCategory(DEFAULT_PROJECT_CATEGORY_ID);
                           setSelectedStackFilters([]);
                           setProjectSearch("");
                           setProjectSort("latest");
@@ -2100,8 +2251,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         Reset filters
                       </button>
                     </div>
-
-
                   </div>
                 </div>
               </div>
@@ -2224,7 +2373,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         >
                           <ProjectListCard
                             project={project}
-                            categoryDefinitions={projectCategoryDefinitions}
                             onOpen={openProject}
                             onKeyDown={handleCardKeyDown}
                             expandedDetailTags={expandedDetailTags}
@@ -2247,14 +2395,15 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         }
                       };
 
-                      return (
+                      
+
+return (
                         <Reveal
                           key={`grid-${activeCategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
                           delay={Math.min(index * 0.04, 0.2)}
                         >
                           <ProjectGridCard
                             project={project}
-                            categoryDefinitions={projectCategoryDefinitions}
                             onOpen={openProject}
                             onKeyDown={handleCardKeyDown}
                             expandedDetailTags={expandedDetailTags}
@@ -2304,7 +2453,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
         type="button"
         aria-label="Close details"
         onClick={() => setSelectedProject(null)}
-        className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
+        className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
       >
         <X className="h-5 w-5" />
       </button>
@@ -2313,7 +2462,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
         <div className="border-r border-white/10 bg-[#071120] p-6">
           <div className="mb-5 flex min-h-[56px] flex-wrap items-start justify-between gap-4">
             <div className="flex flex-wrap gap-2 pr-3">
-              {modalCategoryLabels.map((category) => (
+              {modalProject.categories.map((category) => (
                 <span
                   key={`${modalProject.title}-${category}`}
                   className="rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
@@ -2456,7 +2605,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
-                  Business overview
+                  {modalOverviewLabel}
                 </p>
                 <p className="mt-3 text-sm leading-7 text-white/75">
                   {modalProject.siteInfo?.trim() ||
@@ -2467,10 +2616,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
               <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
-                  Development contribution
+                  {modalContributionLabel}
                 </p>
                 <p className="mt-3 text-sm leading-7 text-white/75">
                   {modalProject.experienceSummary?.trim() ||
+                    modalProject.contribution?.trim() ||
                     getGeneratedContribution(modalProject)}
                 </p>
               </div>

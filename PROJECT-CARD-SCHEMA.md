@@ -3,34 +3,6 @@
 Use the new optional fields below when you want richer project cards.
 The existing `href` and `tags` fields still work, so older entries do not need to be rewritten immediately.
 
-## Reusable category taxonomy
-
-Project filters now use a reusable category config instead of a hardcoded string union.
-Define categories once in `siteContent.projectCategories`, then reference either the category `id` (recommended) or the legacy label in each project.
-
-```ts
-projectCategories: [
-  {
-    id: "all",
-    label: "All",
-    description: "Browse every project",
-  },
-  {
-    id: "web-apps",
-    label: "Web Apps",
-    description: "Interactive SaaS products, dashboards, and custom web applications",
-    aliases: ["web apps"],
-  },
-  {
-    id: "real-estate",
-    label: "Real Estate",
-    aliases: ["real estate"],
-  },
-]
-```
-
-## Project example
-
 ```ts
 {
   title: "Travel Planner Mobile App",
@@ -38,7 +10,7 @@ projectCategories: [
   image: "/assets/projects/travel-planner-mobile-app.png",
   href: null,
   tags: ["React Native", "Firebase", "Maps API"],
-  categories: ["mobile", "business"], // category ids are preferred; labels still work
+  categories: ["Mobile", "Business"],
 
   detailTags: ["Travel", "Booking", "Mobile App"],
   stackTags: ["React Native", "TypeScript", "Firebase", "Google Maps"],
@@ -74,4 +46,3 @@ projectCategories: [
 - The `More` button expands `overview`, `details`, and the full tag groups.
 - `developmentDate` is optional. Use short values like `Mar 2024`, `Oct 2021`, or `Q4 2023` to keep the card compact.
 - `rating` is optional. Use any value from `0.5` to `5` in half-step increments, or omit it entirely when no stars should be shown.
-- Category IDs are better for long-term maintenance because they stay stable even when the visible label changes.
