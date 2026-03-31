@@ -237,11 +237,11 @@ export function FluidBackground() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[1] overflow-hidden">
-      <div className="absolute inset-0 bg-[url('/stars.svg')] bg-cover bg-center opacity-20" />
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/10 via-blue-900/10 to-pink-900/10" />
+    <div className="fluid-background pointer-events-none fixed inset-0 z-[1] overflow-hidden">
+      <div className="fluid-background-stars absolute inset-0 bg-[url('/stars.svg')] bg-cover bg-center opacity-20" />
+      <div className="fluid-background-wash absolute inset-0 bg-gradient-to-br from-purple-900/10 via-blue-900/10 to-pink-900/10" />
       <div className="noise-overlay absolute inset-0 opacity-30" />
-      <canvas ref={canvasRef} className="block h-screen w-screen opacity-90" />
+      <canvas ref={canvasRef} className="fluid-background-canvas block h-screen w-screen opacity-90" />
     </div>
   );
 }

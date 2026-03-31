@@ -12,7 +12,7 @@ import { SpaceHeroCanvas } from "@/components/ui/space-hero-canvas";
 
 export default function HomePage() {
   return (
-    <main className="relative flex w-screen max-w-full flex-col overflow-hidden bg-[var(--bgColor)] text-[var(--textColor)]">
+    <main id="theme-root" className="theme-shell relative flex w-screen max-w-full flex-col overflow-hidden bg-[var(--bgColor)] text-[var(--textColor)] transition-[background-color,color] duration-300">
       <FluidBackground />
       <AnimatedCursor />
       <SiteHeader />
