@@ -2906,36 +2906,6 @@ export const siteContent: SiteContent = {
       "developmentDate": "2025"
     },
     {
-      "title": "HubSpot",
-      "src": "/assets/projects/hubspot.png",
-      "description": "HubSpot brings together AI-driven business growth and AI product storytelling, CMS flexibility, and clear routes into demos or conversion points. I focused on making advanced behavior feel practical instead of overwhelming.",
-      "tags": [
-        "Amazon Webstore",
-        "UI/UX",
-        "Ai Company",
-        "Cms",
-        "AI Chatbot"
-      ],
-      "href": "https://www.hubspot.com/",
-      "rating": 5,
-      "categories": [
-        "AI",
-        "Finance"
-      ],
-      "image": "/assets/projects/hubspot.png",
-      "stackTags": [
-        "CMS"
-      ],
-      "detailTags": [
-        "AI Product",
-        "Automation",
-        "Conversational UX",
-        "Fintech"
-      ],
-      "developmentDate": "2015",
-      "badge": "SaaS"
-    },
-    {
       "title": "MeetWithMe.ai",
       "src": "/assets/projects/MeetWithMe.png",
       "description": "For MeetWithMe.ai, I prioritized guided chat flows, booking intent, and cleaner conversion from conversation to action within a project built for AI chat and booking workflows. The interface is designed to guide users quickly toward the next useful action.",
@@ -3127,36 +3097,6 @@ export const siteContent: SiteContent = {
         "Marketing Site"
       ],
       "developmentDate": "2017"
-    },
-    {
-      "title": "Pfida",
-      "src": "/assets/projects/pfida.png",
-      "description": "Pfida is a project for professional services, focused on clear service messaging, responsive presentation, and easy next steps for prospects. The experience is designed to stay modern, understandable, and easy to navigate.",
-      "tags": [
-        "WordPress",
-        "Home Services",
-        "Responsive Design"
-      ],
-      "href": "https://www.pfida.com/",
-      "categories": [
-        "Finance"
-      ],
-      "image": "/assets/projects/pfida.png",
-      "stackTags": [
-        "Web Platform",
-        "Node.js",
-        "MongoDB",
-        "HubSpot"
-      ],
-      "rating": 5,
-      "detailTags": [
-        "Ethical Finance",
-        "Shariah-Compliant Finance",
-        "Home Finance",
-        "Savings & Investment"
-      ],
-      "developmentDate": "2016",
-      "badge": "Fintech"
     },
     {
       "title": "Become Unbreakable",
@@ -5683,7 +5623,7 @@ export const siteContent: SiteContent = {
       "href": "https://ticblac.com",
       "tags": [
         "   Consulting",
-        "agency site. odoo {"
+        "agency site. odoo"
       ],
       "categories": [
         "Agency",
@@ -5692,7 +5632,7 @@ export const siteContent: SiteContent = {
       "stackTags": [],
       "detailTags": [
         "   Consulting",
-        "agency site. odoo {"
+        "agency site. odoo"
       ],
       "developmentDate": "Feb 2021",
       "badge": "Featured",
@@ -5736,7 +5676,7 @@ export const siteContent: SiteContent = {
       "href": "https://ecommerce.jepc-import.com",
       "tags": [
         "   Import",
-        "export online shop. odoo {"
+        "export online shop. odoo"
       ],
       "categories": [
         "E-commerce"
@@ -5744,7 +5684,7 @@ export const siteContent: SiteContent = {
       "stackTags": [],
       "detailTags": [
         "   Import",
-        "export online shop. odoo {"
+        "export online shop. odoo"
       ],
       "developmentDate": "Apr 2025",
       "badge": "Store",
@@ -5788,7 +5728,7 @@ export const siteContent: SiteContent = {
       "href": "https://registerdocu.com",
       "tags": [
         "   Legal services",
-        "informational site. odoo {"
+        "informational site. odoo"
       ],
       "categories": [
         "Business"
@@ -5796,7 +5736,7 @@ export const siteContent: SiteContent = {
       "stackTags": [],
       "detailTags": [
         "   Legal services",
-        "informational site. odoo {"
+        "informational site. odoo"
       ],
       "developmentDate": "Dec 2023",
       "badge": "Featured",
@@ -5809,7 +5749,7 @@ export const siteContent: SiteContent = {
       "href": "https://samaraunited.com",
       "tags": [
         "   Sports",
-        "club site. odoo {"
+        "club site. odoo"
       ],
       "categories": [
         "Business"
@@ -5817,7 +5757,7 @@ export const siteContent: SiteContent = {
       "stackTags": [],
       "detailTags": [
         "   Sports",
-        "club site. odoo {"
+        "club site. odoo"
       ],
       "developmentDate": "Sep 2023",
       "badge": "Featured",
@@ -5825,18 +5765,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Loughercontemporary",
-      "description": "Loughercontemporary is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo {.",
+      "description": "Loughercontemporary is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ELoughercontemporary%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://www.loughercontemporary.com",
       "tags": [
-        "odoo {"
+        "odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "odoo {"
+        "odoo"
       ],
       "developmentDate": "Jul 2018",
       "badge": "Featured",
@@ -5844,18 +5784,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Nextdooragency",
-      "description": "Nextdooragency is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo {.",
+      "description": "Nextdooragency is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ENextdooragency%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EAgency%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://www.nextdooragency.be",
       "tags": [
-        "odoo {"
+        "odoo"
       ],
       "categories": [
         "Agency"
       ],
       "stackTags": [],
       "detailTags": [
-        "odoo {"
+        "odoo"
       ],
       "developmentDate": "Nov 2020",
       "badge": "Featured",
@@ -5863,18 +5803,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Home",
-      "description": "Home is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo {.",
+      "description": "Home is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EHome%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://kasino323.com/home",
       "tags": [
-        "odoo {"
+        "odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "odoo {"
+        "odoo"
       ],
       "developmentDate": "Jul 2019",
       "badge": "Featured",
@@ -5882,18 +5822,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Idealofsweden",
-      "description": "Idealofsweden is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo {.",
+      "description": "Idealofsweden is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EIdealofsweden%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://idealofsweden.us",
       "tags": [
-        "odoo {"
+        "odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "odoo {"
+        "odoo"
       ],
       "developmentDate": "Oct 2022",
       "badge": "Featured",
@@ -5906,7 +5846,7 @@ export const siteContent: SiteContent = {
       "href": "https://www.videoask.com/f75mb5oq4",
       "tags": [
         "interview video call",
-        "interview video call odoo {"
+        "interview video call odoo"
       ],
       "categories": [
         "Business"
@@ -5914,7 +5854,7 @@ export const siteContent: SiteContent = {
       "stackTags": [],
       "detailTags": [
         "interview video call",
-        "interview video call odoo {"
+        "interview video call odoo"
       ],
       "developmentDate": "Apr 2020",
       "badge": "Featured",
@@ -5922,18 +5862,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Cleanwashlaundry",
-      "description": "Cleanwashlaundry is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around UX odoo {.",
+      "description": "Cleanwashlaundry is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around UX odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ECleanwashlaundry%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://cleanwashlaundry.com",
       "tags": [
-        "UX odoo {"
+        "UX odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "UX odoo {"
+        "UX odoo"
       ],
       "developmentDate": "Jul 2025",
       "badge": "Featured",
@@ -5941,11 +5881,11 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Larkfunding",
-      "description": "Larkfunding is part of my portfolio as a digital experience project. I used React, Tailwind CSS to shape a cleaner interface, stronger performance, and a more polished experience around tailwindcss  odoo {.",
+      "description": "Larkfunding is part of my portfolio as a digital experience project. I used React, Tailwind CSS to shape a cleaner interface, stronger performance, and a more polished experience around tailwindcss  odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ELarkfunding%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EAI%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://larkfunding.com",
       "tags": [
-        "tailwindcss odoo {",
+        "tailwindcss odoo",
         "React",
         "Tailwind CSS"
       ],
@@ -5958,7 +5898,7 @@ export const siteContent: SiteContent = {
         "Tailwind CSS"
       ],
       "detailTags": [
-        "tailwindcss odoo {"
+        "tailwindcss odoo"
       ],
       "developmentDate": "Mar 2018",
       "badge": "AI",
@@ -5966,18 +5906,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Dolinskigroup",
-      "description": "Dolinskigroup is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around UX odoo {.",
+      "description": "Dolinskigroup is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around UX odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EDolinskigroup%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://dolinskigroup.com",
       "tags": [
-        "UX odoo {"
+        "UX odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "UX odoo {"
+        "UX odoo"
       ],
       "developmentDate": "Mar 2019",
       "badge": "Featured",
@@ -5985,18 +5925,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Pureliteelectrical",
-      "description": "Pureliteelectrical is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo {.",
+      "description": "Pureliteelectrical is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EPureliteelectrical%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://pureliteelectrical.com",
       "tags": [
-        "odoo {"
+        "odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "odoo {"
+        "odoo"
       ],
       "developmentDate": "Jan 2023",
       "badge": "Featured",
@@ -6004,18 +5944,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Firstforsupport",
-      "description": "Firstforsupport is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around UX odoo {.",
+      "description": "Firstforsupport is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around UX odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EFirstforsupport%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://firstforsupport.co.uk",
       "tags": [
-        "UX odoo {"
+        "UX odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "UX odoo {"
+        "UX odoo"
       ],
       "developmentDate": "Jul 2023",
       "badge": "Featured",
@@ -6023,18 +5963,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Sudlearning",
-      "description": "Sudlearning is part of my portfolio as a learning platform project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo {.",
+      "description": "Sudlearning is part of my portfolio as a learning platform project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ESudlearning%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EEducation%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "http://sudlearning.com.au",
       "tags": [
-        "odoo {"
+        "odoo"
       ],
       "categories": [
         "Education"
       ],
       "stackTags": [],
       "detailTags": [
-        "odoo {"
+        "odoo"
       ],
       "developmentDate": "Aug 2020",
       "badge": "Featured",
@@ -6042,18 +5982,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Aureamarbella",
-      "description": "Aureamarbella is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo {.",
+      "description": "Aureamarbella is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EAureamarbella%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://aureamarbella.com",
       "tags": [
-        "odoo {"
+        "odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "odoo {"
+        "odoo"
       ],
       "developmentDate": "Mar 2022",
       "badge": "Featured",
@@ -6061,18 +6001,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Queenlibas",
-      "description": "Queenlibas is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo {.",
+      "description": "Queenlibas is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EQueenlibas%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://www.queenlibas.co.uk",
       "tags": [
-        "odoo {"
+        "odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "odoo {"
+        "odoo"
       ],
       "developmentDate": "Jun 2023",
       "badge": "Featured",
@@ -6080,18 +6020,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Laborsolutionservices",
-      "description": "Laborsolutionservices is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo {.",
+      "description": "Laborsolutionservices is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ELaborsolutionservices%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://www.laborsolutionservices.ca",
       "tags": [
-        "odoo {"
+        "odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "odoo {"
+        "odoo"
       ],
       "developmentDate": "Dec 2023",
       "badge": "Featured",
@@ -6099,18 +6039,18 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Arealhomeaway",
-      "description": "Arealhomeaway is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo {.",
+      "description": "Arealhomeaway is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EArealhomeaway%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
       "href": "https://arealhomeaway.com",
       "tags": [
-        "odoo {"
+        "odoo"
       ],
       "categories": [
         "Business"
       ],
       "stackTags": [],
       "detailTags": [
-        "odoo {"
+        "odoo"
       ],
       "developmentDate": "Nov 2019",
       "badge": "Featured",
