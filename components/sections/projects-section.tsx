@@ -45,8 +45,20 @@ const PROJECT_SORT_OPTIONS: Array<{ value: ProjectSortOption; label: string }> =
 ];
 
 const EXTRA_TAG_PATTERN = /^\+\s*\d+$/i;
-const INITIAL_VISIBLE_PROJECTS = 6;
-const LOAD_MORE_STEP = 6;
+
+const PROJECT_VIEW_CONFIG: Record<ProjectViewMode, { initial: number; step: number }> = {
+  cards: { initial: 6, step: 6 },
+  image: { initial: 10, step: 10 },
+  list: { initial: 10, step: 10 },
+};
+
+function getInitialVisibleCount(view: ProjectViewMode) {
+  return PROJECT_VIEW_CONFIG[view].initial;
+}
+
+function getLoadMoreStep(view: ProjectViewMode) {
+  return PROJECT_VIEW_CONFIG[view].step;
+}
 
 const TAG_ALIASES: Record<string, string> = {
   aiagent: "AI Agent",
@@ -1981,7 +1993,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const sortMenuRef = useRef<HTMLDivElement | null>(null);
   const [categorySnapPoints, setCategorySnapPoints] = useState<number[]>([0]);
   const [activeCategorySlide, setActiveCategorySlide] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
+  const [visibleCountByView, setVisibleCountByView] = useState<Record<ProjectViewMode, number>>(() => ({
+    cards: getInitialVisibleCount("cards"),
+    image: getInitialVisibleCount("image"),
+    list: getInitialVisibleCount("list"),
+  }));
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
   const [expandedStackTags, setExpandedStackTags] = useState<Record<string, boolean>>({});
@@ -2094,7 +2110,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   );
 
   useEffect(() => {
-    setVisibleCount(INITIAL_VISIBLE_PROJECTS);
+    setVisibleCountByView({
+      cards: getInitialVisibleCount("cards"),
+      image: getInitialVisibleCount("image"),
+      list: getInitialVisibleCount("list"),
+    });
     setExpandedDetailTags({});
     setExpandedStackTags({});
   }, [activeCategory, selectedStackFilters, projectSearch, projectSort]);
@@ -2130,6 +2150,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     };
   }, [selectedProject]);
 
+  const visibleCount = visibleCountByView[projectView] ?? getInitialVisibleCount(projectView);
   const visibleProjects = sortedProjects.slice(0, visibleCount);
   const remainingProjects = Math.max(sortedProjects.length - visibleProjects.length, 0);
   const hasMoreProjects = remainingProjects > 0;
@@ -2442,7 +2463,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     })}
                   </div>
                 ) : projectView === "image" ? (
-                  <div className="relative z-10 mt-1 grid w-full grid-cols-2 gap-5 lg:grid-cols-3 xl:grid-cols-4">
+                  <div className="relative z-10 mt-1 grid w-full grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-5">
                     {visibleProjects.map((project, index) => {
                       const openProject = () => setSelectedProject(project);
                       const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -2501,7 +2522,12 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   <Reveal className="flex w-full justify-center" delay={0.2}>
                     <button
                       type="button"
-                      onClick={() => setVisibleCount((current) => current + LOAD_MORE_STEP)}
+                      onClick={() =>
+                        setVisibleCountByView((current) => ({
+                          ...current,
+                          [projectView]: (current[projectView] ?? getInitialVisibleCount(projectView)) + getLoadMoreStep(projectView),
+                        }))
+                      }
                       className="group inline-flex min-w-[220px] items-center justify-center gap-3 rounded-lg border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(34,211,238,0.14),rgba(34,211,238,0.08))] px-6 py-3 text-sm font-semibold text-cyan-100 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-md transition duration-300 hover:border-cyan-300/60 hover:bg-[linear-gradient(180deg,rgba(34,211,238,0.2),rgba(34,211,238,0.12))] hover:text-white"
                     >
                       More projects
