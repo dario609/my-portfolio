@@ -428,12 +428,14 @@ export function SpaceHeroCanvas() {
   }, []);
 
   return (
-    <>
-      <canvas
-        ref={canvasRef}
-        className="space-hero-canvas pointer-events-none absolute inset-0 h-full w-full"
-        style={{ zIndex: 0 }}
-      />
-    </>
+    <canvas
+      ref={canvasRef}
+      className="space-hero-canvas pointer-events-none fixed inset-x-0 top-0 h-screen w-screen opacity-100"
+      style={{
+        zIndex: 2,
+        WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 56%, transparent 100%)",
+        maskImage: "linear-gradient(to bottom, black 0%, black 56%, transparent 100%)",
+      }}
+    />
   );
 }

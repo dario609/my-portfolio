@@ -30,12 +30,6 @@ export function AnimatedCursor({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
-    if (prefersReducedMotion || isCoarsePointer) return;
-
-    const isCompactViewport = window.innerWidth < 1280;
-
     const pointers = [
       {
         id: -1,
@@ -52,15 +46,15 @@ export function AnimatedCursor({
     ];
 
     const config = {
-      SIM_RESOLUTION: isCompactViewport ? Math.min(SIM_RESOLUTION, 96) : SIM_RESOLUTION,
-      DYE_RESOLUTION: isCompactViewport ? Math.min(DYE_RESOLUTION, 960) : DYE_RESOLUTION,
+      SIM_RESOLUTION,
+      DYE_RESOLUTION,
       DENSITY_DISSIPATION,
       VELOCITY_DISSIPATION,
       PRESSURE,
-      PRESSURE_ITERATIONS: isCompactViewport ? Math.min(PRESSURE_ITERATIONS, 16) : PRESSURE_ITERATIONS,
+      PRESSURE_ITERATIONS,
       CURL,
       SPLAT_RADIUS,
-      SPLAT_FORCE: isCompactViewport ? Math.min(SPLAT_FORCE, 5200) : SPLAT_FORCE,
+      SPLAT_FORCE,
       SHADING,
       COLOR_UPDATE_SPEED,
       CAPTURE_RESOLUTION,

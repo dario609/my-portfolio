@@ -1481,7 +1481,7 @@ function ProjectGridCard({
               ))}
             </div>
 
-            <div className="shrink-0 self-start">
+            <div className="w-full shrink-0 self-start sm:w-auto">
               <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
             </div>
           </div>
@@ -2491,7 +2491,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       {modalProject ? (
   <div
-    className="fixed inset-0 z-[120] flex items-center justify-center bg-[#020617]/82 px-4 py-6 backdrop-blur-md"
+    className="fixed inset-0 z-[120] flex items-start justify-center bg-[#020617]/82 px-2 py-3 backdrop-blur-md sm:px-4 sm:items-center sm:py-6"
     onClick={() => setSelectedProject(null)}
   >
     <div
@@ -2499,20 +2499,20 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
       aria-modal="true"
       aria-label={`${modalProject.title} details`}
       onClick={(event) => event.stopPropagation()}
-      className="custom-scrollbar relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.98),rgba(5,9,18,0.98))] shadow-[0_30px_120px_rgba(0,0,0,0.5)]"
+      className="custom-scrollbar relative max-h-[calc(100svh-1.5rem)] w-full max-w-[min(100%,94rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.985),rgba(5,9,18,0.985))] shadow-[0_24px_90px_rgba(0,0,0,0.42)] sm:max-h-[92vh]"
     >
       <button
         type="button"
         aria-label="Close details"
         onClick={() => setSelectedProject(null)}
-        className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full sm:right-4 sm:top-4 sm:h-12 sm:w-12 border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
+        className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/35 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white sm:right-4 sm:top-4 sm:h-12 sm:w-12"
       >
-        <X className="h-5 w-5" />
+        <X className="h-4 w-4 sm:h-5 sm:w-5" />
       </button>
 
-      <div className="grid gap-0 lg:grid-cols-[minmax(340px,430px)_minmax(0,1fr)]">
-        <div className="border-b border-white/10 bg-[#071120] p-4 sm:p-6 lg:border-b-0 lg:border-r">
-          <div className="mb-5 flex min-h-[56px] flex-wrap items-start justify-between gap-4">
+      <div className="grid gap-0 lg:grid-cols-[minmax(320px,410px)_minmax(0,1fr)]">
+        <div className="border-b border-white/10 bg-[#071120] p-3 sm:p-5 lg:border-b-0 lg:border-r lg:p-6">
+          <div className="mb-4 flex min-h-[56px] flex-col items-start gap-3 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4">
             <div className="flex flex-wrap gap-2 pr-3">
               {modalProject.categories.map((category) => (
                 <span
@@ -2524,33 +2524,33 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               ))}
             </div>
 
-            <div className="shrink-0 self-start">
+            <div className="w-full shrink-0 self-start sm:w-auto">
               <ProjectRatingStars rating={modalProject.rating} developmentDate={getProjectDevelopmentDate(modalProject)} />
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-[#0b1322] p-3">
+          <div className="rounded-xl border border-white/10 bg-[#0b1322] p-2.5 sm:p-3">
             <div className="relative pt-1">
               {modalProject.badge ? (
-                <div className="pointer-events-none absolute right-3 top-3 z-[4] scale-[0.92] origin-top-right">
+                <div className="pointer-events-none absolute right-2 top-2 z-[4] scale-[0.76] origin-top-right sm:right-3 sm:top-3 sm:scale-[0.92]">
                   <ProjectFeatureBadge badge={modalProject.badge} />
                 </div>
               ) : null}
 
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#0d1628]">
+              <div className="relative aspect-[16/10] max-h-[220px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d1628] sm:max-h-[280px] lg:max-h-none">
                 <Image
                   src={modalProject.image}
                   alt={modalProject.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 430px"
-                  className="object-contain object-center p-2"
+                  className="object-contain object-center p-1.5 sm:p-2"
                 />
               </div>
             </div>
           </div>
 
           {(modalIsMobileProject || modalLinks.length > 0) ? (
-            <div className="mt-5 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+            <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:mt-5 sm:p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                 Live URLs
               </p>
@@ -2576,7 +2576,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         target="_blank"
                         rel="noreferrer"
                         data-cursor="interactive"
-                        className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3"
                       >
                         <div className="min-w-0">
                           <p className="text-sm font-semibold text-white">{item.label}</p>
@@ -2587,7 +2587,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     ) : (
                       <div
                         key={`${modalProject.title}-${item.key}-missing`}
-                        className="rounded-lg border border-dashed border-white/12 bg-white/[0.025] px-4 py-3"
+                        className="rounded-xl border border-dashed border-white/12 bg-white/[0.025] px-3 py-2.5 sm:px-4 sm:py-3"
                       >
                         <p className="text-sm font-semibold text-white">{item.label}</p>
                         <p className="mt-1 text-xs text-white/45">Not added yet</p>
@@ -2604,7 +2604,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           target="_blank"
                           rel="noreferrer"
                           data-cursor="interactive"
-                          className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10"
+                          className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3"
                         >
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-white">{link.label}</p>
@@ -2625,7 +2625,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       target="_blank"
                       rel="noreferrer"
                       data-cursor="interactive"
-                      className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3"
                     >
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-white">{link.label}</p>
@@ -2640,37 +2640,37 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           ) : null}
         </div>
 
-        <div className="p-4 sm:p-6 md:p-8">
+        <div className="p-3.5 sm:p-5 md:p-7 lg:p-8">
           <div className="space-y-6">
-            <div className="space-y-4 pr-10 sm:pr-12">
+            <div className="space-y-3 pr-8 sm:space-y-4 sm:pr-12">
               <div>
-                <h3 className="text-2xl font-bold leading-tight text-white sm:text-3xl md:text-4xl">
+                <h3 className="text-[1.4rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">
                   {modalProject.title}
                 </h3>
               </div>
 
-              <p className="text-base leading-8 text-white/72">
+              <p className="text-sm leading-7 text-white/72 sm:text-base sm:leading-8">
                 {modalProject.description}
               </p>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+            <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                   {modalOverviewLabel}
                 </p>
-                <p className="mt-3 text-sm leading-7 text-white/75">
+                <p className="mt-2.5 text-[13px] leading-6 text-white/75 sm:mt-3 sm:text-sm sm:leading-7">
                   {modalProject.siteInfo?.trim() ||
                     modalProject.overview?.trim() ||
                     getGeneratedBusinessOverview(modalProject)}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                   {modalContributionLabel}
                 </p>
-                <p className="mt-3 text-sm leading-7 text-white/75">
+                <p className="mt-2.5 text-[13px] leading-6 text-white/75 sm:mt-3 sm:text-sm sm:leading-7">
                   {modalProject.experienceSummary?.trim() ||
                     modalProject.contribution?.trim() ||
                     getGeneratedContribution(modalProject)}
@@ -2678,9 +2678,9 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               </div>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
               {modalTags.stackTags.length > 0 ? (
-                <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                     Core tech stack
                   </p>
@@ -2698,7 +2698,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               ) : null}
 
               {modalTags.detailTags.length > 0 ? (
-                <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                     Solution categories
                   </p>
@@ -2717,16 +2717,16 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             </div>
 
             {modalProject.details && modalProject.details.length > 0 ? (
-              <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                   Project highlights
                 </p>
 
-                <ul className="mt-4 space-y-3 text-sm leading-7 text-white/75">
+                <ul className="mt-3 space-y-2.5 text-[13px] leading-6 text-white/75 sm:mt-4 sm:space-y-3 sm:text-sm sm:leading-7">
                   {modalProject.details.map((detail, detailIndex) => (
                     <li
                       key={`${modalProject.title}-detail-line-${detailIndex}`}
-                      className="rounded-lg border border-white/10 bg-black/10 px-4 py-3"
+                      className="rounded-xl border border-white/10 bg-black/10 px-3 py-2.5 sm:px-4 sm:py-3"
                     >
                       {detail}
                     </li>
