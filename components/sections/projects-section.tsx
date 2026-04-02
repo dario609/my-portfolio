@@ -46,7 +46,7 @@ const PROJECT_SORT_OPTIONS: Array<{ value: ProjectSortOption; label: string }> =
 
 const EXTRA_TAG_PATTERN = /^\+\s*\d+$/i;
 const INITIAL_VISIBLE_PROJECTS = 6;
-const LOAD_MORE_STEP = 3;
+const LOAD_MORE_STEP = 6;
 
 const TAG_ALIASES: Record<string, string> = {
   aiagent: "AI Agent",
@@ -1501,7 +1501,7 @@ function ProjectGridCard({
               {projectCategories.map((category) => (
                 <span
                   key={`${project.title}-category-${category}`}
-                  className="inline-flex rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+                  className="inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
                 >
                   {category}
                 </span>
@@ -1565,7 +1565,7 @@ function ProjectGridCard({
                 {visibleStackTags.map((tag) => (
                   <span
                     key={`${project.title}-stack-${tag}`}
-                    className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/82"
+                    className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
                   >
                     {tag}
                   </span>
@@ -1707,7 +1707,7 @@ function ProjectImageCard({
     >
       <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-4">
-          <span className="inline-flex rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200">
+          <span className="inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200">
             {primaryCategory}
           </span>
           <div className="shrink-0 scale-[0.94] origin-right">
@@ -1774,7 +1774,7 @@ function ProjectListCard({
               {projectCategories.map((category) => (
                 <span
                   key={`${project.title}-list-category-${category}`}
-                  className="inline-flex rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+                  className="inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
                 >
                   {category}
                 </span>
@@ -1836,7 +1836,7 @@ function ProjectListCard({
                       {visibleStackTags.map((tag) => (
                         <span
                           key={`${project.title}-list-stack-${tag}`}
-                          className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/82"
+                          className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
                         >
                           {tag}
                         </span>
@@ -1898,7 +1898,7 @@ function ProjectListCard({
                     {visibleDetailTags.map((tag) => (
                       <span
                         key={`${project.title}-list-detail-${tag}`}
-                        className="rounded-lg border border-cyan-400/28 bg-cyan-400/12 px-3 py-1 text-xs font-semibold text-cyan-200"
+                        className="rounded-lg border border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
                       >
                         {tag}
                       </span>
@@ -2716,7 +2716,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     {modalTags.stackTags.map((tag) => (
                       <span
                         key={`${modalProject.title}-stack-${tag}`}
-                        className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/82"
+                        className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
                       >
                         {tag}
                       </span>
