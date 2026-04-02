@@ -1794,7 +1794,8 @@ html[data-theme="light"] .project-medal > div > span:nth-child(2) {
   border-color: rgba(255,255,255,0.10) !important;
 }
 html[data-theme="light"] .project-medal svg {
-  color: rgba(255, 244, 196, 0.95) !important;
+  color: rgba(255,255,255,0.96) !important;
+  fill: currentColor !important;
 }
 html[data-theme="light"] .project-medal [class*="text-white"] {
   color: rgba(255,255,255,0.96) !important;
