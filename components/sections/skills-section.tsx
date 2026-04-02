@@ -11,16 +11,16 @@ export function SkillsSection({ content }: SkillsSectionProps) {
   return (
     <section
       id="skills"
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[var(--bgColor)]"
+      className="relative flex min-h-[100svh] w-full scroll-mt-24 flex-col items-center justify-center overflow-hidden bg-[var(--bgColor)]"
     >
       <div className="absolute inset-0 bg-[url('/stars.svg')] bg-cover bg-center opacity-20" />
       <div className="absolute inset-0 bg-gradient-to-br from-purple-900/10 via-blue-900/10 to-pink-900/10" />
 
-      <div className="constrained-width relative z-20 flex w-full flex-col overflow-hidden p-4 py-16">
+      <div className="constrained-width relative z-20 flex w-full flex-col overflow-hidden px-5 py-20 pt-28 sm:p-4 sm:py-16">
         <div className="relative flex w-full flex-col items-start gap-12">
-          <Reveal className="relative flex w-full flex-row items-center gap-4">
+          <Reveal className="relative flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
             <h2 className="whitespace-nowrap text-2xl font-bold text-white sm:text-3xl md:text-4xl">&lt; Tech Stack /&gt;</h2>
-            <div className="ml-4 h-px flex-1 bg-gradient-to-r from-purple-500 via-pink-500 to-transparent" />
+            <div className="h-px w-full bg-gradient-to-r from-purple-500 via-pink-500 to-transparent sm:ml-4 sm:flex-1" />
           </Reveal>
 
           <div className="relative mt-8 grid w-full grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-10">

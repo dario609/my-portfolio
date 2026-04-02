@@ -10,16 +10,16 @@ export function HeroSection({ content }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[var(--bgColor)]"
+      className="relative flex min-h-[100svh] w-full scroll-mt-24 flex-col items-center justify-center overflow-hidden bg-[var(--bgColor)]"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-pink-900/20" />
       <div className="hero-grid absolute inset-0 opacity-40" />
 
-      <div className="constrained-width relative z-20 flex w-full flex-col items-center justify-center overflow-hidden px-4 py-8 pt-24">
+      <div className="constrained-width relative z-20 flex w-full flex-col items-center justify-center overflow-hidden px-5 pb-12 pt-28 sm:px-4 sm:py-8 sm:pt-24">
         <div className="relative flex w-full flex-col items-center justify-between gap-8 lg:flex-row lg:gap-16">
           <Reveal className="relative flex w-full flex-col items-start justify-center gap-6 lg:w-1/2">
             <p className="text-base uppercase tracking-wider text-white/80 sm:text-lg">HELLO, I&apos;M</p>
-            <h1 className="text-5xl font-bold text-cyan-400 drop-shadow-[0_0_24px_rgba(34,211,238,0.35)] sm:text-6xl md:text-7xl lg:text-8xl">
+            <h1 className="text-4xl font-bold text-cyan-400 drop-shadow-[0_0_24px_rgba(34,211,238,0.35)] sm:text-6xl md:text-7xl lg:text-8xl">
               {content.name}
             </h1>
             <p className="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">{content.role}</p>

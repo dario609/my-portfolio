@@ -1469,7 +1469,7 @@ function ProjectGridCard({
     >
       <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
         <div className="border-b border-white/10 p-4">
-          <div className="mb-5 flex min-h-[54px] items-start justify-between gap-4">
+          <div className="mb-5 flex min-h-[54px] flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
             <div className="flex flex-wrap gap-2 pr-3">
               {projectCategories.map((category) => (
                 <span
@@ -1679,7 +1679,7 @@ function ProjectImageCard({
       className="block h-full cursor-pointer outline-none"
     >
       <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-4">
+        <div className="flex flex-col items-start justify-between gap-3 border-b border-white/10 px-4 py-4 sm:flex-row sm:items-center">
           <span className="inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200">
             {primaryCategory}
           </span>
@@ -2128,12 +2128,12 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     <>
       <section
         id="projects"
-        className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-visible bg-[var(--bgColor)]"
+        className="relative flex min-h-[100svh] w-full scroll-mt-24 flex-col items-center justify-center overflow-visible bg-[var(--bgColor)]"
       >
         <div className="absolute inset-0 bg-[url('/stars.svg')] bg-cover bg-center opacity-20" />
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/10 via-blue-900/10 to-pink-900/10" />
 
-        <div className="constrained-width relative z-20 flex w-full flex-col overflow-visible px-4 py-20">
+        <div className="constrained-width relative z-20 flex w-full flex-col overflow-visible px-5 py-20 pt-28 sm:px-4">
           <div className="relative flex w-full flex-col items-start gap-10">
             <Reveal className="relative flex w-full flex-col gap-5 md:flex-row md:items-end md:justify-between">
               <div className="max-w-3xl space-y-4">
@@ -2167,14 +2167,14 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             </Reveal>
 
             <Reveal className="relative w-full" delay={0.08}>
-              <div className="relative px-14 py-1">
+              <div className="relative px-10 py-1 sm:px-14">
                 <button
                   type="button"
                   onClick={() => scrollCategoryRail("left")}
                   data-cursor="interactive"
                   aria-label="Previous category"
                   disabled={activeCategorySlide <= 0}
-                  className="absolute left-0 top-1/2 z-[5] flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-[linear-gradient(180deg,rgba(24,29,38,0.98),rgba(12,16,24,0.98))] text-white shadow-[0_14px_30px_rgba(0,0,0,0.24)] transition duration-300 hover:border-white/28 hover:bg-[linear-gradient(180deg,rgba(36,41,50,0.98),rgba(18,22,30,0.98))] hover:text-white disabled:cursor-default disabled:opacity-35"
+                  className="absolute left-0 top-1/2 z-[5] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full sm:h-12 sm:w-12 border border-white/18 bg-[linear-gradient(180deg,rgba(24,29,38,0.98),rgba(12,16,24,0.98))] text-white shadow-[0_14px_30px_rgba(0,0,0,0.24)] transition duration-300 hover:border-white/28 hover:bg-[linear-gradient(180deg,rgba(36,41,50,0.98),rgba(18,22,30,0.98))] hover:text-white disabled:cursor-default disabled:opacity-35"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -2213,7 +2213,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   data-cursor="interactive"
                   aria-label="Next category"
                   disabled={activeCategorySlide >= categorySnapPoints.length - 1}
-                  className="absolute right-0 top-1/2 z-[5] flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-[linear-gradient(180deg,rgba(24,29,38,0.98),rgba(12,16,24,0.98))] text-white shadow-[0_14px_30px_rgba(0,0,0,0.24)] transition duration-300 hover:border-white/28 hover:bg-[linear-gradient(180deg,rgba(36,41,50,0.98),rgba(18,22,30,0.98))] hover:text-white disabled:cursor-default disabled:opacity-35"
+                  className="absolute right-0 top-1/2 z-[5] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full sm:h-12 sm:w-12 border border-white/18 bg-[linear-gradient(180deg,rgba(24,29,38,0.98),rgba(12,16,24,0.98))] text-white shadow-[0_14px_30px_rgba(0,0,0,0.24)] transition duration-300 hover:border-white/28 hover:bg-[linear-gradient(180deg,rgba(36,41,50,0.98),rgba(18,22,30,0.98))] hover:text-white disabled:cursor-default disabled:opacity-35"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -2280,14 +2280,14 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             </Reveal>
 
 
-            <div className="relative z-[130] flex w-full flex-col gap-3 sm:-mt-1 sm:flex-row sm:items-start sm:justify-between">
+            <div className="relative z-[130] flex w-full flex-col gap-4 sm:-mt-1 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-h-[28px] text-base font-semibold tracking-[0.01em] text-white/92 sm:text-lg">
                 {sortedProjects.length} suitable {sortedProjects.length === 1 ? "project" : "projects"}
               </div>
 
-              <div className="flex flex-wrap items-start gap-3 self-start sm:ml-auto">
-                <div className="relative z-[240] self-start" ref={sortMenuRef}>
-                  <div className="inline-flex items-center gap-3 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-3 py-3 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+              <div className="flex w-full flex-col items-stretch gap-3 self-start sm:ml-auto sm:w-auto sm:flex-row sm:items-start">
+                <div className="relative z-[240] w-full self-start sm:w-auto" ref={sortMenuRef}>
+                  <div className="inline-flex w-full items-center justify-between gap-3 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-3 py-3 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:w-auto sm:justify-start">
                     <span className="shrink-0 text-sm font-semibold text-white/88">Sort by</span>
                     <button
                       type="button"
@@ -2299,7 +2299,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           return next;
                         });
                       }}
-                      className="flex min-w-[148px] items-center justify-between gap-3 rounded-lg border border-cyan-400/45 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-4 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)] transition duration-300 hover:border-cyan-300/60 hover:text-cyan-50"
+                      className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-lg border border-cyan-400/45 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-4 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)] transition duration-300 hover:border-cyan-300/60 hover:text-cyan-50 sm:min-w-[148px] sm:flex-none"
                       aria-haspopup="listbox"
                       aria-expanded={isSortMenuOpen}
                     >
@@ -2309,7 +2309,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   </div>
 
                   {isSortMenuOpen ? (
-                    <div className="absolute right-0 top-[calc(100%+8px)] z-[320] w-[170px] overflow-hidden rounded-lg border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+                    <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-[320] overflow-hidden rounded-lg border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:left-auto sm:right-0 sm:w-[170px]">
                       <div className="flex flex-col gap-0.5">
                         {PROJECT_SORT_OPTIONS.map((option) => {
                           const isSelected = option.value === projectSort;
@@ -2340,7 +2340,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   ) : null}
                 </div>
 
-                <div className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-2 py-2 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+                <div className="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-2 py-2 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:w-auto sm:justify-start">
                   <span className="px-2 text-sm font-semibold text-white/88">View</span>
                   <div className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-black/15 p-1">
                     <button
@@ -2505,13 +2505,13 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
         type="button"
         aria-label="Close details"
         onClick={() => setSelectedProject(null)}
-        className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
+        className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full sm:right-4 sm:top-4 sm:h-12 sm:w-12 border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
       >
         <X className="h-5 w-5" />
       </button>
 
       <div className="grid gap-0 lg:grid-cols-[minmax(340px,430px)_minmax(0,1fr)]">
-        <div className="border-r border-white/10 bg-[#071120] p-6">
+        <div className="border-b border-white/10 bg-[#071120] p-4 sm:p-6 lg:border-b-0 lg:border-r">
           <div className="mb-5 flex min-h-[56px] flex-wrap items-start justify-between gap-4">
             <div className="flex flex-wrap gap-2 pr-3">
               {modalProject.categories.map((category) => (
@@ -2640,11 +2640,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           ) : null}
         </div>
 
-        <div className="p-6 md:p-8">
+        <div className="p-4 sm:p-6 md:p-8">
           <div className="space-y-6">
-            <div className="space-y-4 pr-12">
+            <div className="space-y-4 pr-10 sm:pr-12">
               <div>
-                <h3 className="text-3xl font-bold leading-tight text-white md:text-4xl">
+                <h3 className="text-2xl font-bold leading-tight text-white sm:text-3xl md:text-4xl">
                   {modalProject.title}
                 </h3>
               </div>

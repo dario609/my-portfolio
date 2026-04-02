@@ -95,12 +95,6 @@ export function SpaceHeroCanvas() {
     let height = 0;
     let sphereRotation = 0;
     let lastBurstTime = 0;
-    let isPaused = false;
-
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
     let stars: Star[] = [];
     let spherePoints: SpherePoint[] = [];
@@ -120,7 +114,7 @@ export function SpaceHeroCanvas() {
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const starCount = Math.floor((width * height) / (isCoarsePointer ? 12000 : 8000));
+      const starCount = Math.floor((width * height) / 8000);
       stars = Array.from({ length: starCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -131,7 +125,7 @@ export function SpaceHeroCanvas() {
       }));
 
       const sphereRadius = 0.2 * Math.min(width, height);
-      spherePoints = createSpherePoints(sphereRadius, isCoarsePointer ? 96 : 150);
+      spherePoints = createSpherePoints(sphereRadius, 150);
 
       orbiters = [
         {
@@ -164,7 +158,7 @@ export function SpaceHeroCanvas() {
         },
       ];
 
-      meteors = Array.from({ length: isCoarsePointer ? 3 : 5 }, () => ({
+      meteors = Array.from({ length: 5 }, () => ({
         x: Math.random() * width,
         y: Math.random() * height * 0.5,
         speed: Math.random() * 3 + 2.5,
@@ -343,7 +337,7 @@ export function SpaceHeroCanvas() {
       ctx.fillStyle = flare;
       ctx.fill();
 
-      for (let i = 0; i < (isCoarsePointer ? 24 : 40); i++) {
+      for (let i = 0; i < 40; i++) {
         const angle = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.8;
         const velocity = Math.random() * 5 + 3;
 
@@ -413,11 +407,6 @@ export function SpaceHeroCanvas() {
     };
 
     const render = () => {
-      if (isPaused) {
-        animationId = 0;
-        return;
-      }
-
       ctx.clearRect(0, 0, width, height);
 
       drawStars();
@@ -428,22 +417,12 @@ export function SpaceHeroCanvas() {
       animationId = window.requestAnimationFrame(render);
     };
 
-    const onVisibilityChange = () => {
-      isPaused = document.hidden;
-
-      if (!isPaused && animationId === 0) {
-        animationId = window.requestAnimationFrame(render);
-      }
-    };
-
     setup();
     window.addEventListener("resize", setup);
-    document.addEventListener("visibilitychange", onVisibilityChange);
     render();
 
     return () => {
       window.removeEventListener("resize", setup);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.cancelAnimationFrame(animationId);
     };
   }, []);
