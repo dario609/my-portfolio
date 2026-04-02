@@ -45,20 +45,8 @@ const PROJECT_SORT_OPTIONS: Array<{ value: ProjectSortOption; label: string }> =
 ];
 
 const EXTRA_TAG_PATTERN = /^\+\s*\d+$/i;
-
-const PROJECT_VIEW_CONFIG: Record<ProjectViewMode, { initial: number; step: number }> = {
-  cards: { initial: 6, step: 6 },
-  image: { initial: 10, step: 10 },
-  list: { initial: 10, step: 10 },
-};
-
-function getInitialVisibleCount(view: ProjectViewMode) {
-  return PROJECT_VIEW_CONFIG[view].initial;
-}
-
-function getLoadMoreStep(view: ProjectViewMode) {
-  return PROJECT_VIEW_CONFIG[view].step;
-}
+const INITIAL_VISIBLE_PROJECTS = 6;
+const LOAD_MORE_STEP = 6;
 
 const TAG_ALIASES: Record<string, string> = {
   aiagent: "AI Agent",
@@ -970,34 +958,30 @@ function ProjectRatingStars({
       <div className="flex items-center gap-1" aria-hidden="true">
         {Array.from({ length: 5 }, (_, index) => {
           const fillPercent = getStarFillPercent(normalizedRating, index);
-          const gradientId = `project-rating-star-gradient-${index}-${Math.round(normalizedRating * 10)}`;
-          const fillColor = fillPercent >= 100 ? "#facc15" : fillPercent <= 0 ? "#cbd5e1" : `url(#${gradientId})`;
 
           return (
             <span
               key={`project-rating-star-${index}`}
-              className="inline-flex h-4 w-4 items-center justify-center"
+              className="relative inline-flex h-4 w-4 items-center justify-center overflow-hidden"
+              style={{ color: "#dbe4ef" }}
             >
-              <svg
-                viewBox="0 0 24 24"
+              <Star
                 className="h-4 w-4"
-                aria-hidden="true"
-              >
-                {fillPercent > 0 && fillPercent < 100 ? (
-                  <defs>
-                    <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#facc15" />
-                      <stop offset={`${fillPercent}%`} stopColor="#facc15" />
-                      <stop offset={`${fillPercent}%`} stopColor="#cbd5e1" />
-                      <stop offset="100%" stopColor="#cbd5e1" />
-                    </linearGradient>
-                  </defs>
-                ) : null}
-                <path
-                  d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.77l-5.86 3.08 1.12-6.53L2.5 9.39l6.56-.95L12 2.5z"
-                  fill={fillColor}
-                />
-              </svg>
+                strokeWidth={1.9}
+                style={{ fill: "#dbe4ef", stroke: "#94a3b8" }}
+              />
+              {fillPercent > 0 ? (
+                <span
+                  className="absolute inset-y-0 left-0 overflow-hidden"
+                  style={{ width: `${fillPercent}%` }}
+                >
+                  <Star
+                    className="h-4 w-4"
+                    strokeWidth={1.9}
+                    style={{ fill: "#facc15", stroke: "#eab308" }}
+                  />
+                </span>
+              ) : null}
             </span>
           );
         })}
@@ -2006,11 +1990,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const sortMenuRef = useRef<HTMLDivElement | null>(null);
   const [categorySnapPoints, setCategorySnapPoints] = useState<number[]>([0]);
   const [activeCategorySlide, setActiveCategorySlide] = useState(0);
-  const [visibleCountByView, setVisibleCountByView] = useState<Record<ProjectViewMode, number>>(() => ({
-    cards: getInitialVisibleCount("cards"),
-    image: getInitialVisibleCount("image"),
-    list: getInitialVisibleCount("list"),
-  }));
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
   const [expandedStackTags, setExpandedStackTags] = useState<Record<string, boolean>>({});
@@ -2123,11 +2103,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   );
 
   useEffect(() => {
-    setVisibleCountByView({
-      cards: getInitialVisibleCount("cards"),
-      image: getInitialVisibleCount("image"),
-      list: getInitialVisibleCount("list"),
-    });
+    setVisibleCount(INITIAL_VISIBLE_PROJECTS);
     setExpandedDetailTags({});
     setExpandedStackTags({});
   }, [activeCategory, selectedStackFilters, projectSearch, projectSort]);
@@ -2163,7 +2139,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     };
   }, [selectedProject]);
 
-  const visibleCount = visibleCountByView[projectView] ?? getInitialVisibleCount(projectView);
   const visibleProjects = sortedProjects.slice(0, visibleCount);
   const remainingProjects = Math.max(sortedProjects.length - visibleProjects.length, 0);
   const hasMoreProjects = remainingProjects > 0;
@@ -2476,7 +2451,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     })}
                   </div>
                 ) : projectView === "image" ? (
-                  <div className="relative z-10 mt-1 grid w-full grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-5">
+                  <div className="relative z-10 mt-1 grid w-full grid-cols-2 gap-5 lg:grid-cols-3 xl:grid-cols-4">
                     {visibleProjects.map((project, index) => {
                       const openProject = () => setSelectedProject(project);
                       const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -2535,12 +2510,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   <Reveal className="flex w-full justify-center" delay={0.2}>
                     <button
                       type="button"
-                      onClick={() =>
-                        setVisibleCountByView((current) => ({
-                          ...current,
-                          [projectView]: (current[projectView] ?? getInitialVisibleCount(projectView)) + getLoadMoreStep(projectView),
-                        }))
-                      }
+                      onClick={() => setVisibleCount((current) => current + LOAD_MORE_STEP)}
                       className="group inline-flex min-w-[220px] items-center justify-center gap-3 rounded-lg border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(34,211,238,0.14),rgba(34,211,238,0.08))] px-6 py-3 text-sm font-semibold text-cyan-100 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-md transition duration-300 hover:border-cyan-300/60 hover:bg-[linear-gradient(180deg,rgba(34,211,238,0.2),rgba(34,211,238,0.12))] hover:text-white"
                     >
                       More projects
