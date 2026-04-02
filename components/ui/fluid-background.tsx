@@ -64,6 +64,15 @@ export function FluidBackground() {
     let raf = 0;
     let width = 0;
     let height = 0;
+    let isPaused = false;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const starDensityDivisor = isCoarsePointer ? 18000 : 11000;
+    const baseParticleCount = isCoarsePointer ? 16 : 26;
+    const maxParticleCount = isCoarsePointer ? 18 : 32;
 
     const pointer = {
       x: 0,
@@ -115,7 +124,7 @@ export function FluidBackground() {
 
       focus = getFocusPoint();
 
-      stars = Array.from({ length: Math.floor((width * height) / 11000) }, () => ({
+      stars = Array.from({ length: Math.floor((width * height) / starDensityDivisor) }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         size: randomBetween(0.6, 1.8),
@@ -123,7 +132,7 @@ export function FluidBackground() {
         speed: randomBetween(0.002, 0.01),
       }));
 
-      particles = Array.from({ length: 26 }, () => createParticle());
+      particles = Array.from({ length: baseParticleCount }, () => createParticle());
     };
 
     const onMove = (event: MouseEvent) => {
@@ -137,6 +146,11 @@ export function FluidBackground() {
     };
 
     const render = () => {
+      if (isPaused) {
+        raf = 0;
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
       const bg = ctx.createLinearGradient(0, 0, width, height);
@@ -202,7 +216,7 @@ export function FluidBackground() {
         ctx.restore();
       }
 
-      if (particles.length < 32 && Math.random() < 0.02) {
+      if (particles.length < maxParticleCount && Math.random() < 0.02) {
         particles.push(createParticle());
       }
 
@@ -221,18 +235,28 @@ export function FluidBackground() {
       raf = window.requestAnimationFrame(render);
     };
 
+    const onVisibilityChange = () => {
+      isPaused = document.hidden;
+
+      if (!isPaused && raf === 0) {
+        raf = window.requestAnimationFrame(render);
+      }
+    };
+
     resize();
     render();
 
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mouseleave", onLeave);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       window.cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 

@@ -2,11 +2,14 @@
 
 import Image from "next/image";
 import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, ChevronLeft, ChevronRight, Cloud, Gamepad2, HeartPulse, Hexagon, Landmark, LayoutGrid, MessageCircle, Palette, PenTool, Rows3, Search, Smartphone, Sparkles, Star, Store, Users, X, ImageIcon } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Reveal } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { ProjectLoadMoreButton } from "@/components/sections/projects/project-load-more-button";
+import { ProjectRatingStars } from "@/components/sections/projects/project-rating-stars";
+import { getProjectViewConfig, type ProjectViewMode } from "@/components/sections/projects/view-config";
 import { DEFAULT_PROJECT_CATEGORY_ID, buildProjectCategoryDefinitions, resolveProjectCategoryIds } from "@/lib/portfolio-taxonomy";
 import type { Project, ProjectCategory, ProjectLink, SiteContent } from "@/types/portfolio";
 
@@ -33,8 +36,6 @@ type ProjectSortOption =
   | "title-asc"
   | "title-desc";
 
-type ProjectViewMode = "cards" | "list" | "image";
-
 const PROJECT_SORT_OPTIONS: Array<{ value: ProjectSortOption; label: string }> = [
   { value: "latest", label: "Latest" },
   { value: "oldest", label: "Oldest" },
@@ -45,9 +46,6 @@ const PROJECT_SORT_OPTIONS: Array<{ value: ProjectSortOption; label: string }> =
 ];
 
 const EXTRA_TAG_PATTERN = /^\+\s*\d+$/i;
-const INITIAL_VISIBLE_PROJECTS = 6;
-const LOAD_MORE_STEP = 6;
-
 const TAG_ALIASES: Record<string, string> = {
   aiagent: "AI Agent",
   "ai development": "AI Development",
@@ -95,6 +93,10 @@ const TAG_ALIASES: Record<string, string> = {
   ios: "iOS",
   android: "Android",
 };
+
+const projectTagGroupsCache = new WeakMap<Project, { stackTags: string[]; detailTags: string[] }>();
+const projectSearchTextCache = new WeakMap<Project, string>();
+const projectFilterSearchTextCache = new WeakMap<Project, string>();
 
 const STACK_TAGS = new Set(
   [
@@ -243,6 +245,11 @@ function getFallbackStackTags(project: Project, legacyTags: string[]) {
 }
 
 function getProjectTagGroups(project: Project) {
+  const cachedTagGroups = projectTagGroupsCache.get(project);
+  if (cachedTagGroups) {
+    return cachedTagGroups;
+  }
+
   const legacyTags = getCleanLegacyTags(project);
 
   const explicitStackTags = uniqueTags(
@@ -260,12 +267,15 @@ function getProjectTagGroups(project: Project) {
     explicitStackTags.length > 0 ? [...explicitStackTags, ...inferredStackTags] : inferredStackTags,
   );
 
-  return {
+  const resolvedTagGroups = {
     stackTags: resolvedStackTags.length > 0 ? resolvedStackTags : getFallbackStackTags(project, legacyTags),
     detailTags: uniqueTags(
       explicitDetailTags.length > 0 ? [...explicitDetailTags, ...inferredDetailTags] : inferredDetailTags,
     ),
   };
+
+  projectTagGroupsCache.set(project, resolvedTagGroups);
+  return resolvedTagGroups;
 }
 
 function isValidUrl(url?: string | null) {
@@ -931,68 +941,6 @@ function normalizeProjectRating(rating?: number | null) {
   return Math.max(0, Math.min(FIVE_STAR_BADGE_RATING, rating));
 }
 
-function formatProjectRating(rating: number) {
-  return Number.isInteger(rating) ? `${rating.toFixed(0)}.0` : rating.toFixed(1);
-}
-
-function getStarFillPercent(rating: number, starIndex: number) {
-  const rawFill = (rating - starIndex) * 100;
-  return Math.max(0, Math.min(100, rawFill));
-}
-
-function ProjectRatingStars({
-  rating,
-  developmentDate,
-}: {
-  rating?: number | null;
-  developmentDate?: string | null;
-}) {
-  const normalizedRating = normalizeProjectRating(rating);
-  const normalizedDevelopmentDate = developmentDate?.trim();
-
-  return (
-    <div
-      className="project-rating-badge ml-auto flex shrink-0 flex-col items-end justify-center rounded-[12px] border border-cyan-400/30 px-3.5 py-2 text-right shadow-[0_8px_18px_rgba(15,23,42,0.05)]"
-      aria-label={`${formatProjectRating(normalizedRating)} star rating${normalizedDevelopmentDate ? `, built ${normalizedDevelopmentDate}` : ""}`}
-    >
-      <div className="flex items-center gap-1" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, index) => {
-          const fillPercent = getStarFillPercent(normalizedRating, index);
-
-          return (
-            <span
-              key={`project-rating-star-${index}`}
-              className="relative inline-flex h-4 w-4 items-center justify-center overflow-hidden"
-              style={{ color: "#dbe4ef" }}
-            >
-              <Star
-                className="h-4 w-4"
-                strokeWidth={1.9}
-                style={{ fill: "#dbe4ef", stroke: "#94a3b8" }}
-              />
-              {fillPercent > 0 ? (
-                <span
-                  className="absolute inset-y-0 left-0 overflow-hidden"
-                  style={{ width: `${fillPercent}%` }}
-                >
-                  <Star
-                    className="h-4 w-4"
-                    strokeWidth={1.9}
-                    style={{ fill: "#facc15", stroke: "#eab308" }}
-                  />
-                </span>
-              ) : null}
-            </span>
-          );
-        })}
-      </div>
-      <span className="mt-1 whitespace-nowrap text-[11px] font-medium text-slate-500">
-        {formatProjectRating(normalizedRating)} / 5{normalizedDevelopmentDate ? ` · ${normalizedDevelopmentDate}` : ""}
-      </span>
-    </div>
-  );
-}
-
 type ProjectProfile = {
   label: string;
   audience: string;
@@ -1011,7 +959,12 @@ function getStableIndex(input: string, size: number) {
 }
 
 function getProjectSearchText(project: Project) {
-  return [
+  const cachedSearchText = projectSearchTextCache.get(project);
+  if (cachedSearchText) {
+    return cachedSearchText;
+  }
+
+  const normalizedSearchText = [
     project.title,
     project.description,
     ...(project.tags ?? []),
@@ -1022,14 +975,22 @@ function getProjectSearchText(project: Project) {
   ]
     .join(" ")
     .toLowerCase();
+
+  projectSearchTextCache.set(project, normalizedSearchText);
+  return normalizedSearchText;
 }
 
 function getProjectFilterSearchText(project: Project) {
+  const cachedFilterSearchText = projectFilterSearchTextCache.get(project);
+  if (cachedFilterSearchText) {
+    return cachedFilterSearchText;
+  }
+
   const { detailTags, stackTags } = getProjectTagGroups(project);
   const links = getProjectLinks(project);
   const generatedProfile = inferProjectProfile(project);
 
-  return [
+  const normalizedFilterSearchText = [
     project.title,
     project.description,
     ...(project.categories ?? []),
@@ -1053,6 +1014,9 @@ function getProjectFilterSearchText(project: Project) {
   ]
     .join(" ")
     .toLowerCase();
+
+  projectFilterSearchTextCache.set(project, normalizedFilterSearchText);
+  return normalizedFilterSearchText;
 }
 
 function matchesProjectKeywordSearch(project: Project, query: string) {
@@ -1981,6 +1945,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>(DEFAULT_PROJECT_CATEGORY_ID);
   const [selectedStackFilters, setSelectedStackFilters] = useState<string[]>([]);
   const [projectSearch, setProjectSearch] = useState("");
+  const deferredProjectSearch = useDeferredValue(projectSearch);
   const [projectSort, setProjectSort] = useState<ProjectSortOption>("latest");
   const [projectView, setProjectView] = useState<ProjectViewMode>("cards");
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
@@ -1990,7 +1955,8 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const sortMenuRef = useRef<HTMLDivElement | null>(null);
   const [categorySnapPoints, setCategorySnapPoints] = useState<number[]>([0]);
   const [activeCategorySlide, setActiveCategorySlide] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
+  const initialVisibleProjects = getProjectViewConfig(projectView).initial;
+  const [visibleCount, setVisibleCount] = useState(initialVisibleProjects);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
   const [expandedStackTags, setExpandedStackTags] = useState<Record<string, boolean>>({});
@@ -2077,7 +2043,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   }, [activeCategory, activeCategoryIndex, categorySnapPoints]);
 
   const filteredProjects = useMemo(() => {
-    const normalizedQuery = projectSearch.trim().toLowerCase();
+    const normalizedQuery = deferredProjectSearch.trim().toLowerCase();
 
     return content.projects.filter((project) => {
       const { stackTags } = getProjectTagGroups(project);
@@ -2095,7 +2061,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       return matchesCategory && matchesSelectedStack && matchesSearch;
     });
-  }, [activeCategory, categoryDefinitions, content.projects, projectSearch, selectedStackFilters]);
+  }, [activeCategory, categoryDefinitions, content.projects, deferredProjectSearch, selectedStackFilters]);
 
   const sortedProjects = useMemo(
     () => sortProjects(filteredProjects, projectSort),
@@ -2103,10 +2069,10 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   );
 
   useEffect(() => {
-    setVisibleCount(INITIAL_VISIBLE_PROJECTS);
+    setVisibleCount(getProjectViewConfig(projectView).initial);
     setExpandedDetailTags({});
     setExpandedStackTags({});
-  }, [activeCategory, selectedStackFilters, projectSearch, projectSort]);
+  }, [activeCategory, deferredProjectSearch, projectSort, projectView, selectedStackFilters]);
 
   useEffect(() => {
     function handleSortMenuPointerDown(event: MouseEvent) {
@@ -2451,7 +2417,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     })}
                   </div>
                 ) : projectView === "image" ? (
-                  <div className="relative z-10 mt-1 grid w-full grid-cols-2 gap-5 lg:grid-cols-3 xl:grid-cols-4">
+                  <div className="relative z-10 mt-1 grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                     {visibleProjects.map((project, index) => {
                       const openProject = () => setSelectedProject(project);
                       const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -2508,16 +2474,13 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
                 {hasMoreProjects ? (
                   <Reveal className="flex w-full justify-center" delay={0.2}>
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount((current) => current + LOAD_MORE_STEP)}
-                      className="group inline-flex min-w-[220px] items-center justify-center gap-3 rounded-lg border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(34,211,238,0.14),rgba(34,211,238,0.08))] px-6 py-3 text-sm font-semibold text-cyan-100 shadow-[0_18px_45px_rgba(0,0,0,0.28)] backdrop-blur-md transition duration-300 hover:border-cyan-300/60 hover:bg-[linear-gradient(180deg,rgba(34,211,238,0.2),rgba(34,211,238,0.12))] hover:text-white"
-                    >
-                      More projects
-                      <span className="rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1 text-xs text-white/75 transition duration-300 group-hover:text-white">
-                        {remainingProjects} left
-                      </span>
-                    </button>
+                    <ProjectLoadMoreButton
+                      remainingProjects={remainingProjects}
+                      onClick={() => {
+                        const { step } = getProjectViewConfig(projectView);
+                        setVisibleCount((current) => current + step);
+                      }}
+                    />
                   </Reveal>
                 ) : null}
               </>
