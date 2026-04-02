@@ -23,12 +23,12 @@ export function SkillsSection({ content }: SkillsSectionProps) {
             <div className="h-px w-full bg-gradient-to-r from-purple-500 via-pink-500 to-transparent sm:ml-4 sm:flex-1" />
           </Reveal>
 
-          <div className="relative mt-8 grid w-full grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-10">
+          <div className="relative mt-8 grid w-full grid-cols-4 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-10">
             {content.skills.map((skill, index) => (
               <Reveal key={skill.name} delay={Math.min(index * 0.02, 0.18)}>
-                <SpotlightCard className="group relative aspect-square w-full rounded-lg border border-white/10 bg-white/5 p-4 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10">
+                <SpotlightCard className="group relative aspect-square w-full rounded-lg border border-white/10 bg-white/5 p-2 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10 sm:p-3 md:p-4">
                   <div className="relative flex h-full w-full flex-col items-center justify-center gap-2">
-                    <div className="relative flex h-12 w-12 items-center justify-center sm:h-16 sm:w-16">
+                    <div className="relative flex h-8 w-8 items-center justify-center sm:h-12 sm:w-12 md:h-14 md:w-14 lg:h-16 lg:w-16">
                       {skill.icon ? (
                         <Image
                           src={skill.icon}
@@ -43,7 +43,7 @@ export function SkillsSection({ content }: SkillsSectionProps) {
                         </div>
                       )}
                     </div>
-                    <p className="text-center text-xs font-medium leading-tight text-white sm:text-sm">{skill.name}</p>
+                    <p className="text-center text-[10px] font-medium leading-tight text-white sm:text-xs md:text-sm">{skill.name}</p>
                   </div>
                 </SpotlightCard>
               </Reveal>

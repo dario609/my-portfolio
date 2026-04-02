@@ -22,18 +22,11 @@ const SpaceHeroCanvas = dynamic(
   { ssr: false },
 );
 
-export function ClientBackgroundEffects() {
+export function ClientEffects() {
   return (
     <>
       <FluidBackground />
       <AnimatedCursor />
-    </>
-  );
-}
-
-export function ClientForegroundEffects() {
-  return (
-    <>
       <ScrollToTopButton />
       <SpaceHeroCanvas />
     </>
