@@ -3880,34 +3880,6 @@ export const siteContent: SiteContent = {
       "badge": "Portfolio"
     },
     {
-      "title": "GreenDropShip",
-      "description": "GreenDropShip is a United States–based dropshipping supplier that provides online merchants access to over 20,000 natural, organic, gourmet, and specialty products with fulfillment from US warehouses in Pennsylvania and California. I developed and optimized its platform to improve product presentation, streamline browsing and data feeds for merchants, and support longterm engagement and growth. (wordpress) medical + medicine shop",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EGreenDropShip%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://greendropship.com",
-      "tags": [
-        "wordpress  medical",
-        "medicine shop",
-        "000 natural",
-        "organic"
-      ],
-      "categories": [
-        "E-commerce",
-        "Health",
-        "Business"
-      ],
-      "stackTags": [],
-      "detailTags": [
-        "wordpress  medical",
-        "medicine shop",
-        "000 natural",
-        "organic",
-        "gourmet"
-      ],
-      "developmentDate": "Oct 2019",
-      "badge": "Store",
-      "rating": 5.0
-    },
-    {
       "title": "Live Free Armory",
       "description": "Live Free Armory is a firearms manufacturer based in Palm Bay, Florida, USA, founded in 2014 and known for producing AR rifles, slides, and precision firearm components using advanced CNC machining. I developed and refined its product-focused website to clearly present firearm models, improve product navigation, and support customer engagement for direct sales and dealer discovery. (vue.js) rifle shop",
       "image": "/assets/projects/livefreearmory.png",
@@ -3933,41 +3905,6 @@ export const siteContent: SiteContent = {
       ],
       "developmentDate": "May 2024",
       "badge": "Store",
-      "rating": 5
-    },
-    {
-      "title": "Ballsy Media",
-      "description": "Ballsy Media is a digital agency based in Northumberland, United Kingdom, specializing in web design, development, branding, SEO, and digital marketing services for businesses. I developed and structured the agency website to showcase services, portfolio projects, and lead-generation flows, improving brand visibility and helping attract new clients. (wordpress+bootstrap+element) start strong animation + UI/UX + fantasy",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EBallsy%20Media%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EAgency%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://ballsymedia.co.uk",
-      "tags": [
-        "element  start strong animation",
-        "fantasy",
-        "United Kingdom",
-        "specializing in web design",
-        "WordPress",
-        "Bootstrap",
-        "SEO"
-      ],
-      "categories": [
-        "Agency",
-        "Portfolio",
-        "Business"
-      ],
-      "stackTags": [
-        "WordPress",
-        "Bootstrap",
-        "SEO"
-      ],
-      "detailTags": [
-        "element  start strong animation",
-        "fantasy",
-        "United Kingdom",
-        "specializing in web design",
-        "development"
-      ],
-      "developmentDate": "Feb 2020",
-      "badge": "Featured",
       "rating": 5
     },
     {
@@ -4165,37 +4102,6 @@ export const siteContent: SiteContent = {
       ]
     },
     {
-      "title": "BootstrapDash Laravel Templates",
-      "description": "BootstrapDash Laravel Templates is a recommended admin/dashboard theme direction saved in my portfolio for inspiration and benchmarking. It is not presented as shipped client work — I keep it as a reference for stronger structure, polish, and reusable UX ideas.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ELaraveltemplates%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EThemes%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://www.bootstrapdash.com/laraveltemplates",
-      "tags": [],
-      "categories": [
-        "Themes",
-        "Web Apps"
-      ],
-      "stackTags": [
-        "Reference"
-      ],
-      "detailTags": [
-        "Reference",
-        "Theme",
-        "Admin UI"
-      ],
-      "developmentDate": "Apr 2019",
-      "badge": "Theme",
-      "rating": 5,
-      "entryType": "theme",
-      "recommended": true,
-      "overview": "This entry is a curated reference from bootstrapdash.com, used to study information density, clear dashboard hierarchy, and reusable UI patterns. I use it as design direction when shaping similar portfolio work, especially where clean structure and reusable patterns matter.",
-      "contribution": "I did not build this site as client work. I saved it as a recommended reference to analyze dashboard structure, component consistency, and admin UX inspiration before translating those ideas into my own implementations.",
-      "details": [
-        "Reference type: recommended theme/demo entry, not shipped project work.",
-        "Why it is useful: strong information density, clear dashboard hierarchy, and reusable UI patterns.",
-        "How I use it: to benchmark dashboard structure, component consistency, and admin UX inspiration in future builds."
-      ]
-    },
-    {
       "title": "Hope UI Bootstrap 5",
       "description": "Hope UI Bootstrap 5 is a recommended admin/dashboard theme direction saved in my portfolio for inspiration and benchmarking. It is not presented as shipped client work — I keep it as a reference for stronger structure, polish, and reusable UX ideas.",
       "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EHopeuibootstrap5admintemplate%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EThemes%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
@@ -4228,7 +4134,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Darrel Wilson Reference Site",
       "description": "Darrel Wilson Reference Site is a recommended service and portfolio reference saved in my portfolio for inspiration and benchmarking. It is not presented as shipped client work — I keep it as a reference for stronger structure, polish, and reusable UX ideas.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EDarrelwilson%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EThemes%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/darrelwilson.png",
       "href": "https://darrelwilson.com",
       "tags": [],
       "categories": [
@@ -4284,34 +4190,6 @@ export const siteContent: SiteContent = {
         "Why it is useful: strong content section clarity, lead-generation structure, and fast-loading layout decisions.",
         "How I use it: to benchmark portfolio inspiration, service page ideas, and content hierarchy in future builds."
       ]
-    },
-    {
-      "title": "RunwayML",
-      "description": "Runwayml is part of my portfolio as a digital experience project. I used React, Next.js, Tailwind CSS to shape a cleaner interface, stronger performance, and a more polished experience around vercel  General.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ERunwayml%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EAI%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://runwayml.com",
-      "tags": [
-        "vercel General",
-        "React",
-        "Next.js",
-        "Tailwind CSS"
-      ],
-      "categories": [
-        "AI",
-        "Web Apps"
-      ],
-      "stackTags": [
-        "React",
-        "Next.js",
-        "Tailwind CSS",
-        "Vercel"
-      ],
-      "detailTags": [
-        "vercel General"
-      ],
-      "developmentDate": "Jul 2019",
-      "badge": "AI",
-      "rating": 5.0
     },
     {
       "title": "Lancer",
@@ -4462,7 +4340,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Albion Shire",
       "description": "Albionshire is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around General.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EAlbionshire%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/albionshire.png",
       "href": "https://albionshire.co.uk",
       "tags": [],
       "categories": [
@@ -4528,7 +4406,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Sundayredgolf",
       "description": "- A site designed for the golf community, blending sports with a strong community vibe.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ESundayredgolf%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EFinance%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/sundayredgolf.png",
       "href": "https://sundayredgolf.com",
       "tags": [],
       "categories": [
@@ -4544,7 +4422,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Gladiatorboost",
       "description": "- Gaming services marketplace with engaging UI to captivate users similar to sports entertainment.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EGladiatorboost%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EGaming%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/gladiatorboost.png",
       "href": "https://gladiatorboost.com",
       "tags": [],
       "categories": [
@@ -4571,21 +4449,6 @@ export const siteContent: SiteContent = {
       "detailTags": [],
       "developmentDate": "Mar 2021",
       "badge": "Store",
-      "rating": 5
-    },
-    {
-      "title": "Terem",
-      "description": "Terem is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around General.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ETerem%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://www.terem.com.au",
-      "tags": [],
-      "categories": [
-        "Business"
-      ],
-      "stackTags": [],
-      "detailTags": [],
-      "developmentDate": "Jan 2019",
-      "badge": "Featured",
       "rating": 5
     },
     {
@@ -4636,7 +4499,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Metensolutions",
       "description": "Metensolutions is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around General.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EMetensolutions%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/metensolutions.png",
       "href": "https://metensolutions.com",
       "tags": [],
       "categories": [
@@ -4964,7 +4827,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Moonworks",
       "description": "Moonworks is part of my portfolio as a commerce storefront project. I used Shopify to shape a cleaner interface, stronger performance, and a more polished experience around shopify.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EMoonworks%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/moonworks.png",
       "href": "https://www.moonworks.be",
       "tags": [
         "Shopify"
@@ -5040,7 +4903,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Virtualfi",
       "description": "Virtualfi is part of my portfolio as a commerce storefront project. I used Shopify to shape a cleaner interface, stronger performance, and a more polished experience around shopify.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EVirtualfi%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/virtualfi.png",
       "href": "https://virtualfi.com",
       "tags": [
         "Shopify"
@@ -5075,26 +4938,6 @@ export const siteContent: SiteContent = {
         "coin Shopify"
       ],
       "developmentDate": "Mar 2016",
-      "badge": "Store",
-      "rating": 5
-    },
-    {
-      "title": "Fantasy Click Dev Portfolio",
-      "description": "Fantasy Click Dev Portfolio is part of my portfolio as a commerce storefront project. I used Shopify to shape a cleaner interface, stronger performance, and a more polished experience around fantasy click dev portfolio Shopify.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EFantasy%20Click%20Dev%20Portfolio%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://yevhenii-hrinchenko.vercel.app",
-      "tags": [
-        "Shopify"
-      ],
-      "categories": [
-        "E-commerce",
-        "Portfolio"
-      ],
-      "stackTags": [
-        "Shopify"
-      ],
-      "detailTags": [],
-      "developmentDate": "May 2019",
       "badge": "Store",
       "rating": 5
     },
@@ -5286,7 +5129,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Loughercontemporary",
       "description": "Loughercontemporary is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ELoughercontemporary%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/loughercontemporary.png",
       "href": "https://www.loughercontemporary.com",
       "tags": [
         "odoo"
@@ -5324,7 +5167,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Home",
       "description": "Home is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EHome%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/kasino330.png",
       "href": "https://kasino323.com/home",
       "tags": [
         "odoo"
@@ -5356,27 +5199,6 @@ export const siteContent: SiteContent = {
         "odoo"
       ],
       "developmentDate": "Oct 2022",
-      "badge": "Featured",
-      "rating": 5
-    },
-    {
-      "title": "F75mb5oq4",
-      "description": "F75mb5oq4 is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around interview video call.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EF75mb5oq4%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://www.videoask.com/f75mb5oq4",
-      "tags": [
-        "interview video call",
-        "interview video call odoo"
-      ],
-      "categories": [
-        "Business"
-      ],
-      "stackTags": [],
-      "detailTags": [
-        "interview video call",
-        "interview video call odoo"
-      ],
-      "developmentDate": "Apr 2020",
       "badge": "Featured",
       "rating": 5
     },
@@ -5427,7 +5249,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Dolinskigroup",
       "description": "Dolinskigroup is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around UX odoo.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EDolinskigroup%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/dolinskigroup.png",
       "href": "https://dolinskigroup.com",
       "tags": [
         "UX odoo"
@@ -5446,7 +5268,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Pureliteelectrical",
       "description": "Pureliteelectrical is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EPureliteelectrical%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/pureliteelectrical.png",
       "href": "https://pureliteelectrical.com",
       "tags": [
         "odoo"
@@ -5503,7 +5325,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Arealhomeaway",
       "description": "Arealhomeaway is part of my portfolio as a digital experience project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around odoo.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EArealhomeaway%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EBusiness%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/arealhomeaway.png",
       "href": "https://arealhomeaway.com",
       "tags": [
         "odoo"
@@ -5626,7 +5448,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Signagecrafts",
       "description": "Built a secure and fast Shopify store with multiple payment options and performance boosted by Cloudflare CDN and LazySizes.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ESignagecrafts%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/signagecrafts.png",
       "href": "https://signagecrafts.ca",
       "tags": [],
       "categories": [
@@ -5759,7 +5581,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Onleyvisuals",
       "description": "Created a Wix eCommerce site optimized with Google Cloud CDN, Facebook Pixel for tracking and enhanced performance using",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EOnleyvisuals%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/onleyvisuals.png",
       "href": "https://www.onleyvisuals.com",
       "tags": [],
       "categories": [
@@ -5818,7 +5640,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Lookwhosoutdoorsshop",
       "description": "Built an E-commerce store with WooCommerce, Elementor, integrated MailChimp for email marketing and optimized",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ELookwhosoutdoorsshop%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/lookwhosoutdoors.png",
       "href": "https://lookwhosoutdoorsshop.com",
       "tags": [
         "Elementor"
@@ -5860,7 +5682,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Organiclabpk",
       "description": "Built an E-commerce store with WooCommerce, integrated TikTok Pixel, Google Analytics & Facebook Pixel and implemented",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EOrganiclabpk%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/organiclabpk.png",
       "href": "https://organiclabpk.com",
       "tags": [
         "integrated TikTok Pixel"
@@ -5876,23 +5698,6 @@ export const siteContent: SiteContent = {
       ],
       "developmentDate": "May 2018",
       "badge": "Store",
-      "rating": 5
-    },
-    {
-      "title": "lovable.ai",
-      "description": "lovable.ai is part of my portfolio as a commerce storefront project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around lovable.ai lovable.ai Ecommerce-Websites.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3Elovable.ai%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://lovable.ai",
-      "tags": [],
-      "categories": [
-        "E-commerce",
-        "AI",
-        "Business"
-      ],
-      "stackTags": [],
-      "detailTags": [],
-      "developmentDate": "Nov 2019",
-      "badge": "AI",
       "rating": 5
     },
     {
@@ -6000,7 +5805,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Originalisart",
       "description": "Originalisart is part of my portfolio as a commerce storefront project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around Update Ecommerce-Websites.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EOriginalisart%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/originalisart.png",
       "href": "https://originalisart.com",
       "tags": [
         "Update Ecommerce-Websites"
@@ -6020,7 +5825,7 @@ export const siteContent: SiteContent = {
     {
       "title": "B10value",
       "description": "B10value is part of my portfolio as a commerce storefront project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around Poland Update Ecommerce-Websites.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EB10value%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/b10value.png",
       "href": "https://b10value.eu",
       "tags": [],
       "categories": [
@@ -6426,7 +6231,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Flipout",
       "description": "Flipout is a recommended activity and attraction website direction saved in my portfolio for inspiration and benchmarking. It is not presented as shipped client work — I keep it as a reference for stronger structure, polish, and reusable UX ideas.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EFlipout%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EThemes%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/flipout.png",
       "href": "https://www.flipout.co.uk",
       "tags": [],
       "categories": [
@@ -6527,7 +6332,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Social Coffee Reference Site",
       "description": "Social Coffee Reference Site is a recommended commerce layout direction saved in my portfolio for inspiration and benchmarking. It is not presented as shipped client work — I keep it as a reference for stronger structure, polish, and reusable UX ideas.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ESocialcoffee%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EThemes%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/socialcoffee.png",
       "href": "https://www.socialcoffee.com",
       "tags": [
         "Woocommerce  Coffee store",
@@ -6564,7 +6369,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Elio Clothing",
       "description": "Elio Clothing is a recommended commerce layout direction saved in my portfolio for inspiration and benchmarking. It is not presented as shipped client work — I keep it as a reference for stronger structure, polish, and reusable UX ideas.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EElioclothing%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EThemes%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/elioclothing.png",
       "href": "http://elioclothing.com",
       "tags": [
         "Woocommerce  clothing store"
