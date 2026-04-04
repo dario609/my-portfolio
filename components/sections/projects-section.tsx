@@ -1971,14 +1971,46 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
   const [expandedStackTags, setExpandedStackTags] = useState<Record<string, boolean>>({});
 
-  const availableSkillTags = useMemo(() => {
-    const tags = new Set<string>();
+  const availableSkillSections = useMemo(() => {
+    const coreStackTags = new Set<string>();
+    const solutionCategories = new Set<string>();
 
     content.projects.forEach((project) => {
-      getProjectSearchableSkills(project).forEach((tag) => tags.add(tag));
+      const { detailTags, stackTags } = getProjectTagGroups(project);
+      const platforms = getProjectLinks(project).map((link) => link.platform ?? "").filter(Boolean);
+
+      stackTags.forEach((tag) => coreStackTags.add(tag));
+      (project.stackTags ?? []).forEach((tag) => {
+        if (isFilterableTag(tag)) coreStackTags.add(normalizeTag(tag));
+      });
+
+      [
+        ...(project.categories ?? []),
+        ...(project.tags ?? []),
+        ...(project.detailTags ?? []),
+        ...detailTags,
+        ...platforms,
+        project.badge ?? "",
+      ]
+        .filter(isFilterableTag)
+        .map(normalizeTag)
+        .forEach((tag) => {
+          if (!coreStackTags.has(tag)) {
+            solutionCategories.add(tag);
+          }
+        });
     });
 
-    return ["All skills & tags", ...Array.from(tags).sort((a, b) => a.localeCompare(b))];
+    return [
+      {
+        title: "Core Tech Stack",
+        options: Array.from(coreStackTags).sort((a, b) => a.localeCompare(b)),
+      },
+      {
+        title: "Solution Categories",
+        options: Array.from(solutionCategories).sort((a, b) => a.localeCompare(b)),
+      },
+    ];
   }, [content.projects]);
 
   useEffect(() => {
@@ -2243,7 +2275,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       onOpenChange={(open) => {
                         if (open) setIsSortMenuOpen(false);
                       }}
-                      options={availableSkillTags}
+                      sections={availableSkillSections}
                       searchable
                       multiple
                       allOptionValue="All skills & tags"
@@ -2252,7 +2284,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   </div>
 
                   <div className="flex h-full flex-col gap-4 self-stretch">
-                    <div className="grid h-full gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-stretch">
+                    <div className="grid h-full gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
                       <label className="flex h-full min-h-0 flex-col gap-2 text-sm text-white/70">
                         <span className="text-sm font-semibold text-white/92">
                           Search projects
@@ -2277,7 +2309,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           setProjectSort("latest");
                           setIsSortMenuOpen(false);
                         }}
-                        className="flex min-h-[56px] items-center justify-center self-stretch rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white"
+                        className="flex h-14 min-h-[56px] items-center justify-center self-end rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white sm:self-end"
                       >
                         Reset filters
                       </button>

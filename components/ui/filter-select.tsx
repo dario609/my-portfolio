@@ -16,11 +16,17 @@ interface FilterSelectOption {
   label: string;
 }
 
+interface FilterSelectSection {
+  title: string;
+  options: Array<string | FilterSelectOption>;
+}
+
 interface FilterSelectProps {
   label: string;
   value?: string;
   values?: string[];
-  options: Array<string | FilterSelectOption>;
+  options?: Array<string | FilterSelectOption>;
+  sections?: FilterSelectSection[];
   onChange?: (value: string) => void;
   onValuesChange?: (values: string[]) => void;
   onOpenChange?: (open: boolean) => void;
@@ -42,7 +48,8 @@ export function FilterSelect({
   label,
   value = "",
   values,
-  options,
+  options = [],
+  sections,
   onChange,
   onValuesChange,
   onOpenChange,
@@ -63,7 +70,22 @@ export function FilterSelect({
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const [query, setQuery] = useState("");
 
-  const normalizedOptions = useMemo(() => normalizeOptions(options), [options]);
+  const normalizedSections = useMemo(() => {
+    if (!sections || sections.length === 0) return [];
+
+    return sections.map((section) => ({
+      title: section.title,
+      options: normalizeOptions(section.options),
+    }));
+  }, [sections]);
+
+  const normalizedOptions = useMemo(() => {
+    if (normalizedSections.length > 0) {
+      return normalizedSections.flatMap((section) => section.options);
+    }
+
+    return normalizeOptions(options);
+  }, [normalizedSections, options]);
   const selectedValues = useMemo(() => {
     if (multiple) return values ?? [];
     return value ? [value] : [];
@@ -88,10 +110,50 @@ export function FilterSelect({
     });
   }, [normalizedOptions, query, searchable]);
 
+  const filteredSections = useMemo(() => {
+    if (normalizedSections.length === 0) return [];
+
+    const filteredValueSet = new Set(filteredOptions.map((option) => option.value));
+    const getOptionRank = (option: FilterSelectOption) => {
+      if (selectedSet.has(option.value)) return 0;
+      return 1;
+    };
+
+    return normalizedSections
+      .map((section) => ({
+        title: section.title,
+        options: section.options
+          .filter((option) => filteredValueSet.has(option.value))
+          .sort((a, b) => {
+            const rankDiff = getOptionRank(a) - getOptionRank(b);
+            if (rankDiff !== 0) return rankDiff;
+            return a.label.localeCompare(b.label, undefined, { sensitivity: "base" });
+          }),
+      }))
+      .filter((section) => section.options.length > 0);
+  }, [filteredOptions, normalizedSections, selectedSet]);
+
+  const sectionRenderData = useMemo(() => {
+    let startIndex = 0;
+
+    return filteredSections.map((section) => {
+      const currentStartIndex = startIndex;
+      startIndex += section.options.length;
+
+      return {
+        ...section,
+        startIndex: currentStartIndex,
+      };
+    });
+  }, [filteredSections]);
+
   const selectedFilteredIndex = Math.max(
     filteredOptions.findIndex((option) => option.value === value),
     0,
   );
+
+  const renderedOptionCount = filteredOptions.length + (normalizedSections.length > 0 && allOptionValue ? 1 : 0);
+  const maxHighlightedIndex = Math.max(renderedOptionCount - 1, 0);
 
   const selectedLabels = useMemo(
     () => selectedValues
@@ -223,7 +285,7 @@ export function FilterSelect({
   const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setHighlightedIndex((current) => Math.min(current + 1, filteredOptions.length - 1));
+      setHighlightedIndex((current) => Math.min(current + 1, maxHighlightedIndex));
       return;
     }
 
@@ -259,7 +321,7 @@ export function FilterSelect({
   ) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setHighlightedIndex((current) => Math.min(current + 1, filteredOptions.length - 1));
+      setHighlightedIndex((current) => Math.min(current + 1, maxHighlightedIndex));
       return;
     }
 
@@ -277,7 +339,7 @@ export function FilterSelect({
 
     if (event.key === "End") {
       event.preventDefault();
-      setHighlightedIndex(filteredOptions.length - 1);
+      setHighlightedIndex(maxHighlightedIndex);
       return;
     }
 
@@ -417,10 +479,128 @@ export function FilterSelect({
             </div>
           ) : null}
 
-          <div className="custom-scrollbar max-h-[260px] overflow-y-auto">
+          <div className="custom-scrollbar max-h-[320px] overflow-y-auto">
             {filteredOptions.length === 0 ? (
               <div className="rounded-lg border border-dashed border-white/10 px-3 py-4 text-sm text-white/55">
                 No matching subcategories found.
+              </div>
+            ) : normalizedSections.length > 0 ? (
+              <div className="flex flex-col gap-3">
+                {allOptionValue ? (() => {
+                  const allActive = selectedValues.length === 0;
+                  const allHighlighted = highlightedIndex === 0;
+
+                  return (
+                    <button
+                      key={`${label}-${allOptionValue}`}
+                      ref={(element) => {
+                        optionRefs.current[0] = element;
+                      }}
+                      type="button"
+                      role="option"
+                      aria-selected={allActive}
+                      tabIndex={open ? 0 : -1}
+                      onMouseEnter={() => setHighlightedIndex(0)}
+                      onFocus={() => setHighlightedIndex(0)}
+                      onClick={() => commitValue(allOptionValue)}
+                      onKeyDown={(event) => handleOptionKeyDown(event, 0, allOptionValue)}
+                      className={cn(
+                        "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
+                        allActive
+                          ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
+                          : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white",
+                        allHighlighted && !allActive && "bg-white/[0.05] text-white",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/25",
+                      )}
+                    >
+                      <span className="truncate">{triggerLabel}</span>
+                      <span
+                        className={cn(
+                          "flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border transition duration-200",
+                          allActive
+                            ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
+                            : allHighlighted
+                              ? "border-cyan-300/40 bg-cyan-300/30"
+                              : "border-white/20 bg-transparent",
+                        )}
+                      >
+                        {allActive ? <span className="h-1.5 w-1.5 rounded-full bg-slate-950" /> : null}
+                      </span>
+                    </button>
+                  );
+                })() : null}
+
+                <div className={cn("grid gap-3", sectionRenderData.length > 1 ? "md:grid-cols-2" : "grid-cols-1")}>
+                  {sectionRenderData.map((section, sectionIndex) => (
+                    <div
+                      key={`${label}-section-${section.title}`}
+                      className={cn(
+                        "rounded-lg border border-white/8 bg-white/[0.02]",
+                        sectionRenderData.length > 1 && sectionIndex === 1 && "md:border-l md:border-white/10",
+                      )}
+                    >
+                      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-3 py-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-200/85">
+                        <span>{section.title}</span>
+                        {multiple ? (
+                          <span className="text-[10px] font-semibold tracking-[0.12em] text-white/45 normal-case">
+                            Selected first
+                          </span>
+                        ) : null}
+                      </div>
+
+                      <div className="custom-scrollbar max-h-[232px] overflow-y-auto p-1">
+                        <div className="flex flex-col gap-0.5">
+                          {section.options.map((option, localIndex) => {
+                            const optionIndex = section.startIndex + localIndex + (allOptionValue ? 1 : 0);
+                            const active = multiple
+                              ? selectedSet.has(option.value)
+                              : option.value === value;
+                            const highlighted = optionIndex === highlightedIndex;
+
+                            return (
+                              <button
+                                key={`${label}-${section.title}-${option.value}`}
+                                ref={(element) => {
+                                  optionRefs.current[optionIndex] = element;
+                                }}
+                                type="button"
+                                role="option"
+                                aria-selected={active}
+                                tabIndex={open ? 0 : -1}
+                                onMouseEnter={() => setHighlightedIndex(optionIndex)}
+                                onFocus={() => setHighlightedIndex(optionIndex)}
+                                onClick={() => commitValue(option.value)}
+                                onKeyDown={(event) => handleOptionKeyDown(event, optionIndex, option.value)}
+                                className={cn(
+                                  "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
+                                  active
+                                    ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
+                                    : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white",
+                                  highlighted && !active && "bg-white/[0.05] text-white",
+                                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/25",
+                                )}
+                              >
+                                <span className="truncate">{option.label}</span>
+                                <span
+                                  className={cn(
+                                    "flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border transition duration-200",
+                                    active
+                                      ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
+                                      : highlighted
+                                        ? "border-cyan-300/40 bg-cyan-300/30"
+                                        : "border-white/20 bg-transparent",
+                                  )}
+                                >
+                                  {active ? <span className="h-1.5 w-1.5 rounded-full bg-slate-950" /> : null}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             ) : (
               <div className="flex flex-col gap-0.5">
