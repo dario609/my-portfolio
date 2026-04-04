@@ -1971,48 +1971,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
   const [expandedStackTags, setExpandedStackTags] = useState<Record<string, boolean>>({});
 
-  const availableSkillSections = useMemo(() => {
-    const coreStackTags = new Set<string>();
-    const solutionCategories = new Set<string>();
-
-    content.projects.forEach((project) => {
-      const { detailTags, stackTags } = getProjectTagGroups(project);
-      const platforms = getProjectLinks(project).map((link) => link.platform ?? "").filter(Boolean);
-
-      stackTags.forEach((tag) => coreStackTags.add(tag));
-      (project.stackTags ?? []).forEach((tag) => {
-        if (isFilterableTag(tag)) coreStackTags.add(normalizeTag(tag));
-      });
-
-      [
-        ...(project.categories ?? []),
-        ...(project.tags ?? []),
-        ...(project.detailTags ?? []),
-        ...detailTags,
-        ...platforms,
-        project.badge ?? "",
-      ]
-        .filter(isFilterableTag)
-        .map(normalizeTag)
-        .forEach((tag) => {
-          if (!coreStackTags.has(tag)) {
-            solutionCategories.add(tag);
-          }
-        });
-    });
-
-    return [
-      {
-        title: "Core Tech Stack",
-        options: Array.from(coreStackTags).sort((a, b) => a.localeCompare(b)),
-      },
-      {
-        title: "Solution Categories",
-        options: Array.from(solutionCategories).sort((a, b) => a.localeCompare(b)),
-      },
-    ];
-  }, [content.projects]);
-
   useEffect(() => {
     const rail = categoryRailRef.current;
     const track = categoryCarouselRef.current;
@@ -2104,6 +2062,56 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
       return matchesCategory && matchesSelectedStack && matchesSearch;
     });
   }, [activeCategory, categoryDefinitions, content.projects, deferredProjectSearch, selectedStackFilters]);
+
+  const availableSkillSections = useMemo(() => {
+    const coreStackTags = new Set<string>();
+    const solutionCategories = new Set<string>();
+
+    filteredProjects.forEach((project) => {
+      const { detailTags, stackTags } = getProjectTagGroups(project);
+      const platforms = getProjectLinks(project).map((link) => link.platform ?? "").filter(Boolean);
+
+      stackTags.forEach((tag) => coreStackTags.add(tag));
+      (project.stackTags ?? []).forEach((tag) => {
+        if (isFilterableTag(tag)) coreStackTags.add(normalizeTag(tag));
+      });
+
+      [
+        ...(project.categories ?? []),
+        ...(project.tags ?? []),
+        ...(project.detailTags ?? []),
+        ...detailTags,
+        ...platforms,
+        project.badge ?? "",
+      ]
+        .filter(isFilterableTag)
+        .map(normalizeTag)
+        .forEach((tag) => {
+          if (!coreStackTags.has(tag)) {
+            solutionCategories.add(tag);
+          }
+        });
+    });
+
+    selectedStackFilters.forEach((selectedTag) => {
+      if (isStackTag(selectedTag)) {
+        coreStackTags.add(selectedTag);
+      } else {
+        solutionCategories.add(selectedTag);
+      }
+    });
+
+    return [
+      {
+        title: "Core Tech Stack",
+        options: Array.from(coreStackTags).sort((a, b) => a.localeCompare(b)),
+      },
+      {
+        title: "Solution Categories",
+        options: Array.from(solutionCategories).sort((a, b) => a.localeCompare(b)),
+      },
+    ];
+  }, [filteredProjects, selectedStackFilters]);
 
   const sortedProjects = useMemo(
     () => sortProjects(filteredProjects, projectSort),
@@ -2289,7 +2297,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         <span className="text-sm font-semibold text-white/92">
                           Search projects
                         </span>
-                        <div className="group flex min-h-[56px] flex-1 items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
+                        <div className="group flex h-14 min-h-[56px] flex-1 items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
                           <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
                           <input
                             value={projectSearch}
@@ -2309,7 +2317,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           setProjectSort("latest");
                           setIsSortMenuOpen(false);
                         }}
-                        className="flex h-14 min-h-[56px] items-center justify-center self-end rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white sm:self-end"
+                        className="flex h-14 min-h-[56px] items-center justify-center self-end rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white sm:self-end"
                       >
                         Reset filters
                       </button>

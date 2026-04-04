@@ -229,6 +229,8 @@ export function FilterSelect({
 
     if (allOptionValue && nextValue === allOptionValue) {
       onValuesChange([]);
+      setQuery("");
+      setHighlightedIndex(0);
       return;
     }
 
@@ -242,6 +244,8 @@ export function FilterSelect({
 
     const nextValues = Array.from(nextSet).filter((currentValue) => currentValue !== allOptionValue);
     onValuesChange(nextValues);
+    setQuery("");
+    setHighlightedIndex(0);
   };
 
   const commitValue = (nextValue: string) => {
@@ -261,6 +265,8 @@ export function FilterSelect({
   const removeMultiValue = (valueToRemove: string) => {
     if (!multiple || !onValuesChange) return;
     onValuesChange(selectedValues.filter((currentValue) => currentValue !== valueToRemove));
+    setQuery("");
+    setHighlightedIndex(0);
   };
 
   const openMenu = () => {
@@ -379,7 +385,7 @@ export function FilterSelect({
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={handleTriggerKeyDown}
         className={cn(
-          "group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-lg",
+          "group flex h-14 min-h-[56px] w-full items-center justify-between gap-3 rounded-lg",
           "border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))]",
           "px-4 py-3 text-left text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06),0_18px_45px_rgba(0,0,0,0.35)]",
           "backdrop-blur-xl transition duration-300 hover:border-cyan-300/55 hover:shadow-[0_0_0_1px_rgba(34,211,238,0.1),0_18px_55px_rgba(0,0,0,0.45)]",
@@ -389,7 +395,7 @@ export function FilterSelect({
       >
         <div className="min-w-0 flex-1">
           {multiple && selectedLabels.length > 0 ? (
-            <div className="flex max-h-[92px] flex-wrap gap-2 overflow-y-auto pr-1 custom-scrollbar">
+            <div className="flex h-full items-center gap-2 overflow-x-auto overflow-y-hidden whitespace-nowrap pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {selectedLabels.map((selectedLabel, index) => {
                 const selectedValue = selectedValues[index];
 
@@ -401,7 +407,7 @@ export function FilterSelect({
                       event.stopPropagation();
                       removeMultiValue(selectedValue);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-cyan-300/35 bg-cyan-400/10 px-2.5 py-1 text-[12px] font-semibold text-cyan-50 transition duration-200 hover:border-cyan-200/60 hover:bg-cyan-400/18"
+                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-cyan-300/35 bg-cyan-400/10 px-2.5 py-1 text-[12px] font-semibold text-cyan-50 transition duration-200 hover:border-cyan-200/60 hover:bg-cyan-400/18"
                     aria-label={`Remove ${selectedLabel}`}
                   >
                     <span className="max-w-[180px] truncate">{selectedLabel}</span>
