@@ -4244,7 +4244,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Covert Instruments",
       "description": "Covertinstruments is part of my portfolio as a commerce storefront project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around dark UI shopify.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ECovertinstruments%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/covertinstruments.png",
       "href": "https://covertinstruments.com",
       "tags": [
         "dark UI shopify",
@@ -4655,7 +4655,7 @@ export const siteContent: SiteContent = {
     {
       "title": "sales-aida.com",
       "description": "sales-aida.com is part of my portfolio as a commerce storefront project. I used Shopify to shape a cleaner interface, stronger performance, and a more polished experience around sales-aida.com Shopify.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3Esales-aida.com%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/sales-aida.png",
       "href": "https://sales-aida.com",
       "tags": [
         "sales-aida.com Shopify",
@@ -4793,25 +4793,6 @@ export const siteContent: SiteContent = {
       "rating": 5
     },
     {
-      "title": "Faddom",
-      "description": "Faddom is part of my portfolio as a commerce storefront project. I used Shopify to shape a cleaner interface, stronger performance, and a more polished experience around shopify.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EFaddom%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://faddom.com",
-      "tags": [
-        "Shopify"
-      ],
-      "categories": [
-        "E-commerce"
-      ],
-      "stackTags": [
-        "Shopify"
-      ],
-      "detailTags": [],
-      "developmentDate": "Mar 2016",
-      "badge": "Store",
-      "rating": 5
-    },
-    {
       "title": "Juwelier Wagner",
       "description": "Juwelier Wagner is part of my portfolio as a commerce storefront project. I used Shopify to shape a cleaner interface, stronger performance, and a more polished experience around shopify.",
       "image": "/assets/projects/juwelier-wagner.png",
@@ -4848,28 +4829,6 @@ export const siteContent: SiteContent = {
       "developmentDate": "Sep 2018",
       "badge": "Store",
       "rating": 5.0
-    },
-    {
-      "title": "Investments2026",
-      "description": "Investments2026 is part of my portfolio as a commerce storefront project. I used Shopify to shape a cleaner interface, stronger performance, and a more polished experience around coin Shopify.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EInvestments2026%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://investments2026.tilda.ws",
-      "tags": [
-        "coin Shopify",
-        "Shopify"
-      ],
-      "categories": [
-        "E-commerce"
-      ],
-      "stackTags": [
-        "Shopify"
-      ],
-      "detailTags": [
-        "coin Shopify"
-      ],
-      "developmentDate": "Mar 2016",
-      "badge": "Store",
-      "rating": 5
     },
     {
       "title": "Thehomesteadberry",
@@ -4951,9 +4910,9 @@ export const siteContent: SiteContent = {
       "rating": 5
     },
     {
-      "title": "   – Danish ecommerce store.",
-      "description": "  – Danish ecommerce store.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3E%EF%82%B7%20%20%20%E2%80%93%20Danish%20ecommerce%20store.%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "title": "Gludvin",
+      "description": "Danish ecommerce store.",
+      "image": "/assets/projects/gludvin.png",
       "href": "https://www.gludvin.dk",
       "tags": [],
       "categories": [
@@ -5270,41 +5229,6 @@ export const siteContent: SiteContent = {
       "developmentDate": "Nov 2019",
       "badge": "Featured",
       "rating": 5
-    },
-    {
-      "title": "Kortextech Reference Site",
-      "description": "Kortextech Reference Site is a recommended service and portfolio reference saved in my portfolio for inspiration and benchmarking. It is not presented as shipped client work — I keep it as a reference for stronger structure, polish, and reusable UX ideas.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EKortextech%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EThemes%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://kortextech.com",
-      "tags": [
-        "Twemoji and WordPress"
-      ],
-      "categories": [
-        "Themes",
-        "Portfolio",
-        "Business"
-      ],
-      "stackTags": [
-        "Reference"
-      ],
-      "detailTags": [
-        "Twemoji and WordPress",
-        "Reference",
-        "Theme",
-        "Portfolio"
-      ],
-      "developmentDate": "Aug 2016",
-      "badge": "Theme",
-      "rating": 5,
-      "entryType": "theme",
-      "recommended": true,
-      "overview": "This entry is a curated reference from kortextech.com, used to study content section clarity, lead-generation structure, and fast-loading layout decisions. I use it as design direction when shaping similar portfolio work, especially where clean structure and reusable patterns matter.",
-      "contribution": "I did not build this site as client work. I saved it as a recommended reference to analyze portfolio inspiration, service page ideas, and content hierarchy before translating those ideas into my own implementations.",
-      "details": [
-        "Reference type: recommended theme/demo entry, not shipped project work.",
-        "Why it is useful: strong content section clarity, lead-generation structure, and fast-loading layout decisions.",
-        "How I use it: to benchmark portfolio inspiration, service page ideas, and content hierarchy in future builds."
-      ]
     },
     {
       "title": "Buggy Dubrovnik Reference Site",
@@ -5633,7 +5557,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Pure Research Companion",
       "description": "Pure Research Companion is part of my portfolio as a commerce storefront project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around lovable.ai Ecommerce-Websites.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3EPure%20Research%20Companion%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/Peptana.png",
       "href": "https://pure-research-companion.lovable.app",
       "tags": [],
       "categories": [
@@ -5866,7 +5790,7 @@ export const siteContent: SiteContent = {
     {
       "title": "Ljosland Optikk",
       "description": "Ljosland Optikk is part of my portfolio as a commerce storefront project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around Update Ecommerce-Websites.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ELjosland%20Optikk%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EE-commerce%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
+      "image": "/assets/projects/ljosland-optikk.png",
       "href": "https://www.ljosland-optikk.no",
       "tags": [
         "Update Ecommerce-Websites"
@@ -6077,8 +6001,8 @@ export const siteContent: SiteContent = {
     {
       "title": "Sports",
       "description": "Sports is part of my portfolio as a commerce storefront project. I used modern frontend tooling to shape a cleaner interface, stronger performance, and a more polished experience around {blockchain Ecommerce-Websites.",
-      "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27750%27%20viewBox%3D%270%200%201200%20750%27%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230b1220%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23111c31%27/%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23152843%27/%3E%0A%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Crect%20width%3D%271200%27%20height%3D%27750%27%20fill%3D%27url%28%23g%29%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2742%27%20y%3D%2742%27%20width%3D%271116%27%20height%3D%27666%27%20rx%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.18%29%27/%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27300%27%20fill%3D%27%23ffffff%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2754%27%20font-weight%3D%27700%27%3ESports%3C/text%3E%0A%20%20%20%20%3Ctext%20x%3D%2780%27%20y%3D%27360%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.72%29%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2728%27%3EFinance%3C/text%3E%0A%20%20%20%20%3C/svg%3E",
-      "href": "https://hattrick247.com/sports",
+      "image": "/assets/projects/hattrick247.png",
+      "href": "https://hattrick247.com",
       "tags": [],
       "categories": [
         "Finance",
