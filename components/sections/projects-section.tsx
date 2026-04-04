@@ -11,6 +11,7 @@ import { ProjectLoadMoreButton } from "@/components/sections/projects/project-lo
 import { ProjectRatingStars } from "@/components/sections/projects/project-rating-stars";
 import { getProjectViewConfig, type ProjectViewMode } from "@/components/sections/projects/view-config";
 import { DEFAULT_PROJECT_CATEGORY_ID, buildProjectCategoryDefinitions, resolveProjectCategoryIds } from "@/lib/portfolio-taxonomy";
+import { normalizeProjectRating } from "@/lib/project-rating";
 import type { Project, ProjectCategory, ProjectLink, SiteContent } from "@/types/portfolio";
 
 interface ProjectsSectionProps {
@@ -904,17 +905,6 @@ function ProjectFeatureBadge({ badge }: { badge?: string | null }) {
   );
 }
 const DEFAULT_PROJECT_BADGE = "Featured";
-const FIVE_STAR_BADGE_RATING = 5;
-
-
-
-function normalizeProjectRating(rating?: number | null) {
-  if (typeof rating !== "number" || Number.isNaN(rating)) {
-    return FIVE_STAR_BADGE_RATING;
-  }
-
-  return Math.max(0, Math.min(FIVE_STAR_BADGE_RATING, rating));
-}
 
 type ProjectProfile = {
   label: string;

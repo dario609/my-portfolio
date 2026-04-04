@@ -19,6 +19,7 @@ export interface Project {
   title: string;
   description: string;
   image: string;
+  src?: string;
 
   // Legacy single-link support.
   href: string | null;

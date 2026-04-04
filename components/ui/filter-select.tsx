@@ -134,6 +134,8 @@ export function FilterSelect({
   }, [open]);
 
   useEffect(() => {
+    if (!open) return;
+
     function handlePointerDown(event: MouseEvent) {
       if (!rootRef.current?.contains(event.target as Node)) {
         setOpen(false);
@@ -153,7 +155,7 @@ export function FilterSelect({
       document.removeEventListener("mousedown", handlePointerDown);
       window.removeEventListener("keydown", handleEscape);
     };
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;

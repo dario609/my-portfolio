@@ -7,6 +7,8 @@ function buildBackendUrl(baseUrl: string, path: string) {
   return `${normalizedBase}${normalizedPath}`;
 }
 
+const UPSTREAM_TIMEOUT_MS = 12000;
+
 export async function POST(request: Request) {
   try {
     const rawBody = await request.json();
@@ -19,44 +21,63 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           ok: false,
-          message: "BACKEND_API_BASE_URL is not configured. Add it to your environment variables before deploying."
+          message: "Contact service is not configured yet."
         },
         { status: 500 }
       );
     }
 
-    const upstreamResponse = await fetch(buildBackendUrl(baseUrl, contactPath), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-portfolio-source": "vercel-frontend"
-      },
-      body: JSON.stringify(payload),
-      cache: "no-store"
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
 
-    const contentType = upstreamResponse.headers.get("content-type") ?? "";
+    try {
+      const upstreamResponse = await fetch(buildBackendUrl(baseUrl, contactPath), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-portfolio-source": "vercel-frontend"
+        },
+        body: JSON.stringify(payload),
+        cache: "no-store",
+        signal: controller.signal
+      });
 
-    if (contentType.includes("application/json")) {
-      const upstreamJson = await upstreamResponse.json();
-      return NextResponse.json(upstreamJson, { status: upstreamResponse.status });
+      const contentType = upstreamResponse.headers.get("content-type") ?? "";
+
+      if (contentType.includes("application/json")) {
+        const upstreamJson = await upstreamResponse.json();
+        return NextResponse.json(upstreamJson, { status: upstreamResponse.status });
+      }
+
+      const upstreamText = await upstreamResponse.text();
+
+      return NextResponse.json(
+        {
+          ok: upstreamResponse.ok,
+          message: upstreamText || (upstreamResponse.ok ? "Message sent successfully." : "Backend returned an unexpected response.")
+        },
+        { status: upstreamResponse.status }
+      );
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") {
+        return NextResponse.json(
+          {
+            ok: false,
+            message: "The contact service took too long to respond. Please try again."
+          },
+          { status: 504 }
+        );
+      }
+      throw error;
+    } finally {
+      clearTimeout(timeoutId);
     }
-
-    const upstreamText = await upstreamResponse.text();
-
-    return NextResponse.json(
-      {
-        ok: upstreamResponse.ok,
-        message: upstreamText || (upstreamResponse.ok ? "Message sent successfully." : "Backend returned an unexpected response.")
-      },
-      { status: upstreamResponse.status }
-    );
   } catch (error) {
-    if (error instanceof Error) {
+    if (error instanceof Error && error.name === "ZodError") {
       return NextResponse.json(
         {
           ok: false,
-          message: error.message
+          message: "Please review the form fields and try again."
         },
         { status: 400 }
       );
@@ -65,7 +86,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        message: "Unable to process the request."
+        message: "Unable to process the request right now."
       },
       { status: 500 }
     );
