@@ -1,4 +1,14 @@
-import { formatProjectRating, normalizeProjectRating } from "@/lib/project-rating";
+function normalizeProjectRating(rating?: number | null) {
+  if (typeof rating !== "number" || Number.isNaN(rating)) {
+    return 5;
+  }
+
+  return Math.max(0, Math.min(5, rating));
+}
+
+function formatProjectRating(rating: number) {
+  return Number.isInteger(rating) ? `${rating.toFixed(0)}.0` : rating.toFixed(1);
+}
 
 function getStarFillPercent(rating: number, starIndex: number) {
   const rawFill = (rating - starIndex) * 100;

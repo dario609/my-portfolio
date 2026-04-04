@@ -93,31 +93,21 @@ export function FilterSelect({
     0,
   );
 
+  const selectedLabels = useMemo(
+    () => selectedValues
+      .map((selectedValue) => normalizedOptions.find((option) => option.value === selectedValue)?.label ?? selectedValue)
+      .filter(Boolean),
+    [normalizedOptions, selectedValues],
+  );
+
   const triggerLabel = useMemo(() => {
     if (!multiple) {
       return selectedOption?.label ?? value;
     }
 
-    if (selectedValues.length === 0) {
-      const allOption = normalizedOptions.find((option) => option.value === allOptionValue);
-      return allOption?.label ?? allOptionValue ?? "All";
-    }
-
-    if (selectedValues.length === 1) {
-      const matched = normalizedOptions.find((option) => option.value === selectedValues[0]);
-      return matched?.label ?? selectedValues[0];
-    }
-
-    const labels = selectedValues
-      .map((selectedValue) => normalizedOptions.find((option) => option.value === selectedValue)?.label ?? selectedValue)
-      .filter(Boolean);
-
-    if (labels.length <= 2) {
-      return labels.join(", ");
-    }
-
-    return `${labels.slice(0, 2).join(", ")} +${labels.length - 2}`;
-  }, [allOptionValue, multiple, normalizedOptions, selectedOption, selectedValues, value]);
+    const allOption = normalizedOptions.find((option) => option.value === allOptionValue);
+    return allOption?.label ?? allOptionValue ?? "All";
+  }, [allOptionValue, multiple, normalizedOptions, selectedOption, value]);
 
   useEffect(() => {
     setHighlightedIndex(selectedFilteredIndex);
@@ -134,8 +124,6 @@ export function FilterSelect({
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
-
     function handlePointerDown(event: MouseEvent) {
       if (!rootRef.current?.contains(event.target as Node)) {
         setOpen(false);
@@ -155,7 +143,7 @@ export function FilterSelect({
       document.removeEventListener("mousedown", handlePointerDown);
       window.removeEventListener("keydown", handleEscape);
     };
-  }, [open]);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -208,12 +196,17 @@ export function FilterSelect({
     onValuesChange?.([]);
   };
 
+  const removeMultiValue = (valueToRemove: string) => {
+    if (!multiple || !onValuesChange) return;
+    onValuesChange(selectedValues.filter((currentValue) => currentValue !== valueToRemove));
+  };
+
   const openMenu = () => {
     setHighlightedIndex(selectedFilteredIndex);
     setOpen(true);
   };
 
-  const handleTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+  const handleTriggerKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (["Enter", " ", "ArrowDown"].includes(event.key)) {
       event.preventDefault();
       openMenu();
@@ -314,31 +307,58 @@ export function FilterSelect({
         {label}
       </label>
 
-      <button
+      <div
         id={id}
-        type="button"
+        role="button"
+        tabIndex={0}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={handleTriggerKeyDown}
         className={cn(
-          "group flex h-[56px] w-full items-center justify-between gap-3 rounded-lg",
+          "group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-lg",
           "border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))]",
-          "px-4 text-left text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06),0_18px_45px_rgba(0,0,0,0.35)]",
+          "px-4 py-3 text-left text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06),0_18px_45px_rgba(0,0,0,0.35)]",
           "backdrop-blur-xl transition duration-300 hover:border-cyan-300/55 hover:shadow-[0_0_0_1px_rgba(34,211,238,0.1),0_18px_55px_rgba(0,0,0,0.45)]",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/30",
           open && "border-cyan-300/70 shadow-[0_0_0_1px_rgba(34,211,238,0.12),0_24px_60px_rgba(0,0,0,0.5)]",
         )}
       >
-        <span className="min-w-0 truncate text-[15px] font-semibold text-white">
-          {triggerLabel}
-        </span>
+        <div className="min-w-0 flex-1">
+          {multiple && selectedLabels.length > 0 ? (
+            <div className="flex max-h-[92px] flex-wrap gap-2 overflow-y-auto pr-1 custom-scrollbar">
+              {selectedLabels.map((selectedLabel, index) => {
+                const selectedValue = selectedValues[index];
+
+                return (
+                  <button
+                    key={`${label}-selected-${selectedValue}`}
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      removeMultiValue(selectedValue);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-cyan-300/35 bg-cyan-400/10 px-2.5 py-1 text-[12px] font-semibold text-cyan-50 transition duration-200 hover:border-cyan-200/60 hover:bg-cyan-400/18"
+                    aria-label={`Remove ${selectedLabel}`}
+                  >
+                    <span className="max-w-[180px] truncate">{selectedLabel}</span>
+                    <X className="h-3.5 w-3.5 shrink-0" />
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <span className="block min-w-0 truncate text-[15px] font-semibold text-white">
+              {triggerLabel}
+            </span>
+          )}
+        </div>
 
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan-400/35 bg-white/5 text-cyan-200/90 transition duration-300 group-hover:bg-cyan-400/10">
           <ChevronDown className={cn("h-4 w-4 transition duration-300", open && "rotate-180")} />
         </span>
-      </button>
+      </div>
 
       <div
         className={cn(

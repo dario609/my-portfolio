@@ -6295,7 +6295,7 @@ export const siteContent: SiteContent = {
     },
     {
       "name": "Solidity",
-      "icon": "/assets/skills/ethereum.webp"
+      "icon": "/assets/skills/flutter.svg"
     },
     {
       "name": "Rust",

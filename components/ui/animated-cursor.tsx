@@ -175,8 +175,7 @@ export function AnimatedCursor({
       gl.shaderSource(shader, shaderSource);
       gl.compileShader(shader);
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        gl.deleteShader(shader);
-        return null;
+        console.trace(gl.getShaderInfoLog(shader));
       }
       return shader;
     }
@@ -189,8 +188,7 @@ export function AnimatedCursor({
       gl.attachShader(program, fragmentShader);
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        gl.deleteProgram(program);
-        return null;
+        console.trace(gl.getProgramInfoLog(program));
       }
       return program;
     }

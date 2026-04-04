@@ -11,7 +11,6 @@ import { ProjectLoadMoreButton } from "@/components/sections/projects/project-lo
 import { ProjectRatingStars } from "@/components/sections/projects/project-rating-stars";
 import { getProjectViewConfig, type ProjectViewMode } from "@/components/sections/projects/view-config";
 import { DEFAULT_PROJECT_CATEGORY_ID, buildProjectCategoryDefinitions, resolveProjectCategoryIds } from "@/lib/portfolio-taxonomy";
-import { normalizeProjectRating } from "@/lib/project-rating";
 import type { Project, ProjectCategory, ProjectLink, SiteContent } from "@/types/portfolio";
 
 interface ProjectsSectionProps {
@@ -98,6 +97,7 @@ const TAG_ALIASES: Record<string, string> = {
 const projectTagGroupsCache = new WeakMap<Project, { stackTags: string[]; detailTags: string[] }>();
 const projectSearchTextCache = new WeakMap<Project, string>();
 const projectFilterSearchTextCache = new WeakMap<Project, string>();
+const projectSearchableSkillsCache = new WeakMap<Project, string[]>();
 
 const STACK_TAGS = new Set(
   [
@@ -905,6 +905,17 @@ function ProjectFeatureBadge({ badge }: { badge?: string | null }) {
   );
 }
 const DEFAULT_PROJECT_BADGE = "Featured";
+const FIVE_STAR_BADGE_RATING = 5;
+
+
+
+function normalizeProjectRating(rating?: number | null) {
+  if (typeof rating !== "number" || Number.isNaN(rating)) {
+    return FIVE_STAR_BADGE_RATING;
+  }
+
+  return Math.max(0, Math.min(FIVE_STAR_BADGE_RATING, rating));
+}
 
 type ProjectProfile = {
   label: string;
@@ -943,6 +954,34 @@ function getProjectSearchText(project: Project) {
 
   projectSearchTextCache.set(project, normalizedSearchText);
   return normalizedSearchText;
+}
+
+function getProjectSearchableSkills(project: Project) {
+  const cachedSkills = projectSearchableSkillsCache.get(project);
+  if (cachedSkills) {
+    return cachedSkills;
+  }
+
+  const { detailTags, stackTags } = getProjectTagGroups(project);
+  const platforms = getProjectLinks(project).map((link) => link.platform ?? "");
+
+  const normalizedSkills = uniqueTags(
+    [
+      ...(project.categories ?? []),
+      ...(project.tags ?? []),
+      ...(project.detailTags ?? []),
+      ...(project.stackTags ?? []),
+      ...detailTags,
+      ...stackTags,
+      ...platforms,
+      project.badge ?? "",
+    ]
+      .filter(isFilterableTag)
+      .map(normalizeTag),
+  );
+
+  projectSearchableSkillsCache.set(project, normalizedSkills);
+  return normalizedSkills;
 }
 
 function getProjectFilterSearchText(project: Project) {
@@ -985,10 +1024,12 @@ function getProjectFilterSearchText(project: Project) {
 }
 
 function matchesProjectKeywordSearch(project: Project, query: string) {
-  const normalizedTerms = query
-    .trim()
-    .toLowerCase()
-    .split(/\s+/)
+  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedTerms = (normalizedQuery.includes(",")
+    ? normalizedQuery.split(",")
+    : normalizedQuery.split(/\s+/)
+  )
+    .map((term) => term.trim())
     .filter(Boolean);
 
   if (normalizedTerms.length === 0) {
@@ -996,7 +1037,12 @@ function matchesProjectKeywordSearch(project: Project, query: string) {
   }
 
   const searchableText = getProjectFilterSearchText(project);
-  return normalizedTerms.every((term) => searchableText.includes(term));
+  const compactSearchableText = searchableText.replace(/[^a-z0-9]+/g, "");
+
+  return normalizedTerms.every((term) => {
+    const compactTerm = term.replace(/[^a-z0-9]+/g, "");
+    return searchableText.includes(term) || (!!compactTerm && compactSearchableText.includes(compactTerm));
+  });
 }
 
 function getProjectPrimaryCategory(project: Project) {
@@ -1925,14 +1971,14 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
   const [expandedStackTags, setExpandedStackTags] = useState<Record<string, boolean>>({});
 
-  const availableStackTags = useMemo(() => {
+  const availableSkillTags = useMemo(() => {
     const tags = new Set<string>();
 
     content.projects.forEach((project) => {
-      getProjectTagGroups(project).stackTags.forEach((tag) => tags.add(tag));
+      getProjectSearchableSkills(project).forEach((tag) => tags.add(tag));
     });
 
-    return ["All core stacks", ...Array.from(tags).sort((a, b) => a.localeCompare(b))];
+    return ["All skills & tags", ...Array.from(tags).sort((a, b) => a.localeCompare(b))];
   }, [content.projects]);
 
   useEffect(() => {
@@ -2010,7 +2056,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     const normalizedQuery = deferredProjectSearch.trim().toLowerCase();
 
     return content.projects.filter((project) => {
-      const { stackTags } = getProjectTagGroups(project);
+      const searchableSkills = getProjectSearchableSkills(project);
 
       const projectCategoryIds = resolveProjectCategoryIds(project.categories, categoryDefinitions);
 
@@ -2019,7 +2065,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       const matchesSelectedStack =
         selectedStackFilters.length === 0 ||
-        selectedStackFilters.some((selectedTag) => stackTags.includes(selectedTag));
+        selectedStackFilters.every((selectedTag) => searchableSkills.includes(selectedTag));
 
       const matchesSearch = matchesProjectKeywordSearch(project, normalizedQuery);
 
@@ -2188,35 +2234,35 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               <div
                 className="overflow-visible rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.025))] p-4 shadow-[0_18px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl md:p-5 lg:p-6"
               >
-                <div className="grid gap-4 xl:grid-cols-[minmax(280px,340px)_minmax(0,1fr)] xl:items-stretch">
-                  <div>
+                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-stretch">
+                  <div className="h-full">
                     <FilterSelect
-                      label="Core stack"
+                      label="Skills Required"
                       values={selectedStackFilters}
                       onValuesChange={setSelectedStackFilters}
                       onOpenChange={(open) => {
                         if (open) setIsSortMenuOpen(false);
                       }}
-                      options={availableStackTags}
+                      options={availableSkillTags}
                       searchable
                       multiple
-                      allOptionValue="All core stacks"
-                      searchPlaceholder="Type to search core stacks..."
+                      allOptionValue="All skills & tags"
+                      searchPlaceholder="Type to search skills and tags..."
                     />
                   </div>
 
-                  <div className="flex h-full flex-col gap-4">
-                    <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-                      <label className="flex flex-col gap-2 text-sm text-white/70">
+                  <div className="flex h-full flex-col gap-4 self-stretch">
+                    <div className="grid h-full gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-stretch">
+                      <label className="flex h-full min-h-0 flex-col gap-2 text-sm text-white/70">
                         <span className="text-sm font-semibold text-white/92">
                           Search projects
                         </span>
-                        <div className="group flex h-[56px] items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
+                        <div className="group flex min-h-[56px] flex-1 items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
                           <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
                           <input
                             value={projectSearch}
                             onChange={(event) => setProjectSearch(event.target.value)}
-                            placeholder="Search React, Shopify, automation..."
+                            placeholder="Search React, Tailwind CSS, car shop..."
                             className="h-full w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35 "
                           />
                         </div>
@@ -2231,7 +2277,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           setProjectSort("latest");
                           setIsSortMenuOpen(false);
                         }}
-                        className="flex h-[56px] items-center justify-center rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white"
+                        className="flex min-h-[56px] items-center justify-center self-stretch rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white"
                       >
                         Reset filters
                       </button>
@@ -2342,7 +2388,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 <div className="w-full rounded-lg border border-dashed border-white/10 bg-white/[0.04] px-6 py-14 text-center backdrop-blur-md">
                   <p className="text-lg font-semibold text-white">No projects match the current filters.</p>
                   <p className="mt-3 text-sm text-white/60">
-                    Try another keyword, adjust the selected core stacks, or reset the filters.
+                    Try another keyword, adjust the selected skills or tags, or reset the filters.
                   </p>
                 </div>
               </Reveal>
