@@ -1,9 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "#about", label: "ABOUT" },
@@ -13,7 +13,12 @@ const navItems = [
 ];
 
 export function SiteHeader() {
+  const [isHydrated, setIsHydrated] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
@@ -22,14 +27,25 @@ export function SiteHeader() {
     };
   }, [isMobileMenuOpen]);
 
+  useEffect(() => {
+    const closeMenu = () => setIsMobileMenuOpen(false);
+    window.addEventListener("hashchange", closeMenu);
+    window.addEventListener("resize", closeMenu);
+
+    return () => {
+      window.removeEventListener("hashchange", closeMenu);
+      window.removeEventListener("resize", closeMenu);
+    };
+  }, []);
+
   const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <motion.header
-      initial={{ opacity: 1, y: -100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="app_nav fixed left-0 right-0 top-0 z-[5000] bg-transparent px-3 py-3 backdrop-blur-md sm:px-5 lg:px-8"
+    <header
+      className={cn(
+        "app_nav fixed left-0 right-0 top-0 z-[5000] bg-transparent px-3 py-3 backdrop-blur-md transition-[opacity,transform] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] sm:px-5 lg:px-8",
+        isHydrated ? "translate-y-0 opacity-100" : "-translate-y-8 opacity-0",
+      )}
     >
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3">
         <a
@@ -42,7 +58,7 @@ export function SiteHeader() {
         </a>
 
         <div className="hidden items-center gap-4 md:flex lg:gap-6">
-          <nav className="relative flex items-center gap-4 lg:gap-7">
+          <nav aria-label="Primary" className="relative flex items-center gap-4 lg:gap-7">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -64,6 +80,7 @@ export function SiteHeader() {
             type="button"
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-site-navigation"
             onClick={() => setIsMobileMenuOpen((current) => !current)}
             className="inline-flex h-11 w-11 items-center justify-center rounded-[14px] border border-white/12 bg-white/5 text-white shadow-[0_10px_24px_rgba(0,0,0,0.18)] backdrop-blur-xl transition duration-300 hover:border-white/20 hover:bg-white/10"
           >
@@ -72,33 +89,30 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {isMobileMenuOpen ? (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-3 w-full max-w-[1440px] md:hidden"
-          >
-            <div className="overflow-hidden rounded-[20px] border border-white/12 bg-[linear-gradient(180deg,rgba(9,15,28,0.96),rgba(5,10,21,0.98))] p-3 shadow-[0_20px_70px_rgba(0,0,0,0.38)] backdrop-blur-2xl">
-              <nav className="flex flex-col gap-1">
-                {navItems.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    data-cursor="interactive"
-                    onClick={closeMenu}
-                    className="site-nav-link rounded-[14px] px-4 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-white transition duration-300 hover:bg-white/8 hover:text-cyan-300"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </motion.header>
+      <div
+        className={cn(
+          "mx-auto mt-3 w-full max-w-[1440px] overflow-hidden transition-[max-height,opacity,transform] duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] md:hidden",
+          isMobileMenuOpen
+            ? "max-h-[24rem] translate-y-0 opacity-100"
+            : "pointer-events-none max-h-0 -translate-y-2 opacity-0",
+        )}
+      >
+        <div className="overflow-hidden rounded-[20px] border border-white/12 bg-[linear-gradient(180deg,rgba(9,15,28,0.96),rgba(5,10,21,0.98))] p-3 shadow-[0_20px_70px_rgba(0,0,0,0.38)] backdrop-blur-2xl">
+          <nav id="mobile-site-navigation" aria-label="Mobile" className="flex flex-col gap-1">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                data-cursor="interactive"
+                onClick={closeMenu}
+                className="site-nav-link rounded-[14px] px-4 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-white transition duration-300 hover:bg-white/8 hover:text-cyan-300"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </header>
   );
 }

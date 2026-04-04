@@ -11,6 +11,7 @@ export function SkillsSection({ content }: SkillsSectionProps) {
   return (
     <section
       id="skills"
+      aria-labelledby="skills-title"
       className="relative flex min-h-[100svh] w-full scroll-mt-24 flex-col items-center justify-center overflow-hidden bg-[var(--bgColor)]"
     >
       <div className="absolute inset-0 bg-[url('/stars.svg')] bg-cover bg-center opacity-20" />
@@ -19,7 +20,7 @@ export function SkillsSection({ content }: SkillsSectionProps) {
       <div className="constrained-width relative z-20 flex w-full flex-col overflow-hidden px-5 py-20 pt-28 sm:p-4 sm:py-16">
         <div className="relative flex w-full flex-col items-start gap-12">
           <Reveal className="relative flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <h2 className="whitespace-nowrap text-2xl font-bold text-white sm:text-3xl md:text-4xl">&lt; Tech Stack /&gt;</h2>
+            <h2 id="skills-title" className="whitespace-nowrap text-2xl font-bold text-white sm:text-3xl md:text-4xl">&lt; Tech Stack /&gt;</h2>
             <div className="h-px w-full bg-gradient-to-r from-purple-500 via-pink-500 to-transparent sm:ml-4 sm:flex-1" />
           </Reveal>
 
@@ -32,7 +33,7 @@ export function SkillsSection({ content }: SkillsSectionProps) {
                       {skill.icon ? (
                         <Image
                           src={skill.icon}
-                          alt={`logo-${skill.name}`}
+                          alt={`${skill.name} logo`}
                           width={64}
                           height={64}
                           className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"

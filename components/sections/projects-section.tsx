@@ -906,32 +906,7 @@ function ProjectFeatureBadge({ badge }: { badge?: string | null }) {
 const DEFAULT_PROJECT_BADGE = "Featured";
 const FIVE_STAR_BADGE_RATING = 5;
 
-function getProjectBadgeTone(badge?: string | null) {
-  const normalized = badge?.trim().toLowerCase();
 
-  if (!normalized) {
-    return "border-cyan-400/25 bg-cyan-400/10 text-cyan-100";
-  }
-
-  if (normalized.includes("top")) {
-    return "border-amber-300/35 bg-amber-300/12 text-amber-100";
-  }
-
-  if (normalized.includes("popular")) {
-    return "border-fuchsia-300/30 bg-fuchsia-400/12 text-fuchsia-100";
-  }
-
-  if (normalized.includes("featured")) {
-    return "border-violet-300/30 bg-violet-400/12 text-violet-100";
-  }
-
-  return "border-cyan-400/25 bg-cyan-400/10 text-cyan-100";
-}
-
-function getProjectBadgeLabel(badge?: string | null) {
-  const normalizedBadge = badge?.trim();
-  return normalizedBadge ? normalizedBadge : DEFAULT_PROJECT_BADGE;
-}
 
 function normalizeProjectRating(rating?: number | null) {
   if (typeof rating !== "number" || Number.isNaN(rating)) {
@@ -1949,7 +1924,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [projectSort, setProjectSort] = useState<ProjectSortOption>("latest");
   const [projectView, setProjectView] = useState<ProjectViewMode>("cards");
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
-  const [isCoreStackMenuOpen, setIsCoreStackMenuOpen] = useState(false);
   const categoryRailRef = useRef<HTMLDivElement | null>(null);
   const categoryCarouselRef = useRef<HTMLDivElement | null>(null);
   const sortMenuRef = useRef<HTMLDivElement | null>(null);
@@ -2231,7 +2205,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       values={selectedStackFilters}
                       onValuesChange={setSelectedStackFilters}
                       onOpenChange={(open) => {
-                        setIsCoreStackMenuOpen(open);
                         if (open) setIsSortMenuOpen(false);
                       }}
                       options={availableStackTags}
@@ -2266,7 +2239,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           setSelectedStackFilters([]);
                           setProjectSearch("");
                           setProjectSort("latest");
-                          setIsCoreStackMenuOpen(false);
                           setIsSortMenuOpen(false);
                         }}
                         className="flex h-[56px] items-center justify-center rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white"
@@ -2295,7 +2267,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         event.stopPropagation();
                         setIsSortMenuOpen((current) => {
                           const next = !current;
-                          if (next) setIsCoreStackMenuOpen(false);
                           return next;
                         });
                       }}
@@ -2478,7 +2449,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       remainingProjects={remainingProjects}
                       onClick={() => {
                         const { step } = getProjectViewConfig(projectView);
-                        setVisibleCount((current) => current + step);
+                        setVisibleCount((current) => (current + step) as typeof current);
                       }}
                     />
                   </Reveal>

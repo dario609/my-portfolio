@@ -137,6 +137,7 @@ export function FluidBackground() {
     };
 
     const render = () => {
+      const now = Date.now() * 0.001;
       ctx.clearRect(0, 0, width, height);
 
       const bg = ctx.createLinearGradient(0, 0, width, height);
@@ -147,7 +148,7 @@ export function FluidBackground() {
       ctx.fillRect(0, 0, width, height);
 
       for (const star of stars) {
-        star.opacity += Math.sin(Date.now() * 0.001 * star.speed * 100) * 0.002;
+        star.opacity += Math.sin(now * star.speed * 100) * 0.002;
 
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);

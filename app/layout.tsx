@@ -1,14 +1,61 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
+import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rico | Dev",
-  description: "Closer UI and animation clone rebuilt as a Next.js fullstack-ready portfolio frontend.",
+  metadataBase: new URL(siteConfig.siteUrl),
+  title: {
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  keywords: [...siteConfig.keywords],
+  applicationName: siteConfig.name,
+  alternates: {
+    canonical: "/",
+  },
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "technology",
+  openGraph: {
+    type: "website",
+    url: siteConfig.siteUrl,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: siteConfig.image,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} portfolio preview`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [siteConfig.image],
+  },
+  robots:
+    siteConfig.siteUrl === "https://example.com"
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
   icons: {
     icon: "/assets/logo-sm.png",
+    shortcut: "/assets/logo-sm.png",
+    apple: "/assets/logo-sm.png",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#050816",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

@@ -1,3 +1,4 @@
+import { StructuredData } from "@/components/seo/structured-data";
 import { AboutSection } from "@/components/sections/about-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { SiteHeader } from "@/components/site-header";
@@ -13,6 +14,7 @@ export default function HomePage() {
       id="theme-root"
       className="theme-shell relative flex w-screen max-w-full flex-col overflow-hidden bg-[var(--bgColor)] text-[var(--textColor)] transition-[background-color,color] duration-300"
     >
+      <StructuredData />
       <ClientBackgroundEffects />
       <SiteHeader />
       <HeroSection content={siteContent} />

@@ -50,10 +50,6 @@ type BurstParticle = {
   color: string;
 };
 
-function randomBetween(min: number, max: number) {
-  return Math.random() * (max - min) + min;
-}
-
 function createSpherePoints(radius: number, count: number): SpherePoint[] {
   const chars = "0123456789";
   const points: SpherePoint[] = [];

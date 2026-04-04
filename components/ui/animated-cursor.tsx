@@ -1,5 +1,7 @@
-"use client";
+/* eslint-disable @typescript-eslint/ban-ts-comment, @typescript-eslint/no-explicit-any, react-hooks/exhaustive-deps */
 // @ts-nocheck
+"use client";
+
 
 import { useEffect, useRef } from "react";
 

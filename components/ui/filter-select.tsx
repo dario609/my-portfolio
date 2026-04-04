@@ -64,7 +64,10 @@ export function FilterSelect({
   const [query, setQuery] = useState("");
 
   const normalizedOptions = useMemo(() => normalizeOptions(options), [options]);
-  const selectedValues = multiple ? values ?? [] : value ? [value] : [];
+  const selectedValues = useMemo(() => {
+    if (multiple) return values ?? [];
+    return value ? [value] : [];
+  }, [multiple, value, values]);
   const selectedSet = useMemo(() => new Set(selectedValues), [selectedValues]);
 
   const selectedIndex = Math.max(
