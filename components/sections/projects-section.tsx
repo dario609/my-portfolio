@@ -1826,7 +1826,7 @@ function ProjectImageCard({
             ))}
           </div>
           <div className="shrink-0 scale-[0.94] origin-right">
-            <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
+            {/* <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} /> */}
           </div>
         </div>
 
