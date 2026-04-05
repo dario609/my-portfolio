@@ -19,65 +19,157 @@ export const siteContent: SiteContent = {
       "order": 0
     },
     {
-      "id": "web",
-      "label": "Web",
-      "group": "platform",
+      "id": "e-commerce",
+      "label": "E-commerce",
+      "aliases": [
+        "ecommerce",
+        "store",
+        "shop"
+      ],
+      "group": "solution",
       "order": 10
     },
     {
-      "id": "mobile",
-      "label": "Mobile",
-      "group": "platform",
+      "id": "finance",
+      "label": "Finance",
+      "aliases": [
+        "fintech",
+        "payments",
+        "trading"
+      ],
+      "group": "industry",
       "order": 20
     },
     {
-      "id": "ai-data",
-      "label": "AI/Data",
-      "aliases": ["AI", "Data"],
+      "id": "web-apps",
+      "label": "Web Apps",
+      "aliases": [
+        "web apps",
+        "web app"
+      ],
       "group": "solution",
       "order": 30
     },
     {
-      "id": "game-ar-vr",
-      "label": "Game/AR/VR",
-      "aliases": ["Gaming", "AR", "VR"],
-      "group": "solution",
+      "id": "business",
+      "label": "Business",
+      "group": "industry",
       "order": 40
     },
     {
-      "id": "blockchain-crypto",
-      "label": "Blockchain/Crypto",
-      "aliases": ["Blockchain", "Crypto", "Web3"],
-      "group": "solution",
+      "id": "health",
+      "label": "Health",
+      "aliases": [
+        "medical",
+        "fitness"
+      ],
+      "group": "industry",
       "order": 50
     },
     {
-      "id": "desktop-enterprise-software",
-      "label": "Desktop/Enterprise Software",
-      "aliases": ["Desktop", "Enterprise"],
-      "group": "solution",
+      "id": "real-estate",
+      "label": "Real Estate",
+      "aliases": [
+        "real estate",
+        "property"
+      ],
+      "group": "industry",
       "order": 60
     },
     {
-      "id": "automation-devops",
-      "label": "Automation/DevOps",
-      "aliases": ["Automation", "DevOps"],
+      "id": "ai",
+      "label": "AI",
+      "aliases": [
+        "artificial intelligence"
+      ],
       "group": "solution",
       "order": 70
     },
     {
-      "id": "security-qa",
-      "label": "Security/QA",
-      "aliases": ["Security", "QA"],
+      "id": "automation",
+      "label": "Automation",
       "group": "solution",
       "order": 80
     },
     {
-      "id": "design-3d-multimedia",
-      "label": "Design/3D/Multimedia",
-      "aliases": ["Design", "3D", "Multimedia"],
-      "group": "solution",
+      "id": "mobile",
+      "label": "Mobile",
+      "aliases": [
+        "apps"
+      ],
+      "group": "platform",
       "order": 90
+    },
+    {
+      "id": "hospitality",
+      "label": "Hospitality",
+      "aliases": [
+        "hotel",
+        "booking",
+        "travel stay"
+      ],
+      "group": "industry",
+      "order": 100
+    },
+    {
+      "id": "travel",
+      "label": "Travel",
+      "group": "industry",
+      "order": 110
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "aliases": [
+        "learning",
+        "school"
+      ],
+      "group": "industry",
+      "order": 120
+    },
+    {
+      "id": "gaming",
+      "label": "Gaming",
+      "aliases": [
+        "game"
+      ],
+      "group": "industry",
+      "order": 130
+    },
+    {
+      "id": "agency",
+      "label": "Agency",
+      "aliases": [
+        "marketing agency"
+      ],
+      "group": "industry",
+      "order": 140
+    },
+    {
+      "id": "saas",
+      "label": "SaaS",
+      "group": "solution",
+      "order": 150
+    },
+    {
+      "id": "themes",
+      "label": "Themes",
+      "aliases": [
+        "demo",
+        "inspiration",
+        "reference",
+        "template",
+        "theme"
+      ],
+      "group": "asset",
+      "order": 160,
+      "description": "Recommended themes, demos, and design references used for inspiration — not shipped client work."
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "group": "asset",
+      "order": 170
     }
   ],
   "projects": [

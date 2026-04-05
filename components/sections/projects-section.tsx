@@ -10,7 +10,7 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { ProjectLoadMoreButton } from "@/components/sections/projects/project-load-more-button";
 import { ProjectRatingStars } from "@/components/sections/projects/project-rating-stars";
 import { getProjectViewConfig, type ProjectViewMode } from "@/components/sections/projects/view-config";
-import { DEFAULT_PROJECT_CATEGORY_ID, UPGRADED_PROJECT_CATEGORIES, normalizeProject, resolveProjectCategoryIds } from "@/lib/portfolio-taxonomy";
+import { DEFAULT_PROJECT_CATEGORY_ID } from "@/lib/portfolio-taxonomy";
 import type { Project, ProjectCategory, ProjectLink, SiteContent } from "@/types/portfolio";
 
 interface ProjectsSectionProps {
@@ -175,6 +175,126 @@ const STACK_TAGS = new Set(
   ].map((tag) => tag.toLowerCase()),
 );
 
+const MAIN_CATEGORY_DEFINITIONS = [
+  { id: DEFAULT_PROJECT_CATEGORY_ID, label: "All", description: "Browse every project" },
+  { id: "web", label: "Web", description: "Sites, SaaS, marketplaces, and web apps" },
+  { id: "mobile", label: "Mobile", description: "iOS, Android, and cross-platform products" },
+  { id: "ai-data", label: "AI/Data", description: "AI assistants, analytics, and data-rich tools" },
+  { id: "game-ar-vr", label: "Game/AR/VR", description: "Games, immersive worlds, AR, and VR experiences" },
+  { id: "blockchain-crypto", label: "Blockchain/Crypto", description: "Wallets, DAOs, DeFi, and on-chain products" },
+  { id: "desktop-enterprise-software", label: "Desktop/Enterprise Software", description: "Internal tools, business software, and enterprise platforms" },
+  { id: "automation-devops", label: "Automation/DevOps", description: "Workflow automation, infrastructure, and deployment tooling" },
+  { id: "security-qa", label: "Security/QA", description: "Security, compliance, testing, and QA systems" },
+  { id: "design-3d-multimedia", label: "Design/3D/Multimedia", description: "Design systems, multimedia, 3D, and visual experiences" },
+] as const;
+
+const DEFAULT_SUBCATEGORY_ID = "all";
+
+type DerivedProjectTaxonomy = {
+  mainId: string;
+  mainLabel: string;
+  subcategoryId: string;
+  subcategoryLabel: string;
+};
+
+const projectTaxonomyCache = new WeakMap<Project, DerivedProjectTaxonomy>();
+
+function slugifyTaxonomyValue(value: string) {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function buildProjectTaxonomy(mainLabel: string, subcategoryLabel: string): DerivedProjectTaxonomy {
+  const mainDefinition = MAIN_CATEGORY_DEFINITIONS.find((definition) => definition.label === mainLabel);
+  return {
+    mainId: mainDefinition?.id ?? slugifyTaxonomyValue(mainLabel),
+    mainLabel,
+    subcategoryId: slugifyTaxonomyValue(subcategoryLabel),
+    subcategoryLabel,
+  };
+}
+
+function getProjectTaxonomy(project: Project): DerivedProjectTaxonomy {
+  const cached = projectTaxonomyCache.get(project);
+  if (cached) return cached;
+
+  const text = getProjectSearchText(project);
+  const hasMobileStoreLink = Boolean(project.iosUrl || project.androidUrl);
+  let taxonomy: DerivedProjectTaxonomy;
+
+  if (/(dao|defi|wallet|crypto|token|staking|solana|ethereum|blockchain|on-chain|nft|launchpad|pumpfun|dex\b|arbitrage|sniper bot|memecoin|web3)/.test(text)) {
+    let subcategory = "Web3 Platform";
+    if (/(dao|governance|proposal)/.test(text)) subcategory = "DAO Governance";
+    else if (/(defi|dex\b|staking|yield|swap|liquidity)/.test(text)) subcategory = "DeFi";
+    else if (/(wallet|non-custodial|self-custody|payment gateway|crypto payment)/.test(text)) subcategory = "Wallet & Payments";
+    else if (/(launchpad|token launch|pumpfun|boop\.fun)/.test(text)) subcategory = "Launchpad";
+    else if (/(trading bot|sniper bot|arbitrage|trading)/.test(text)) subcategory = "Trading Automation";
+    taxonomy = buildProjectTaxonomy("Blockchain/Crypto", subcategory);
+  } else if (/(metaverse|webxr|social vr|virtual world|resonite|somnium|imvu|vr platform|ar experience|immersive)/.test(text)) {
+    const subcategory = /(resonite|social vr|virtual world|metaverse)/.test(text) ? "Social VR Platform" : "AR/VR Experience";
+    taxonomy = buildProjectTaxonomy("Game/AR/VR", subcategory);
+  } else if (/(8 ball pool|chess\.com|mobile game|unity engine|unity|game prototype|game app|multiplayer game|gaming)/.test(text)) {
+    taxonomy = buildProjectTaxonomy("Game/AR/VR", "Game Experience");
+  } else if (/(\bai\b|llm|openai|gpt|assistant|chatbot|ocr|analytics|data platform|machine learning|recommendation|meetwithme|talkie\.ai|balto|intercom|twym|coast|emergent ventures)/.test(text)) {
+    let subcategory = "AI Product";
+    if (/(analytics|data platform|reporting|dashboard|metrics)/.test(text)) subcategory = "Analytics Platform";
+    else if (/(scheduling|calendar|meetwithme)/.test(text)) subcategory = "Scheduling Assistant";
+    else if (/(support|contact center|intercom|balto|ticket)/.test(text)) subcategory = "Support AI";
+    else if (/(ocr|document processing)/.test(text)) subcategory = "Document Intelligence";
+    taxonomy = buildProjectTaxonomy("AI/Data", subcategory);
+  } else if (hasMobileStoreLink || /(mobile app|app store|google play|ios|android|fitness tracking|trip planner|travel app|delivery app)/.test(text)) {
+    let subcategory = "Mobile App";
+    if (/(trip|travel|road planner|hotel|tourism)/.test(text)) subcategory = "Travel App";
+    else if (/(health|fitness|workout|brace|patient|medical)/.test(text)) subcategory = "Health & Fitness App";
+    else if (/(delivery|courier|logistics|grocery)/.test(text)) subcategory = "Delivery App";
+    else if (/(wallet|payment|fintech|card)/.test(text)) subcategory = "Fintech App";
+    taxonomy = buildProjectTaxonomy("Mobile", subcategory);
+  } else if (/(workflow automation|automation|make\b|n8n|zapier|webhook|pipeline|monitoring|deployment|vps hosting|windows server|low latency|infrastructure|devops|ci\/cd)/.test(text)) {
+    let subcategory = "Workflow Automation";
+    if (/(vps hosting|windows server|infrastructure|deployment|ci\/cd|monitoring)/.test(text)) subcategory = "Infrastructure & DevOps";
+    taxonomy = buildProjectTaxonomy("Automation/DevOps", subcategory);
+  } else if (/(security|penetration|vulnerability|audit|compliance|qa automation|testing|quality assurance|bug tracking)/.test(text)) {
+    let subcategory = "Testing & QA";
+    if (/(security|penetration|vulnerability|audit|compliance)/.test(text)) subcategory = "Security Audit";
+    taxonomy = buildProjectTaxonomy("Security/QA", subcategory);
+  } else if (/(invoice|billing|erp|crm|procure-to-pay|employee management|internal tool|operations platform|business process|stampli|nextcare|contact center|support enablement)/.test(text)) {
+    let subcategory = "Enterprise Platform";
+    if (/(invoice|billing|procure-to-pay|stampli)/.test(text)) subcategory = "Finance Operations";
+    else if (/(crm|lead generation|sales operations|hubspot|salesforce)/.test(text)) subcategory = "CRM & Sales Ops";
+    else if (/(healthcare|nextcare|clinic|medical)/.test(text)) subcategory = "Healthcare Operations";
+    else if (/(employee management|onboarding|internal tool)/.test(text)) subcategory = "Internal Tool";
+    taxonomy = buildProjectTaxonomy("Desktop/Enterprise Software", subcategory);
+  } else if (/(design system|ui\/ux|figma|canva|3d|multimedia|animation|motion|branding|video production|visual experience)/.test(text)) {
+    let subcategory = "UI/UX Design";
+    if (/(3d|webxr|visualizer|configurator)/.test(text)) subcategory = "3D Experience";
+    else if (/(video|animation|motion|streaming)/.test(text)) subcategory = "Multimedia Experience";
+    taxonomy = buildProjectTaxonomy("Design/3D/Multimedia", subcategory);
+  } else {
+    let subcategory = "Business Website";
+    if (/(shopify|woocommerce|magento|storefront|e-commerce|ecommerce|boutique|checkout|catalog)/.test(text)) subcategory = "E-commerce";
+    else if (/(real estate|property|estate|construction|architecture|listing)/.test(text)) subcategory = "Real Estate";
+    else if (/(saas|platform|dashboard|portal|web app|web application)/.test(text)) subcategory = "SaaS Platform";
+    else if (/(portfolio|agency|studio|personal brand)/.test(text)) subcategory = "Portfolio";
+    else if (/(marketplace|auction|classified)/.test(text)) subcategory = "Marketplace";
+    else if (/(hotel|travel stay|booking|reservation)/.test(text)) subcategory = "Booking Platform";
+    taxonomy = buildProjectTaxonomy("Web", subcategory);
+  }
+
+  projectTaxonomyCache.set(project, taxonomy);
+  return taxonomy;
+}
+
+function getProjectDisplayCategories(project: Project) {
+  const taxonomy = getProjectTaxonomy(project);
+  return taxonomy.mainLabel === taxonomy.subcategoryLabel
+    ? [taxonomy.mainLabel]
+    : [taxonomy.mainLabel, taxonomy.subcategoryLabel];
+}
+
 function normalizeTag(tag: string) {
   const cleaned = tag.trim().replace(/:+$/, "").replace(/\s+/g, " ");
   const aliasKey = cleaned.toLowerCase().replace(/[._-]/g, " ");
@@ -222,23 +342,23 @@ function getFallbackStackTags(project: Project, legacyTags: string[]) {
     addFallbackTag("iOS", "Mobile App");
   }
 
-  if (categorySet.has("Blockchain/Crypto")) {
+  if (categorySet.has("Finance")) {
     addFallbackTag("Web3");
   }
 
-  if (categorySet.has("Web")) {
-    addFallbackTag("React");
+  if (categorySet.has("E-commerce")) {
+    addFallbackTag("Shopify");
   }
 
-  if (categorySet.has("Automation/DevOps")) {
+  if (categorySet.has("Automation")) {
     addFallbackTag("Make");
   }
 
-  if (categorySet.has("AI/Data")) {
+  if (categorySet.has("AI")) {
     addFallbackTag("OpenAI");
   }
 
-  if (categorySet.has("Web") || categorySet.has("Desktop/Enterprise Software") || categorySet.has("Design/3D/Multimedia")) {
+  if (categorySet.has("Portfolio") || categorySet.has("Business") || categorySet.has("Web Apps") || categorySet.has("Health") || categorySet.has("Real Estate")) {
     addFallbackTag("React");
   }
 
@@ -1046,7 +1166,7 @@ function matchesProjectKeywordSearch(project: Project, query: string) {
 }
 
 function getProjectPrimaryCategory(project: Project) {
-  return project.categories?.[0] ?? "Business";
+  return getProjectTaxonomy(project).mainLabel;
 }
 
 function getProjectStackSummary(project: Project) {
@@ -1465,7 +1585,7 @@ function ProjectGridCard({
   const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
   const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 2);
   const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
-  const projectCategories = project.categories?.length ? project.categories : ["Project"];
+  const projectCategories = getProjectDisplayCategories(project);
   const projectRating = normalizeProjectRating(project.rating);
 
   return (
@@ -1675,8 +1795,6 @@ function ProjectImageCard({
   onOpen,
   onKeyDown,
 }: Pick<ProjectCardViewProps, "project" | "onOpen" | "onKeyDown">) {
-  const projectCategories = project.categories?.length ? project.categories : ["Project"];
-  const primaryCategory = projectCategories[0];
   const projectRating = normalizeProjectRating(project.rating);
 
   return (
@@ -1691,9 +1809,16 @@ function ProjectImageCard({
     >
       <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
         <div className="flex flex-col items-start justify-between gap-3 border-b border-white/10 px-4 py-4 sm:flex-row sm:items-center">
-          <span className="inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200">
-            {primaryCategory}
-          </span>
+          <div className="flex flex-wrap gap-2">
+            {getProjectDisplayCategories(project).map((category) => (
+              <span
+                key={`${project.title}-image-category-${category}`}
+                className="inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+              >
+                {category}
+              </span>
+            ))}
+          </div>
           <div className="shrink-0 scale-[0.94] origin-right">
             <ProjectRatingStars rating={projectRating} developmentDate={getProjectDevelopmentDate(project)} />
           </div>
@@ -1738,7 +1863,7 @@ function ProjectListCard({
   const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
   const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 3);
   const hiddenDetailTagCount = Math.max(detailTags.length - 3, 0);
-  const projectCategories = project.categories?.length ? project.categories : ["Project"];
+  const projectCategories = getProjectDisplayCategories(project);
   const projectRating = normalizeProjectRating(project.rating);
 
   return (
@@ -1943,19 +2068,18 @@ function ProjectListCard({
 }
 
 export function ProjectsSection({ content }: ProjectsSectionProps) {
-  const normalizedProjects = useMemo(
-    () => content.projects.map((project) => normalizeProject(project)),
+  const categoryDefinitions = useMemo(
+    () => MAIN_CATEGORY_DEFINITIONS.map((definition, index) => ({ ...definition, order: index })),
+    [],
+  );
+  const shippedProjectCount = useMemo(
+    () => content.projects.filter((project) => !isReferenceEntry(project)).length,
     [content.projects],
   );
-
-  const categoryDefinitions = useMemo(() => UPGRADED_PROJECT_CATEGORIES, []);
-  const shippedProjectCount = useMemo(
-    () => normalizedProjects.filter((project) => !isReferenceEntry(project)).length,
-    [normalizedProjects],
-  );
-  const referenceProjectCount = normalizedProjects.length - shippedProjectCount;
+  const referenceProjectCount = content.projects.length - shippedProjectCount;
 
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>(DEFAULT_PROJECT_CATEGORY_ID);
+  const [activeSubcategory, setActiveSubcategory] = useState<string>(DEFAULT_SUBCATEGORY_ID);
   const [selectedStackFilters, setSelectedStackFilters] = useState<string[]>([]);
   const [projectSearch, setProjectSearch] = useState("");
   const deferredProjectSearch = useDeferredValue(projectSearch);
@@ -2044,16 +2168,15 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     setActiveCategorySlide(closestSnapIndex);
   }, [activeCategory, activeCategoryIndex, categorySnapPoints]);
 
-  const filteredProjects = useMemo(() => {
+  const baseFilteredProjects = useMemo(() => {
     const normalizedQuery = deferredProjectSearch.trim().toLowerCase();
 
-    return normalizedProjects.filter((project) => {
+    return content.projects.filter((project) => {
       const searchableSkills = getProjectSearchableSkills(project);
-
-      const projectCategoryIds = resolveProjectCategoryIds(project.categories, categoryDefinitions);
+      const taxonomy = getProjectTaxonomy(project);
 
       const matchesCategory =
-        activeCategory === DEFAULT_PROJECT_CATEGORY_ID || projectCategoryIds.includes(activeCategory);
+        activeCategory === DEFAULT_PROJECT_CATEGORY_ID || taxonomy.mainId === activeCategory;
 
       const matchesSelectedStack =
         selectedStackFilters.length === 0 ||
@@ -2063,7 +2186,42 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       return matchesCategory && matchesSelectedStack && matchesSearch;
     });
-  }, [activeCategory, categoryDefinitions, normalizedProjects, deferredProjectSearch, selectedStackFilters]);
+  }, [activeCategory, content.projects, deferredProjectSearch, selectedStackFilters]);
+
+  const availableSubcategories = useMemo(() => {
+    if (activeCategory === DEFAULT_PROJECT_CATEGORY_ID) return [];
+
+    const subcategoryMap = new Map<string, string>();
+
+    baseFilteredProjects.forEach((project) => {
+      const taxonomy = getProjectTaxonomy(project);
+      if (taxonomy.mainId !== activeCategory) return;
+      if (!subcategoryMap.has(taxonomy.subcategoryId)) {
+        subcategoryMap.set(taxonomy.subcategoryId, taxonomy.subcategoryLabel);
+      }
+    });
+
+    return Array.from(subcategoryMap.entries())
+      .map(([id, label]) => ({ id, label }))
+      .sort((a, b) => a.label.localeCompare(b.label));
+  }, [activeCategory, baseFilteredProjects]);
+
+  useEffect(() => {
+    setActiveSubcategory(DEFAULT_SUBCATEGORY_ID);
+  }, [activeCategory]);
+
+  useEffect(() => {
+    if (activeSubcategory === DEFAULT_SUBCATEGORY_ID) return;
+    if (!availableSubcategories.some((subcategory) => subcategory.id === activeSubcategory)) {
+      setActiveSubcategory(DEFAULT_SUBCATEGORY_ID);
+    }
+  }, [activeSubcategory, availableSubcategories]);
+
+  const filteredProjects = useMemo(() => {
+    if (activeSubcategory === DEFAULT_SUBCATEGORY_ID) return baseFilteredProjects;
+
+    return baseFilteredProjects.filter((project) => getProjectTaxonomy(project).subcategoryId === activeSubcategory);
+  }, [activeSubcategory, baseFilteredProjects]);
 
   const availableSkillSections = useMemo(() => {
     const coreStackTags = new Set<string>();
@@ -2124,7 +2282,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     setVisibleCount(getProjectViewConfig(projectView).initial);
     setExpandedDetailTags({});
     setExpandedStackTags({});
-  }, [activeCategory, deferredProjectSearch, projectSort, projectView, selectedStackFilters]);
+  }, [activeCategory, activeSubcategory, deferredProjectSearch, projectSort, projectView, selectedStackFilters]);
 
   useEffect(() => {
     function handleSortMenuPointerDown(event: MouseEvent) {
@@ -2174,7 +2332,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const modalOtherLinks = modalLinks.filter(
     (link) => link.platform !== "iOS" && link.platform !== "Android",
   );
-  const modalIsMobileProject = !!modalProject?.categories.includes("Mobile");
+  const modalIsMobileProject = modalProject ? getProjectTaxonomy(modalProject).mainId === "mobile" : false;
 
   return (
     <>
@@ -2272,6 +2430,33 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               </div>
             </Reveal>
 
+            {activeCategory !== DEFAULT_PROJECT_CATEGORY_ID && availableSubcategories.length > 0 ? (
+              <Reveal className="relative w-full" delay={0.1}>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveSubcategory(DEFAULT_SUBCATEGORY_ID)}
+                    data-cursor="interactive"
+                    className={getCategoryPillClass(activeSubcategory === DEFAULT_SUBCATEGORY_ID)}
+                  >
+                    All {categoryDefinitions.find((category) => category.id === activeCategory)?.label ?? "Subcategories"}
+                  </button>
+
+                  {availableSubcategories.map((subcategory) => (
+                    <button
+                      key={subcategory.id}
+                      type="button"
+                      onClick={() => setActiveSubcategory(subcategory.id)}
+                      data-cursor="interactive"
+                      className={getCategoryPillClass(activeSubcategory === subcategory.id)}
+                    >
+                      {subcategory.label}
+                    </button>
+                  ))}
+                </div>
+              </Reveal>
+            ) : null}
+
             <Reveal className="relative z-[320] w-full" delay={0.12}>
               <div
                 className="overflow-visible rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.025))] p-4 shadow-[0_18px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl md:p-5 lg:p-6"
@@ -2315,6 +2500,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         onClick={() => {
                           setActiveCategory(DEFAULT_PROJECT_CATEGORY_ID);
                           setSelectedStackFilters([]);
+                          setActiveSubcategory(DEFAULT_SUBCATEGORY_ID);
                           setProjectSearch("");
                           setProjectSort("latest");
                           setIsSortMenuOpen(false);
@@ -2449,7 +2635,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
                       return (
                         <Reveal
-                          key={`list-${activeCategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
+                          key={`list-${activeCategory}-${activeSubcategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
                           delay={Math.min(index * 0.04, 0.2)}
                         >
                           <ProjectListCard
@@ -2478,7 +2664,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
                       return (
                         <Reveal
-                          key={`image-${activeCategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
+                          key={`image-${activeCategory}-${activeSubcategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
                           delay={Math.min(index * 0.035, 0.18)}
                         >
                           <ProjectImageCard
@@ -2503,7 +2689,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
                       return (
                         <Reveal
-                          key={`grid-${activeCategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
+                          key={`grid-${activeCategory}-${activeSubcategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
                           delay={Math.min(index * 0.04, 0.2)}
                         >
                           <ProjectGridCard
