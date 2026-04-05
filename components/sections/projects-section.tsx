@@ -1550,6 +1550,12 @@ function getCategoryPillClass(active: boolean) {
     : "inline-flex items-center rounded-[10px] border border-white/14 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.025))] px-5 py-2.5 text-sm font-medium text-white/88 shadow-[0_8px_18px_rgba(0,0,0,0.10)] transition-all duration-300 hover:border-white/22 hover:bg-white/[0.08] hover:text-white";
 }
 
+function getSubcategoryPillClass(active: boolean) {
+  return active
+    ? "inline-flex items-center justify-center rounded-full border border-fuchsia-300/45 bg-[linear-gradient(180deg,rgba(52,20,66,0.96),rgba(31,13,44,0.94))] px-4 py-2 text-sm font-semibold text-fuchsia-100 shadow-[0_14px_32px_rgba(31,13,44,0.28)] transition-all duration-300"
+    : "inline-flex items-center justify-center rounded-full border border-fuchsia-400/18 bg-[linear-gradient(180deg,rgba(36,18,53,0.76),rgba(20,11,33,0.72))] px-4 py-2 text-sm font-medium text-fuchsia-100/82 shadow-[0_10px_24px_rgba(14,9,24,0.18)] transition-all duration-300 hover:border-fuchsia-300/30 hover:bg-[linear-gradient(180deg,rgba(48,24,68,0.84),rgba(26,14,40,0.82))] hover:text-white";
+}
+
 function getViewToggleButtonClass(active: boolean) {
   return active
     ? "border-cyan-300/55 bg-cyan-400/16 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)]"
@@ -2432,27 +2438,32 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
             {activeCategory !== DEFAULT_PROJECT_CATEGORY_ID && availableSubcategories.length > 0 ? (
               <Reveal className="relative w-full" delay={0.1}>
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setActiveSubcategory(DEFAULT_SUBCATEGORY_ID)}
-                    data-cursor="interactive"
-                    className={getCategoryPillClass(activeSubcategory === DEFAULT_SUBCATEGORY_ID)}
-                  >
-                    All {categoryDefinitions.find((category) => category.id === activeCategory)?.label ?? "Subcategories"}
-                  </button>
-
-                  {availableSubcategories.map((subcategory) => (
+                <div className="rounded-[20px] border border-fuchsia-400/14 bg-[linear-gradient(180deg,rgba(29,14,43,0.42),rgba(14,9,24,0.16))] px-4 py-4 shadow-[0_18px_42px_rgba(10,6,18,0.2)] backdrop-blur-xl">
+                  <div className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.22em] text-fuchsia-200/72">
+                    Subcategories
+                  </div>
+                  <div className="flex flex-wrap justify-center gap-3">
                     <button
-                      key={subcategory.id}
                       type="button"
-                      onClick={() => setActiveSubcategory(subcategory.id)}
+                      onClick={() => setActiveSubcategory(DEFAULT_SUBCATEGORY_ID)}
                       data-cursor="interactive"
-                      className={getCategoryPillClass(activeSubcategory === subcategory.id)}
+                      className={getSubcategoryPillClass(activeSubcategory === DEFAULT_SUBCATEGORY_ID)}
                     >
-                      {subcategory.label}
+                      All {categoryDefinitions.find((category) => category.id === activeCategory)?.label ?? "Subcategories"}
                     </button>
-                  ))}
+
+                    {availableSubcategories.map((subcategory) => (
+                      <button
+                        key={subcategory.id}
+                        type="button"
+                        onClick={() => setActiveSubcategory(subcategory.id)}
+                        data-cursor="interactive"
+                        className={getSubcategoryPillClass(activeSubcategory === subcategory.id)}
+                      >
+                        {subcategory.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </Reveal>
             ) : null}

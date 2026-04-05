@@ -23,16 +23,36 @@ const SpaceHeroCanvas = dynamic(
   { ssr: false, loading: () => null },
 );
 
+const CURSOR_STORAGE_KEY = "portfolio-cursor-enabled";
+const CURSOR_TOGGLE_EVENT = "portfolio:cursor-toggle";
+
 function useDesktopCursorEffects() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
-    const update = () => setEnabled(mediaQuery.matches);
+
+    const getStoredPreference = () => {
+      try {
+        return localStorage.getItem(CURSOR_STORAGE_KEY) !== "false";
+      } catch {
+        return true;
+      }
+    };
+
+    const update = () => setEnabled(mediaQuery.matches && getStoredPreference());
+    const handleCursorToggle = () => update();
 
     update();
     mediaQuery.addEventListener("change", update);
-    return () => mediaQuery.removeEventListener("change", update);
+    window.addEventListener(CURSOR_TOGGLE_EVENT, handleCursorToggle as EventListener);
+    window.addEventListener("storage", update);
+
+    return () => {
+      mediaQuery.removeEventListener("change", update);
+      window.removeEventListener(CURSOR_TOGGLE_EVENT, handleCursorToggle as EventListener);
+      window.removeEventListener("storage", update);
+    };
   }, []);
 
   return enabled;

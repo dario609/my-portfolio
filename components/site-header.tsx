@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { CursorToggle } from "@/components/ui/cursor-toggle";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const navItems = [
@@ -55,10 +56,14 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <CursorToggle />
+            <ThemeToggle />
+          </div>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
+          <CursorToggle compact />
           <ThemeToggle compact />
           <button
             type="button"
