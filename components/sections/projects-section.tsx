@@ -10,7 +10,7 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { ProjectLoadMoreButton } from "@/components/sections/projects/project-load-more-button";
 import { ProjectRatingStars } from "@/components/sections/projects/project-rating-stars";
 import { getProjectViewConfig, type ProjectViewMode } from "@/components/sections/projects/view-config";
-import { DEFAULT_PROJECT_CATEGORY_ID, buildProjectCategoryDefinitions, resolveProjectCategoryIds } from "@/lib/portfolio-taxonomy";
+import { DEFAULT_PROJECT_CATEGORY_ID, UPGRADED_PROJECT_CATEGORIES, normalizeProject, resolveProjectCategoryIds } from "@/lib/portfolio-taxonomy";
 import type { Project, ProjectCategory, ProjectLink, SiteContent } from "@/types/portfolio";
 
 interface ProjectsSectionProps {
@@ -222,23 +222,23 @@ function getFallbackStackTags(project: Project, legacyTags: string[]) {
     addFallbackTag("iOS", "Mobile App");
   }
 
-  if (categorySet.has("Finance")) {
+  if (categorySet.has("Blockchain/Crypto")) {
     addFallbackTag("Web3");
   }
 
-  if (categorySet.has("E-commerce")) {
-    addFallbackTag("Shopify");
+  if (categorySet.has("Web")) {
+    addFallbackTag("React");
   }
 
-  if (categorySet.has("Automation")) {
+  if (categorySet.has("Automation/DevOps")) {
     addFallbackTag("Make");
   }
 
-  if (categorySet.has("AI")) {
+  if (categorySet.has("AI/Data")) {
     addFallbackTag("OpenAI");
   }
 
-  if (categorySet.has("Portfolio") || categorySet.has("Business") || categorySet.has("Web Apps") || categorySet.has("Health") || categorySet.has("Real Estate")) {
+  if (categorySet.has("Web") || categorySet.has("Desktop/Enterprise Software") || categorySet.has("Design/3D/Multimedia")) {
     addFallbackTag("React");
   }
 
@@ -1943,15 +1943,17 @@ function ProjectListCard({
 }
 
 export function ProjectsSection({ content }: ProjectsSectionProps) {
-  const categoryDefinitions = useMemo(
-    () => buildProjectCategoryDefinitions(content.projectCategories),
-    [content.projectCategories],
-  );
-  const shippedProjectCount = useMemo(
-    () => content.projects.filter((project) => !isReferenceEntry(project)).length,
+  const normalizedProjects = useMemo(
+    () => content.projects.map((project) => normalizeProject(project)),
     [content.projects],
   );
-  const referenceProjectCount = content.projects.length - shippedProjectCount;
+
+  const categoryDefinitions = useMemo(() => UPGRADED_PROJECT_CATEGORIES, []);
+  const shippedProjectCount = useMemo(
+    () => normalizedProjects.filter((project) => !isReferenceEntry(project)).length,
+    [normalizedProjects],
+  );
+  const referenceProjectCount = normalizedProjects.length - shippedProjectCount;
 
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>(DEFAULT_PROJECT_CATEGORY_ID);
   const [selectedStackFilters, setSelectedStackFilters] = useState<string[]>([]);
@@ -2045,7 +2047,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const filteredProjects = useMemo(() => {
     const normalizedQuery = deferredProjectSearch.trim().toLowerCase();
 
-    return content.projects.filter((project) => {
+    return normalizedProjects.filter((project) => {
       const searchableSkills = getProjectSearchableSkills(project);
 
       const projectCategoryIds = resolveProjectCategoryIds(project.categories, categoryDefinitions);
@@ -2061,7 +2063,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       return matchesCategory && matchesSelectedStack && matchesSearch;
     });
-  }, [activeCategory, categoryDefinitions, content.projects, deferredProjectSearch, selectedStackFilters]);
+  }, [activeCategory, categoryDefinitions, normalizedProjects, deferredProjectSearch, selectedStackFilters]);
 
   const availableSkillSections = useMemo(() => {
     const coreStackTags = new Set<string>();
