@@ -177,18 +177,15 @@ const STACK_TAGS = new Set(
 
 const MAIN_CATEGORY_DEFINITIONS = [
   { id: DEFAULT_PROJECT_CATEGORY_ID, label: "All", description: "Browse every project" },
-  { id: "website", label: "Website", description: "Business sites, SaaS sites, and general web experiences" },
-  { id: "shopify", label: "Shopify", description: "Shopify storefronts and brand commerce experiences" },
-  { id: "portfolio", label: "Portfolio", description: "Portfolio sites, personal brands, and creative showcases" },
+  { id: "web", label: "Web", description: "Websites, stores, landing pages, and general web experiences" },
   { id: "mobile", label: "Mobile", description: "iOS, Android, and cross-platform mobile products" },
-  { id: "automation", label: "Automation", description: "Workflow automation and system integration projects" },
   { id: "ai-data", label: "AI/Data", description: "AI products, assistants, analytics, and data tools" },
-  { id: "blockchain-crypto", label: "Blockchain/Crypto", description: "Wallets, DAOs, DeFi, NFTs, and on-chain products" },
   { id: "game-ar-vr", label: "Game/AR/VR", description: "Games, immersive worlds, AR, and VR experiences" },
-  { id: "real-estate", label: "Real Estate", description: "Property sites, marketplaces, and real estate platforms" },
-  { id: "health", label: "Health", description: "Health, wellness, and healthcare products" },
-  { id: "finance", label: "Finance", description: "Fintech sites, trading products, and finance platforms" },
-  { id: "themes", label: "Themes", description: "Theme demos, inspirations, and reference entries" },
+  { id: "blockchain-crypto", label: "Blockchain/Crypto", description: "Wallets, DAOs, DeFi, NFTs, and on-chain products" },
+  { id: "desktop-enterprise-software", label: "Desktop / Enterprise Software", description: "Dashboards, SaaS platforms, enterprise workflows, and business software" },
+  { id: "automation-devops", label: "Automation / DevOps", description: "Workflow automation, integrations, infrastructure, and operations tooling" },
+  { id: "security-qa", label: "Security / QA", description: "Cybersecurity, testing, monitoring, compliance, and quality workflows" },
+  { id: "design-3d-multimedia", label: "Design/3D/Multimedia", description: "Portfolio sites, creative showcases, references, and multimedia experiences" },
 ] as const;
 
 const DEFAULT_SUBCATEGORY_ID = "all";
@@ -225,12 +222,29 @@ function getProjectTaxonomy(project: Project): DerivedProjectTaxonomy {
   const cached = projectTaxonomyCache.get(project);
   if (cached) return cached;
 
-  const text = getProjectSearchText(project);
+  const descriptionText = project.description?.toLowerCase() ?? "";
+  const classificationText = [
+    project.title,
+    ...(project.tags ?? []),
+    ...(project.categories ?? []),
+    ...(project.stackTags ?? []),
+    ...(project.detailTags ?? []),
+    project.badge ?? "",
+    project.href ?? "",
+    project.iosUrl ?? "",
+    project.androidUrl ?? "",
+  ]
+    .join(" ")
+    .toLowerCase();
+
   const hasMobileStoreLink = Boolean(project.iosUrl || project.androidUrl);
   const categoryValues = (project.categories ?? []).map((category) => slugifyTaxonomyValue(category));
   const badgeValue = slugifyTaxonomyValue(project.badge ?? "");
+  const hrefValue = project.href?.toLowerCase() ?? "";
   const hasCategory = (...values: string[]) => categoryValues.some((category) => values.includes(category));
-  const hasSignal = (pattern: RegExp) => pattern.test(text);
+  const hasSignal = (pattern: RegExp) => pattern.test(classificationText);
+  const hasDescriptionSignal = (pattern: RegExp) => pattern.test(`${classificationText} ${descriptionText}`);
+  const isMobileStoreHref = /apps\.apple\.com|play\.google\.com/.test(hrefValue);
 
   const isThemeEntry =
     project.entryType === "theme" ||
@@ -238,102 +252,104 @@ function getProjectTaxonomy(project: Project): DerivedProjectTaxonomy {
     hasCategory("themes") ||
     hasSignal(/\btheme\b|\breference\b|\bdemo\b|inspiration/);
 
-  const isMobileEntry =
-    hasMobileStoreLink ||
-    hasCategory("mobile") ||
-    hasSignal(/app store|google play|iphone|ipad|apple watch|android|mobile app|mobile game/);
+  const isPortfolioLikeEntry = hasCategory("portfolio") || hasSignal(/portfolio|personal brand|creative portfolio/);
+  const isMobileEntry = hasMobileStoreLink || isMobileStoreHref || hasCategory("mobile") || badgeValue === "mobile-app";
 
   const isAutomationEntry =
-    hasCategory("automation") ||
+    hasCategory("automation", "automation-devops") ||
     badgeValue === "automation" ||
-    hasSignal(/workflow automation|\bautomation\b|\bmake\b|\bn8n\b|\bzapier\b|\bwebhook\b|crm sync|etl|data pipeline|ticket routing|order processing|monitoring & alert|alert system/);
+    hasSignal(/workflow automation|\bautomation\b|\bmake\b|\bn8n\b|\bzapier\b|\bwebhook\b|crm sync|etl|data pipeline|ticket routing|order processing|ci\/cd|devops|deployment pipeline|monitoring & alert|alert system/);
 
-  const isPortfolioEntry = hasCategory("portfolio") || hasSignal(/portfolio|personal brand|creative portfolio/);
   const isShopifyEntry = hasSignal(/shopify/) || (project.stackTags ?? []).some((tag) => /shopify/i.test(tag));
   const isBlockchainEntry = hasSignal(/dao|defi|wallet|crypto|token|staking|solana|ethereum|blockchain|on-chain|nft|launchpad|pumpfun|dex\b|arbitrage|sniper bot|memecoin|web3/);
-  const isGameOrVrEntry = hasCategory("gaming") || hasSignal(/metaverse|webxr|social vr|virtual world|resonite|somnium|imvu|vr platform|ar experience|immersive|8 ball pool|chess\.com|game app|multiplayer game|gaming/);
-  const isAiEntry = hasCategory("ai") || hasSignal(/(\bai\b|llm|openai|gpt|assistant|chatbot|ocr|analytics|data platform|machine learning|recommendation|meetwithme|talkie\.ai|balto|intercom|twym)/);
-  const isRealEstateEntry = hasCategory("real-estate") || hasSignal(/real estate|property|estate|listing|brokerage|construction|architecture/);
-  const isHealthEntry = hasCategory("health") || hasSignal(/healthcare|medical|clinic|patient|wellness|fitness|nutrition/);
-  const isFinanceEntry = hasCategory("finance") || hasSignal(/fintech|payments|trading|vps hosting|forex|futures|spend management|expense management|lending|loan/);
+  const isGameOrVrEntry = hasCategory("gaming", "game-ar-vr") || hasSignal(/metaverse|webxr|social vr|virtual world|resonite|somnium|imvu|vr platform|ar experience|immersive|3d|multiplayer game|gaming|unity sdk/);
+  const isAiEntry =
+    hasCategory("ai", "ai-data") ||
+    /(^|\/)[\w-]+\.ai(\/|$)/.test(hrefValue) ||
+    hasSignal(/(\bai\b|llm|openai|gpt|assistant|chatbot|ocr|analytics|data platform|machine learning|recommendation|meetwithme|talkie\.ai|balto|intercom|twym)/);
+  const isSecurityQaEntry = hasCategory("security", "qa", "security-qa") || hasSignal(/cyber|security|penetration|vulnerability|qa\b|quality assurance|testing|test automation|compliance monitoring|audit trail/);
+  const isDesktopEnterpriseEntry =
+    hasCategory("business", "saas", "web-apps", "desktop-enterprise-software") ||
+    hasSignal(/enterprise|admin portal|back office|dashboard|workspace|crm|tpa|claims management|provider network|contact center|customer service platform|business platform|operations platform|inventory management|fleet workspace|support platform|member portal|saas platform/);
+  const isDesignEntry =
+    isThemeEntry ||
+    hasCategory("themes", "design-3d-multimedia") ||
+    hasSignal(/photography|video production|creative agency|animation|3d|multimedia|brand showcase|design studio|reference theme/);
 
   let taxonomy: DerivedProjectTaxonomy;
 
-  if (isThemeEntry) {
-    const subcategory = hasSignal(/shopify/) ? "Commerce Theme" : hasSignal(/portfolio/) ? "Portfolio Reference" : "Reference Theme";
-    taxonomy = buildProjectTaxonomy("Themes", subcategory);
-  } else if (isMobileEntry) {
+  if (isMobileEntry) {
     let subcategory = "Mobile App";
-    if (hasSignal(/trip|travel|road planner|tourism|hotel/)) subcategory = "Travel App";
-    else if (hasSignal(/health|fitness|workout|brace|patient|medical/)) subcategory = "Health App";
-    else if (hasSignal(/delivery|courier|logistics|grocery/)) subcategory = "Delivery App";
-    else if (hasSignal(/marketplace|classified|buy and sell|property search/)) subcategory = "Marketplace App";
-    else if (hasSignal(/game|chess|pool|voice chat|streaming/)) subcategory = "Entertainment App";
+    if (hasDescriptionSignal(/trip|travel|road planner|tourism|hotel/)) subcategory = "Travel App";
+    else if (hasDescriptionSignal(/health|fitness|workout|brace|patient|medical/)) subcategory = "Health App";
+    else if (hasDescriptionSignal(/delivery|courier|logistics|grocery/)) subcategory = "Delivery App";
+    else if (hasDescriptionSignal(/marketplace|classified|buy and sell|property search/)) subcategory = "Marketplace App";
+    else if (hasDescriptionSignal(/game|chess|pool|voice chat|streaming/)) subcategory = "Entertainment App";
     taxonomy = buildProjectTaxonomy("Mobile", subcategory);
   } else if (isAutomationEntry) {
     let subcategory = "Workflow Automation";
-    if (hasSignal(/monitoring|alert/)) subcategory = "Monitoring Workflow";
-    else if (hasSignal(/etl|migration|data pipeline/)) subcategory = "Data Workflow";
-    else if (hasSignal(/invoice|payment|billing/)) subcategory = "Finance Automation";
-    else if (hasSignal(/support|ticket/)) subcategory = "Support Automation";
-    taxonomy = buildProjectTaxonomy("Automation", subcategory);
-  } else if (isPortfolioEntry) {
-    const subcategory = hasSignal(/video|studio|photography|creative/) ? "Creative Portfolio" : "Portfolio Website";
-    taxonomy = buildProjectTaxonomy("Portfolio", subcategory);
-  } else if (isShopifyEntry) {
-    let subcategory = "Shopify Store";
-    if (hasSignal(/fashion|boutique|apparel|swimwear|jewelry/)) subcategory = "Fashion Store";
-    else if (hasSignal(/beauty|cosmetics|fragrance|hair/)) subcategory = "Beauty Store";
-    else if (hasSignal(/food|snack|coffee|organic|grocery/)) subcategory = "Food & Beverage Store";
-    else if (hasSignal(/homewares|home decor|rugs|furniture/)) subcategory = "Home Store";
-    taxonomy = buildProjectTaxonomy("Shopify", subcategory);
+    if (hasDescriptionSignal(/monitoring|alert|uptime|observability/)) subcategory = "Ops Monitoring";
+    else if (hasDescriptionSignal(/etl|migration|data pipeline/)) subcategory = "Data Workflow";
+    else if (hasDescriptionSignal(/invoice|payment|billing/)) subcategory = "Finance Automation";
+    else if (hasDescriptionSignal(/support|ticket/)) subcategory = "Support Automation";
+    else if (hasDescriptionSignal(/ci\/cd|deployment|infrastructure|devops/)) subcategory = "DevOps Workflow";
+    taxonomy = buildProjectTaxonomy("Automation / DevOps", subcategory);
+  } else if (isSecurityQaEntry) {
+    let subcategory = "Security Platform";
+    if (hasDescriptionSignal(/qa\b|quality assurance|testing|test automation/)) subcategory = "QA & Testing";
+    else if (hasDescriptionSignal(/compliance|audit/)) subcategory = "Compliance & Audit";
+    taxonomy = buildProjectTaxonomy("Security / QA", subcategory);
+  } else if (isGameOrVrEntry) {
+    const subcategory = hasDescriptionSignal(/resonite|social vr|virtual world|metaverse/)
+      ? "Social VR Platform"
+      : hasDescriptionSignal(/ar|vr|immersive|webxr|3d/)
+        ? "AR/VR Experience"
+        : "Game Experience";
+    taxonomy = buildProjectTaxonomy("Game/AR/VR", subcategory);
   } else if (isBlockchainEntry) {
     let subcategory = "Web3 Platform";
-    if (hasSignal(/dao|governance|proposal/)) subcategory = "DAO Governance";
-    else if (hasSignal(/defi|dex\b|staking|yield|swap|liquidity/)) subcategory = "DeFi";
-    else if (hasSignal(/wallet|non-custodial|self-custody|payment gateway|crypto payment/)) subcategory = "Wallet & Payments";
-    else if (hasSignal(/launchpad|token launch|pumpfun|boop\.fun/)) subcategory = "Launchpad";
-    else if (hasSignal(/trading bot|sniper bot|arbitrage/)) subcategory = "Trading Automation";
-    else if (hasSignal(/metaverse|nft marketplace/)) subcategory = "NFT Platform";
+    if (hasDescriptionSignal(/dao|governance|proposal/)) subcategory = "DAO Governance";
+    else if (hasDescriptionSignal(/defi|dex\b|staking|yield|swap|liquidity/)) subcategory = "DeFi";
+    else if (hasDescriptionSignal(/wallet|non-custodial|self-custody|payment gateway|crypto payment/)) subcategory = "Wallet & Payments";
+    else if (hasDescriptionSignal(/launchpad|token launch|pumpfun|boop\.fun/)) subcategory = "Launchpad";
+    else if (hasDescriptionSignal(/trading bot|sniper bot|arbitrage/)) subcategory = "Trading Automation";
+    else if (hasDescriptionSignal(/metaverse|nft marketplace/)) subcategory = "NFT Platform";
     taxonomy = buildProjectTaxonomy("Blockchain/Crypto", subcategory);
-  } else if (isGameOrVrEntry) {
-    const subcategory = hasSignal(/resonite|social vr|virtual world|metaverse/) ? "Social VR Platform" : hasSignal(/ar|vr|immersive|webxr/) ? "AR/VR Experience" : "Game Experience";
-    taxonomy = buildProjectTaxonomy("Game/AR/VR", subcategory);
   } else if (isAiEntry) {
     let subcategory = "AI Product";
-    if (hasSignal(/analytics|data platform|reporting|dashboard|metrics/)) subcategory = "Analytics Platform";
-    else if (hasSignal(/scheduling|calendar|meetwithme/)) subcategory = "Scheduling Assistant";
-    else if (hasSignal(/support|contact center|intercom|balto|ticket/)) subcategory = "Support AI";
-    else if (hasSignal(/health|medical|patient/)) subcategory = "Healthcare AI";
-    else if (hasSignal(/real estate|property/)) subcategory = "PropTech AI";
+    if (hasDescriptionSignal(/analytics|data platform|reporting|dashboard|metrics/)) subcategory = "Analytics Platform";
+    else if (hasDescriptionSignal(/scheduling|calendar|meetwithme/)) subcategory = "Scheduling Assistant";
+    else if (hasDescriptionSignal(/support|contact center|intercom|balto|ticket/)) subcategory = "Support AI";
+    else if (hasDescriptionSignal(/health|medical|patient/)) subcategory = "Healthcare AI";
+    else if (hasDescriptionSignal(/real estate|property/)) subcategory = "PropTech AI";
     taxonomy = buildProjectTaxonomy("AI/Data", subcategory);
-  } else if (isRealEstateEntry) {
-    let subcategory = "Property Website";
-    if (hasSignal(/marketplace|listing|search/)) subcategory = "Property Marketplace";
-    else if (hasSignal(/construction|architecture/)) subcategory = "Construction & Architecture";
-    else if (hasSignal(/hotel|booking|stay/)) subcategory = "Hospitality Property";
-    taxonomy = buildProjectTaxonomy("Real Estate", subcategory);
-  } else if (isHealthEntry) {
-    let subcategory = "Health Website";
-    if (hasSignal(/medical|clinic|patient|telehealth/)) subcategory = "Healthcare Platform";
-    else if (hasSignal(/fitness|wellness/)) subcategory = "Wellness Platform";
-    else if (hasSignal(/nutrition|food/)) subcategory = "Nutrition Brand";
-    taxonomy = buildProjectTaxonomy("Health", subcategory);
-  } else if (isFinanceEntry) {
-    let subcategory = "Finance Website";
-    if (hasSignal(/vps hosting|low latency|windows server|infrastructure/)) subcategory = "Trading Infrastructure";
-    else if (hasSignal(/trading|forex|futures/)) subcategory = "Trading Platform";
-    else if (hasSignal(/loan|lending|credit/)) subcategory = "Lending Platform";
-    else if (hasSignal(/card|expense|spend management|payments/)) subcategory = "Fintech Platform";
-    taxonomy = buildProjectTaxonomy("Finance", subcategory);
+  } else if (isDesktopEnterpriseEntry) {
+    let subcategory = "Business Platform";
+    if (hasDescriptionSignal(/claims management|provider network|telehealth|patient access|member portal/)) subcategory = "Healthcare Platform";
+    else if (hasDescriptionSignal(/customer service|contact center|inbox|helpdesk|support platform/)) subcategory = "Support Platform";
+    else if (hasDescriptionSignal(/crm|lead|sales/)) subcategory = "CRM Platform";
+    else if (hasDescriptionSignal(/inventory|fleet|operations|workspace|dashboard/)) subcategory = "Operations Platform";
+    else if (hasDescriptionSignal(/fintech|trading|vps hosting|payments|lending/)) subcategory = "Fintech Platform";
+    taxonomy = buildProjectTaxonomy("Desktop / Enterprise Software", subcategory);
+  } else if (isDesignEntry) {
+    const subcategory = hasDescriptionSignal(/photography|video production|studio|creative/)
+      ? "Creative Showcase"
+      : isThemeEntry
+        ? "Reference & Theme"
+        : hasDescriptionSignal(/3d|animation|multimedia/)
+          ? "3D / Multimedia"
+          : "Portfolio & Design";
+    taxonomy = buildProjectTaxonomy("Design/3D/Multimedia", subcategory);
   } else {
     let subcategory = "Website";
-    if (hasCategory("agency") || hasSignal(/agency|marketing/)) subcategory = "Agency Website";
-    else if (hasCategory("hospitality") || hasSignal(/hotel|booking|reservation|travel stay/)) subcategory = "Hospitality Website";
-    else if (hasCategory("saas") || hasSignal(/saas|platform|portal|dashboard|web app|web application/)) subcategory = "SaaS Platform";
-    else if (hasCategory("e-commerce") || hasSignal(/e-commerce|ecommerce|storefront|checkout|catalog|boutique/)) subcategory = "E-commerce Website";
-    else if (hasCategory("business")) subcategory = "Business Website";
-    taxonomy = buildProjectTaxonomy("Website", subcategory);
+    if (isShopifyEntry || hasDescriptionSignal(/e-commerce|ecommerce|storefront|checkout|catalog|boutique/)) subcategory = "E-commerce Website";
+    else if (hasDescriptionSignal(/agency|marketing/)) subcategory = "Agency Website";
+    else if (hasDescriptionSignal(/hotel|booking|reservation|travel stay/)) subcategory = "Hospitality Website";
+    else if (isPortfolioLikeEntry || hasDescriptionSignal(/portfolio|personal brand/)) subcategory = "Portfolio Website";
+    else if (hasDescriptionSignal(/real estate|property|estate|listing|brokerage|construction|architecture/)) subcategory = "Property Website";
+    else if (hasDescriptionSignal(/healthcare|medical|clinic|wellness|nutrition/)) subcategory = "Health Website";
+    else if (hasDescriptionSignal(/fintech|trading|forex|futures|loan|payments/)) subcategory = "Finance Website";
+    taxonomy = buildProjectTaxonomy("Web", subcategory);
   }
 
   projectTaxonomyCache.set(project, taxonomy);
@@ -2293,7 +2309,6 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
       });
 
       [
-        ...(project.categories ?? []),
         ...(project.tags ?? []),
         ...(project.detailTags ?? []),
         ...detailTags,

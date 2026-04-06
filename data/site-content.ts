@@ -19,157 +19,93 @@ export const siteContent: SiteContent = {
       "order": 0
     },
     {
-      "id": "e-commerce",
-      "label": "E-commerce",
-      "aliases": [
-        "ecommerce",
-        "store",
-        "shop"
-      ],
-      "group": "solution",
+      "id": "web",
+      "label": "Web",
+      "group": "platform",
       "order": 10
     },
     {
-      "id": "finance",
-      "label": "Finance",
-      "aliases": [
-        "fintech",
-        "payments",
-        "trading"
-      ],
-      "group": "industry",
+      "id": "mobile",
+      "label": "Mobile",
+      "group": "platform",
       "order": 20
     },
     {
-      "id": "web-apps",
-      "label": "Web Apps",
+      "id": "ai-data",
+      "label": "AI/Data",
       "aliases": [
-        "web apps",
-        "web app"
+        "ai",
+        "artificial intelligence",
+        "data"
       ],
       "group": "solution",
       "order": 30
     },
     {
-      "id": "business",
-      "label": "Business",
-      "group": "industry",
+      "id": "game-ar-vr",
+      "label": "Game/AR/VR",
+      "aliases": [
+        "gaming",
+        "game",
+        "ar",
+        "vr"
+      ],
+      "group": "solution",
       "order": 40
     },
     {
-      "id": "health",
-      "label": "Health",
+      "id": "blockchain-crypto",
+      "label": "Blockchain/Crypto",
       "aliases": [
-        "medical",
-        "fitness"
+        "blockchain",
+        "crypto",
+        "web3"
       ],
-      "group": "industry",
+      "group": "solution",
       "order": 50
     },
     {
-      "id": "real-estate",
-      "label": "Real Estate",
+      "id": "desktop-enterprise-software",
+      "label": "Desktop / Enterprise Software",
       "aliases": [
-        "real estate",
-        "property"
+        "enterprise software",
+        "desktop software",
+        "saas"
       ],
-      "group": "industry",
+      "group": "solution",
       "order": 60
     },
     {
-      "id": "ai",
-      "label": "AI",
+      "id": "automation-devops",
+      "label": "Automation / DevOps",
       "aliases": [
-        "artificial intelligence"
+        "automation",
+        "devops"
       ],
       "group": "solution",
       "order": 70
     },
     {
-      "id": "automation",
-      "label": "Automation",
+      "id": "security-qa",
+      "label": "Security / QA",
+      "aliases": [
+        "security",
+        "qa",
+        "quality assurance"
+      ],
       "group": "solution",
       "order": 80
     },
     {
-      "id": "mobile",
-      "label": "Mobile",
+      "id": "design-3d-multimedia",
+      "label": "Design/3D/Multimedia",
       "aliases": [
-        "apps"
+        "design",
+        "3d",
+        "multimedia"
       ],
-      "group": "platform",
-      "order": 90
-    },
-    {
-      "id": "hospitality",
-      "label": "Hospitality",
-      "aliases": [
-        "hotel",
-        "booking",
-        "travel stay"
-      ],
-      "group": "industry",
-      "order": 100
-    },
-    {
-      "id": "travel",
-      "label": "Travel",
-      "group": "industry",
-      "order": 110
-    },
-    {
-      "id": "education",
-      "label": "Education",
-      "aliases": [
-        "learning",
-        "school"
-      ],
-      "group": "industry",
-      "order": 120
-    },
-    {
-      "id": "gaming",
-      "label": "Gaming",
-      "aliases": [
-        "game"
-      ],
-      "group": "industry",
-      "order": 130
-    },
-    {
-      "id": "agency",
-      "label": "Agency",
-      "aliases": [
-        "marketing agency"
-      ],
-      "group": "industry",
-      "order": 140
-    },
-    {
-      "id": "saas",
-      "label": "SaaS",
       "group": "solution",
-      "order": 150
-    },
-    {
-      "id": "themes",
-      "label": "Themes",
-      "aliases": [
-        "demo",
-        "inspiration",
-        "reference",
-        "template",
-        "theme"
-      ],
-      "group": "asset",
-      "order": 160,
-      "description": "Recommended themes, demos, and design references used for inspiration — not shipped client work."
-    },
-    {
-      "id": "portfolio",
-      "label": "Portfolio",
-      "group": "asset",
-      "order": 170
+      "order": 90
     }
   ],
   "projects": [
