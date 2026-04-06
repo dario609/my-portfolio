@@ -8,6 +8,8 @@ import { SkillsSection } from "@/components/sections/skills-section";
 import { siteContent } from "@/data/site-content";
 import { ClientBackgroundEffects, ClientForegroundEffects } from "@/components/client-effects";
 
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
   return (
     <main

@@ -428,25 +428,26 @@ export function FilterSelect({
         </span>
       </div>
 
-      <div
-        className={cn(
-          "pointer-events-none absolute left-0 top-[calc(100%+8px)] z-[560] w-full origin-top transition duration-200 ease-out",
-          open ? "translate-y-0 scale-100 opacity-100" : "translate-y-1 scale-[0.98] opacity-0",
-        )}
-        aria-hidden={!open}
-      >
+      {open ? (
         <div
-          id={listboxId}
-          role="listbox"
-          aria-label={label}
-          aria-multiselectable={multiple || undefined}
           className={cn(
-            "pointer-events-auto overflow-hidden rounded-lg border border-cyan-400/35",
-            "bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-2",
-            "shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl",
-            menuClassName,
+            "absolute left-0 top-[calc(100%+8px)] z-[560] w-full origin-top transition duration-200 ease-out",
+            "translate-y-0 scale-100 opacity-100",
           )}
+          aria-hidden={!open}
         >
+          <div
+            id={listboxId}
+            role="listbox"
+            aria-label={label}
+            aria-multiselectable={multiple || undefined}
+            className={cn(
+              "overflow-hidden rounded-lg border border-cyan-400/35",
+              "bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-2",
+              "shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl",
+              menuClassName,
+            )}
+          >
           {searchable ? (
             <div className="mb-2">
               <div className="group flex items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-3 py-3 transition duration-300 focus-within:border-cyan-300/55">
@@ -660,8 +661,9 @@ export function FilterSelect({
               </div>
             )}
           </div>
+          </div>
         </div>
-      </div>
+      ) : null}
     </div>
   );
 }
