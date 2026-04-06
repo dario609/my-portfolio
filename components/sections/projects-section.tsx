@@ -2407,8 +2407,113 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   }, [imageViewerProject, selectedProject]);
 
   const visibleProjects = sortedProjects.slice(0, visibleCount);
+  const visibleStandardProjects = useMemo(
+    () => visibleProjects.filter((project) => !shouldOpenProjectImageFallback(project)),
+    [visibleProjects],
+  );
+  const visibleImageOnlyProjects = useMemo(
+    () => visibleProjects.filter((project) => shouldOpenProjectImageFallback(project)),
+    [visibleProjects],
+  );
   const remainingProjects = Math.max(sortedProjects.length - visibleProjects.length, 0);
   const hasMoreProjects = remainingProjects > 0;
+
+  const renderProjectCollection = (projects: Project[], sectionKey: string) => {
+    if (projects.length === 0) return null;
+
+    if (projectView === "list") {
+      return (
+        <div className="relative z-10 mt-1 flex w-full flex-col gap-4">
+          {projects.map((project, index) => {
+            const openProject = () => openProjectCard(project);
+            const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openProject();
+              }
+            };
+
+            return (
+              <Reveal
+                key={`list-${sectionKey}-${activeCategory}-${activeSubcategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
+                delay={Math.min(index * 0.04, 0.2)}
+              >
+                <ProjectListCard
+                  project={project}
+                  onOpen={openProject}
+                  onKeyDown={handleCardKeyDown}
+                  expandedDetailTags={expandedDetailTags}
+                  expandedStackTags={expandedStackTags}
+                  setExpandedDetailTags={setExpandedDetailTags}
+                  setExpandedStackTags={setExpandedStackTags}
+                />
+              </Reveal>
+            );
+          })}
+        </div>
+      );
+    }
+
+    if (projectView === "image") {
+      return (
+        <div className="relative z-10 mt-1 grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {projects.map((project, index) => {
+            const openProject = () => openProjectCard(project);
+            const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openProject();
+              }
+            };
+
+            return (
+              <Reveal
+                key={`image-${sectionKey}-${activeCategory}-${activeSubcategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
+                delay={Math.min(index * 0.035, 0.18)}
+              >
+                <ProjectImageCard
+                  project={project}
+                  onOpen={openProject}
+                  onKeyDown={handleCardKeyDown}
+                />
+              </Reveal>
+            );
+          })}
+        </div>
+      );
+    }
+
+    return (
+      <div className="relative z-10 mt-1 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {projects.map((project, index) => {
+          const openProject = () => openProjectCard(project);
+          const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openProject();
+            }
+          };
+
+          return (
+            <Reveal
+              key={`grid-${sectionKey}-${activeCategory}-${activeSubcategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
+              delay={Math.min(index * 0.04, 0.2)}
+            >
+              <ProjectGridCard
+                project={project}
+                onOpen={openProject}
+                onKeyDown={handleCardKeyDown}
+                expandedDetailTags={expandedDetailTags}
+                expandedStackTags={expandedStackTags}
+                setExpandedDetailTags={setExpandedDetailTags}
+                setExpandedStackTags={setExpandedStackTags}
+              />
+            </Reveal>
+          );
+        })}
+      </div>
+    );
+  };
 
   const modalProject = selectedProject as ExtendedProject | null;
   const modalLinks = modalProject ? getProjectLinks(modalProject) : [];
@@ -2416,6 +2521,15 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const openProjectCard = (project: Project) => {
     setSelectedProject(project);
   };
+
+  const handleImageViewerWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    if (!imageViewerProject) return;
+    event.preventDefault();
+
+    const nextZoom = imageViewerZoom + (event.deltaY < 0 ? 0.2 : -0.2);
+    setImageViewerZoom(Math.min(5, Math.max(1, Number(nextZoom.toFixed(2)))));
+  };
+
   const modalIsReferenceEntry = modalProject ? isReferenceEntry(modalProject) : false;
   const modalOverviewLabel = modalIsReferenceEntry ? "Reference summary" : "Business overview";
   const modalContributionLabel = modalIsReferenceEntry ? "Why I saved it" : "Development contribution";
@@ -2729,90 +2843,26 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               </Reveal>
             ) : (
               <>
-                {projectView === "list" ? (
-                  <div className="relative z-10 mt-1 flex w-full flex-col gap-4">
-                    {visibleProjects.map((project, index) => {
-                      const openProject = () => openProjectCard(project);
-                      const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          openProject();
-                        }
-                      };
+                {visibleStandardProjects.length > 0 ? renderProjectCollection(visibleStandardProjects, "primary") : null}
 
-                      return (
-                        <Reveal
-                          key={`list-${activeCategory}-${activeSubcategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
-                          delay={Math.min(index * 0.04, 0.2)}
-                        >
-                          <ProjectListCard
-                            project={project}
-                            onOpen={openProject}
-                            onKeyDown={handleCardKeyDown}
-                            expandedDetailTags={expandedDetailTags}
-                            expandedStackTags={expandedStackTags}
-                            setExpandedDetailTags={setExpandedDetailTags}
-                            setExpandedStackTags={setExpandedStackTags}
-                          />
-                        </Reveal>
-                      );
-                    })}
+                {visibleImageOnlyProjects.length > 0 ? (
+                  <div className={visibleStandardProjects.length > 0 ? "mt-8 sm:mt-10" : "mt-1"}>
+                    <Reveal className="mb-4 sm:mb-5" delay={0.08}>
+                      <div className="rounded-2xl border border-cyan-400/16 bg-cyan-400/[0.04] px-4 py-3 sm:px-5 sm:py-4">
+                        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
+                          <div>
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-cyan-200/80">PNG project cards</p>
+                            <h3 className="mt-1 text-lg font-semibold text-white sm:text-xl">Image-based project entries</h3>
+                          </div>
+                          <p className="max-w-2xl text-sm leading-6 text-white/60">
+                            These projects are still included in the active category, but they are grouped separately because they open image-based workflow previews instead of live URLs.
+                          </p>
+                        </div>
+                      </div>
+                    </Reveal>
+                    {renderProjectCollection(visibleImageOnlyProjects, "png-only")}
                   </div>
-                ) : projectView === "image" ? (
-                  <div className="relative z-10 mt-1 grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                    {visibleProjects.map((project, index) => {
-                      const openProject = () => openProjectCard(project);
-                      const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          openProject();
-                        }
-                      };
-
-                      return (
-                        <Reveal
-                          key={`image-${activeCategory}-${activeSubcategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
-                          delay={Math.min(index * 0.035, 0.18)}
-                        >
-                          <ProjectImageCard
-                            project={project}
-                            onOpen={openProject}
-                            onKeyDown={handleCardKeyDown}
-                          />
-                        </Reveal>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="relative z-10 mt-1 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                    {visibleProjects.map((project, index) => {
-                      const openProject = () => openProjectCard(project);
-                      const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          openProject();
-                        }
-                      };
-
-                      return (
-                        <Reveal
-                          key={`grid-${activeCategory}-${activeSubcategory}-${selectedStackFilters.join("|")}-${project.title}-${project.image}`}
-                          delay={Math.min(index * 0.04, 0.2)}
-                        >
-                          <ProjectGridCard
-                            project={project}
-                            onOpen={openProject}
-                            onKeyDown={handleCardKeyDown}
-                            expandedDetailTags={expandedDetailTags}
-                            expandedStackTags={expandedStackTags}
-                            setExpandedDetailTags={setExpandedDetailTags}
-                            setExpandedStackTags={setExpandedStackTags}
-                          />
-                        </Reveal>
-                      );
-                    })}
-                  </div>
-                )}
+                ) : null}
 
                 {hasMoreProjects ? (
                   <Reveal className="flex w-full justify-center" delay={0.2}>
@@ -2849,12 +2899,12 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-white sm:text-base">{imageViewerProject.title}</p>
-                <p className="truncate text-xs text-white/50">Image preview with zoom</p>
+                <p className="truncate text-xs text-white/50">Use mouse wheel / trackpad to zoom, then scroll to inspect details</p>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setImageViewerZoom((value) => Math.max(0.75, Number((value - 0.25).toFixed(2))))}
+                  onClick={() => setImageViewerZoom((value) => Math.max(1, Number((value - 0.25).toFixed(2))))}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
                   aria-label="Zoom out"
                 >
@@ -2870,7 +2920,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setImageViewerZoom((value) => Math.min(3, Number((value + 0.25).toFixed(2))))}
+                  onClick={() => setImageViewerZoom((value) => Math.min(5, Number((value + 0.25).toFixed(2))))}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
                   aria-label="Zoom in"
                 >
@@ -2890,11 +2940,14 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               </div>
             </div>
 
-            <div className="relative flex-1 overflow-auto bg-[#050b15] p-3 sm:p-5">
-              <div className="flex min-h-full min-w-full items-center justify-center">
+            <div
+              className="relative flex-1 overflow-auto overscroll-contain bg-[#050b15] p-3 sm:p-5"
+              onWheel={handleImageViewerWheel}
+            >
+              <div className="flex min-h-full min-w-full items-start justify-center">
                 <div
-                  className="relative origin-center transition-transform duration-200 ease-out"
-                  style={{ transform: `scale(${imageViewerZoom})` }}
+                  className="relative transition-[width] duration-200 ease-out"
+                  style={{ width: `calc(min(92vw, 1600px) * ${imageViewerZoom})` }}
                 >
                   <Image
                     src={imageViewerProject.image}
@@ -2902,7 +2955,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     width={1800}
                     height={1200}
                     sizes="100vw"
-                    className="h-auto max-h-none w-auto max-w-[min(92vw,1600px)] rounded-xl border border-white/10 bg-[#0d1628] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.35)]"
+                    className="h-auto w-full max-w-none rounded-xl border border-white/10 bg-[#0d1628] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.35)]"
                     priority
                   />
                 </div>
