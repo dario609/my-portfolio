@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, ChevronLeft, ChevronRight, Cloud, Gamepad2, HeartPulse, Hexagon, Landmark, LayoutGrid, MessageCircle, Palette, PenTool, Rows3, Search, Smartphone, Sparkles, Star, Store, Users, X, ImageIcon } from "lucide-react";
+import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, ChevronLeft, ChevronRight, Cloud, Gamepad2, HeartPulse, Hexagon, ImageIcon, Landmark, LayoutGrid, MessageCircle, Minus, Palette, PenTool, Plus, RotateCcw, Rows3, Search, Smartphone, Sparkles, Star, Store, Users, X } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -1237,6 +1237,19 @@ function getProjectPrimaryCategory(project: Project) {
   return getProjectTaxonomy(project).mainLabel;
 }
 
+function getProjectImageFallbackUrl(project: Project) {
+  const imageValue = project.image?.trim();
+  return imageValue ? imageValue : null;
+}
+
+function shouldOpenProjectImageFallback(project: Project) {
+  return (
+    getProjectTaxonomy(project).mainId === "automation-devops" &&
+    getProjectLinks(project).length === 0 &&
+    Boolean(getProjectImageFallbackUrl(project))
+  );
+}
+
 function getProjectStackSummary(project: Project) {
   const stackTags = getProjectTagGroups(project).stackTags;
 
@@ -2166,6 +2179,8 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const initialVisibleProjects = getProjectViewConfig(projectView).initial;
   const [visibleCount, setVisibleCount] = useState(initialVisibleProjects);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [imageViewerProject, setImageViewerProject] = useState<ExtendedProject | null>(null);
+  const [imageViewerZoom, setImageViewerZoom] = useState(1);
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
   const [expandedStackTags, setExpandedStackTags] = useState<Record<string, boolean>>({});
 
@@ -2373,6 +2388,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        if (imageViewerProject) {
+          setImageViewerProject(null);
+          setImageViewerZoom(1);
+          return;
+        }
         setSelectedProject(null);
       }
     };
@@ -2384,7 +2404,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleEscape);
     };
-  }, [selectedProject]);
+  }, [imageViewerProject, selectedProject]);
 
   const visibleProjects = sortedProjects.slice(0, visibleCount);
   const remainingProjects = Math.max(sortedProjects.length - visibleProjects.length, 0);
@@ -2392,6 +2412,10 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
   const modalProject = selectedProject as ExtendedProject | null;
   const modalLinks = modalProject ? getProjectLinks(modalProject) : [];
+
+  const openProjectCard = (project: Project) => {
+    setSelectedProject(project);
+  };
   const modalIsReferenceEntry = modalProject ? isReferenceEntry(modalProject) : false;
   const modalOverviewLabel = modalIsReferenceEntry ? "Reference summary" : "Business overview";
   const modalContributionLabel = modalIsReferenceEntry ? "Why I saved it" : "Development contribution";
@@ -2404,6 +2428,13 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     (link) => link.platform !== "iOS" && link.platform !== "Android",
   );
   const modalIsMobileProject = modalProject ? getProjectTaxonomy(modalProject).mainId === "mobile" : false;
+  const modalCanOpenImage = modalProject ? shouldOpenProjectImageFallback(modalProject) : false;
+  const modalImageUrl = modalProject ? getProjectImageFallbackUrl(modalProject) : null;
+  const openImageViewer = () => {
+    if (!modalProject || !modalImageUrl) return;
+    setImageViewerProject(modalProject);
+    setImageViewerZoom(1);
+  };
 
   return (
     <>
@@ -2701,7 +2732,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 {projectView === "list" ? (
                   <div className="relative z-10 mt-1 flex w-full flex-col gap-4">
                     {visibleProjects.map((project, index) => {
-                      const openProject = () => setSelectedProject(project);
+                      const openProject = () => openProjectCard(project);
                       const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
@@ -2730,7 +2761,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 ) : projectView === "image" ? (
                   <div className="relative z-10 mt-1 grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                     {visibleProjects.map((project, index) => {
-                      const openProject = () => setSelectedProject(project);
+                      const openProject = () => openProjectCard(project);
                       const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
@@ -2755,7 +2786,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 ) : (
                   <div className="relative z-10 mt-1 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                     {visibleProjects.map((project, index) => {
-                      const openProject = () => setSelectedProject(project);
+                      const openProject = () => openProjectCard(project);
                       const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
@@ -2799,6 +2830,87 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           </div>
         </div>
       </section>
+
+      {imageViewerProject ? (
+        <div
+          className="fixed inset-0 z-[6300] flex items-center justify-center bg-slate-950/92 px-3 py-3 backdrop-blur-lg sm:px-6"
+          onClick={() => {
+            setImageViewerProject(null);
+            setImageViewerZoom(1);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${imageViewerProject.title} image preview`}
+            onClick={(event) => event.stopPropagation()}
+            className="relative flex h-full max-h-[95vh] w-full max-w-[min(100%,110rem)] flex-col overflow-hidden rounded-2xl border border-white/12 bg-[linear-gradient(180deg,rgba(8,15,29,0.985),rgba(5,9,18,0.985))] shadow-[0_24px_90px_rgba(0,0,0,0.42)]"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-white sm:text-base">{imageViewerProject.title}</p>
+                <p className="truncate text-xs text-white/50">Image preview with zoom</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setImageViewerZoom((value) => Math.max(0.75, Number((value - 0.25).toFixed(2))))}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
+                  aria-label="Zoom out"
+                >
+                  <Minus className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setImageViewerZoom(1)}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setImageViewerZoom((value) => Math.min(3, Number((value + 0.25).toFixed(2))))}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/30 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
+                  aria-label="Zoom in"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Close image preview"
+                  onClick={() => {
+                    setImageViewerProject(null);
+                    setImageViewerZoom(1);
+                  }}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/35 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="relative flex-1 overflow-auto bg-[#050b15] p-3 sm:p-5">
+              <div className="flex min-h-full min-w-full items-center justify-center">
+                <div
+                  className="relative origin-center transition-transform duration-200 ease-out"
+                  style={{ transform: `scale(${imageViewerZoom})` }}
+                >
+                  <Image
+                    src={imageViewerProject.image}
+                    alt={imageViewerProject.title}
+                    width={1800}
+                    height={1200}
+                    sizes="100vw"
+                    className="h-auto max-h-none w-auto max-w-[min(92vw,1600px)] rounded-xl border border-white/10 bg-[#0d1628] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.35)]"
+                    priority
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {modalProject ? (
   <div
@@ -2848,22 +2960,34 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 </div>
               ) : null}
 
-              <div className="relative aspect-[16/10] max-h-[220px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d1628] sm:max-h-[280px] lg:max-h-none">
+              <button
+                type="button"
+                onClick={openImageViewer}
+                data-cursor="interactive"
+                className="group relative aspect-[16/10] max-h-[220px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d1628] text-left transition duration-300 hover:border-cyan-300/50 sm:max-h-[280px] lg:max-h-none"
+              >
                 <Image
                   src={modalProject.image}
                   alt={modalProject.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 430px"
-                  className="object-contain object-center p-1.5 sm:p-2"
+                  className="object-contain object-center p-1.5 transition duration-300 group-hover:scale-[1.02] sm:p-2"
                 />
-              </div>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 via-black/20 to-transparent px-3 pb-3 pt-10 opacity-95">
+                  <span className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-black/35 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">
+                    <ImageIcon className="h-3.5 w-3.5" />
+                    Open image
+                  </span>
+                  <span className="text-[11px] font-medium text-white/60">Zoom available</span>
+                </div>
+              </button>
             </div>
           </div>
 
-          {(modalIsMobileProject || modalLinks.length > 0) ? (
+          {(modalIsMobileProject || modalLinks.length > 0 || modalCanOpenImage) ? (
             <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:mt-5 sm:p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
-                Live URLs
+                {modalCanOpenImage && !modalIsMobileProject && modalLinks.length === 0 ? "Project image" : "Live URLs"}
               </p>
 
               {modalIsMobileProject ? (
@@ -2945,6 +3069,21 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       <ArrowUpRight className="h-4 w-4 shrink-0 text-white/55" />
                     </a>
                   ))}
+                </div>
+              ) : modalCanOpenImage ? (
+                <div className="mt-3 space-y-3">
+                  <button
+                    type="button"
+                    onClick={openImageViewer}
+                    data-cursor="interactive"
+                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-left transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-white">Open image</p>
+                      <p className="truncate text-xs text-white/55">Preview this automation image with zoom</p>
+                    </div>
+                    <ImageIcon className="h-4 w-4 shrink-0 text-white/55" />
+                  </button>
                 </div>
               ) : null}
             </div>
