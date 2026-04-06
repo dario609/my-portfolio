@@ -175,7 +175,6 @@ export const siteContent: SiteContent = {
   "projects": [
     {
       "title": "VitaDAO",
-      "src": "_next/vitdaod64f.png?url=%2Fimages%2Fvitdao.png&w=3840&q=75",
       "description": "VitaDAO is a decentralized science organization focused on funding and governing longevity research through community participation and on-chain coordination. I worked on making governance flows, research discovery, and Web3 product interactions clearer and more approachable for a research-driven decentralized platform.",
       "tags": [
         "DeSci",
@@ -210,7 +209,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Somnium Space",
-      "src": "_next/solmium6acc.png?url=%2Fimages%2Fsolmium.png&w=3840&q=75",
       "description": "Somnium Space is a blockchain-based VR metaverse where users can explore, socialize, build, and own digital assets inside an immersive virtual world. I worked on improving Web3 onboarding, virtual-world interaction flows, and marketplace-facing experiences for a more cohesive metaverse product.",
       "tags": [
         "Metaverse",
@@ -245,7 +243,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Resonite",
-      "src": "_next/resonate55e1.png?url=%2Fimages%2Fresonate.png&w=3840&q=75",
       "description": "Resonite is a creative, social, and collaborative platform where users can build worlds, avatars, tools, and interactive experiences together in real time across desktop and VR. I worked on collaboration flows, creation-first UX, and platform messaging that better connects creativity, social presence, and real-time building.",
       "tags": [
         "Social VR",
@@ -280,7 +277,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Bleap",
-      "src": "_next/bleapf146.png?url=%2Fimages%2Fbleap.png&w=3840&q=75",
       "description": "Bleap is a crypto card and payments product built around spending, saving, trading, and cross-border money movement in one streamlined app experience. I worked on fintech-oriented onboarding, card and rewards journeys, and cleaner product communication for a more intuitive crypto-to-everyday-money experience.",
       "tags": [
         "Crypto Card",
@@ -315,7 +311,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "GreenTV",
-      "src": "_next/greentvd204.png?url=%2Fimages%2Fgreentv.png&w=3840&q=75",
       "description": "GreenTV is a Web3 product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on simplifying product structure, improving trust and onboarding clarity, and making complex blockchain interactions feel more approachable for end users.",
       "tags": [
         "Web3",
@@ -351,7 +346,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Nefentus",
-      "src": "_next/nefentusb786.png?url=%2Fimages%2Fnefentus.png&w=3840&q=75",
       "description": "Nefentus is a crypto invoicing platform built to help businesses accept digital-asset payments and manage invoicing flows more easily. I worked on business-focused product messaging, streamlined invoice workflows, and clearer payment journeys for a more accessible B2B crypto-finance experience.",
       "tags": [
         "Crypto Invoicing",
@@ -386,7 +380,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "DexFi",
-      "src": "_next/dexfi1045.png?url=%2Fimages%2Fdexfi.png&w=3840&q=75",
       "description": "DexFi is a DeFi ecosystem and DAO built around yield strategies, vaults, and governance-driven financial products. I worked on simplifying complex DeFi journeys, clarifying product value across the protocol interface, and improving trust through cleaner financial UX.",
       "tags": [
         "DeFi",
@@ -421,7 +414,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "PumpSki",
-      "src": "_next/pumpski3e67.png?url=%2Fimages%2Fpumpski.png&w=3840&q=75",
       "description": "The current PumpSki URL resolves to a domain-for-sale landing page rather than a live product site. I kept the project card in the portfolio structure, but the public URL currently does not expose product features, flows, or a stable application experience.",
       "tags": [
         "Web3",
@@ -447,7 +439,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "france-colombage.com",
-      "src": "_next/france2ef7.png?url=%2Fimages%2Ffrance.png&w=3840&q=75",
       "description": "The current france-colombage.com URL now redirects to unrelated third-party content and does not match the original project theme in the portfolio data. I kept the card so the project is not removed, but the current live URL does not provide trustworthy product information for a standard project showcase.",
       "tags": [
         "Redirected URL",
@@ -472,7 +463,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "boop.fun",
-      "src": "_next/tokelaunchpad1cc1d.png?url=%2Fimages%2Ftokelaunchpad1.png&w=3840&q=75",
       "description": "boop.fun is a Solana-native memecoin creation and community launch experience centered on participation, rewards, and staking. I worked on simplifying token-launch flows, strengthening community-first UX, and making the product feel faster, clearer, and more playful for first-time users.",
       "tags": [
         "Solana",
@@ -507,7 +497,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "BetPanda",
-      "src": "_next/betpandae02f.png?url=%2Fimages%2Fbetpanda.png&w=3840&q=75",
       "description": "BetPanda is a crypto casino and sportsbook focused on anonymous play, instant deposits, and fast betting flows across sports and casino products. I worked on sportsbook navigation, casino discovery, and cleaner crypto transaction journeys for a faster gaming experience.",
       "tags": [
         "Crypto Casino",
@@ -542,7 +531,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "FloppyLabs",
-      "src": "_next/floppyaf4b.png?url=%2Fimages%2Ffloppy.png&w=3840&q=75",
       "description": "FloppyLabs is a self-service Solana NFT staking platform that helps projects launch staking experiences quickly with creator tooling and analytics built in. I worked on staking setup flows, creator-facing product UX, and clearer messaging around on-chain reward systems.",
       "tags": [
         "Solana",
@@ -577,7 +565,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Skit.ai",
-      "src": "_next/skit16a8.png?url=%2Fimages%2Fskit.png&w=3840&q=75",
       "description": "Skit.ai is an AI-native collections platform for lenders and accounts receivable teams. I worked on AI-driven workflow automation, omnichannel customer engagement, and enterprise product experiences across voice, SMS, email, and chat for a scalable collections solution.",
       "tags": [
         "AI",
@@ -612,7 +599,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Talkie.ai",
-      "src": "_next/talkie1a1f.png?url=%2Fimages%2Ftalkie.png&w=3840&q=75",
       "description": "Talkie.ai is an AI-powered medical front desk platform that helps healthcare practices automate patient access through voice and text interactions. I worked on conversational workflows, care-access product flows, and healthcare communication experiences that support scheduling, refills, intake, and routing.",
       "tags": [
         "AI",
@@ -647,7 +633,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Balto",
-      "src": "_next/baltoaa41.png?url=%2Fimages%2Fbalto.png&w=3840&q=75",
       "description": "Balto is a contact center AI platform built around real-time guidance, QA automation, coaching, and conversation support for sales and service teams. I worked on live-assist product flows, performance-focused UI, and enterprise support experiences that help teams stay more consistent in real time.",
       "tags": [
         "AI",
@@ -682,7 +667,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Realty AI Experts",
-      "src": "_next/realtyaib8bc.png?url=%2Fimages%2Frealtyai.png&w=3840&q=75",
       "description": "Realty AI Experts is a real estate AI platform focused on lead capture, follow-ups, appointment scheduling, and customer communication for property teams. I worked on automation-oriented workflows, CRM-connected engagement flows, and property-focused product messaging designed to improve response speed and lead conversion.",
       "tags": [
         "AI",
@@ -717,7 +701,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Intercom",
-      "src": "_next/intercom5793.png?url=%2Fimages%2Fintercom.png&w=3840&q=75",
       "description": "Intercom is an AI-first customer service platform that combines AI agents, omnichannel messaging, automation, and agent tooling. I worked on support workflows, messaging experiences, and enterprise-facing service features designed to improve speed, consistency, and resolution quality.",
       "tags": [
         "AI",
@@ -752,7 +735,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Save Place & Food Map: Triplix",
-      "src": "_next/mobile1a922.png?url=%2Fimages%2Fmobile1.png&w=3840&q=75",
       "description": "Save Place & Food Map: Triplix is a mobile travel app built to help users save, organize, and revisit places they want to remember. I worked on place-saving flows, map-based trip organization, and streamlined mobile interactions that keep recommendations, notes, and travel ideas accessible in one polished product.",
       "tags": [
         "iOS",
@@ -797,7 +779,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Steller: Travel & Trip Planner",
-      "src": "_next/mobile2e1b9.png?url=%2Fimages%2Fmobile2.png&w=3840&q=75",
       "description": "Steller: Travel & Trip Planner is a mobile product focused on travel planning, booking, and destination discovery. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "iOS",
@@ -846,7 +827,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Marketplace - Buy and sell",
-      "src": "_next/mobile3e44f.png?url=%2Fimages%2Fmobile3.png&w=3840&q=75",
       "description": "Marketplace - Buy and sell is a local classifieds app built around fast listing creation, nearby discovery, favorites, and direct in-app chat. I worked on streamlined posting flows, local search and filters, and buyer-seller messaging for a cleaner peer-to-peer marketplace experience.",
       "tags": [
         "iOS",
@@ -891,7 +871,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Rightmove Property Search",
-      "src": "_next/mobile4d959.png?url=%2Fimages%2Fmobile4.png&w=3840&q=75",
       "description": "Rightmove Property Search is a UK property app for browsing homes to buy and rent, saving searches, and tracking listing activity across devices. I worked on search and discovery flows, mobile browsing UX, and property-detail experiences designed to make home search faster and more intuitive.",
       "tags": [
         "iOS",
@@ -942,7 +921,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Zoopla Home Property Search UK",
-      "src": "_next/mobile5ec7d.png?url=%2Fimages%2Fmobile5.png&w=3840&q=75",
       "description": "Zoopla Home Property Search UK is a property app for buying, renting, home valuation, and market research across the UK. I worked on map search flows, listing discovery, and data-rich property experiences that make home search and valuation tools easier to navigate on mobile.",
       "tags": [
         "iOS",
@@ -993,7 +971,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Sports Tracker: Run Bike Hike",
-      "src": "_next/mobile6898b.png?url=%2Fimages%2Fmobile6.png&w=3840&q=75",
       "description": "Sports Tracker is a fitness and outdoor activity app for tracking workouts, discovering routes, and analyzing progress across running, cycling, hiking, and many other sports. I worked on activity tracking UX, performance visibility, and route-driven mobile experiences designed for everyday training use.",
       "tags": [
         "iOS",
@@ -1044,7 +1021,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Zippd",
-      "src": "_next/mobile77dd5.png?url=%2Fimages%2Fmobile7.png&w=3840&q=75",
       "description": "Zippd is a courier and fleet platform for booking jobs, managing deliveries, and helping drivers and operators pick up work that fits their schedule. I worked on job-flow clarity, operational mobile UX, and delivery interactions designed to make logistics workflows faster and easier to manage.",
       "tags": [
         "iOS",
@@ -1088,7 +1064,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Swiftee: Instant Courier",
-      "src": "_next/mobile8ced6.png?url=%2Fimages%2Fmobile8.png&w=3840&q=75",
       "description": "Swiftee is an on-demand courier app built for fast local delivery requests across riders, drivers, cars, and vans. I worked on booking clarity, rapid dispatch interactions, and mobile delivery UX that helps business and individual users request courier support with less friction.",
       "tags": [
         "iOS",
@@ -1132,7 +1107,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "SnappyShopper Grocery Delivery",
-      "src": "_next/mobile953d7.png?url=%2Fimages%2Fmobile9.png&w=3840&q=75",
       "description": "SnappyShopper is a local grocery delivery app focused on fast store-to-door ordering from convenience retailers. I worked on store discovery, quick-order flows, and delivery-oriented mobile UX that keeps everyday shopping simple and accessible.",
       "tags": [
         "iOS",
@@ -1176,7 +1150,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "TradingVPS",
-      "src": "_next/trading13b02.png?url=%2Fimages%2Ftrading1.png&w=3840&q=75",
       "description": "TradingVPS provides low-latency VPS hosting for traders who need broker proximity, stable infrastructure, and fast execution across multiple financial markets. I worked on infrastructure-focused product communication, location-driven offer structure, and clearer conversion paths for performance-sensitive traders.",
       "tags": [
         "Trading VPS",
@@ -1212,7 +1185,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "TurboTrade",
-      "src": "_next/trading20a98.png?url=%2Fimages%2Ftrading2.png&w=3840&q=75",
       "description": "The current TurboTrade URL does not expose a stable public landing page, so the live site offers very limited product detail at the moment. I kept the project card in place, but the URL should be reviewed if you want stronger public-facing project metadata.",
       "tags": [
         "Trading Platform",
@@ -1237,7 +1209,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Spaace",
-      "src": "_next/trading3b972.png?url=%2Fimages%2Ftrading3.png&w=3840&q=75",
       "description": "Spaace is a gamified NFT marketplace that combines trading, quests, XP, referrals, and token rewards into a more engaging on-chain experience. I worked on marketplace clarity, reward-centric product flows, and trading UX designed to make NFT activity feel more accessible and interactive.",
       "tags": [
         "NFT Marketplace",
@@ -1273,7 +1244,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "TradoxVPS",
-      "src": "_next/trading4d4be.png?url=%2Fimages%2Ftrading4.png&w=3840&q=75",
       "description": "TradoxVPS provides futures-trading VPS infrastructure focused on ultra-low latency, platform compatibility, and stable performance close to major exchanges. I worked on infrastructure messaging, trading-platform positioning, and product structure that makes a technical hosting offer easier to understand and compare.",
       "tags": [
         "Trading VPS",
@@ -1308,7 +1278,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Solana Sniper Bot",
-      "src": "_next/solana-sniperbotd1f1.png?url=%2Fimages%2Fsolana-sniper%20bot.png&w=3840&q=75",
       "description": "Solana Sniper Bot is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "Automation",
@@ -1350,7 +1319,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Arbitrage Bot",
-      "src": "_next/solana-arbitrage-bot9331.png?url=%2Fimages%2Fsolana-arbitrage-bot.png&w=3840&q=75",
       "description": "Arbitrage Bot is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "Automation",
@@ -1392,7 +1360,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Nordic Rooms: Scandinavian Homewares",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2Fnordicrooms.png&w=3840&q=75",
       "description": "Nordic Rooms: Scandinavian Homewares is an e-commerce experience focused on Nordic Rooms: Scandinavian Homewares’s core user journey and overall product clarity. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1431,7 +1398,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Shark Eyes Global: Swimming Gear & B2B Platform",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2Fsharkeyes.png&w=3840&q=75",
       "description": "Shark Eyes Global: Swimming Gear & B2B Platform is an e-commerce experience focused on Shark Eyes Global: Swimming Gear & B2B Platform’s core user journey and overall product clarity. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Vue.js",
@@ -1472,7 +1438,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Topify Store: Canadian Online Retail",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2Ftopifystore.png&w=3840&q=75",
       "description": "Topify Store: Canadian Online Retail is an e-commerce experience focused on AI-assisted workflows, automation, and clearer product guidance. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1511,7 +1476,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "RSChrono: Precision Timepieces & Accessories",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2Frschrono.png&w=3840&q=75",
       "description": "RSChrono: Precision Timepieces & Accessories is an e-commerce experience focused on premium retail and product presentation. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1550,7 +1514,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Ultima Peak: Adventure & Travel",
-      "src": "_next/ultimapeak123.png?url=%2Fimages%2Fultimapeak.png&w=3840&q=75",
       "description": "Ultima Peak: Adventure & Travel is a finance-oriented product focused on travel planning, booking, and destination discovery. I worked on strengthening trust signals, clarifying key user journeys, and refining the interface so complex flows feel cleaner and easier to follow.",
       "tags": [
         "Shopify",
@@ -1589,7 +1552,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "9Teen Boutique: Women's Fashion",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2F9teenboutique.png&w=3840&q=75",
       "description": "9Teen Boutique: Women's Fashion is an e-commerce experience focused on consumer retail and branded shopping journeys. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1629,7 +1591,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Shop Ambiance: Women's Fashion Boutique",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2Fshopambiance.png&w=3840&q=75",
       "description": "Shop Ambiance: Women's Fashion Boutique is an e-commerce experience focused on consumer retail and branded shopping journeys. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1668,7 +1629,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Knee Brace Australia: Ergonomic Knee Braces",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2Fkneebrace.png&w=3840&q=75",
       "description": "Knee Brace Australia: Ergonomic Knee Braces is an e-commerce experience focused on health, fitness, and everyday task-driven mobile use. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1707,7 +1667,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Fragrance.one: Premium Fragrances",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2Fshop1.png&w=3840&q=75",
       "description": "Fragrance.one: Premium Fragrances is an e-commerce experience focused on premium retail and product presentation. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1746,7 +1705,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Gymshark: Fitness Apparel & Accessories",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2Fshop1.png&w=3840&q=75",
       "description": "Gymshark: Fitness Apparel & Accessories is an e-commerce experience focused on consumer retail and branded shopping journeys. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1785,7 +1743,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Ruggable: Washable Rugs",
-      "src": "_next/shop1fee9.png?url=%2Fimages%2Fshop1.png&w=3840&q=75",
       "description": "Ruggable: Washable Rugs is an e-commerce experience focused on AI-assisted workflows, automation, and clearer product guidance. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1824,7 +1781,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Tiny Organics: Organic Baby Food",
-      "src": "_next/shop2b66f.png?url=%2Fimages%2Fshop2.png&w=3840&q=75",
       "description": "Tiny Organics: Organic Baby Food is an e-commerce experience focused on consumer commerce, product discovery, and smoother conversion paths. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1863,7 +1819,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Cheekbone Beauty: Indigenous Beauty Brand",
-      "src": "_next/shop3f65c.png?url=%2Fimages%2Fshop3.png&w=3840&q=75",
       "description": "Cheekbone Beauty: Indigenous Beauty Brand is an e-commerce experience focused on consumer retail and branded shopping journeys. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1902,7 +1857,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Pip Snacks: Premium Snacks",
-      "src": "_next/shop49386.png?url=%2Fimages%2Fshop4.png&w=3840&q=75",
       "description": "Pip Snacks: Premium Snacks is an e-commerce experience focused on consumer commerce, product discovery, and smoother conversion paths. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1941,7 +1895,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Houseplant: Cannabis Lifestyle Brand",
-      "src": "_next/shop58b17.png?url=%2Fimages%2Fshop5.png&w=3840&q=75",
       "description": "Houseplant: Cannabis Lifestyle Brand is an e-commerce experience focused on AI-assisted workflows, automation, and clearer product guidance. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -1980,7 +1933,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Luxy Hair: Hair Extensions",
-      "src": "_next/shop643b0.png?url=%2Fimages%2Fshop6.png&w=3840&q=75",
       "description": "Luxy Hair: Hair Extensions is an e-commerce experience focused on consumer retail and branded shopping journeys. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -2019,7 +1971,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "E-commerce Order Processing Automation",
-      "src": "_next/11660.png?url=%2Fimages%2Fautomation%2F1.png&w=3840&q=75",
       "description": "E-commerce Order Processing Automation is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "AI Development",
@@ -2062,7 +2013,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Customer Support Ticket Routing System",
-      "src": "_next/2f966.png?url=%2Fimages%2Fautomation%2F2.png&w=3840&q=75",
       "description": "Customer Support Ticket Routing System is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "AI Development",
@@ -2105,7 +2055,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Social Media Content Scheduler",
-      "src": "_next/36543.png?url=%2Fimages%2Fautomation%2F3.png&w=3840&q=75",
       "description": "Social Media Content Scheduler is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "Automation",
@@ -2147,7 +2096,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Lead Generation & CRM Sync",
-      "src": "_next/46f6e.png?url=%2Fimages%2Fautomation%2F4.png&w=3840&q=75",
       "description": "Lead Generation & CRM Sync is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "Automation",
@@ -2189,7 +2137,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Invoice & Payment Processing Automation",
-      "src": "_next/58989.png?url=%2Fimages%2Fautomation%2F5.png&w=3840&q=75",
       "description": "Invoice & Payment Processing Automation is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "Payment Gateway",
@@ -2230,7 +2177,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Data Migration & ETL Pipeline",
-      "src": "_next/6874b.png?url=%2Fimages%2Fautomation%2F6.png&w=3840&q=75",
       "description": "Data Migration & ETL Pipeline is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "n8n",
@@ -2272,7 +2218,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Email Marketing Campaign Automation",
-      "src": "_next/13e70c.png?url=%2Fimages%2Fautomation%2F13.png&w=3840&q=75",
       "description": "Email Marketing Campaign Automation is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "Email Marketing",
@@ -2314,7 +2259,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Inventory Management & Reordering System",
-      "src": "_next/1473a7.png?url=%2Fimages%2Fautomation%2F14.png&w=3840&q=75",
       "description": "Inventory Management & Reordering System is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "n8n",
@@ -2356,7 +2300,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "HR Onboarding & Employee Management",
-      "src": "_next/160686.png?url=%2Fimages%2Fautomation%2F16.png&w=3840&q=75",
       "description": "HR Onboarding & Employee Management is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "n8n",
@@ -2398,7 +2341,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "API Monitoring & Alert System",
-      "src": "_next/170833.png?url=%2Fimages%2Fautomation%2F17.png&w=3840&q=75",
       "description": "API Monitoring & Alert System is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
         "API Monitoring",
@@ -2440,7 +2382,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "NextCare Health Platform",
-      "src": "_next/nextcare146.png?url=%2Fimages%2Fnextcare.png&w=3840&q=75",
       "description": "NextCare Health Platform is a finance-oriented product focused on health, fitness, and everyday task-driven mobile use. I worked on strengthening trust signals, clarifying key user journeys, and refining the interface so complex flows feel cleaner and easier to follow.",
       "tags": [
         "WordPress",
@@ -2484,7 +2425,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "VendiBean: Smart Coffee Platform",
-      "src": "_next/vendibean123.png?url=%2Fimages%2Fvendibean.png&w=3840&q=75",
       "description": "VendiBean: Smart Coffee Platform is an e-commerce experience focused on consumer commerce, product discovery, and smoother conversion paths. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "React",
@@ -2526,7 +2466,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Energym: Smart Fitness & Clean Energy",
-      "src": "_next/energym123.png?url=%2Fimages%2Fenergym.png&w=3840&q=75",
       "description": "Energym: Smart Fitness & Clean Energy is an e-commerce experience focused on health, fitness, and everyday task-driven mobile use. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "E-commerce",
@@ -2565,7 +2504,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Jontom: Fashion & Apparel",
-      "src": "_next/jontom123.png?url=%2Fimages%2Fjontom.png&w=3840&q=75",
       "description": "Jontom: Fashion & Apparel is an e-commerce experience focused on consumer retail and branded shopping journeys. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Wordpress",
@@ -2608,7 +2546,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "8Hearts: Luxury Diamond Jewelry",
-      "src": "/assets/projects/8hearts-luxury-jewelry.png",
       "description": "8Hearts: Luxury Diamond Jewelry is an e-commerce experience focused on premium retail and product presentation. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Wordpress",
@@ -2650,7 +2587,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Gorilla Competitions: Prize Draw Platform",
-      "src": "_next/gorilla123.png?url=%2Fimages%2Fgorilla.png&w=3840&q=75",
       "description": "Gorilla Competitions: Prize Draw Platform is a Web3 product focused on financial workflows, trust, and higher-signal product UX. I worked on simplifying product structure, improving trust and onboarding clarity, and making complex blockchain interactions feel more approachable for end users.",
       "tags": [
         "Vue.js",
@@ -2693,7 +2629,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "HeraldLenders: Financial Services Platform",
-      "src": "_next/heraldlenders123.png?url=%2Fimages%2Fheraldlenders.png&w=3840&q=75",
       "description": "HeraldLenders: Financial Services Platform is a finance-oriented product focused on financial workflows, trust, and higher-signal product UX. I worked on strengthening trust signals, clarifying key user journeys, and refining the interface so complex flows feel cleaner and easier to follow.",
       "tags": [
         "React",
@@ -2736,7 +2671,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "GAIL: AI Leadership Network",
-      "src": "_next/gail123.png?url=%2Fimages%2Fgail.png&w=3840&q=75",
       "description": "GAIL: AI Leadership Network is an AI-driven product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on clearer workflow presentation, better information architecture, and more intuitive UX around automation-oriented features and user actions.",
       "tags": [
         "React",
@@ -2777,7 +2711,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "D2 Trading",
-      "src": "/assets/projects/d2trading.png",
       "description": "D2 Trading is a finance-oriented product focused on consumer retail and branded shopping journeys. I worked on strengthening trust signals, clarifying key user journeys, and refining the interface so complex flows feel cleaner and easier to follow.",
       "tags": [
         "React",
@@ -2820,7 +2753,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Kunal Jewels",
-      "src": "/assets/projects/kunaljewels.png",
       "description": "Kunal Jewels is an e-commerce experience focused on premium retail and product presentation. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "WooCommerce",
@@ -2859,7 +2791,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Shark Eyes",
-      "src": "/assets/projects/sharkeyes-shop.png",
       "description": "Shark Eyes is an AI-driven product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on clearer workflow presentation, better information architecture, and more intuitive UX around automation-oriented features and user actions.",
       "tags": [
         "Shopify",
@@ -2900,7 +2831,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "The Things Between",
-      "src": "/assets/projects/thingsbetween-shop.png",
       "description": "The Things Between is an e-commerce experience focused on consumer retail and branded shopping journeys. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Shopify",
@@ -2938,7 +2868,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Worx",
-      "src": "/assets/projects/worx.png",
       "description": "Worx is an e-commerce experience focused on AI-assisted workflows, automation, and clearer product guidance. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Magento",
@@ -2977,7 +2906,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "8Elements Technologies",
-      "src": "/assets/projects/portrait.png",
       "description": "8Elements Technologies is an e-commerce experience focused on service presentation, credibility, and stronger lead-generation flows. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "WooCommerce",
@@ -3015,7 +2943,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Comfort Funhouse",
-      "src": "/assets/projects/comfortfunhouse.png",
       "description": "Comfort Funhouse is a digital product focused on service presentation, credibility, and stronger lead-generation flows. I worked on improving information architecture, interface clarity, and the overall user journey so the experience communicates value more clearly and supports easier action.",
       "tags": [
         "WordPress",
@@ -3055,7 +2982,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Endorse Learning",
-      "src": "/assets/projects/endorselearning.png",
       "description": "Endorse Learning is a digital product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on improving information architecture, interface clarity, and the overall user journey so the experience communicates value more clearly and supports easier action.",
       "tags": [
         "React",
@@ -3097,7 +3023,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Euro Park Hotel Bursa",
-      "src": "/assets/projects/europarkhotelbursa.png",
       "description": "Euro Park Hotel Bursa is a property-focused product built around property discovery, listing clarity, and lead capture. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "WordPress",
@@ -3137,7 +3062,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "High Ticket Solutions",
-      "src": "/assets/projects/highticketsolutions.png",
       "description": "High Ticket Solutions is a digital product focused on service presentation, credibility, and stronger lead-generation flows. I worked on improving information architecture, interface clarity, and the overall user journey so the experience communicates value more clearly and supports easier action.",
       "tags": [
         "Webflow",
@@ -3177,7 +3101,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "IT-World",
-      "src": "/assets/projects/it-world.png",
       "description": "IT-World is a digital product focused on service presentation, credibility, and stronger lead-generation flows. I worked on improving information architecture, interface clarity, and the overall user journey so the experience communicates value more clearly and supports easier action.",
       "tags": [
         "WordPress",
@@ -3218,7 +3141,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "NABA Digital",
-      "src": "/assets/projects/nabadigital.png",
       "description": "NABA Digital is a digital product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on improving information architecture, interface clarity, and the overall user journey so the experience communicates value more clearly and supports easier action.",
       "tags": [
         "WordPress",
@@ -3259,7 +3181,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "NexMuv",
-      "src": "/assets/projects/nexmuv.png",
       "description": "NexMuv is a digital product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on improving information architecture, interface clarity, and the overall user journey so the experience communicates value more clearly and supports easier action.",
       "tags": [
         "React",
@@ -3302,7 +3223,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Northwick Cyber",
-      "src": "/assets/projects/northwickcyber.png",
       "description": "Northwick Cyber is an e-commerce experience focused on service presentation, credibility, and stronger lead-generation flows. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "WooCommerce",
@@ -3342,7 +3262,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Odyssey Ha Giang Loop",
-      "src": "/assets/projects/odysseyhagiangloop.png",
       "description": "Odyssey Ha Giang Loop is a digital product focused on travel planning, booking, and destination discovery. I worked on improving information architecture, interface clarity, and the overall user journey so the experience communicates value more clearly and supports easier action.",
       "tags": [
         "Open Graph",
@@ -3383,7 +3302,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Rolls Right Driving School",
-      "src": "/assets/projects/rollsrightdrivingschool.png",
       "description": "Rolls Right Driving School is an e-commerce experience focused on AI-assisted workflows, automation, and clearer product guidance. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "WordPress",
@@ -3422,7 +3340,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Sea Green Hotel",
-      "src": "/assets/projects/seagreenhotel.png",
       "description": "Sea Green Hotel is a property-focused product built around property discovery, listing clarity, and lead capture. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "Hotel Booking",
@@ -3463,7 +3380,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Universal Basic Income",
-      "src": "/assets/projects/universalbasicincome.png",
       "description": "Universal Basic Income is a digital product focused on service presentation, credibility, and stronger lead-generation flows. I worked on improving information architecture, interface clarity, and the overall user journey so the experience communicates value more clearly and supports easier action.",
       "tags": [
         "Business Site",
@@ -3502,7 +3418,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "WebRowdy",
-      "src": "/assets/projects/webrowdy.png",
       "description": "WebRowdy is a digital product focused on service presentation, credibility, and stronger lead-generation flows. I worked on improving information architecture, interface clarity, and the overall user journey so the experience communicates value more clearly and supports easier action.",
       "tags": [
         "WordPress",
@@ -3541,7 +3456,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "MeetWithMe.ai",
-      "src": "/assets/projects/MeetWithMe.png",
       "description": "MeetWithMe.ai is an AI-driven product focused on travel planning, booking, and destination discovery. I worked on clearer workflow presentation, better information architecture, and more intuitive UX around automation-oriented features and user actions.",
       "tags": [
         "Chat Platform",
@@ -3584,7 +3498,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Twym",
-      "src": "/assets/projects/twym.png",
       "description": "Twym is an AI-driven product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on clearer workflow presentation, better information architecture, and more intuitive UX around automation-oriented features and user actions.",
       "tags": [
         "React",
@@ -3628,7 +3541,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "10X Traders",
-      "src": "/assets/projects/10xtraders.png",
       "description": "10X Traders is an AI-driven product focused on financial workflows, trust, and higher-signal product UX. I worked on clearer workflow presentation, better information architecture, and more intuitive UX around automation-oriented features and user actions.",
       "tags": [
         "React",
@@ -3669,7 +3581,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Coast",
-      "src": "/assets/projects/coastpay.png",
       "description": "Coast is a finance-oriented product focused on delivery logistics and fast transaction flows. I worked on strengthening trust signals, clarifying key user journeys, and refining the interface so complex flows feel cleaner and easier to follow.",
       "tags": [
         "React",
@@ -3713,7 +3624,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Emergent Ventures",
-      "src": "/assets/projects/emergentventures.png",
       "description": "Emergent Ventures is an AI-driven product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on clearer workflow presentation, better information architecture, and more intuitive UX around automation-oriented features and user actions.",
       "tags": [
         "WordPress",
@@ -3757,7 +3667,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Option Premium",
-      "src": "/assets/projects/optionpremium.png",
       "description": "Option Premium is a finance-oriented product focused on financial workflows, trust, and higher-signal product UX. I worked on strengthening trust signals, clarifying key user journeys, and refining the interface so complex flows feel cleaner and easier to follow.",
       "tags": [
         "WordPress",
@@ -3798,7 +3707,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Become Unbreakable",
-      "src": "/assets/projects/portrait.png",
       "description": "Become Unbreakable is a mobile product focused on health, fitness, and everyday task-driven mobile use. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Healthcare",
@@ -3838,7 +3746,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Jason Ruedy",
-      "src": "/assets/projectsportrait.png",
       "description": "Jason Ruedy is an e-commerce experience focused on health, fitness, and everyday task-driven mobile use. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "Portfolio",
@@ -3879,7 +3786,7 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "ERA Estate",
-      "src": "/assets/projects/era-estate-real-estate-platform.png",
+
       "description": "ERA Estate is a property-focused product built around property discovery, listing clarity, and lead capture. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "Open Graph",
@@ -3919,7 +3826,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "FazWaz Philippines",
-      "src": "/assets/projects/portrait.png",
       "description": "FazWaz Philippines is a property-focused product built around property discovery, listing clarity, and lead capture. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "Vue.js",
@@ -3962,7 +3868,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Lumara",
-      "src": "/assets/projects/portrait.png",
       "description": "Lumara is a property-focused product built around property discovery, listing clarity, and lead capture. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "Webflow",
@@ -4002,7 +3907,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Mea Suna",
-      "src": "/assets/projects/portrait.png",
       "description": "Mea Suna is a property-focused product built around property discovery, listing clarity, and lead capture. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "Webflow",
@@ -4043,7 +3947,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Property Solutions Hua Hin",
-      "src": "/assets/projects/property-solutions-hua-hin.png",
       "description": "Property Solutions Hua Hin is a property-focused product built around property discovery, listing clarity, and lead capture. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "WordPress",
@@ -4086,7 +3989,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Stay Parker Chase",
-      "src": "/assets/projects/portrait.png",
       "description": "Stay Parker Chase is a property-focused product built around property discovery, listing clarity, and lead capture. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "Hotel Booking",
@@ -4127,7 +4029,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "VAM Construction",
-      "src": "/assets/projects/vam-construction-inc.png",
       "description": "VAM Construction is a mobile product focused on property discovery, listing clarity, and lead capture. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Alpine.js",
@@ -4167,7 +4068,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Vita Architecture",
-      "src": "/assets/projects/portrait.png",
       "description": "Vita Architecture is a property-focused product built around property discovery, listing clarity, and lead capture. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "Vue.js",
@@ -4209,7 +4109,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Aqua Forge Buddy",
-      "src": "/assets/projects/Aqua Forge Buddy.png",
       "description": "Aqua Forge Buddy is a digital product focused on clear product communication and practical user flows. I worked on improving information architecture, interface clarity, and the overall user journey so the experience communicates value more clearly and supports easier action.",
       "tags": [
         "React",
@@ -4251,7 +4150,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "IMVU Retro Server Platform",
-      "src": "/assets/projects/imvu.png",
       "description": "IMVU Retro Server Platform is a digital experience focused on interactive experiences, engagement, and intuitive product flows. I worked on interaction flow, clearer feature communication, and more intuitive navigation so the product feels easier to understand and more engaging to use.",
       "tags": [
         "Oscommerce",
@@ -4294,7 +4192,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "SBX Cars",
-      "src": "/assets/projects/sbxcars.png",
       "description": "SBX Cars is an e-commerce experience focused on AI-assisted workflows, automation, and clearer product guidance. I worked on product presentation, mobile shopping flow, and conversion-focused UX so the storefront feels clearer, faster, and easier to buy from.",
       "tags": [
         "AWS",
@@ -4338,7 +4235,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Volex",
-      "src": "/assets/projects/volex.png",
       "description": "Volex is a property-focused product built around AI-assisted workflows, automation, and clearer product guidance. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "Umbraco CMS",
@@ -4378,7 +4274,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Watch Wise",
-      "src": "/assets/projects/Watch Wise.png",
       "description": "Watch Wise is a property-focused product built around premium retail and product presentation. I worked on improving listing presentation, navigation, and inquiry-oriented UX so visitors can understand the offer quickly and move toward action with less friction.",
       "tags": [
         "React",
@@ -4421,7 +4316,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "8 Ball Pool",
-      "src": "/assets/projects/8 Ball Pool.png",
       "description": "8 Ball Pool is a mobile product focused on travel planning, booking, and destination discovery. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Mobile Game",
@@ -4474,7 +4368,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Bigo Live",
-      "src": "/assets/projects/Bigo Live.png",
       "description": "Bigo Live is a mobile product focused on travel planning, booking, and destination discovery. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Mobile App",
@@ -4528,7 +4421,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Chess.com",
-      "src": "/assets/projects/Chess.com.png",
       "description": "Chess.com is a mobile product focused on travel planning, booking, and destination discovery. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Mobile Game",
@@ -4581,7 +4473,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Colorex Trade",
-      "src": "/assets/projects/Colorex Trade.png",
       "description": "Colorex Trade is a mobile product focused on delivery logistics and fast transaction flows. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Mobile App",
@@ -4632,7 +4523,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Mazoom",
-      "src": "/assets/projects/Mazoom.png",
       "description": "Mazoom is a mobile product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Flutter",
@@ -4683,7 +4573,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "MemoNeet",
-      "src": "/assets/projects/MemoNeet.png",
       "description": "MemoNeet is a mobile product focused on travel planning, booking, and destination discovery. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Mobile App",
@@ -4732,7 +4621,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "SUGO: Voice Chat Party",
-      "src": "/assets/projects/SUGO Voice Chat Party.png",
       "description": "SUGO: Voice Chat Party is a mobile product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Flutter",
@@ -4782,7 +4670,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "WhatSub",
-      "src": "/assets/projects/WhatSub.png",
       "description": "WhatSub is a mobile product focused on AI-assisted workflows, automation, and clearer product guidance. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Mobile App",
@@ -4832,7 +4719,6 @@ export const siteContent: SiteContent = {
     },
     {
       "title": "Rev Video Productions",
-      "src": "/assets/projects/revvideoproductions.png",
       "description": "Rev Video Productions is a mobile product focused on service presentation, credibility, and stronger lead-generation flows. I worked on improving usability, task flow clarity, and everyday mobile interactions so the experience feels intuitive, responsive, and easier to navigate.",
       "tags": [
         "Hostinger",
