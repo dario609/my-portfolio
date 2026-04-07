@@ -126,7 +126,7 @@ export const siteContent: SiteContent = {
       "rating": 5,
       "badge": "DeSci/Web3",
       "categories": [
-        "Blockchain/Crypto",
+        // "Blockchain/Crypto",
         "AI/Data"
       ],
       "image": "/assets/projects/vitadao.png",

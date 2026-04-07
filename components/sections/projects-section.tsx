@@ -1059,13 +1059,13 @@ function ProjectFeatureBadge({ badge }: { badge?: string | null }) {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .project-medal {
           animation: projectMedalFloat 6s ease-in-out infinite, projectMedalGlow 4.6s ease-in-out infinite;
           transform-origin: center top;
         }
 
-        :global(.group:hover) .project-medal {
+        .group:hover .project-medal {
           animation-duration: 4.2s, 3.4s;
         }
 
