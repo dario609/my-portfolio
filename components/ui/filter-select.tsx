@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { cn } from "@/lib/utils";
+import { useThemeMode } from "@/components/ui/use-theme-mode";
 
 interface FilterSelectOption {
   value: string;
@@ -60,6 +61,8 @@ export function FilterSelect({
   multiple = false,
   allOptionValue,
 }: FilterSelectProps) {
+  const themeMode = useThemeMode();
+  const isLight = themeMode === "light";
   const id = useId();
   const listboxId = `${id}-listbox`;
   const searchInputId = `${id}-search`;
@@ -370,8 +373,8 @@ export function FilterSelect({
   };
 
   return (
-    <div ref={rootRef} className={cn("relative z-[320] flex flex-col gap-2 overflow-visible", open && "z-[520]", className)}>
-      <label htmlFor={id} className="text-sm font-semibold text-white/92">
+    <div ref={rootRef} className={cn("relative z-[320] flex flex-col gap-2 overflow-visible", open && "z-[520]", isLight && "filter-select-theme-light", className)}>
+      <label htmlFor={id} className="filter-select-label text-sm font-semibold text-white/92">
         {label}
       </label>
 
@@ -385,7 +388,7 @@ export function FilterSelect({
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={handleTriggerKeyDown}
         className={cn(
-          "group flex h-14 min-h-[56px] w-full items-center justify-between gap-3 rounded-lg",
+          "filter-select-trigger group flex h-14 min-h-[56px] w-full items-center justify-between gap-3 rounded-lg",
           "border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))]",
           "px-4 py-3 text-left text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06),0_18px_45px_rgba(0,0,0,0.35)]",
           "backdrop-blur-xl transition duration-300 hover:border-cyan-300/55 hover:shadow-[0_0_0_1px_rgba(34,211,238,0.1),0_18px_55px_rgba(0,0,0,0.45)]",
@@ -407,7 +410,7 @@ export function FilterSelect({
                       event.stopPropagation();
                       removeMultiValue(selectedValue);
                     }}
-                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-cyan-300/35 bg-cyan-400/10 px-2.5 py-1 text-[12px] font-semibold text-cyan-50 transition duration-200 hover:border-cyan-200/60 hover:bg-cyan-400/18"
+                    className="filter-select-chip inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-cyan-300/35 bg-cyan-400/10 px-2.5 py-1 text-[12px] font-semibold text-cyan-50 transition duration-200 hover:border-cyan-200/60 hover:bg-cyan-400/18"
                     aria-label={`Remove ${selectedLabel}`}
                   >
                     <span className="max-w-[180px] truncate">{selectedLabel}</span>
@@ -417,13 +420,13 @@ export function FilterSelect({
               })}
             </div>
           ) : (
-            <span className="block min-w-0 truncate text-[15px] font-semibold text-white">
+            <span className="filter-select-trigger-label block min-w-0 truncate text-[15px] font-semibold text-white">
               {triggerLabel}
             </span>
           )}
         </div>
 
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan-400/35 bg-white/5 text-cyan-200/90 transition duration-300 group-hover:bg-cyan-400/10">
+        <span className="filter-select-trigger-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan-400/35 bg-white/5 text-cyan-200/90 transition duration-300 group-hover:bg-cyan-400/10">
           <ChevronDown className={cn("h-4 w-4 transition duration-300", open && "rotate-180")} />
         </span>
       </div>
@@ -442,15 +445,15 @@ export function FilterSelect({
             aria-label={label}
             aria-multiselectable={multiple || undefined}
             className={cn(
-              "overflow-hidden rounded-lg border border-cyan-400/35",
+              "filter-select-menu overflow-hidden rounded-lg border border-cyan-400/35",
               "bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-2",
               "shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl",
               menuClassName,
             )}
           >
           {searchable ? (
-            <div className="mb-2">
-              <div className="group flex items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-3 py-3 transition duration-300 focus-within:border-cyan-300/55">
+            <div className="filter-select-search-wrap mb-2">
+              <div className="filter-select-search group flex items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-3 py-3 transition duration-300 focus-within:border-cyan-300/55">
                 <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
                 <input
                   id={searchInputId}
@@ -467,7 +470,7 @@ export function FilterSelect({
                   }}
                   onKeyDown={handleInputKeyDown}
                   placeholder={searchPlaceholder ?? "Type to search subcategories"}
-                  className="h-full w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/35"
+                  className="filter-select-search-input h-full w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/35"
                 />
                 {multiple && selectedValues.length > 0 ? (
                   <button
@@ -476,7 +479,7 @@ export function FilterSelect({
                       event.stopPropagation();
                       clearMultiSelection();
                     }}
-                    className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2 text-[11px] font-semibold text-white/70 transition duration-200 hover:border-cyan-300/35 hover:text-cyan-200"
+                    className="filter-select-clear inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2 text-[11px] font-semibold text-white/70 transition duration-200 hover:border-cyan-300/35 hover:text-cyan-200"
                   >
                     <X className="h-3.5 w-3.5" />
                     Clear
@@ -488,7 +491,7 @@ export function FilterSelect({
 
           <div className="custom-scrollbar max-h-[320px] overflow-y-auto">
             {filteredOptions.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-white/10 px-3 py-4 text-sm text-white/55">
+              <div className="filter-select-empty rounded-lg border border-dashed border-white/10 px-3 py-4 text-sm text-white/55">
                 No matching subcategories found.
               </div>
             ) : normalizedSections.length > 0 ? (
@@ -512,7 +515,7 @@ export function FilterSelect({
                       onClick={() => commitValue(allOptionValue)}
                       onKeyDown={(event) => handleOptionKeyDown(event, 0, allOptionValue)}
                       className={cn(
-                        "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
+                        "filter-select-option flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
                         allActive
                           ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
                           : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white",
@@ -523,7 +526,7 @@ export function FilterSelect({
                       <span className="truncate">{triggerLabel}</span>
                       <span
                         className={cn(
-                          "flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border transition duration-200",
+                          "filter-select-option-indicator flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border transition duration-200",
                           allActive
                             ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
                             : allHighlighted
@@ -537,16 +540,16 @@ export function FilterSelect({
                   );
                 })() : null}
 
-                <div className={cn("grid gap-3", sectionRenderData.length > 1 ? "md:grid-cols-2" : "grid-cols-1")}>
+                <div className={cn("filter-select-sections grid gap-3", sectionRenderData.length > 1 ? "md:grid-cols-2" : "grid-cols-1")}>
                   {sectionRenderData.map((section, sectionIndex) => (
                     <div
                       key={`${label}-section-${section.title}`}
                       className={cn(
-                        "rounded-lg border border-white/8 bg-white/[0.02]",
+                        "filter-select-section rounded-lg border border-white/8 bg-white/[0.02]",
                         sectionRenderData.length > 1 && sectionIndex === 1 && "md:border-l md:border-white/10",
                       )}
                     >
-                      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-3 py-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-200/85">
+                      <div className="filter-select-section-header flex items-center justify-between gap-3 border-b border-white/10 px-3 py-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-200/85">
                         <span>{section.title}</span>
                         {multiple ? (
                           <span className="text-[10px] font-semibold tracking-[0.12em] text-white/45 normal-case">
@@ -579,7 +582,7 @@ export function FilterSelect({
                                 onClick={() => commitValue(option.value)}
                                 onKeyDown={(event) => handleOptionKeyDown(event, optionIndex, option.value)}
                                 className={cn(
-                                  "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
+                                  "filter-select-option flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
                                   active
                                     ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
                                     : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white",
@@ -590,7 +593,7 @@ export function FilterSelect({
                                 <span className="truncate">{option.label}</span>
                                 <span
                                   className={cn(
-                                    "flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border transition duration-200",
+                                    "filter-select-option-indicator flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border transition duration-200",
                                     active
                                       ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
                                       : highlighted
@@ -634,7 +637,7 @@ export function FilterSelect({
                       onClick={() => commitValue(option.value)}
                       onKeyDown={(event) => handleOptionKeyDown(event, optionIndex, option.value)}
                       className={cn(
-                        "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
+                        "filter-select-option flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200",
                         active
                           ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
                           : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white",
@@ -645,7 +648,7 @@ export function FilterSelect({
                       <span className="truncate">{option.label}</span>
                       <span
                         className={cn(
-                          "flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border transition duration-200",
+                          "filter-select-option-indicator flex h-4 w-4 shrink-0 items-center justify-center rounded-lg border transition duration-200",
                           active
                             ? "border-cyan-200 bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
                             : highlighted

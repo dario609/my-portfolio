@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight, BarChart3, Bot, Briefcase, Building2, ChevronDown, ChevronLeft, ChevronRight, Cloud, Gamepad2, HeartPulse, Hexagon, ImageIcon, Landmark, LayoutGrid, MessageCircle, Minus, Palette, PenTool, Plus, RotateCcw, Rows3, Search, Smartphone, Sparkles, Star, Store, Users, X } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/ui/filter-select";
+import { useThemeMode } from "@/components/ui/use-theme-mode";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Reveal } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
@@ -11,6 +12,7 @@ import { ProjectLoadMoreButton } from "@/components/sections/projects/project-lo
 import { ProjectRatingStars } from "@/components/sections/projects/project-rating-stars";
 import { getProjectViewConfig, type ProjectViewMode } from "@/components/sections/projects/view-config";
 import { buildProjectCategoryDefinitions, DEFAULT_PROJECT_CATEGORY_ID, resolveProjectCategoryIds } from "@/lib/portfolio-taxonomy";
+import { cn } from "@/lib/utils";
 import type { Project, ProjectCategory, ProjectLink, SiteContent } from "@/types/portfolio";
 
 interface ProjectsSectionProps {
@@ -1732,19 +1734,37 @@ function getGeneratedContribution(project: Project) {
   }
 }
 
-function getCategoryPillClass(active: boolean) {
+function getCategoryPillClass(active: boolean, isLight = false) {
+  if (isLight) {
+    return active
+      ? "inline-flex items-center rounded-[10px] border border-slate-300/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(241,245,249,0.96))] px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_12px_24px_rgba(15,23,42,0.10)] transition-all duration-300"
+      : "inline-flex items-center rounded-[10px] border border-slate-300/65 bg-[linear-gradient(180deg,rgba(255,255,255,0.88),rgba(248,250,252,0.84))] px-5 py-2.5 text-sm font-medium text-slate-700 shadow-[0_8px_16px_rgba(15,23,42,0.06)] transition-all duration-300 hover:border-slate-400/80 hover:bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(241,245,249,0.96))] hover:text-slate-900";
+  }
+
   return active
     ? "inline-flex items-center rounded-[10px] border border-white/18 bg-[linear-gradient(180deg,rgba(248,249,251,0.96),rgba(228,231,236,0.92))] px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_10px_22px_rgba(0,0,0,0.16)] transition-all duration-300"
     : "inline-flex items-center rounded-[10px] border border-white/14 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.025))] px-5 py-2.5 text-sm font-medium text-white/88 shadow-[0_8px_18px_rgba(0,0,0,0.10)] transition-all duration-300 hover:border-white/22 hover:bg-white/[0.08] hover:text-white";
 }
 
-function getSubcategoryPillClass(active: boolean) {
+function getSubcategoryPillClass(active: boolean, isLight = false) {
+  if (isLight) {
+    return active
+      ? "inline-flex items-center justify-center rounded-full border border-violet-300/70 bg-[linear-gradient(180deg,rgba(124,58,237,0.16),rgba(168,85,247,0.12))] px-4 py-2 text-sm font-semibold text-violet-900 shadow-[0_12px_24px_rgba(124,58,237,0.12)] transition-all duration-300"
+      : "inline-flex items-center justify-center rounded-full border border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.9),rgba(248,250,252,0.84))] px-4 py-2 text-sm font-medium text-slate-700 shadow-[0_8px_16px_rgba(15,23,42,0.06)] transition-all duration-300 hover:border-violet-300/55 hover:bg-[linear-gradient(180deg,rgba(250,245,255,0.96),rgba(243,232,255,0.90))] hover:text-violet-900";
+  }
+
   return active
     ? "inline-flex items-center justify-center rounded-full border border-fuchsia-300/45 bg-[linear-gradient(180deg,rgba(52,20,66,0.96),rgba(31,13,44,0.94))] px-4 py-2 text-sm font-semibold text-fuchsia-100 shadow-[0_14px_32px_rgba(31,13,44,0.28)] transition-all duration-300"
     : "inline-flex items-center justify-center rounded-full border border-fuchsia-400/18 bg-[linear-gradient(180deg,rgba(36,18,53,0.76),rgba(20,11,33,0.72))] px-4 py-2 text-sm font-medium text-fuchsia-100/82 shadow-[0_10px_24px_rgba(14,9,24,0.18)] transition-all duration-300 hover:border-fuchsia-300/30 hover:bg-[linear-gradient(180deg,rgba(48,24,68,0.84),rgba(26,14,40,0.82))] hover:text-white";
 }
 
-function getViewToggleButtonClass(active: boolean) {
+function getViewToggleButtonClass(active: boolean, isLight = false) {
+  if (isLight) {
+    return active
+      ? "border-slate-300/75 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(241,245,249,0.96))] text-slate-900 shadow-[0_8px_18px_rgba(15,23,42,0.10)]"
+      : "border-transparent bg-transparent text-slate-500 hover:border-slate-300/70 hover:bg-slate-100/90 hover:text-slate-900";
+  }
+
   return active
     ? "border-cyan-300/55 bg-cyan-400/16 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)]"
     : "border-transparent bg-transparent text-white/65 hover:border-white/10 hover:bg-white/[0.04] hover:text-white";
@@ -1755,6 +1775,7 @@ type ProjectCardViewProps = {
   onOpen: () => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => void;
   activeMainCategoryId?: string;
+  isLight?: boolean;
   expandedDetailTags: Record<string, boolean>;
   expandedStackTags: Record<string, boolean>;
   setExpandedDetailTags: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
@@ -1770,6 +1791,7 @@ function ProjectGridCard({
   setExpandedDetailTags,
   setExpandedStackTags,
   activeMainCategoryId,
+  isLight = false,
 }: ProjectCardViewProps) {
   const { detailTags, stackTags } = getProjectTagGroups(project);
   const links = getProjectLinks(project);
@@ -1794,14 +1816,20 @@ function ProjectGridCard({
       aria-label={`Open ${project.title} details`}
       className="block h-full cursor-pointer outline-none"
     >
-      <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
-        <div className="border-b border-white/10 p-4">
+      <SpotlightCard className={cn(
+        "group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35",
+        isLight && "border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.96))] shadow-[0_14px_34px_rgba(15,23,42,0.08)] hover:border-slate-400/75 focus-within:border-slate-400/75"
+      )}>
+        <div className={cn("border-b border-white/10 p-4", isLight && "border-slate-200/90")}>
           <div className="mb-5 flex min-h-[54px] flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
             <div className="flex flex-wrap gap-2 pr-3">
               {projectCategories.map((category) => (
                 <span
                   key={`${project.title}-category-${category}`}
-                  className="inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+                  className={cn(
+                    "inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200",
+                    isLight && "border-teal-200/90 bg-teal-50 text-teal-700"
+                  )}
                 >
                   {category}
                 </span>
@@ -1820,7 +1848,7 @@ function ProjectGridCard({
               </div>
             ) : null}
 
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
+            <div className={cn("relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]", isLight && "border-slate-200/90 bg-slate-100")}>
               <Image
                 src={project.image}
                 alt={project.title}
@@ -1834,22 +1862,22 @@ function ProjectGridCard({
 
         <div className="flex min-h-[320px] flex-col p-6">
           <div className="space-y-3">
-            <h3 className="line-clamp-2 text-[1.35rem] font-semibold leading-tight text-white">
+            <h3 className={cn("line-clamp-2 text-[1.35rem] font-semibold leading-tight text-white", isLight && "text-slate-900")}>
               {project.title}
             </h3>
 
-            <p className="line-clamp-3 text-sm leading-7 text-white/68">
+            <p className={cn("line-clamp-3 text-sm leading-7 text-white/68", isLight && "text-slate-600")}>
               {project.description}
             </p>
           </div>
 
           {primaryLink ? (
-            <div className="mt-5 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
+            <div className={cn("mt-5 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3", isLight && "border-slate-200/90 bg-slate-50")}>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                <p className={cn("text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40", isLight && "text-slate-400")}>
                   Live URL
                 </p>
-                <p className="mt-1 truncate text-sm font-medium text-white/90">
+                <p className={cn("mt-1 truncate text-sm font-medium text-white/90", isLight && "text-slate-700")}>
                   {getDisplayUrl(primaryLink.url)}
                 </p>
               </div>
@@ -1858,14 +1886,14 @@ function ProjectGridCard({
 
           {visibleStackTags.length > 0 ? (
             <div className="mt-5">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38">
+              <p className={cn("mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38", isLight && "text-slate-400")}>
                 Core stack
               </p>
               <div className="flex flex-wrap gap-2">
                 {visibleStackTags.map((tag) => (
                   <span
                     key={`${project.title}-stack-${tag}`}
-                    className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
+                    className={cn("rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200", isLight && "border-teal-200/90 bg-teal-50 text-teal-700")}
                   >
                     {tag}
                   </span>
@@ -1886,7 +1914,7 @@ function ProjectGridCard({
                       event.stopPropagation();
                     }}
                     data-cursor="interactive"
-                    className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
+                    className={cn("rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white", isLight && "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900")}
                     aria-label={`Show ${hiddenStackTagCount} more core stack items for ${project.title}`}
                   >
                     +{hiddenStackTagCount} more
@@ -1908,7 +1936,7 @@ function ProjectGridCard({
                       event.stopPropagation();
                     }}
                     data-cursor="interactive"
-                    className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                    className={cn("rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white", isLight && "border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900")}
                     aria-label={`Show fewer core stack items for ${project.title}`}
                   >
                     Show less
@@ -1920,7 +1948,7 @@ function ProjectGridCard({
 
           {visibleDetailTags.length > 0 ? (
             <div className="mt-4">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38">
+              <p className={cn("mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38", isLight && "text-slate-400")}>
                 Subcategories
               </p>
               <div className="flex flex-wrap gap-2">
@@ -1948,7 +1976,7 @@ function ProjectGridCard({
                       event.stopPropagation();
                     }}
                     data-cursor="interactive"
-                    className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
+                    className={cn("rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white", isLight && "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900")}
                     aria-label={`Show ${hiddenDetailTagCount} more subcategories for ${project.title}`}
                   >
                     +{hiddenDetailTagCount} more
@@ -1970,7 +1998,7 @@ function ProjectGridCard({
                       event.stopPropagation();
                     }}
                     data-cursor="interactive"
-                    className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                    className={cn("rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white", isLight && "border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900")}
                     aria-label={`Show fewer subcategories for ${project.title}`}
                   >
                     Show less
@@ -1991,7 +2019,8 @@ function ProjectImageCard({
   onOpen,
   onKeyDown,
   activeMainCategoryId,
-}: Pick<ProjectCardViewProps, "project" | "onOpen" | "onKeyDown" | "activeMainCategoryId">) {
+  isLight = false,
+}: Pick<ProjectCardViewProps, "project" | "onOpen" | "onKeyDown" | "activeMainCategoryId" | "isLight">) {
   return (
     <div
       role="button"
@@ -2002,8 +2031,11 @@ function ProjectImageCard({
       aria-label={`Open ${project.title} details`}
       className="block h-full cursor-pointer outline-none"
     >
-      <SpotlightCard className="group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
-        <div className="flex flex-col items-start justify-between gap-3 border-b border-white/10 px-4 py-4 sm:flex-row sm:items-center">
+      <SpotlightCard className={cn(
+        "group h-full overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35",
+        isLight && "border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.96))] shadow-[0_14px_34px_rgba(15,23,42,0.08)] hover:border-slate-400/75 focus-within:border-slate-400/75"
+      )}>
+        <div className={cn("flex flex-col items-start justify-between gap-3 border-b border-white/10 px-4 py-4 sm:flex-row sm:items-center", isLight && "border-slate-200/90")}>
           <div className="flex flex-wrap gap-2">
             {getProjectDisplayCategories(project, activeMainCategoryId).map((category) => (
               <span
@@ -2019,7 +2051,7 @@ function ProjectImageCard({
           </div>
         </div>
 
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#09111f]">
+        <div className={cn("relative aspect-[4/3] w-full overflow-hidden bg-[#09111f]", isLight && "bg-slate-100")}>
           {project.badge ? (
             <div className="pointer-events-none absolute right-3 top-3 z-[4] origin-top-right scale-[0.9]">
               <ProjectFeatureBadge badge={project.badge} />
@@ -2048,6 +2080,7 @@ function ProjectListCard({
   setExpandedDetailTags,
   setExpandedStackTags,
   activeMainCategoryId,
+  isLight = false,
 }: ProjectCardViewProps) {
   const { detailTags, stackTags } = getProjectTagGroups(project);
   const links = getProjectLinks(project);
@@ -2072,14 +2105,20 @@ function ProjectListCard({
       aria-label={`Open ${project.title} details`}
       className="block cursor-pointer outline-none"
     >
-      <SpotlightCard className="group overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.018))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35">
+      <SpotlightCard className={cn(
+        "group overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.018))] p-0 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 focus-within:border-cyan-400/35",
+        isLight && "border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.96))] shadow-[0_14px_34px_rgba(15,23,42,0.08)] hover:border-slate-400/75 focus-within:border-slate-400/75"
+      )}>
         <div className="flex flex-col md:flex-row">
-          <div className="border-b border-white/10 p-4 md:w-[280px] md:shrink-0 md:border-b-0 md:border-r">
+          <div className={cn("border-b border-white/10 p-4 md:w-[280px] md:shrink-0 md:border-b-0 md:border-r", isLight && "border-slate-200/90")}>
             <div className="mb-5 flex min-h-[46px] flex-wrap gap-2">
               {projectCategories.map((category) => (
                 <span
                   key={`${project.title}-list-category-${category}`}
-                  className="inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200"
+                  className={cn(
+                    "inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/14 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200",
+                    isLight && "border-teal-200/90 bg-teal-50 text-teal-700"
+                  )}
                 >
                   {category}
                 </span>
@@ -2093,7 +2132,7 @@ function ProjectListCard({
                 </div>
               ) : null}
 
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]">
+              <div className={cn("relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-[#09111f]", isLight && "border-slate-200/90 bg-slate-100")}>
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -2108,10 +2147,10 @@ function ProjectListCard({
           <div className="flex min-w-0 flex-1 flex-col gap-5 p-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div className="min-w-0 space-y-3">
-                <h3 className="text-[1.25rem] font-semibold leading-tight text-white md:text-[1.45rem]">
+                <h3 className={cn("text-[1.25rem] font-semibold leading-tight text-white md:text-[1.45rem]", isLight && "text-slate-900")}>
                   {project.title}
                 </h3>
-                <p className="line-clamp-3 max-w-3xl text-sm leading-7 text-white/68">
+                <p className={cn("line-clamp-3 max-w-3xl text-sm leading-7 text-white/68", isLight && "text-slate-600")}>
                   {project.description}
                 </p>
               </div>
@@ -2122,26 +2161,26 @@ function ProjectListCard({
             <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(260px,0.85fr)]">
               <div className="grid gap-4 lg:grid-cols-2">
                 {primaryLink ? (
-                  <div className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                  <div className={cn("rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3", isLight && "border-slate-200/90 bg-slate-50")}>
+                    <p className={cn("text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40", isLight && "text-slate-400")}>
                       Live URL
                     </p>
-                    <p className="mt-1 truncate text-sm font-medium text-white/90">
+                    <p className={cn("mt-1 truncate text-sm font-medium text-white/90", isLight && "text-slate-700")}>
                       {getDisplayUrl(primaryLink.url)}
                     </p>
                   </div>
                 ) : null}
 
                 {visibleStackTags.length > 0 ? (
-                  <div className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
-                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38">
+                  <div className={cn("rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3", isLight && "border-slate-200/90 bg-slate-50")}>
+                    <p className={cn("mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38", isLight && "text-slate-400")}>
                       Core stack
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {visibleStackTags.map((tag) => (
                         <span
                           key={`${project.title}-list-stack-${tag}`}
-                          className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
+                          className={cn("rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200", isLight && "border-teal-200/90 bg-teal-50 text-teal-700")}
                         >
                           {tag}
                         </span>
@@ -2161,7 +2200,7 @@ function ProjectListCard({
                             event.stopPropagation();
                           }}
                           data-cursor="interactive"
-                          className="rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white"
+                          className={cn("rounded-lg border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white/78 transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-white", isLight && "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900")}
                           aria-label={`Show ${hiddenStackTagCount} more core stack items for ${project.title}`}
                         >
                           +{hiddenStackTagCount} more
@@ -2183,7 +2222,7 @@ function ProjectListCard({
                             event.stopPropagation();
                           }}
                           data-cursor="interactive"
-                          className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                          className={cn("rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white", isLight && "border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900")}
                           aria-label={`Show fewer core stack items for ${project.title}`}
                         >
                           Show less
@@ -2195,8 +2234,8 @@ function ProjectListCard({
               </div>
 
               {visibleDetailTags.length > 0 ? (
-                <div className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38">
+                <div className={cn("rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3", isLight && "border-slate-200/90 bg-slate-50")}>
+                  <p className={cn("mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38", isLight && "text-slate-400")}>
                     Subcategories
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -2246,7 +2285,7 @@ function ProjectListCard({
                           event.stopPropagation();
                         }}
                         data-cursor="interactive"
-                        className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+                        className={cn("rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-white/60 transition duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white", isLight && "border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900")}
                         aria-label={`Show fewer subcategories for ${project.title}`}
                       >
                         Show less
@@ -2264,6 +2303,8 @@ function ProjectListCard({
 }
 
 export function ProjectsSection({ content }: ProjectsSectionProps) {
+  const themeMode = useThemeMode();
+  const isLight = themeMode === "light";
   const categoryDefinitions = useMemo(
     () => buildProjectCategoryDefinitions(content.projectCategories),
     [content.projectCategories],
@@ -2689,7 +2730,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     <>
       <section
         id="projects"
-        className="relative flex min-h-[100svh] w-full scroll-mt-24 flex-col items-center justify-center overflow-visible bg-[var(--bgColor)]"
+        className={cn("relative flex min-h-[100svh] w-full scroll-mt-24 flex-col items-center justify-center overflow-visible bg-[var(--bgColor)]", isLight && "projects-theme-light")}
       >
         <div className="absolute inset-0 bg-[url('/stars.svg')] bg-cover bg-center opacity-20" />
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/10 via-blue-900/10 to-pink-900/10" />
@@ -2717,10 +2758,10 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 </p>
               </div>
 
-              <div className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white/60 backdrop-blur-xl">
-                <span className="text-white">{shippedProjectCount}+</span> shipped projects
+              <div className={cn("rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white/60 backdrop-blur-xl", isLight && "border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.96))] text-slate-600 shadow-[0_12px_24px_rgba(15,23,42,0.08)]")}>
+                <span className={cn("text-white", isLight && "text-slate-900")}>{shippedProjectCount}+</span> shipped projects
                 {referenceProjectCount > 0 ? (
-                  <span className="mt-1 block text-xs text-white/42">
+                  <span className={cn("mt-1 block text-xs text-white/42", isLight && "text-slate-400")}>
                     + {referenceProjectCount} theme/reference entries
                   </span>
                 ) : null}
@@ -2735,7 +2776,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   data-cursor="interactive"
                   aria-label="Previous category"
                   disabled={activeCategorySlide <= 0}
-                  className="absolute left-0 top-1/2 z-[5] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full sm:h-12 sm:w-12 border border-white/18 bg-[linear-gradient(180deg,rgba(24,29,38,0.98),rgba(12,16,24,0.98))] text-white shadow-[0_14px_30px_rgba(0,0,0,0.24)] transition duration-300 hover:border-white/28 hover:bg-[linear-gradient(180deg,rgba(36,41,50,0.98),rgba(18,22,30,0.98))] hover:text-white disabled:cursor-default disabled:opacity-35"
+                  className={cn("absolute left-0 top-1/2 z-[5] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full sm:h-12 sm:w-12 border border-white/18 bg-[linear-gradient(180deg,rgba(24,29,38,0.98),rgba(12,16,24,0.98))] text-white shadow-[0_14px_30px_rgba(0,0,0,0.24)] transition duration-300 hover:border-white/28 hover:bg-[linear-gradient(180deg,rgba(36,41,50,0.98),rgba(18,22,30,0.98))] hover:text-white disabled:cursor-default disabled:opacity-35", isLight && "border-slate-300/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(241,245,249,0.96))] text-slate-700 shadow-[0_10px_20px_rgba(15,23,42,0.10)] hover:border-slate-400 hover:bg-[linear-gradient(180deg,rgba(255,255,255,1),rgba(241,245,249,0.98))] hover:text-slate-900") }
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -2758,7 +2799,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                             type="button"
                             onClick={() => setActiveCategory(category.id)}
                             data-cursor="interactive"
-                            className={getCategoryPillClass(active)}
+                            className={getCategoryPillClass(active, isLight)}
                           >
                             {category.label}
                           </button>
@@ -2774,7 +2815,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   data-cursor="interactive"
                   aria-label="Next category"
                   disabled={activeCategorySlide >= categorySnapPoints.length - 1}
-                  className="absolute right-0 top-1/2 z-[5] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full sm:h-12 sm:w-12 border border-white/18 bg-[linear-gradient(180deg,rgba(24,29,38,0.98),rgba(12,16,24,0.98))] text-white shadow-[0_14px_30px_rgba(0,0,0,0.24)] transition duration-300 hover:border-white/28 hover:bg-[linear-gradient(180deg,rgba(36,41,50,0.98),rgba(18,22,30,0.98))] hover:text-white disabled:cursor-default disabled:opacity-35"
+                  className={cn("absolute right-0 top-1/2 z-[5] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full sm:h-12 sm:w-12 border border-white/18 bg-[linear-gradient(180deg,rgba(24,29,38,0.98),rgba(12,16,24,0.98))] text-white shadow-[0_14px_30px_rgba(0,0,0,0.24)] transition duration-300 hover:border-white/28 hover:bg-[linear-gradient(180deg,rgba(36,41,50,0.98),rgba(18,22,30,0.98))] hover:text-white disabled:cursor-default disabled:opacity-35", isLight && "border-slate-300/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(241,245,249,0.96))] text-slate-700 shadow-[0_10px_20px_rgba(15,23,42,0.10)] hover:border-slate-400 hover:bg-[linear-gradient(180deg,rgba(255,255,255,1),rgba(241,245,249,0.98))] hover:text-slate-900") }
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -2783,8 +2824,8 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
             {activeCategory !== DEFAULT_PROJECT_CATEGORY_ID && availableSubcategories.length > 0 ? (
               <Reveal className="relative w-full" delay={0.1}>
-                <div className="rounded-[20px] border border-fuchsia-400/14 bg-[linear-gradient(180deg,rgba(29,14,43,0.42),rgba(14,9,24,0.16))] px-4 py-4 shadow-[0_18px_42px_rgba(10,6,18,0.2)] backdrop-blur-xl">
-                  <div className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.22em] text-fuchsia-200/72">
+                <div className={cn("rounded-[20px] border border-fuchsia-400/14 bg-[linear-gradient(180deg,rgba(29,14,43,0.42),rgba(14,9,24,0.16))] px-4 py-4 shadow-[0_18px_42px_rgba(10,6,18,0.2)] backdrop-blur-xl", isLight && "border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.94),rgba(248,250,252,0.90))] shadow-[0_14px_28px_rgba(15,23,42,0.08)]")}>
+                  <div className={cn("mb-3 text-center text-xs font-semibold uppercase tracking-[0.22em] text-fuchsia-200/72", isLight && "text-violet-700")}>
                     Subcategories
                   </div>
                   <div className="flex flex-wrap justify-center gap-3">
@@ -2792,7 +2833,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       type="button"
                       onClick={() => setActiveSubcategory(DEFAULT_SUBCATEGORY_ID)}
                       data-cursor="interactive"
-                      className={getSubcategoryPillClass(activeSubcategory === DEFAULT_SUBCATEGORY_ID)}
+                      className={getSubcategoryPillClass(activeSubcategory === DEFAULT_SUBCATEGORY_ID, isLight)}
                     >
                       All {categoryDefinitions.find((category) => category.id === activeCategory)?.label ?? "Subcategories"}
                     </button>
@@ -2803,7 +2844,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         type="button"
                         onClick={() => setActiveSubcategory(subcategory.id)}
                         data-cursor="interactive"
-                        className={getSubcategoryPillClass(activeSubcategory === subcategory.id)}
+                        className={getSubcategoryPillClass(activeSubcategory === subcategory.id, isLight)}
                       >
                         {subcategory.label}
                       </button>
@@ -2815,7 +2856,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
             <Reveal className="relative z-[320] w-full" delay={0.12}>
               <div
-                className="overflow-visible rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.025))] p-4 shadow-[0_18px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl md:p-5 lg:p-6"
+                className="projects-filter-shell overflow-visible rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.025))] p-4 shadow-[0_18px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl md:p-5 lg:p-6"
               >
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-stretch">
                   <div className="h-full">
@@ -2837,16 +2878,16 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   <div className="flex h-full flex-col gap-4 self-stretch">
                     <div className="grid h-full gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
                       <label className="flex h-full min-h-0 flex-col gap-2 text-sm text-white/70">
-                        <span className="text-sm font-semibold text-white/92">
+                        <span className={cn("text-sm font-semibold text-white/92", isLight && "text-slate-900")}>
                           Search projects
                         </span>
-                        <div className="group flex h-14 min-h-[56px] flex-1 items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
+                        <div className="project-search-shell group flex h-14 min-h-[56px] flex-1 items-center gap-3 rounded-lg border border-cyan-400/30 bg-[linear-gradient(180deg,rgba(8,15,29,0.96),rgba(6,10,20,0.92))] px-4 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 focus-within:border-cyan-300/60">
                           <Search className="h-4 w-4 shrink-0 text-white/35 transition duration-300 group-focus-within:text-cyan-300" />
                           <input
                             value={projectSearch}
                             onChange={(event) => setProjectSearch(event.target.value)}
                             placeholder="Search React, Tailwind CSS, car shop..."
-                            className="h-full w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35 "
+                            className="project-search-input h-full w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35 "
                           />
                         </div>
                       </label>
@@ -2861,7 +2902,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           setProjectSort("latest");
                           setIsSortMenuOpen(false);
                         }}
-                        className="flex h-14 min-h-[56px] items-center justify-center self-end rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white sm:self-end"
+                        className="projects-reset-button flex h-14 min-h-[56px] items-center justify-center self-end rounded-lg border border-cyan-400/35 bg-cyan-400/12 px-5 text-sm font-semibold text-cyan-200 shadow-[0_0_0_1px_rgba(34,211,238,0.04),0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/18 hover:text-white sm:self-end"
                       >
                         Reset filters
                       </button>
@@ -2887,7 +2928,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
               <div className="flex w-full flex-col items-stretch gap-3 self-start sm:ml-auto sm:w-auto sm:flex-row sm:items-start">
                 <div className="relative z-[240] w-full self-start sm:w-auto" ref={sortMenuRef}>
-                  <div className="inline-flex w-full items-center justify-between gap-3 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-3 py-3 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:w-auto sm:justify-start">
+                  <div className={cn("projects-toolbar-panel inline-flex w-full items-center justify-between gap-3 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-3 py-3 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:w-auto sm:justify-start", isLight && "border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.96))] shadow-[0_12px_24px_rgba(15,23,42,0.08)]")}>
                     <span className="shrink-0 text-sm font-semibold text-white/88">Sort by</span>
                     <button
                       type="button"
@@ -2898,7 +2939,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           return next;
                         });
                       }}
-                      className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-lg border border-cyan-400/45 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-4 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)] transition duration-300 hover:border-cyan-300/60 hover:text-cyan-50 sm:min-w-[148px] sm:flex-none"
+                      className={cn("projects-sort-trigger flex min-w-0 flex-1 items-center justify-between gap-3 rounded-lg border border-cyan-400/45 bg-[linear-gradient(180deg,rgba(6,18,36,0.98),rgba(4,11,23,0.98))] px-4 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(34,211,238,0.05)] transition duration-300 hover:border-cyan-300/60 hover:text-cyan-50 sm:min-w-[148px] sm:flex-none", isLight && "border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.96))] text-slate-900 shadow-[0_8px_18px_rgba(15,23,42,0.08)] hover:border-slate-400 hover:text-slate-900") }
                       aria-haspopup="listbox"
                       aria-expanded={isSortMenuOpen}
                     >
@@ -2908,7 +2949,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   </div>
 
                   {isSortMenuOpen ? (
-                    <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-[320] overflow-hidden rounded-lg border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:left-auto sm:right-0 sm:w-[170px]">
+                    <div className={cn("projects-sort-menu absolute left-0 right-0 top-[calc(100%+8px)] z-[320] overflow-hidden rounded-lg border border-cyan-400/35 bg-[linear-gradient(180deg,rgba(9,18,36,0.98),rgba(6,12,24,0.98))] p-1 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:left-auto sm:right-0 sm:w-[170px]", isLight && "border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.96))] shadow-[0_18px_34px_rgba(15,23,42,0.12)]")}>
                       <div className="flex flex-col gap-0.5">
                         {PROJECT_SORT_OPTIONS.map((option) => {
                           const isSelected = option.value === projectSort;
@@ -2922,7 +2963,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                                 setProjectSort(option.value);
                                 setIsSortMenuOpen(false);
                               }}
-                              className={`flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200 ${
+                              className={`projects-sort-option flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition duration-200 ${
                                 isSelected
                                   ? "border border-cyan-300/55 bg-cyan-400/18 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.06)]"
                                   : "border border-transparent text-white/88 hover:bg-white/[0.05] hover:text-white"
@@ -2939,15 +2980,15 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   ) : null}
                 </div>
 
-                <div className="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-2 py-2 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:w-auto sm:justify-start">
-                  <span className="px-2 text-sm font-semibold text-white/88">View</span>
-                  <div className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-black/15 p-1">
+                <div className={cn("inline-flex w-full items-center justify-between gap-2 rounded-lg border border-white/10 bg-[linear-gradient(180deg,rgba(12,20,38,0.92),rgba(8,13,26,0.96))] px-2 py-2 shadow-[0_0_0_1px_rgba(34,211,238,0.03),0_18px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:w-auto sm:justify-start", isLight && "border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.96))] shadow-[0_12px_24px_rgba(15,23,42,0.08)]")}>
+                  <span className={cn("px-2 text-sm font-semibold text-white/88", isLight && "text-slate-700")}>View</span>
+                  <div className={cn("projects-view-toggle-group inline-flex items-center gap-1 rounded-lg border border-white/10 bg-black/15 p-1", isLight && "border-slate-300/70 bg-slate-100")}>
                     <button
                       type="button"
                       onClick={() => setProjectView("cards")}
                       aria-label="Show project cards view"
                       aria-pressed={projectView === "cards"}
-                      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition duration-300 ${getViewToggleButtonClass(projectView === "cards")}`}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition duration-300 ${getViewToggleButtonClass(projectView === "cards", isLight)}`}
                     >
                       <LayoutGrid className="h-4 w-4" />
                     </button>
@@ -2956,7 +2997,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       onClick={() => setProjectView("list")}
                       aria-label="Show project list view"
                       aria-pressed={projectView === "list"}
-                      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition duration-300 ${getViewToggleButtonClass(projectView === "list")}`}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition duration-300 ${getViewToggleButtonClass(projectView === "list", isLight)}`}
                     >
                       <Rows3 className="h-4 w-4" />
                     </button>
@@ -2965,7 +3006,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       onClick={() => setProjectView("image")}
                       aria-label="Show project image-only view"
                       aria-pressed={projectView === "image"}
-                      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition duration-300 ${getViewToggleButtonClass(projectView === "image")}`}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition duration-300 ${getViewToggleButtonClass(projectView === "image", isLight)}`}
                     >
                       <ImageIcon className="h-4 w-4" />
                     </button>
@@ -3040,7 +3081,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       {imageViewerProject ? (
         <div
-          className="fixed inset-0 z-[6300] flex items-center justify-center bg-slate-950/92 px-3 py-3 backdrop-blur-lg sm:px-6"
+          className={cn("project-image-viewer-overlay fixed inset-0 z-[6300] flex items-center justify-center bg-slate-950/92 px-3 py-3 backdrop-blur-lg sm:px-6", isLight && "project-image-viewer-overlay-light")}
           onClick={() => {
             setImageViewerProject(null);
             setImageViewerZoom(1);
@@ -3051,7 +3092,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             aria-modal="true"
             aria-label={`${imageViewerProject.title} image preview`}
             onClick={(event) => event.stopPropagation()}
-            className="relative flex h-full max-h-[95vh] w-full max-w-[min(100%,110rem)] flex-col overflow-hidden rounded-2xl border border-white/12 bg-[linear-gradient(180deg,rgba(8,15,29,0.985),rgba(5,9,18,0.985))] shadow-[0_24px_90px_rgba(0,0,0,0.42)]"
+            className={cn("project-image-viewer-shell relative flex h-full max-h-[95vh] w-full max-w-[min(100%,110rem)] flex-col overflow-hidden rounded-2xl border border-white/12 bg-[linear-gradient(180deg,rgba(8,15,29,0.985),rgba(5,9,18,0.985))] shadow-[0_24px_90px_rgba(0,0,0,0.42)]", isLight && "project-image-viewer-shell-light")}
           >
             <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
               <div className="min-w-0">
@@ -3098,7 +3139,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             </div>
 
             <div
-              className="relative flex-1 overflow-auto overscroll-contain bg-[#050b15] p-3 sm:p-5"
+              className={cn("project-image-viewer-stage relative flex-1 overflow-auto overscroll-contain bg-[#050b15] p-3 sm:p-5", isLight && "project-image-viewer-stage-light")}
               onWheel={handleImageViewerWheel}
             >
               <div className="flex min-h-full min-w-full items-start justify-center">
@@ -3124,7 +3165,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
       {modalProject ? (
   <div
-    className="fixed inset-0 z-[6200] flex items-start justify-center bg-[#020617]/82 px-2 py-3 backdrop-blur-md sm:px-4 sm:items-center sm:py-6"
+    className={cn("project-modal-overlay fixed inset-0 z-[6200] flex items-start justify-center bg-[#020617]/82 px-2 py-3 backdrop-blur-md sm:px-4 sm:items-center sm:py-6", isLight && "bg-slate-200/80 project-modal-overlay-light")}
     onClick={() => setSelectedProject(null)}
   >
     <div
@@ -3132,19 +3173,19 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
       aria-modal="true"
       aria-label={`${modalProject.title} details`}
       onClick={(event) => event.stopPropagation()}
-      className="custom-scrollbar relative max-h-[calc(100svh-1.5rem)] w-full max-w-[min(100%,94rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.985),rgba(5,9,18,0.985))] shadow-[0_24px_90px_rgba(0,0,0,0.42)] sm:max-h-[92vh]"
+      className={cn("project-modal-shell custom-scrollbar relative max-h-[calc(100svh-1.5rem)] w-full max-w-[min(100%,94rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(8,15,29,0.985),rgba(5,9,18,0.985))] shadow-[0_24px_90px_rgba(0,0,0,0.42)] sm:max-h-[92vh]", isLight && "border-slate-300/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.99),rgba(248,250,252,0.98))] shadow-[0_24px_70px_rgba(15,23,42,0.16)] project-modal-shell-light")}
     >
       <button
         type="button"
         aria-label="Close details"
         onClick={() => setSelectedProject(null)}
-        className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/35 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white sm:right-4 sm:top-4 sm:h-12 sm:w-12"
+        className={cn("project-modal-close absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/35 text-white/75 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/14 hover:text-white sm:right-4 sm:top-4 sm:h-12 sm:w-12", isLight && "border-slate-300/70 bg-white text-slate-600 shadow-[0_10px_24px_rgba(15,23,42,0.12)] hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 project-modal-close-light")}
       >
         <X className="h-4 w-4 sm:h-5 sm:w-5" />
       </button>
 
       <div className="grid gap-0 lg:grid-cols-[minmax(320px,410px)_minmax(0,1fr)]">
-        <div className="border-b border-white/10 bg-[#071120] p-3 sm:p-5 lg:border-b-0 lg:border-r lg:p-6">
+        <div className={cn("project-modal-sidebar border-b border-white/10 bg-[#071120] p-3 sm:p-5 lg:border-b-0 lg:border-r lg:p-6", isLight && "border-slate-200/90 bg-[linear-gradient(180deg,rgba(248,250,252,0.98),rgba(241,245,249,0.96))] project-modal-sidebar-light")}>
           <div className="mb-4 flex min-h-[56px] flex-col items-start gap-3 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4">
             <div className="flex flex-wrap gap-2 pr-3">
               {modalProject.categories.map((category) => (
@@ -3162,7 +3203,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-[#0b1322] p-2.5 sm:p-3">
+          <div className={cn("project-modal-preview-shell rounded-xl border border-white/10 bg-[#0b1322] p-2.5 sm:p-3", isLight && "border-slate-200/90 bg-slate-50 project-modal-preview-shell-light")}>
             <div className="relative pt-1">
               {modalProject.badge ? (
                 <div className="pointer-events-none absolute right-2 top-2 z-[4] scale-[0.76] origin-top-right sm:right-3 sm:top-3 sm:scale-[0.92]">
@@ -3174,7 +3215,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 type="button"
                 onClick={openImageViewer}
                 data-cursor="interactive"
-                className="group relative aspect-[16/10] max-h-[220px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d1628] text-left transition duration-300 hover:border-cyan-300/50 sm:max-h-[280px] lg:max-h-none"
+                className={cn("group relative aspect-[16/10] max-h-[220px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d1628] text-left transition duration-300 hover:border-cyan-300/50 sm:max-h-[280px] lg:max-h-none", isLight && "border-slate-200/90 bg-slate-100 hover:border-slate-300") }
               >
                 <Image
                   src={modalProject.image}
@@ -3183,19 +3224,19 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   sizes="(max-width: 1024px) 100vw, 430px"
                   className="object-contain object-center p-1.5 transition duration-300 group-hover:scale-[1.02] sm:p-2"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 via-black/20 to-transparent px-3 pb-3 pt-10 opacity-95">
-                  <span className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-black/35 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">
+                <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 via-black/20 to-transparent px-3 pb-3 pt-10 opacity-95", isLight && "from-white/90 via-white/35 to-transparent")}>
+                  <span className={cn("inline-flex items-center gap-2 rounded-lg border border-white/15 bg-black/35 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80", isLight && "border-slate-300/70 bg-white/95 text-slate-700")}>
                     <ImageIcon className="h-3.5 w-3.5" />
                     Open image
                   </span>
-                  <span className="text-[11px] font-medium text-white/60">Zoom available</span>
+                  <span className={cn("text-[11px] font-medium text-white/60", isLight && "text-slate-500")}>Zoom available</span>
                 </div>
               </button>
             </div>
           </div>
 
           {(modalIsMobileProject || modalLinks.length > 0 || modalCanOpenImage) ? (
-            <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:mt-5 sm:p-4">
+            <div className={cn("project-modal-card mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:mt-5 sm:p-4", isLight && "border-slate-200/90 bg-white project-modal-card-light")}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                 {modalCanOpenImage && !modalIsMobileProject && modalLinks.length === 0 ? "Project image" : "Live URLs"}
               </p>
@@ -3221,20 +3262,20 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         target="_blank"
                         rel="noreferrer"
                         data-cursor="interactive"
-                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3"
+                        className={cn("flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3", isLight && "border-slate-200/90 bg-slate-50 hover:border-slate-300 hover:bg-slate-100") }
                       >
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-white">{item.label}</p>
-                          <p className="truncate text-xs text-white/55">{item.link.url}</p>
+                          <p className={cn("text-sm font-semibold text-white", isLight && "text-slate-900")}>{item.label}</p>
+                          <p className={cn("truncate text-xs text-white/55", isLight && "text-slate-500")}>{item.link.url}</p>
                         </div>
                         <ArrowUpRight className="h-4 w-4 shrink-0 text-white/55" />
                       </a>
                     ) : (
                       <div
                         key={`${modalProject.title}-${item.key}-missing`}
-                        className="rounded-xl border border-dashed border-white/12 bg-white/[0.025] px-3 py-2.5 sm:px-4 sm:py-3"
+                        className={cn("rounded-xl border border-dashed border-white/12 bg-white/[0.025] px-3 py-2.5 sm:px-4 sm:py-3", isLight && "border-slate-200 bg-slate-50") }
                       >
-                        <p className="text-sm font-semibold text-white">{item.label}</p>
+                        <p className={cn("text-sm font-semibold text-white", isLight && "text-slate-900")}>{item.label}</p>
                         <p className="mt-1 text-xs text-white/45">Not added yet</p>
                       </div>
                     ),
@@ -3249,11 +3290,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           target="_blank"
                           rel="noreferrer"
                           data-cursor="interactive"
-                          className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3"
+                          className={cn("flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3", isLight && "border-slate-200/90 bg-slate-50 hover:border-slate-300 hover:bg-slate-100") }
                         >
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-white">{link.label}</p>
-                            <p className="truncate text-xs text-white/55">{link.url}</p>
+                            <p className={cn("text-sm font-semibold text-white", isLight && "text-slate-900")}>{link.label}</p>
+                            <p className={cn("truncate text-xs text-white/55", isLight && "text-slate-500")}>{link.url}</p>
                           </div>
                           <ArrowUpRight className="h-4 w-4 shrink-0 text-white/55" />
                         </a>
@@ -3270,11 +3311,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       target="_blank"
                       rel="noreferrer"
                       data-cursor="interactive"
-                      className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3"
+                      className={cn("flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3", isLight && "border-slate-200/90 bg-slate-50 hover:border-slate-300 hover:bg-slate-100") }
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-white">{link.label}</p>
-                        <p className="truncate text-xs text-white/55">{link.url}</p>
+                        <p className={cn("text-sm font-semibold text-white", isLight && "text-slate-900")}>{link.label}</p>
+                        <p className={cn("truncate text-xs text-white/55", isLight && "text-slate-500")}>{link.url}</p>
                       </div>
                       <ArrowUpRight className="h-4 w-4 shrink-0 text-white/55" />
                     </a>
@@ -3286,11 +3327,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     type="button"
                     onClick={openImageViewer}
                     data-cursor="interactive"
-                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-left transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3"
+                    className={cn("flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-left transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10 sm:px-4 sm:py-3", isLight && "border-slate-200/90 bg-slate-50 hover:border-slate-300 hover:bg-slate-100") }
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-white">Open image</p>
-                      <p className="truncate text-xs text-white/55">Preview this automation image with zoom</p>
+                      <p className={cn("text-sm font-semibold text-white", isLight && "text-slate-900")}>Open image</p>
+                      <p className={cn("truncate text-xs text-white/55", isLight && "text-slate-500")}>Preview this automation image with zoom</p>
                     </div>
                     <ImageIcon className="h-4 w-4 shrink-0 text-white/55" />
                   </button>
@@ -3304,18 +3345,18 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           <div className="space-y-6">
             <div className="space-y-3 pr-8 sm:space-y-4 sm:pr-12">
               <div>
-                <h3 className="text-[1.4rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">
+                <h3 className={cn("text-[1.4rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl", isLight && "text-slate-900")}>
                   {modalProject.title}
                 </h3>
               </div>
 
-              <p className="text-sm leading-7 text-white/72 sm:text-base sm:leading-8">
+              <p className={cn("text-sm leading-7 text-white/72 sm:text-base sm:leading-8", isLight && "text-slate-600")}>
                 {modalProject.description}
               </p>
             </div>
 
             <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+              <div className={cn("project-modal-card rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5", isLight && "border-slate-200/90 bg-white project-modal-card-light")}>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                   {modalOverviewLabel}
                 </p>
@@ -3326,7 +3367,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+              <div className={cn("project-modal-card rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5", isLight && "border-slate-200/90 bg-white project-modal-card-light")}>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                   {modalContributionLabel}
                 </p>
@@ -3340,7 +3381,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
             <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
               {modalTags.stackTags.length > 0 ? (
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+                <div className={cn("project-modal-card rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5", isLight && "border-slate-200/90 bg-white project-modal-card-light")}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                     Core tech stack
                   </p>
@@ -3348,7 +3389,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     {modalTags.stackTags.map((tag) => (
                       <span
                         key={`${modalProject.title}-stack-${tag}`}
-                        className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
+                        className={cn("rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200", isLight && "border-teal-200/90 bg-teal-50 text-teal-700")}
                       >
                         {tag}
                       </span>
@@ -3358,7 +3399,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
               ) : null}
 
               {modalTags.detailTags.length > 0 ? (
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+                <div className={cn("project-modal-card rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5", isLight && "border-slate-200/90 bg-white project-modal-card-light")}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                     Solution categories
                   </p>
@@ -3366,7 +3407,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     {modalTags.detailTags.map((tag) => (
                       <span
                         key={`${modalProject.title}-detail-${tag}`}
-                        className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
+                        className={cn("rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200", isLight && "border-teal-200/90 bg-teal-50 text-teal-700")}
                       >
                         {tag}
                       </span>
@@ -3377,7 +3418,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             </div>
 
             {modalProject.details && modalProject.details.length > 0 ? (
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+              <div className={cn("project-modal-card rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5", isLight && "border-slate-200/90 bg-white project-modal-card-light")}>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
                   Project highlights
                 </p>
@@ -3386,7 +3427,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   {modalProject.details.map((detail, detailIndex) => (
                     <li
                       key={`${modalProject.title}-detail-line-${detailIndex}`}
-                      className="rounded-xl border border-white/10 bg-black/10 px-3 py-2.5 sm:px-4 sm:py-3"
+                      className="project-modal-detail-item rounded-xl border border-white/10 bg-black/10 px-3 py-2.5 sm:px-4 sm:py-3"
                     >
                       {detail}
                     </li>
