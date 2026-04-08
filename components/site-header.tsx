@@ -1,12 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AnimationToggle } from "@/components/ui/animation-toggle";
 import { CursorToggle } from "@/components/ui/cursor-toggle";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { useAnimationEffectsEnabled } from "@/components/ui/use-animation-effects";
 
 const navItems = [
   { href: "#about", label: "ABOUT" },
@@ -17,7 +15,6 @@ const navItems = [
 
 export function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const animationsEnabled = useAnimationEffectsEnabled();
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
@@ -29,10 +26,7 @@ export function SiteHeader() {
   const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <motion.header
-      initial={animationsEnabled ? { opacity: 1, y: -100 } : false}
-      animate={animationsEnabled ? { opacity: 1, y: 0 } : undefined}
-      transition={animationsEnabled ? { duration: 0.45, ease: [0.22, 1, 0.36, 1] } : undefined}
+    <header
       className="app_nav fixed left-0 right-0 top-0 z-[5000] bg-transparent px-3 py-3 backdrop-blur-md sm:px-5 lg:px-8"
     >
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3">
@@ -82,13 +76,8 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {isMobileMenuOpen ? (
-          <motion.div
-            initial={animationsEnabled ? { opacity: 0, y: -12 } : false}
-            animate={animationsEnabled ? { opacity: 1, y: 0 } : undefined}
-            exit={animationsEnabled ? { opacity: 0, y: -12 } : undefined}
-            transition={animationsEnabled ? { duration: 0.22, ease: [0.22, 1, 0.36, 1] } : undefined}
+      {isMobileMenuOpen ? (
+          <div
             className="mx-auto mt-3 w-full max-w-[1440px] md:hidden"
           >
             <div className="overflow-hidden rounded-[20px] border border-white/12 bg-[linear-gradient(180deg,rgba(9,15,28,0.96),rgba(5,10,21,0.98))] p-3 shadow-[0_20px_70px_rgba(0,0,0,0.38)] backdrop-blur-2xl">
@@ -106,9 +95,8 @@ export function SiteHeader() {
                 ))}
               </nav>
             </div>
-          </motion.div>
+          </div>
         ) : null}
-      </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

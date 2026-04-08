@@ -61,7 +61,7 @@ function useDesktopCursorEffects() {
 
 export function ClientBackgroundEffects() {
   const animationsEnabled = useAnimationEffectsEnabled();
-  const shouldRenderCursor = useDesktopCursorEffects() && animationsEnabled;
+  const shouldRenderCursor = useDesktopCursorEffects();
 
   return (
     <>

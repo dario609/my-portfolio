@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
-import { useAnimationEffectsEnabled } from "@/components/ui/use-animation-effects";
 
 interface RevealProps {
   children: ReactNode;
@@ -12,12 +11,6 @@ interface RevealProps {
 }
 
 export function Reveal({ children, className, delay = 0, y = 30 }: RevealProps) {
-  const animationsEnabled = useAnimationEffectsEnabled();
-
-  if (!animationsEnabled) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       initial={{ opacity: 0, y }}
