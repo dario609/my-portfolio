@@ -113,32 +113,39 @@ export const siteContent: SiteContent = {
       "title": "VitaDAO",
       "description": "VitaDAO is a decentralized science collective focused on funding and advancing longevity research through community governance, token participation, IP-NFT structures, and AI-assisted scientific workflows. I worked on Web3 product flows, governance-oriented UX, research discovery experiences, and transparent project presentation to support decentralized funding, community ownership, and stronger accessibility across the longevity ecosystem.",
       "tags": [
-        "DeSci",
-        "Longevity Research",
-        "DAO",
-        "Web3",
-        "Token Governance",
-        "Biotech Funding",
-        "IP-NFT",
-        "Ethereum"
+        
       ],
       "href": "https://www.vitadao.com/",
       "rating": 5,
       "badge": "DeSci/Web3",
       "categories": [
-        // "Blockchain/Crypto",
+        "Blockchain/Crypto",
         "AI/Data"
       ],
       "image": "/assets/projects/vitadao.png",
-      "stackTags": [
+      "skillTags": [
+        "Web3",
         "Ethereum",
-        "DAO Governance",
         "IP-NFT",
-        "Tokenomics",
-        "Research Platform",
-        "AI Research Tools"
+        "Blockchain",
       ],
       "detailTags": [
+        "Metaverse",
+        "VR",
+        "Web3",
+        "NFT",
+        "Virtual Land",
+
+        "Social VR",
+        "Creator Economy",
+        "Longevity Research",
+        "DAO",
+        "Token Governance",
+        "Biotech Funding",
+        "Tokenomics",
+        "Research Platform",
+        "AI Research Tools",
+        "DAO Governance",
         "Longevity Research",
         "Community Funding",
         "Research Treasury",
@@ -157,14 +164,7 @@ export const siteContent: SiteContent = {
       "title": "Somnium Space (Prague, Czech Republic)",
       "description": "Somnium Space is a persistent VR metaverse built around virtual land ownership, immersive social interaction, user-generated worlds, avatars, and a blockchain-powered digital economy. I worked on metaverse product flows, creator-oriented worldbuilding experiences, Web3 ownership interactions, and immersive UX designed to make exploration, creation, and digital asset participation feel more scalable and production-ready.",
       "tags": [
-        "Metaverse",
-        "VR",
-        "Web3",
-        "NFT",
-        "Virtual Land",
-        "Blockchain",
-        "Social VR",
-        "Creator Economy"
+
       ],
       "href": "https://somniumspace.com/",
       "rating": 5,
@@ -174,15 +174,24 @@ export const siteContent: SiteContent = {
         "Blockchain/Crypto"
       ],
       "image": "/assets/projects/somniumspace.png",
-      "stackTags": [
+      "skillTags": [
+        "Blockchain",
+        "VR",
+        "Web3",
+        "NFT",
+        "Blockchain",
+      ],
+      "detailTags": [
+        "Social VR",
+        "Creator Economy",
         "VR Platform",
         "Cross-Platform Access",
+        "Virtual Land",
+        "Metaverse",
         "Blockchain Economy",
         "NFT Ownership",
         "Creator Tools",
-        "Virtual Land System"
-      ],
-      "detailTags": [
+        "Virtual Land System",
         "Persistent World",
         "Virtual Land Ownership",
         "Social VR",
@@ -201,14 +210,7 @@ export const siteContent: SiteContent = {
       "title": "Resonite (Ostrava, Czech Republic)",
       "description": "Resonite is a collaborative social and creative platform built for real-time worldbuilding, avatar creation, interactive experiences, and shared digital spaces across desktop and VR. I worked on immersive product flows, collaborative creation systems, creator-friendly UX, and real-time interaction experiences designed to make building, sharing, and exploring user-generated content feel more seamless and production-ready.",
       "tags": [
-        "Social VR",
-        "Creative Platform",
-        "Real-Time Collaboration",
-        "Worldbuilding",
-        "Avatars",
-        "Immersive 3D",
-        "Desktop & VR",
-        "User-Generated Content"
+
       ],
       "href": "https://resonite.com/",
       "rating": 5,
@@ -218,15 +220,24 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/resonite.png",
-      "stackTags": [
+      "skillTags": [
+        "VR"
+      ],
+      "detailTags": [
+        "Social VR",
+        "Creative Platform",
+        "Real-Time Collaboration",
+        "Worldbuilding",
+        "Avatars",
+        "Immersive 3D",
+        "Desktop & VR",
+        "User-Generated Content",
         "VR Platform",
         "Real-Time Collaboration",
         "Visual Scripting",
         "Creator Tools",
         "Desktop & VR Support",
-        "User-Generated Content"
-      ],
-      "detailTags": [
+        "User-Generated Content",
         "Collaborative Worldbuilding",
         "Interactive Avatars",
         "ProtoFlux",
@@ -240,19 +251,10 @@ export const siteContent: SiteContent = {
       ],
       "developmentDate": "2023"
     },
-
     {
       "title": "Bleap Finance (Warsaw, Poland)",
       "description": "Bleap Finance is a self-custodial crypto finance platform built to help users spend, send, trade, and save from one account with stablecoins, Mastercard-backed card payments, and on-chain money management. I worked on wallet-connected fintech flows, card-spending experiences, cross-border payment UX, and trading-oriented product interactions designed to make crypto finance feel faster, simpler, and more practical for everyday use.",
       "tags": [
-        "Fintech",
-        "Web3",
-        "Crypto Wallet",
-        "Stablecoins",
-        "Card Payments",
-        "Self-Custody",
-        "On-Chain Finance",
-        "Cross-Border Payments"
       ],
       "href": "https://www.bleap.finance/",
       "rating": 5,
@@ -262,15 +264,23 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/bleapfinance.png",
-      "stackTags": [
+      "skillTags": [
+        "Web3"
+      ],
+      "detailTags": [
+        "Crypto Wallet",
+        "Stablecoins",
+        "Fintech",
+        "Card Payments",
+        "Self-Custody",
+        "On-Chain Finance",
+        "Cross-Border Payments",
         "Self-Custodial Wallet",
         "Mastercard Integration",
         "Stablecoin Payments",
         "Cross-Chain Trading",
         "Savings & Yield",
-        "Mobile App"
-      ],
-      "detailTags": [
+        "Mobile App",
         "Warsaw Legal Entity",
         "Crypto Debit Card",
         "Up to 20% Cashback",
@@ -289,14 +299,7 @@ export const siteContent: SiteContent = {
       "title": "DexFi",
       "description": "DexFi is a decentralized finance ecosystem built around yield-focused products, DAO governance, treasury participation, and AI-assisted liquidity management. I worked on DeFi product flows, vault management experiences, governance-oriented UX, and automation-driven financial interactions designed to make on-chain investing, liquidity management, and protocol participation feel more scalable and production-ready.",
       "tags": [
-        "DeFi",
-        "DAO",
-        "Yield Vaults",
-        "AI Finance",
-        "Liquidity Management",
-        "Governance Token",
-        "On-Chain Investing",
-        "Treasury"
+
       ],
       "href": "https://dexfi.com/",
       "rating": 5,
@@ -306,16 +309,27 @@ export const siteContent: SiteContent = {
         "AI/Data"
       ],
       "image": "/assets/projects/dexfi.png",
-      "stackTags": [
+      "skillTags": [
+        "AI",
+        "Blockchain",
+        "Crypto",
+        "Automation"
+      ],
+      "detailTags": [
+        "DeFi",
+        "DAO",
+        "Yield Vaults",
+        "AI Finance",
+        "Liquidity Management",
+        "Governance Token",
+        "On-Chain Investing",
+        "Treasury",
         "Autocompounding Vaults",
         "DAO Governance",
         "Treasury Dashboard",
         "AI Liquidity Manager",
         "Yield Aggregator",
-        "DeFi Automation"
-      ],
-      "detailTags": [
-        "Since 2021",
+        "DeFi Automation",
         "gDEX Governance",
         "Revenue Sharing",
         "Treasury Overflow",
@@ -332,14 +346,7 @@ export const siteContent: SiteContent = {
       "title": "Boop.fun",
       "description": "Boop.fun is a Solana-based memecoin launchpad built to let users create, launch, and grow community-driven tokens with a fast, highly social Web3 experience. I worked on launchpad product flows, token-creation UX, creator-focused engagement systems, and reward-oriented interaction design to support a more scalable and production-ready token launch ecosystem.",
       "tags": [
-        "Solana",
-        "Memecoin Launchpad",
-        "Web3",
-        "Token Creation",
-        "Creator Economy",
-        "Blockchain",
-        "Community Tokens",
-        "Launchpad"
+
       ],
       "href": "https://boop.fun/",
       "rating": 5,
@@ -349,16 +356,22 @@ export const siteContent: SiteContent = {
         "AI/Data"
       ],
       "image": "/assets/projects/boopfun.png",
-      "stackTags": [
+      "skillTags": [
         "Solana",
+        "Web3",
+        "Blockchain",
+      ],
+      "detailTags": [
+        "Memecoin Launchpad",
+        "Token Creation",
+        "Creator Economy",
+        "Community Tokens",
+        "Launchpad",
         "Token Launchpad",
         "Community Incentives",
         "Staking Rewards",
         "Creator Rewards",
-        "Web3 Platform"
-      ],
-      "detailTags": [
-        "May 2025 Launch",
+        "Web3 Platform",
         "Cult Creation",
         "BOOP Token",
         "Staking Mechanism",
@@ -375,14 +388,6 @@ export const siteContent: SiteContent = {
       "title": "BetPanda",
       "description": "BetPanda is a crypto casino and sportsbook platform built around fast crypto payments, privacy-focused play, live casino experiences, and broad sports betting coverage in one account. I worked on betting-focused product flows, crypto payment interactions, sportsbook navigation, and real-time gaming experiences designed to make wagering, account access, and casino discovery feel faster, clearer, and more streamlined.",
       "tags": [
-        "Crypto Casino",
-        "Sportsbook",
-        "Live Casino",
-        "Crypto Payments",
-        "No KYC",
-        "Privacy-Focused",
-        "Real-Time Betting",
-        "Gaming Platform"
       ],
       "href": "https://betpanda1.io/",
       "rating": 5,
@@ -392,15 +397,23 @@ export const siteContent: SiteContent = {
         "Web"
       ],
       "image": "/assets/projects/betpanda.png",
-      "stackTags": [
+      "skillTags": [
+        "Crypto"
+      ],
+      "detailTags": [
+        "Crypto Casino",
+        "Sportsbook",
+        "Live Casino",
+        "Crypto Payments",
+        "No KYC",
+        "Privacy-Focused",
+        "Real-Time Betting",
+        "Gaming Platform",
         "Web Platform",
         "Crypto Payments",
         "Sportsbook Platform",
-        "Live Casino",
         "Real-Time Odds",
-        "Privacy-Focused UX"
-      ],
-      "detailTags": [
+        "Privacy-Focused UX",
         "Anonymous Play",
         "No KYC",
         "Crypto Deposits",
@@ -418,14 +431,6 @@ export const siteContent: SiteContent = {
       "title": "FloppyLabs",
       "description": "FloppyLabs is a self-service Solana NFT staking platform built to help creators launch staking experiences quickly with escrow-based asset security, configurable rewards, and creator-friendly management tools. I worked on staking product flows, creator onboarding experiences, NFT reward mechanics, and dashboard usability designed to make setup, management, and community engagement feel faster and more production-ready.",
       "tags": [
-        "Solana",
-        "NFT Staking",
-        "Web3",
-        "Creator Tools",
-        "Escrow Staking",
-        "Self-Service",
-        "On-Chain Rewards",
-        "Staking Platform"
       ],
       "href": "https://floppylabs.io/",
       "rating": 5,
@@ -435,15 +440,25 @@ export const siteContent: SiteContent = {
         "Desktop / Enterprise Software"
       ],
       "image": "/assets/projects/floppylabs.png",
-      "stackTags": [
+      "skillTags": [
+        "NFT",
+        "Web3",
+        "Solana"
+      ],
+      "detailTags": [
+        "NFT Staking",
+        "Web3",
+        "Creator Tools",
+        "Escrow Staking",
+        "Self-Service",
+        "On-Chain Rewards",
+        "Staking Platform",
         "Solana",
         "NFT Staking",
         "Escrow Wallets",
         "Creator Dashboard",
         "Reward Management",
-        "Analytics Tools"
-      ],
-      "detailTags": [
+        "Analytics Tools",
         "Less Than 10 Minute Setup",
         "Free For Projects",
         "0.01 SOL Staker Fee",
@@ -461,14 +476,7 @@ export const siteContent: SiteContent = {
       "title": "Skit.ai (New York, USA)",
       "description": "Skit.ai is an AI-native collections and accounts receivable platform built to help lenders, creditors, agencies, and recovery teams automate customer engagement across the collections lifecycle. I worked on AI-driven collections workflows, omnichannel communication experiences, compliance-aware interaction design, and enterprise integration flows designed to make recovery operations more scalable, efficient, and easier to manage.",
       "tags": [
-        "AI",
-        "Collections",
-        "Accounts Receivable",
-        "Enterprise SaaS",
-        "Automation",
-        "Conversational AI",
-        "Voice AI",
-        "Compliance"
+
       ],
       "href": "https://skit.ai/",
       "rating": 5,
@@ -478,15 +486,24 @@ export const siteContent: SiteContent = {
         "Desktop / Enterprise Software"
       ],
       "image": "/assets/projects/skitai.png",
-      "stackTags": [
+      "skillTags": [
+        "AI",
+        "Automation",
+        "Saas",
+      ],
+      "detailTags": [
+        "Collections",
+        "Accounts Receivable",
+        "Enterprise SaaS",
+        "Conversational AI",
+        "Voice AI",
+        "Compliance",
         "Collection Intelligence",
         "AI Agents",
         "Voice AI",
         "Omnichannel Automation",
         "Enterprise Integrations",
-        "Compliance Controls"
-      ],
-      "detailTags": [
+        "Compliance Controls",
         "Debt Collection Software",
         "Accounts Receivable",
         "Voice",
@@ -495,8 +512,7 @@ export const siteContent: SiteContent = {
         "Digital Channels",
         "Decisioning",
         "Workflow Automation",
-        "Payment Integrations",
-        "4-6 Week Go-Live"
+        "Payment Integrations"
       ],
       "developmentDate": "2016"
     },
@@ -504,14 +520,7 @@ export const siteContent: SiteContent = {
       "title": "Talkie.ai (Lewes, Delaware, USA)",
       "description": "Talkie.ai is an AI medical front desk platform built to help healthcare practices manage patient communication more efficiently across phone calls and text. I worked on conversational healthcare workflows, front-desk automation, EHR-connected patient journeys, and multilingual support experiences designed to make appointment handling, prescription refill requests, intake, and call routing feel more reliable and production-ready.",
       "tags": [
-        "AI",
-        "HealthTech",
-        "Medical Receptionist",
-        "Voice AI",
-        "Patient Access",
-        "EHR Integrations",
-        "Automation",
-        "Multilingual Support"
+
       ],
       "href": "https://talkie.ai/",
       "rating": 5,
@@ -521,15 +530,23 @@ export const siteContent: SiteContent = {
         "Desktop / Enterprise Software"
       ],
       "image": "/assets/projects/talkieai.png",
-      "stackTags": [
+      "skillTags": [
+        "AI",
+        "Automation",
+      ],
+      "detailTags": [
+        "HealthTech",
+        "Medical Receptionist",
+        "Voice AI",
+        "Patient Access",
+        "EHR Integrations",
+        "Multilingual Support",
         "Conversational AI",
         "Voice AI",
         "Text Automation",
         "EHR Integrations",
         "Workflow Automation",
-        "Security & Compliance"
-      ],
-      "detailTags": [
+        "Security & Compliance",
         "3 Weeks To Go Live",
         "Contact Within 24 Hours",
         "Appointment Scheduling",
@@ -547,14 +564,6 @@ export const siteContent: SiteContent = {
       "title": "Balto (St. Louis, Missouri, USA)",
       "description": "Balto is a contact center AI platform built to improve live customer conversations through real-time guidance, coaching, quality assurance, compliance support, and conversation intelligence. I worked on AI-assisted contact center workflows, agent guidance experiences, coaching-focused dashboards, and enterprise support interactions designed to help teams improve performance, consistency, and customer outcomes at scale.",
       "tags": [
-        "AI",
-        "Contact Center AI",
-        "Real-Time Guidance",
-        "Voice AI",
-        "Enterprise SaaS",
-        "Automation",
-        "Conversation Intelligence",
-        "Compliance"
       ],
       "href": "https://www.balto.ai/",
       "rating": 5,
@@ -564,15 +573,23 @@ export const siteContent: SiteContent = {
         "Desktop / Enterprise Software"
       ],
       "image": "/assets/projects/baltoai.png",
-      "stackTags": [
+      "skillTags": [
+        "AI",
+        "Automation"
+      ],
+      "detailTags": [
+        "Contact Center AI",
+        "Real-Time Guidance",
+        "Voice AI",
+        "Enterprise SaaS",
+        "Conversation Intelligence",
+        "Compliance",
         "Contact Center AI",
         "Real-Time Guidance",
         "AI Coaching",
         "Automated QA",
         "Conversation Intelligence",
-        "Enterprise Integrations"
-      ],
-      "detailTags": [
+        "Enterprise Integrations",
         "St. Louis HQ",
         "Founded January 2017",
         "Voice AI Agents",
@@ -590,14 +607,7 @@ export const siteContent: SiteContent = {
       "title": "Realty AI Experts (USA)",
       "description": "Realty AI Experts is an AI platform built for real estate agents, brokers, and property businesses to automate lead capture, follow-ups, appointment scheduling, reviews, and day-to-day client communication. I worked on AI-driven workflow automation, CRM-connected lead management, conversational property inquiry flows, and real-estate-focused product experiences designed to help teams respond faster, stay organized, and convert more opportunities with less manual effort.",
       "tags": [
-        "AI",
-        "PropTech",
-        "Real Estate",
-        "Automation",
-        "AI CRM",
-        "Chatbot",
-        "Voice Assistant",
-        "Lead Management"
+
       ],
       "href": "https://realtyaiexperts.com/",
       "rating": 5,
@@ -607,15 +617,25 @@ export const siteContent: SiteContent = {
         "Desktop / Enterprise Software"
       ],
       "image": "/assets/projects/realtyaiexperts.png",
-      "stackTags": [
+      "skillTags": [
+        "AI",
+        "CRM",
+        "Automation",
+        "Chatbot",
+        "Real Estate"
+      ],
+      "detailTags": [
+        "PropTech",
+        "Real Estate",
+        "AI CRM",
+        "Voice Assistant",
+        "Lead Management",
         "AI CRM",
         "Conversational AI",
         "Voice Automation",
         "Workflow Automation",
         "Lead Capture",
-        "Website Generator"
-      ],
-      "detailTags": [
+        "Website Generator",
         "October 2019 Start",
         "Launch in Just Days",
         "Property Inquiry Automation",
@@ -633,14 +653,7 @@ export const siteContent: SiteContent = {
       "title": "Intercom (San Francisco, California, USA)",
       "description": "Intercom is an AI-first customer service platform built to help businesses combine AI agents, human support, omnichannel communication, and automation in one unified helpdesk experience. I worked on AI-assisted support workflows, customer messaging experiences, automation-focused service design, and enterprise product interactions designed to improve response quality, resolution speed, and operational visibility at scale.",
       "tags": [
-        "AI",
-        "Customer Service",
-        "Helpdesk",
-        "Omnichannel Support",
-        "Automation",
-        "Enterprise SaaS",
-        "Messaging",
-        "Support Platform"
+
       ],
       "href": "https://www.intercom.com/",
       "rating": 5,
@@ -650,15 +663,25 @@ export const siteContent: SiteContent = {
         "Desktop / Enterprise Software"
       ],
       "image": "/assets/projects/intercom.png",
-      "stackTags": [
+      "skillTags": [
+        "AI",
         "AI Agent",
+        "Automation",
+        "SaaS"
+      ],
+      "detailTags": [
+        "AI",
+        "Customer Service",
+        "Helpdesk",
+        "Omnichannel Support",
+        "Enterprise SaaS",
+        "Messaging",
+        "Support Platform",
         "Omnichannel Inbox",
         "Workflow Automation",
         "Help Center",
         "Reporting",
-        "Enterprise Integrations"
-      ],
-      "detailTags": [
+        "Enterprise Integrations",
         "Fin AI Agent",
         "Shared Inbox",
         "Ticketing",
@@ -676,14 +699,6 @@ export const siteContent: SiteContent = {
       "title": "Save Place & Food Map: Triplix (Schaftlarn, Germany)",
       "description": "Save Place & Food Map: Triplix is a mobile travel planning app built to help users save, organize, and revisit places they want to remember. I worked on streamlined place-saving flows, map-based trip organization, share-extension experiences, and mobile-first travel interactions designed to keep recommendations, notes, itineraries, and trip ideas accessible in one polished and intuitive product.",
       "tags": [
-        "iOS",
-        "Travel App",
-        "Map App",
-        "Trip Planning",
-        "Location Saving",
-        "Mobile App",
-        "Travel Organization",
-        "Productivity"
       ],
       "href": "https://apps.apple.com/us/app/trip-road-planner-triplix/id6739223248",
       "iosUrl": "https://apps.apple.com/us/app/trip-road-planner-triplix/id6739223248",
@@ -691,13 +706,8 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/triplix.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
-        "Share Extension",
-        "Map-Based Planning",
-        "Itinerary Builder",
-        "Cross-Device Sync",
-        "In-App Purchases"
       ],
       "rating": 5,
       "links": [
@@ -708,6 +718,18 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Travel App",
+        "Map App",
+        "Trip Planning",
+        "Location Saving",
+        "Mobile App",
+        "Travel Organization",
+        "Productivity",
+        "Share Extension",
+        "Map-Based Planning",
+        "Itinerary Builder",
+        "Cross-Device Sync",
+        "In-App Purchases",
         "Saved Places",
         "Personal Map",
         "Custom Tags",
@@ -726,14 +748,6 @@ export const siteContent: SiteContent = {
       "title": "Steller: Travel & Trip Planner",
       "description": "Steller: Travel & Trip Planner is a mobile travel planning app built to help users discover destinations, organize itineraries, save favorites, explore map-based recommendations, and book travel experiences with support from both AI and community-generated travel content. I worked on mobile trip-planning flows, AI-assisted discovery experiences, map-based exploration, and social travel interactions designed to make planning, inspiration, and booking feel more intuitive and actionable.",
       "tags": [
-        "iOS",
-        "Android",
-        "Travel App",
-        "Trip Planner",
-        "AI Travel",
-        "Map Discovery",
-        "Travel Community",
-        "Booking"
       ],
       "href": "https://apps.apple.com/gb/app/steller-travel-trip-planner/id785128002",
       "iosUrl": "https://apps.apple.com/gb/app/steller-travel-trip-planner/id785128002",
@@ -743,13 +757,9 @@ export const siteContent: SiteContent = {
         "AI/Data"
       ],
       "image": "/assets/projects/steller-travel-trip-planner.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
         "Android",
-        "AI Trip Builder",
-        "Map-Based Discovery",
-        "Social Travel Content",
-        "In-App Purchases"
       ],
       "rating": 5,
       "links": [
@@ -765,6 +775,16 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Travel App",
+        "Trip Planner",
+        "AI Travel",
+        "Map Discovery",
+        "Travel Community",
+        "Booking",
+        "AI Trip Builder",
+        "Map-Based Discovery",
+        "Social Travel Content",
+        "In-App Purchases",
         "AI Trip Builder",
         "Destination Discovery",
         "Travel Videos",
@@ -783,14 +803,7 @@ export const siteContent: SiteContent = {
       "title": "Marketplace - Buy and sell (Herlev, Denmark)",
       "description": "Marketplace - Buy and sell is a mobile classifieds app built to make local buying and selling fast, simple, and accessible. I worked on streamlined listing flows, buyer and seller messaging, search and discovery experiences, and mobile-first marketplace interactions designed to reduce friction and support a smooth peer-to-peer trading experience.",
       "tags": [
-        "iOS",
-        "Marketplace",
-        "Shopping",
-        "Local Commerce",
-        "Classifieds",
-        "In-App Chat",
-        "Mobile App",
-        "Buy & Sell"
+
       ],
       "href": "https://apps.apple.com/gb/app/marketplace-buy-and-sell/id1212024479",
       "iosUrl": "https://apps.apple.com/gb/app/marketplace-buy-and-sell/id1212024479",
@@ -798,13 +811,8 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/marketplace-buy-and-sell.png",
-      "stackTags": [
-        "iOS",
-        "iPadOS",
-        "Marketplace Platform",
-        "In-App Messaging",
-        "Search & Discovery",
-        "In-App Purchases"
+      "skillTags": [
+        "iOS"
       ],
       "rating": 5,
       "links": [
@@ -815,6 +823,18 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Marketplace",
+        "Shopping",
+        "Local Commerce",
+        "Classifieds",
+        "In-App Chat",
+        "Mobile App",
+        "Buy & Sell",
+        "iPadOS",
+        "Marketplace Platform",
+        "In-App Messaging",
+        "Search & Discovery",
+        "In-App Purchases",
         "Buying and Selling Locally",
         "Post Ads in Seconds",
         "Browse Local Listings",
@@ -833,14 +853,6 @@ export const siteContent: SiteContent = {
       "title": "Rightmove Property Search (UK)",
       "description": "Rightmove Property Search is a mobile property discovery app built to help users browse homes for sale and rent across the UK with map-based search, saved properties, alerts, and detailed listing views. I worked on mobile discovery flows, property-search usability, map-driven browsing, and cross-device saved-search experiences designed to make home finding faster, clearer, and more convenient on the go.",
       "tags": [
-        "iOS",
-        "Android",
-        "Real Estate",
-        "Property Search",
-        "Map Search",
-        "Rentals",
-        "Home Buying",
-        "Mobile App"
       ],
       "href": "https://apps.apple.com/us/app/rightmove-property-search/id323822803",
       "iosUrl": "https://apps.apple.com/us/app/rightmove-property-search/id323822803",
@@ -849,13 +861,9 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/rightmove-property-search.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
         "Android",
-        "Search & Discovery",
-        "Map-Based Browsing",
-        "Saved Searches",
-        "Property Alerts"
       ],
       "rating": 5,
       "links": [
@@ -871,6 +879,16 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Real Estate",
+        "Property Search",
+        "Map Search",
+        "Rentals",
+        "Home Buying",
+        "Mobile App",
+        "Search & Discovery",
+        "Map-Based Browsing",
+        "Saved Searches",
+        "Property Alerts",
         "UK Property Search",
         "For Sale",
         "To Rent",
@@ -889,14 +907,6 @@ export const siteContent: SiteContent = {
       "title": "Zoopla Home Property Search UK",
       "description": "Zoopla Home Property Search UK is a mobile property app built to help users search homes for sale and rent across the UK, track home values, save listings, and explore the housing market with data-driven tools. I worked on mobile discovery flows, map-based browsing, valuation-focused product experiences, and property-search interactions designed to make home finding, renting, and market research faster, clearer, and more actionable on the go.",
       "tags": [
-        "iOS",
-        "Android",
-        "Real Estate",
-        "Property Search",
-        "Home Valuation",
-        "Map Search",
-        "Rentals",
-        "Mobile App"
       ],
       "href": "https://apps.apple.com/us/app/zoopla-home-property-search-uk/id380932800",
       "iosUrl": "https://apps.apple.com/us/app/zoopla-home-property-search-uk/id380932800",
@@ -905,13 +915,9 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/zoopla-home-property-search-uk.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
-        "Android",
-        "Search & Discovery",
-        "Map-Based Browsing",
-        "Home Valuation",
-        "Property Alerts"
+        "Android"
       ],
       "rating": 5,
       "links": [
@@ -927,6 +933,18 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Real Estate",
+        "Property Search",
+        "Home Valuation",
+        "Map Search",
+        "Rentals",
+        "Mobile App",
+        "iOS",
+        "Android",
+        "Search & Discovery",
+        "Map-Based Browsing",
+        "Home Valuation",
+        "Property Alerts",
         "UK Property Search",
         "For Sale",
         "To Rent",
@@ -945,14 +963,6 @@ export const siteContent: SiteContent = {
       "title": "Sports Tracker: Run Bike Hike (Vantaa, Finland)",
       "description": "Sports Tracker: Run Bike Hike is a fitness tracking app built to help users record workouts, plan routes, analyze performance, and follow long-term training progress across running, cycling, hiking, and many other activities. I worked on mobile fitness flows, route-planning experiences, Apple Watch workout interactions, and training analytics features designed to make activity tracking feel more insightful, reliable, and motivating across daily use.",
       "tags": [
-        "iOS",
-        "Fitness Tracking",
-        "GPS",
-        "Running",
-        "Cycling",
-        "Hiking",
-        "Apple Watch",
-        "Health & Fitness"
       ],
       "href": "https://apps.apple.com/gb/app/sports-tracker-run-bike-hike/id426684873",
       "iosUrl": "https://apps.apple.com/gb/app/sports-tracker-run-bike-hike/id426684873",
@@ -960,13 +970,8 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/sports-tracker-run-bike-hike.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
-        "Apple Watch",
-        "GPS Tracking",
-        "Route Planning",
-        "Training Analytics",
-        "In-App Purchases"
       ],
       "rating": 5,
       "links": [
@@ -977,6 +982,19 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Fitness Tracking",
+        "GPS",
+        "Running",
+        "Cycling",
+        "Hiking",
+        "Apple Watch",
+        "Health & Fitness",
+        "iOS",
+        "Apple Watch",
+        "GPS Tracking",
+        "Route Planning",
+        "Training Analytics",
+        "In-App Purchases",
         "Vantaa Finland",
         "Developer Suunto",
         "90+ Sports",
@@ -995,14 +1013,7 @@ export const siteContent: SiteContent = {
       "title": "Zippd",
       "description": "Zippd is a courier and delivery operations app built to help drivers, fleet operators, and customers manage same-day and next-day goods movement with booking, parcel tracking, route handling, and proof-of-delivery workflows. I worked on logistics-focused mobile flows, driver onboarding experiences, dispatch interactions, and real-time delivery management features designed to support a smoother and more scalable last-mile operations platform.",
       "tags": [
-        "iOS",
-        "Logistics",
-        "Courier Delivery",
-        "Same-Day Delivery",
-        "Parcel Tracking",
-        "Fleet Operations",
-        "Business App",
-        "Driver Platform"
+
       ],
       "href": "https://apps.apple.com/gb/app/deliveryapp-courier-delivery/id1309637944",
       "iosUrl": "https://apps.apple.com/gb/app/deliveryapp-courier-delivery/id1309637944",
@@ -1011,13 +1022,8 @@ export const siteContent: SiteContent = {
         "Desktop / Enterprise Software"
       ],
       "image": "/assets/projects/zippd.png",
-      "stackTags": [
-        "iOS",
-        "iPadOS",
-        "Logistics Platform",
-        "Route Optimisation",
-        "Real-Time Tracking",
-        "Driver Onboarding"
+      "skillTags": [
+        "iOS"
       ],
       "rating": 5,
       "links": [
@@ -1028,6 +1034,18 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Logistics",
+        "Courier Delivery",
+        "Same-Day Delivery",
+        "Parcel Tracking",
+        "Fleet Operations",
+        "Business App",
+        "Driver Platform",
+        "iPadOS",
+        "Logistics Platform",
+        "Route Optimisation",
+        "Real-Time Tracking",
+        "Driver Onboarding",
         "Courier Booking",
         "Driver App",
         "Fleet Workspace",
@@ -1046,14 +1064,6 @@ export const siteContent: SiteContent = {
       "title": "Swiftee: Instant Courier (London, England, UK)",
       "description": "Swiftee: Instant Courier is a mobile courier app built to help individuals and businesses book urgent deliveries, choose the right vehicle type, and manage local logistics with a fast, app-first experience. I worked on courier-booking flows, dispatch-friendly mobile interactions, payment UX, and order-management features designed to make same-day delivery feel faster, clearer, and more dependable.",
       "tags": [
-        "iOS",
-        "Courier Delivery",
-        "Same-Day Delivery",
-        "Logistics",
-        "Parcel Delivery",
-        "Business Deliveries",
-        "On-Demand Service",
-        "Mobile App"
       ],
       "href": "https://apps.apple.com/gb/app/swiftee-instant-courier/id1333513159",
       "iosUrl": "https://apps.apple.com/gb/app/swiftee-instant-courier/id1333513159",
@@ -1061,13 +1071,8 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/swiftee-instant-courier.png",
-      "stackTags": [
-        "iOS",
-        "iPadOS",
-        "Courier Booking",
-        "Payment UX",
-        "Order Management",
-        "Proof of Delivery"
+      "skillTags": [
+        "iOS"
       ],
       "rating": 5,
       "links": [
@@ -1078,6 +1083,18 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+                "Courier Delivery",
+        "Same-Day Delivery",
+        "Logistics",
+        "Parcel Delivery",
+        "Business Deliveries",
+        "On-Demand Service",
+        "Mobile App",
+        "iPadOS",
+        "Courier Booking",
+        "Payment UX",
+        "Order Management",
+        "Proof of Delivery",
         "North / East London & City",
         "On-Demand Courier",
         "Motorcycle Car and Van Options",
@@ -1110,7 +1127,7 @@ export const siteContent: SiteContent = {
         "E-commerce"
       ],
       "image": "/assets/projects/snappy-shopper-grocery-delivery.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
         "Marketplace Delivery",
         "Store Discovery",
@@ -1156,7 +1173,7 @@ export const siteContent: SiteContent = {
         "Desktop / Enterprise Software"
       ],
       "image": "/assets/projects/tradingvps.png",
-      "stackTags": [
+      "skillTags": [
         "VPS Hosting",
         "Windows Server 2022",
         "Ubuntu 22.04",
@@ -1199,7 +1216,7 @@ export const siteContent: SiteContent = {
         "AI/Data"
       ],
       "image": "/assets/projects/spaace.png",
-      "stackTags": [
+      "skillTags": [
         "NFT Marketplace",
         "Gamified UX",
         "Battle Pass",
@@ -1242,7 +1259,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/tradoxvps.png",
-      "stackTags": [
+      "skillTags": [
         "Trading VPS",
         "Windows Server Hosting",
         "Low-Latency Infrastructure",
@@ -1289,7 +1306,7 @@ export const siteContent: SiteContent = {
         "Finance"
       ],
       "image": "/assets/projects/solana-sniper-bot.png",
-      "stackTags": [
+      "skillTags": [
         "Solana",
         "Web3"
       ],
@@ -1329,7 +1346,7 @@ export const siteContent: SiteContent = {
         "Finance"
       ],
       "image": "/assets/projects/arbitrage-bot.png",
-      "stackTags": [
+      "skillTags": [
         "Solana",
         "Web3"
       ],
@@ -1372,7 +1389,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/nordicrooms.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Lifestyle Retail UX",
         "Product Catalog",
@@ -1420,7 +1437,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/sharkeyesglobal.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Founder-Led Brand UX",
         "Ocean Safety Products",
@@ -1468,7 +1485,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/topifystore.png",
-      "stackTags": [
+      "skillTags": [
         "Shopify Storefront",
         "Multi-Category Commerce",
         "Bilingual UX",
@@ -1516,7 +1533,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/rschrono.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Automotive Lifestyle UX",
         "Product Catalog",
@@ -1564,7 +1581,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/ultimapeak.png",
-      "stackTags": [
+      "skillTags": [
         "Shopify Storefront",
         "DTC Wellness Commerce",
         "Landing Page Funnels",
@@ -1612,7 +1629,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/9teenboutique.png",
-      "stackTags": [
+      "skillTags": [
         "Shopify",
         "Apple Pay",
         "Amazon Web Services",
@@ -1664,7 +1681,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/shopambiance.png",
-      "stackTags": [
+      "skillTags": [
         "Shopify",
         "VIsa Payment",
         "PayPal Payment",
@@ -1723,7 +1740,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/kneebraceaustralia.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Niche Product Storefront",
         "Health Support Retail UX",
@@ -1734,7 +1751,7 @@ export const siteContent: SiteContent = {
       "detailTags": [
         "Australian Owned",
         "Free Shipping",
-        "3-5 Day Delivery",
+        "Delivery",
         "Money Back Guarantee",
         "Gel Silicone Knee Support",
         "Compression Knee Brace",
@@ -1771,7 +1788,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/fragranceone.png",
-      "stackTags": [
+      "skillTags": [
         "Fragrance E-Commerce Platform",
         "Creator-Led Brand UX",
         "Product Storytelling",
@@ -1818,7 +1835,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/gymshark.png",
-      "stackTags": [
+      "skillTags": [
         "Fitness E-Commerce Platform",
         "Global Storefront UX",
         "Performance Apparel Retail",
@@ -1866,7 +1883,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/ruggable.png",
-      "stackTags": [
+      "skillTags": [
         "Home Decor E-Commerce",
         "Category-Driven Storefront",
         "Lifestyle Retail UX",
@@ -1914,7 +1931,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/tinyorganics.png",
-      "stackTags": [
+      "skillTags": [
         "DTC E-Commerce Platform",
         "Subscription-Style UX",
         "Plan Builder",
@@ -1962,7 +1979,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/cheekbonebeauty.png",
-      "stackTags": [
+      "skillTags": [
         "Beauty E-Commerce Platform",
         "Brand-Led Storefront",
         "Sustainable Beauty UX",
@@ -2010,7 +2027,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/pipssnacks.png",
-      "stackTags": [
+      "skillTags": [
         "DTC E-Commerce Platform",
         "Food Retail UX",
         "Bundle Builder",
@@ -2058,7 +2075,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/houseplant.png",
-      "stackTags": [
+      "skillTags": [
         "Lifestyle E-Commerce Platform",
         "Founder-Led Brand UX",
         "Design-Driven Storefront",
@@ -2106,7 +2123,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/luxyhair.png",
-      "stackTags": [
+      "skillTags": [
         "Beauty E-Commerce Platform",
         "Method-Based Product Discovery",
         "Color Matching UX",
@@ -2152,7 +2169,7 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       "image": "/assets/projects/e-commerce-order-processing-automation.png",
-      "stackTags": [
+      "skillTags": [
         "Make",
         "AI Product UX",
         "Workflow Automation"
@@ -2194,7 +2211,7 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       "image": "/assets/projects/customer-support-ticket-routing-system.png",
-      "stackTags": [
+      "skillTags": [
         "n8n",
         "AI Product UX",
         "Workflow Automation"
@@ -2235,7 +2252,7 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       "image": "/assets/projects/social-media-content-scheduler.png",
-      "stackTags": [
+      "skillTags": [
         "Make",
         "AI Product UX",
         "Workflow Automation"
@@ -2276,7 +2293,7 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       "image": "/assets/projects/lead-generation-crm-sync.png",
-      "stackTags": [
+      "skillTags": [
         "n8n",
         "AI Product UX",
         "Workflow Automation"
@@ -2317,7 +2334,7 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       "image": "/assets/projects/invoice-payment-processing-automation.png",
-      "stackTags": [
+      "skillTags": [
         "Make",
         "Web3"
       ],
@@ -2357,7 +2374,7 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       "image": "/assets/projects/data-migration-etl-pipeline.png",
-      "stackTags": [
+      "skillTags": [
         "n8n",
         "AI Product UX",
         "Workflow Automation"
@@ -2398,7 +2415,7 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       "image": "/assets/projects/email-marketing-campaign-automation.png",
-      "stackTags": [
+      "skillTags": [
         "Make",
         "AI Product UX",
         "Workflow Automation"
@@ -2439,7 +2456,7 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       "image": "/assets/projects/inventory-management-reordering-system.png",
-      "stackTags": [
+      "skillTags": [
         "n8n",
         "AI Product UX",
         "Workflow Automation"
@@ -2480,7 +2497,7 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       "image": "/assets/projects/hr-onboarding-employee-management.png",
-      "stackTags": [
+      "skillTags": [
         "n8n",
         "AI Product UX",
         "Workflow Automation"
@@ -2521,7 +2538,7 @@ export const siteContent: SiteContent = {
         "Automation"
       ],
       "image": "/assets/projects/api-monitoring-alert-system.png",
-      "stackTags": [
+      "skillTags": [
         "Make",
         "AI Product UX",
         "Workflow Automation"
@@ -2565,7 +2582,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/nextcarehealth.png",
-      "stackTags": [
+      "skillTags": [
         "Healthcare Management Platform",
         "Insurance Admin UX",
         "Claims Management System",
@@ -2613,7 +2630,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/vendibean.png",
-      "stackTags": [
+      "skillTags": [
         "Smart Office Coffee Platform",
         "B2B Service UX",
         "Machine Management Dashboard",
@@ -2661,7 +2678,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/energym.png",
-      "stackTags": [
+      "skillTags": [
         "Connected Fitness Platform",
         "Clean Energy Hardware UX",
         "B2B Solution Marketing",
@@ -2709,7 +2726,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/jontom.png",
-      "stackTags": [
+      "skillTags": [
         "Multi-Category E-Commerce",
         "Category-Driven Storefront",
         "Promotional Retail UX",
@@ -2756,7 +2773,7 @@ export const siteContent: SiteContent = {
         "Web",
       ],
       "image": "/assets/projects/8hearts.png",
-      "stackTags": [
+      "skillTags": [
         "CNS",
         "wordpress",
         "Blogs",
@@ -2807,7 +2824,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/gorillacompetitions.png",
-      "stackTags": [
+      "skillTags": [
         "Competition Web Platform",
         "Ticket Purchase Flow",
         "Winner Reveal UX",
@@ -2855,7 +2872,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/heraldlenders.png",
-      "stackTags": [
+      "skillTags": [
         "Digital Lending Platform",
         "Online Application UX",
         "Verification-Driven Onboarding",
@@ -2903,7 +2920,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/gailnetwork.png",
-      "stackTags": [
+      "skillTags": [
         "Enterprise AI Platform",
         "Executive Membership UX",
         "Governance-Focused Community",
@@ -2951,7 +2968,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/d2trading.png",
-      "stackTags": [
+      "skillTags": [
         "Financial Trading Platform",
         "Authentication UX",
         "Account Access Portal",
@@ -2999,7 +3016,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/kunaljewels.png",
-      "stackTags": [
+      "skillTags": [
         "Luxury Jewelry Storefront",
         "Bridal Jewelry UX",
         "Category-Driven Shopping",
@@ -3047,7 +3064,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/sharkeyesaustralia.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Ocean Gear Storefront",
         "Founder-Led Brand UX",
@@ -3095,7 +3112,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/thethingsbetween.png",
-      "stackTags": [
+      "skillTags": [
         "Fashion E-Commerce Platform",
         "Boutique Storefront UX",
         "Seasonal Merchandising",
@@ -3118,7 +3135,6 @@ export const siteContent: SiteContent = {
         "Accessories",
         "The Little Things",
         "Free Shipping Over $150",
-        "@thingsbetween_"
       ],
       "developmentDate": "2025"
     },
@@ -3143,7 +3159,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/worx.png",
-      "stackTags": [
+      "skillTags": [
         "Hardware E-Commerce Platform",
         "Category-Driven Storefront",
         "Battery Ecosystem UX",
@@ -3191,7 +3207,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/8elementstech.png",
-      "stackTags": [
+      "skillTags": [
         "IT Consulting Platform",
         "Staffing Services UX",
         "B2B Service Positioning",
@@ -3239,7 +3255,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/funhouse.png",
-      "stackTags": [
+      "skillTags": [
         "Family Entertainment Platform",
         "Booking-Driven UX",
         "Activity-Based Storefront",
@@ -3287,7 +3303,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/endorselearning.png",
-      "stackTags": [
+      "skillTags": [
         "E-Learning Platform",
         "Course Discovery UX",
         "Enrollment-Focused Web Flow",
@@ -3335,7 +3351,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/europarkhotelbursa.png",
-      "stackTags": [
+      "skillTags": [
         "Hotel Booking Platform",
         "Hospitality Web Experience",
         "Room Discovery UX",
@@ -3383,7 +3399,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/highticketsolutions.png",
-      "stackTags": [
+      "skillTags": [
         "Sales Enablement Platform",
         "B2B Service Positioning",
         "Closer & Setter Recruitment",
@@ -3431,7 +3447,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/itworld.png",
-      "stackTags": [
+      "skillTags": [
         "IT Services Platform",
         "Infrastructure Consulting UX",
         "B2B Service Positioning",
@@ -3479,7 +3495,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/nabadigital.png",
-      "stackTags": [
+      "skillTags": [
         "Digital Marketing Platform",
         "Agency Lead-Generation UX",
         "SEO Service Positioning",
@@ -3527,7 +3543,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/nexmuv.png",
-      "stackTags": [
+      "skillTags": [
         "Moving Services Platform",
         "Quote-Driven UX",
         "Relocation Workflow Design",
@@ -3575,7 +3591,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/northwickcyber.png",
-      "stackTags": [
+      "skillTags": [
         "Cybersecurity Services Platform",
         "Managed Security UX",
         "Incident Response Positioning",
@@ -3623,7 +3639,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/odysseyhagiangloop.png",
-      "stackTags": [
+      "skillTags": [
         "Tour Booking Platform",
         "Adventure Travel UX",
         "Itinerary-Driven Storytelling",
@@ -3671,7 +3687,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/rollsrightdrivingschool.png",
-      "stackTags": [
+      "skillTags": [
         "Service Booking Platform",
         "Lesson Package UX",
         "Local Lead-Generation Website",
@@ -3719,7 +3735,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/seagreenhotel.png",
-      "stackTags": [
+      "skillTags": [
         "Hotel Booking Platform",
         "Hospitality Web Experience",
         "Room Discovery UX",
@@ -3767,7 +3783,7 @@ export const siteContent: SiteContent = {
         "AI/Data"
       ],
       "image": "/assets/projects/universalbasicincome.png",
-      "stackTags": [
+      "skillTags": [
         "Editorial Content Platform",
         "Knowledge Architecture",
         "Topic-Driven Navigation",
@@ -3815,7 +3831,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/webrowdy.png",
-      "stackTags": [
+      "skillTags": [
         "Agency Service Website",
         "Lead-Generation UX",
         "SEO Service Positioning",
@@ -3863,7 +3879,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/meetwithmeai.png",
-      "stackTags": [
+      "skillTags": [
         "AI Scheduling Platform",
         "Conversational Booking UX",
         "Productivity SaaS Positioning",
@@ -3911,7 +3927,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/twym.png",
-      "stackTags": [
+      "skillTags": [
         "Relationship Management Platform",
         "Digital Identity UX",
         "Lead Capture Workflow",
@@ -3942,14 +3958,6 @@ export const siteContent: SiteContent = {
       "title": "10XTraders.AI",
       "description": "10XTraders.AI is an AI-powered trading platform focused on building, deploying, and operating professional-grade trading systems through a unified terminal experience. I worked on presenting prompt-based strategy creation, importable system workflows, multi-exchange trading operations, and control-oriented platform messaging designed to help experienced traders run, monitor, and optimize live trading logic with clearer visibility and risk boundaries.",
       "tags": [
-        "AI Platform",
-        "FinTech",
-        "Trading Platform",
-        "Algorithmic Trading",
-        "Multi-Exchange Trading",
-        "Risk Management",
-        "Real-Time Monitoring",
-        "Automation"
       ],
       "href": "https://10xtraders.ai/",
       "rating": 5,
@@ -3959,15 +3967,26 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/10xtradersai.png",
-      "stackTags": [
+      "skillTags": [
+        "AI",
+        "Trading",
+        "Automation"
+      ],
+      "detailTags": [
+        "AI Platform",
+        "FinTech",
+        "Trading Platform",
+        "Algorithmic Trading",
+        "Multi-Exchange Trading",
+        "Risk Management",
+        "Real-Time Monitoring",
+        "Automation",
         "AI Trading Platform",
         "Terminal-Based UX",
         "System Deployment Workflow",
         "Multi-Exchange Operations",
         "Risk-Controlled Trading Interface",
-        "Real-Time Monitoring Experience"
-      ],
-      "detailTags": [
+        "Real-Time Monitoring Experience",
         "10XT Trading Terminal",
         "Control Plane",
         "Strategy Prompt Input",
@@ -4007,7 +4026,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/coastpay.png",
-      "stackTags": [
+      "skillTags": [
         "Expense Management Platform",
         "Fleet Spend Control UX",
         "Fraud Prevention Workflow",
@@ -4055,7 +4074,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/emergentventures.png",
-      "stackTags": [
+      "skillTags": [
         "Corporate Venture Capital Website",
         "Trust-Focused B2B Platform",
         "Partner Credibility Presentation",
@@ -4103,7 +4122,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/optionpremiumllc.png",
-      "stackTags": [
+      "skillTags": [
         "Online Notary Platform",
         "Trust-Focused Service UX",
         "Pricing-Driven Conversion Flow",
@@ -4113,7 +4132,6 @@ export const siteContent: SiteContent = {
       ],
       "detailTags": [
         "Online Notarization",
-        "24/7 Access to Notaries",
         "Accepted in All 50 States",
         "$25 First Notary Seal",
         "Additional Notary Seals",
@@ -4151,7 +4169,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/unbreakable.png",
-      "stackTags": [
+      "skillTags": [
         "Fitness Membership Platform",
         "Program-Led UX",
         "Coaching-Driven Conversion Flow",
@@ -4199,7 +4217,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/jasonruedy.png",
-      "stackTags": [
+      "skillTags": [
         "Mortgage Services Website",
         "Personal Brand Platform",
         "Trust-Focused Lead Generation",
@@ -4247,7 +4265,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/eraestate.png",
-      "stackTags": [
+      "skillTags": [
         "Real Estate Showcase Platform",
         "Interactive Apartment Selection",
         "3D Property Presentation",
@@ -4295,7 +4313,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/fazwazph.png",
-      "stackTags": [
+      "skillTags": [
         "Real Estate Marketplace Platform",
         "Region-Based Property Search",
         "Category-Driven Listings UX",
@@ -4343,7 +4361,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/lumara.png",
-      "stackTags": [
+      "skillTags": [
         "Construction Showcase Platform",
         "Model Comparison UX",
         "Build Inquiry Flow",
@@ -4391,7 +4409,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/measuna.png",
-      "stackTags": [
+      "skillTags": [
         "Luxury Booking Platform",
         "Hospitality Web Experience",
         "Inquiry-Driven Booking Flow",
@@ -4439,7 +4457,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/propertysolutionshuahin.png",
-      "stackTags": [
+      "skillTags": [
         "Real Estate Marketplace Platform",
         "Category-Driven Property Search",
         "Development Listing Experience",
@@ -4487,7 +4505,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/parkerchaseproperties.png",
-      "stackTags": [
+      "skillTags": [
         "Luxury Booking Platform",
         "Hospitality Web Experience",
         "Property Discovery UX",
@@ -4535,7 +4553,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/vamconstruction.png",
-      "stackTags": [
+      "skillTags": [
         "Construction Services Website",
         "Estimate-Driven UX",
         "Service-Led Lead Generation",
@@ -4583,7 +4601,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/vitaarchitecture.png",
-      "stackTags": [
+      "skillTags": [
         "Architecture Portfolio Platform",
         "Project-Led Showcase UX",
         "Studio Credibility Presentation",
@@ -4631,7 +4649,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/eaquaf.png",
-      "stackTags": [
+      "skillTags": [
         "Aquaculture Intelligence Platform",
         "AI-Driven Monitoring UX",
         "Research Collaboration Portal",
@@ -4679,7 +4697,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/imvu.png",
-      "stackTags": [
+      "skillTags": [
         "3D Social Platform",
         "Avatar Customization Experience",
         "Virtual Goods Marketplace",
@@ -4727,7 +4745,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/sbxcars.png",
-      "stackTags": [
+      "skillTags": [
         "Auction Marketplace Platform",
         "Automotive Listing UX",
         "Trust-Focused Buyer Journey",
@@ -4775,7 +4793,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/volex.png",
-      "stackTags": [
+      "skillTags": [
         "Corporate Manufacturing Website",
         "Investor-Facing Platform",
         "Industrial Product Discovery",
@@ -4823,7 +4841,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/watchwise.png",
-      "stackTags": [
+      "skillTags": [
         "Media Discovery Platform",
         "Filter-Based Search UX",
         "Community-Driven Interface",
@@ -4854,14 +4872,6 @@ export const siteContent: SiteContent = {
       "title": "8 Ball Pool™ (Neuchâtel, Switzerland)",
       "description": "8 Ball Pool is a mobile multiplayer pool game built to let players challenge friends, compete in PvP matches, progress through leagues, and customize their gameplay experience through cues, tables, and event-based rewards. I worked on real-time match flows, progression-driven retention systems, live event interactions, and mobile-first competitive gaming experiences designed to keep gameplay smooth, engaging, and highly replayable.",
       "tags": [
-        "iOS",
-        "Android",
-        "Mobile Game",
-        "Multiplayer Game",
-        "Pool Game",
-        "PvP",
-        "Competitive Multiplayer",
-        "Casual Game"
       ],
       "href": "https://play.google.com/store/apps/details?id=com.miniclip.eightballpool",
       "iosUrl": "https://apps.apple.com/us/app/8-ball-pool/id543186831",
@@ -4869,13 +4879,9 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/8ballpool.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
         "Android",
-        "Online Multiplayer",
-        "Live Matchmaking",
-        "Progression System",
-        "In-App Purchases"
       ],
       "rating": 5,
       "links": [
@@ -4891,6 +4897,16 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Mobile Game",
+        "Multiplayer Game",
+        "Pool Game",
+        "PvP",
+        "Competitive Multiplayer",
+        "Casual Game",
+        "Online Multiplayer",
+        "Live Matchmaking",
+        "Progression System",
+        "In-App Purchases",
         "Friend Challenges",
         "PvP Matches",
         "Multiplayer Tournaments",
@@ -4909,14 +4925,6 @@ export const siteContent: SiteContent = {
       "title": "BIGO LIVE: Live Stream, Go Live (Singapore)",
       "description": "BIGO LIVE is a mobile live streaming and social networking app built to help users watch live content, go live, join multi-guest rooms, and connect with communities worldwide. I worked on interactive live-room flows, creator-friendly broadcasting experiences, real-time social engagement, and mobile-first communication features designed to keep streaming, chatting, gifting, and voice-based interactions smooth, engaging, and highly scalable.",
       "tags": [
-        "iOS",
-        "Android",
-        "Live Streaming",
-        "Social App",
-        "Video Chat",
-        "Mobile App",
-        "Creator Platform",
-        "Community"
       ],
       "href": "https://play.google.com/store/apps/details?id=sg.bigo.live&hl=en",
       "iosUrl": "https://apps.apple.com/us/app/bigo-live-live-stream-go-live/id1077137248",
@@ -4924,13 +4932,9 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/bigolive.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
-        "Android",
-        "Live Streaming",
-        "Multi-Guest Video Chat",
-        "Audio Live Rooms",
-        "In-App Purchases"
+        "Android"
       ],
       "rating": 5,
       "links": [
@@ -4946,6 +4950,15 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Live Streaming",
+        "Social App",
+        "Video Chat",
+        "Mobile App",
+        "Creator Platform",
+        "Community",
+        "Multi-Guest Video Chat",
+        "Audio Live Rooms",
+        "In-App Purchases",
         "Live Streams",
         "Go Live",
         "Multi-Guest Live",
@@ -4964,14 +4977,6 @@ export const siteContent: SiteContent = {
       "title": "Chess - Play & Learn Online (Orem, Utah)",
       "description": "Chess - Play & Learn Online is a mobile chess app built to help users play online, solve puzzles, learn strategy, train with lessons, and improve through guided analysis and bot practice. I worked on real-time match flows, learning-focused gameplay systems, competitive progression experiences, and mobile-first training interactions designed to keep chess practice, online competition, and skill development smooth, engaging, and highly replayable.",
       "tags": [
-        "iOS",
-        "Android",
-        "Chess Game",
-        "Board Game",
-        "Strategy Game",
-        "Multiplayer Game",
-        "Puzzle Game",
-        "Learning App"
       ],
       "href": "https://play.google.com/store/apps/details?id=com.chess",
       "iosUrl": "https://apps.apple.com/us/app/chess-play-learn-online/id329218549",
@@ -4979,13 +4984,9 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/chessplaylearnonline.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
-        "Android",
-        "Online Multiplayer",
-        "Chess Puzzles",
-        "Bot Opponents",
-        "In-App Purchases"
+        "Android"
       ],
       "rating": 5,
       "links": [
@@ -5001,6 +5002,16 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Chess Game",
+        "Board Game",
+        "Strategy Game",
+        "Multiplayer Game",
+        "Puzzle Game",
+        "Learning App",
+        "Online Multiplayer",
+        "Chess Puzzles",
+        "Bot Opponents",
+        "In-App Purchases",
         "Online Chess",
         "Friend Challenges",
         "Tournaments",
@@ -5019,14 +5030,6 @@ export const siteContent: SiteContent = {
       "title": "Tradelands (Lower Hutt, New Zealand)",
       "description": "Tradelands is a mobile shopping app built to give trade customers fast access to their account, product catalog, in-app ordering, promotions, and delivery tracking in one streamlined experience. I worked on account-based shopping flows, product discovery interactions, order-first mobile journeys, and customer-friendly trade app experiences designed to keep purchasing, tracking, and repeat ordering simple and efficient.",
       "tags": [
-        "iOS",
-        "Android",
-        "Shopping App",
-        "Trade App",
-        "Mobile Commerce",
-        "Product Catalog",
-        "Order Management",
-        "Customer Account"
       ],
       "href": "https://play.google.com/store/apps/details?id=nz.co.colorex.app",
       "iosUrl": "https://apps.apple.com/in/app/tradelands/id6474099865",
@@ -5034,13 +5037,9 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/tradelands.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
         "Android",
-        "Account-Based Shopping",
-        "Product Search",
-        "In-App Ordering",
-        "Delivery Tracking"
       ],
       "rating": 5,
       "links": [
@@ -5056,6 +5055,16 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Shopping App",
+        "Trade App",
+        "Mobile Commerce",
+        "Product Catalog",
+        "Order Management",
+        "Customer Account",
+        "Account-Based Shopping",
+        "Product Search",
+        "In-App Ordering",
+        "Delivery Tracking",
         "Trade Account Access",
         "Online Product Range",
         "In-App Ordering",
@@ -5074,14 +5083,6 @@ export const siteContent: SiteContent = {
       "title": "Mazoom Invitations (Riyadh, Saudi Arabia)",
       "description": "Mazoom Invitations is a mobile event invitation app built to help users create, manage, and send electronic invitations with RSVP handling, entry codes, and event-location sharing in one streamlined experience. I worked on invitation-based event flows, guest-management interactions, QR-style access experiences, and mobile-first event coordination features designed to keep planning, sending, and tracking invitations simple, elegant, and efficient.",
       "tags": [
-        "iOS",
-        "Android",
-        "Event App",
-        "Invitation App",
-        "RSVP Management",
-        "Guest Management",
-        "Mobile App",
-        "Event Planning"
       ],
       "href": "https://play.google.com/store/apps/details?id=com.app.mazoom",
       "iosUrl": "https://apps.apple.com/us/app/mazoom-invitations/id1604235156",
@@ -5089,13 +5090,9 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/mazoominvitations.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
         "Android",
-        "Electronic Invitations",
-        "Guest Entry System",
-        "RSVP Flow",
-        "In-App Purchases"
       ],
       "rating": 5,
       "links": [
@@ -5111,6 +5108,16 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Event App",
+        "Invitation App",
+        "RSVP Management",
+        "Guest Management",
+        "Mobile App",
+        "Event Planning",
+        "Electronic Invitations",
+        "Guest Entry System",
+        "RSVP Flow",
+        "In-App Purchases",
         "Electronic Invitations",
         "Automatic Sending",
         "Entry Code",
@@ -5129,14 +5136,6 @@ export const siteContent: SiteContent = {
       "title": "MemoNeet: Neet Revision App (Chennai, India)",
       "description": "MemoNeet is a mobile education app built to help NEET aspirants revise NCERT content, practice question-based learning, analyze mistakes, and improve through AI-supported revision workflows. I worked on revision-first study flows, test-series interactions, microtopic learning experiences, and mobile-first exam preparation features designed to keep practice, recall, and self-evaluation structured, engaging, and highly effective.",
       "tags": [
-        "iOS",
-        "Android",
-        "Education App",
-        "NEET Prep",
-        "Exam Preparation",
-        "Learning App",
-        "Test Series",
-        "Study App"
       ],
       "href": "https://play.google.com/store/apps/details?id=com.adithya.memoneet",
       "iosUrl": "https://apps.apple.com/in/app/memoneet-neet-revision-app/id1664948488",
@@ -5144,13 +5143,9 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/memoneet.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
         "Android",
-        "AI-Based Revision",
-        "Mock Test Experience",
-        "Offline Learning",
-        "In-App Purchases"
       ],
       "rating": 5,
       "links": [
@@ -5166,6 +5161,16 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+                "Education App",
+        "NEET Prep",
+        "Exam Preparation",
+        "Learning App",
+        "Test Series",
+        "Study App",
+        "AI-Based Revision",
+        "Mock Test Experience",
+        "Offline Learning",
+        "In-App Purchases",
         "Line by Line NCERT",
         "Brahmastra Test Series",
         "Part Tests",
@@ -5184,14 +5189,6 @@ export const siteContent: SiteContent = {
       "title": "SUGO: Voice Chat Party (Hong Kong)",
       "description": "SUGO is a mobile social and voice chat app built to help users join party rooms, connect through voice and video, share moments, and interact with others through gifts, chats, and live social features. I worked on voice-room interaction flows, creator-friendly social engagement experiences, real-time communication features, and mobile-first community interactions designed to keep chatting, gifting, and user participation smooth, engaging, and highly scalable.",
       "tags": [
-        "iOS",
-        "Android",
-        "Social App",
-        "Voice Chat",
-        "Video Chat",
-        "Live Chat",
-        "Mobile App",
-        "Community"
       ],
       "href": "https://play.google.com/store/apps/details?id=com.voicemaker.android&hl=en",
       "iosUrl": "https://apps.apple.com/us/app/sugo-online-chat-party/id1574436604",
@@ -5199,13 +5196,9 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/sugo.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
         "Android",
-        "Voice Chat Rooms",
-        "Video Calling",
-        "Social Feed",
-        "In-App Purchases"
       ],
       "rating": 5,
       "links": [
@@ -5221,6 +5214,16 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+                "Social App",
+        "Voice Chat",
+        "Video Chat",
+        "Live Chat",
+        "Mobile App",
+        "Community",
+        "Voice Chat Rooms",
+        "Video Calling",
+        "Social Feed",
+        "In-App Purchases",
         "Voice Chat Rooms",
         "Party Rooms",
         "Video Call",
@@ -5239,14 +5242,6 @@ export const siteContent: SiteContent = {
       "title": "SubSpace-Rent Subscribe Share (Bengaluru, India)",
       "description": "SubSpace is a mobile savings and subscription-sharing app built to help users access discounted subscriptions, rent everyday items, buy gift cards, and split costs with friends through one streamlined experience. I worked on savings-first commerce flows, group-based sharing interactions, wallet-style utility features, and mobile-first transaction experiences designed to keep subscriptions, rentals, and everyday purchases simple, social, and cost-efficient.",
       "tags": [
-        "iOS",
-        "Android",
-        "Finance App",
-        "Savings App",
-        "Subscription Sharing",
-        "Rental App",
-        "Gift Cards",
-        "Mobile Commerce"
       ],
       "href": "https://play.google.com/store/apps/details?id=org.grow90.whatsub",
       "iosUrl": "https://apps.apple.com/kr/app/subspace-subscriptions/id6752988955",
@@ -5254,13 +5249,9 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/subspace.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
         "Android",
-        "Subscription Sharing",
-        "Rental Marketplace",
-        "Wallet Features",
-        "Group Cost Splitting"
       ],
       "rating": 5,
       "links": [
@@ -5276,6 +5267,16 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+                "Finance App",
+        "Savings App",
+        "Subscription Sharing",
+        "Rental App",
+        "Gift Cards",
+        "Mobile Commerce",
+        "Subscription Sharing",
+        "Rental Marketplace",
+        "Wallet Features",
+        "Group Cost Splitting",
         "Shared Subscriptions",
         "10-Minute Rentals",
         "Discounted Gift Cards",
@@ -5294,14 +5295,6 @@ export const siteContent: SiteContent = {
       "title": "REV Productions (San Diego, California)",
       "description": "REV Productions is a real estate media production platform built to help agents market listings through photography, videography, drone content, and branded property media. I worked on service-led booking flows, trust-focused visual storytelling, testimonial-driven credibility, and conversion-oriented marketing experiences designed to help realtors elevate listing presentation, increase exposure, and strengthen their personal brand.",
       "tags": [
-        "Real Estate Media",
-        "Media Production",
-        "Video Production",
-        "Photography",
-        "Drone Services",
-        "Brand Marketing",
-        "Lead Generation",
-        "Visual Content"
       ],
       "href": "https://www.revvideoproductions.com/",
       "rating": 5,
@@ -5311,15 +5304,27 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/revproductions.png",
-      "stackTags": [
+      "skillTags": [
+        "React",
+        "Next.js",
+        "Three.js",
+        "LiteSpeed"
+      ],
+      "detailTags": [
+        "Real Estate Media",
+        "Media Production",
+        "Video Production",
+        "Photography",
+        "Drone Services",
+        "Brand Marketing",
+        "Lead Generation",
+        "Visual Content",
         "Service Booking Platform",
         "Real Estate Media UX",
         "Visual Portfolio Presentation",
         "Testimonial-Driven Trust Design",
         "Conversion-Focused Service Website",
-        "Brand-Led Marketing Experience"
-      ],
-      "detailTags": [
+        "Brand-Led Marketing Experience",
         "Real Estate Photography",
         "Real Estate Videography",
         "Drone Footage",
@@ -5342,14 +5347,6 @@ export const siteContent: SiteContent = {
       "title": "Live Free Armory (Palm Bay, Florida)",
       "description": "Live Free Armory is a firearms manufacturing and e-commerce platform focused on branded pistols, rifles, components, and customer support resources through a direct-to-consumer and dealer-oriented web experience. I worked on presenting product-led catalog flows, trust-focused manufacturing messaging, dealer and customer support journeys, and conversion-oriented commerce interactions designed to support product discovery, brand credibility, and post-purchase service access.",
       "tags": [
-        "Firearms Brand",
-        "E-Commerce",
-        "Manufacturing Platform",
-        "Retail Catalog",
-        "Dealer Support",
-        "Product Support",
-        "Direct-to-Consumer",
-        "Industrial Brand"
       ],
       "href": "https://livefreearmory.com/",
       "rating": 5,
@@ -5359,15 +5356,29 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/livefreearmory.png",
-      "stackTags": [
+      "skillTags": [
+        "Vue.js",
+        "reCAPTCHA",
+        "GA4",
+        "Facebook Pixel",
+        "Google Tag Manager",
+        "HSTS"
+      ],
+      "detailTags": [
+        "Firearms Brand",
+        "E-Commerce",
+        "Manufacturing Platform",
+        "Retail Catalog",
+        "Dealer Support",
+        "Product Support",
+        "Direct-to-Consumer",
+        "Industrial Brand",
         "Product Catalog Platform",
         "Direct-to-Consumer Commerce",
         "Dealer-Focused Web Experience",
         "Support Resource Architecture",
         "Trust-Focused Brand Presentation",
-        "Conversion-Oriented Product Discovery"
-      ],
-      "detailTags": [
+        "Conversion-Oriented Product Discovery",
         "Pistols",
         "Rifles",
         "Accessories",
@@ -5392,24 +5403,33 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/mdclinix.png",
       "href": "https://www.mdclinix.us",
       "tags": [
-        "diagnostics",
-        "and patient care services",
-        "designing a clean",
-        "simplified appointment scheduling",
-        "Google Maps",
-        "user-friendly design. 2025",
-        "Web Experience"
       ],
       "categories": [
         "Health",
         "Hospitality",
         "Business"
       ],
-      "stackTags": [
-        "Web Platform",
-        "Responsive UI"
+      "skillTags": [
+        "UI/UX",
+        "WordPress",
+        "Elementor",
+        "Hello theme",
+        "Nginx/LiteSpeed",
+        "Cloudflare CDN",
+        "Chart.js",
+        "HSTS",
+        "Contact Form 7"
       ],
       "detailTags": [
+        "diagnostics",
+        "and patient care services",
+        "designing a clean",
+        "simplified appointment scheduling",
+        "Google Maps",
+        "user-friendly design. 2025",
+        "Web Experience",
+        "Web Platform",
+        "Responsive UI",
         "diagnostics",
         "and patient care services",
         "designing a clean",
@@ -5445,7 +5465,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/lucaliving.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Home & Lifestyle Retail UX",
@@ -5491,7 +5511,7 @@ export const siteContent: SiteContent = {
         "Mobile"
       ],
       "image": "/assets/projects/wordswithfriends.png",
-      "stackTags": [
+      "skillTags": [
         "iOS",
         "Android",
         "Online Multiplayer",
@@ -5548,7 +5568,7 @@ export const siteContent: SiteContent = {
       "Desktop/Enterprise Software"
     ],
     "image": "/assets/projects/atlaslaravel.png",
-    "stackTags": [
+    "skillTags": [
       "Business Directory Platform",
       "Listing Management UX",
       "Multi-Role Portal Experience",
@@ -5591,7 +5611,7 @@ export const siteContent: SiteContent = {
         "Themes",
         "E-commerce"
       ],
-      "stackTags": [
+      "skillTags": [
         "Shopify",
         "Reference",
         "Web3"
@@ -5634,7 +5654,7 @@ export const siteContent: SiteContent = {
         "Themes",
         "Web Apps"
       ],
-      "stackTags": [
+      "skillTags": [
         "Reference",
         "Web Platform",
         "Responsive UI"
@@ -5676,7 +5696,7 @@ export const siteContent: SiteContent = {
         "Themes",
         "E-commerce"
       ],
-      "stackTags": [
+      "skillTags": [
         "Shopify",
         "Visa",
         "Paypal",
@@ -5724,7 +5744,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/porsche.png",
-      "stackTags": [
+      "skillTags": [
         "Automotive Brand Website",
         "Model Discovery Experience",
         "Configurator-Led UX",
@@ -5772,7 +5792,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/covertinstruments.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Product Catalog UX",
         "Training Gear Merchandising",
@@ -5820,7 +5840,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/mujrevizak.png",
-      "stackTags": [
+      "skillTags": [
         "B2B Service Platform",
         "Quote-Driven UX",
         "Compliance Service Architecture",
@@ -5868,7 +5888,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/hanyelevate.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Fashion Retail UX",
@@ -5916,7 +5936,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/wholesalersonline.png",
-      "stackTags": [
+      "skillTags": [
         "Wholesale E-Commerce Platform",
         "B2B Product Catalog UX",
         "Category-Driven Marketplace",
@@ -5964,7 +5984,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/albionshirecardiagnostics.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Vehicle-Specific Product Navigation",
@@ -6012,7 +6032,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/backcountrydigital.png",
-      "stackTags": [
+      "skillTags": [
         "Agency Service Website",
         "E-Commerce Growth Strategy",
         "Lead-Generation UX",
@@ -6060,7 +6080,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/goldcoastmackay.png",
-      "stackTags": [
+      "skillTags": [
         "Event Information Platform",
         "Race Entry Flow",
         "Live Tracker Experience",
@@ -6108,7 +6128,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/sundayredgolf.png",
-      "stackTags": [
+      "skillTags": [
         "Community-Led Web Platform",
         "Event Discovery UX",
         "Content-Driven Engagement",
@@ -6156,7 +6176,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/gladiatorboost.png",
-      "stackTags": [
+      "skillTags": [
         "Service Marketplace Platform",
         "Game-Specific Product Catalog",
         "Category-Driven Discovery",
@@ -6204,7 +6224,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/volodarka.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Menswear Retail UX",
@@ -6252,7 +6272,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/elvisvantomato.png",
-      "stackTags": [
+      "skillTags": [
         "Studio Service Website",
         "Audio Production UX",
         "Commercial Recording Presentation",
@@ -6300,7 +6320,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/terraliving.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Collection-Driven Storefront",
         "Visual Product Storytelling",
@@ -6348,7 +6368,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/metensolutions.png",
-      "stackTags": [
+      "skillTags": [
         "Energy Services Platform",
         "AI-Driven Analytics UX",
         "Forecasting & Optimization Workflows",
@@ -6396,7 +6416,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/teacherink.png",
-      "stackTags": [
+      "skillTags": [
         "Learning Platform",
         "Programme Discovery UX",
         "Resource Library Experience",
@@ -6444,7 +6464,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/hipcamp.png",
-      "stackTags": [
+      "skillTags": [
         "Booking Marketplace Platform",
         "Map-Based Discovery UX",
         "Review-Driven Trust Design",
@@ -6492,7 +6512,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/iamai.png",
-      "stackTags": [
+      "skillTags": [
         "AI Learning Platform",
         "Tutor CRM",
         "Student Progress Tracking",
@@ -6540,7 +6560,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/triyana.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Jewellery Retail UX",
@@ -6588,7 +6608,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/barafdesserts.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Menu-Driven Storefront",
         "Food Retail UX",
@@ -6636,7 +6656,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/myplates.png",
-      "stackTags": [
+      "skillTags": [
         "Marketplace UX",
         "Listing Management Flow",
         "Seller Onboarding",
@@ -6684,7 +6704,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/turbulent.png",
-      "stackTags": [
+      "skillTags": [
         "Agency Website",
         "Digital Product Positioning",
         "Creative Service Presentation",
@@ -6732,7 +6752,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/likesio.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Multi-Platform Service Catalog",
         "Account-Based Purchase Flow",
@@ -6780,7 +6800,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/salesaida.png",
-      "stackTags": [
+      "skillTags": [
         "Real Estate Landing Page",
         "Lead Capture UX",
         "Luxury Property Presentation",
@@ -6828,7 +6848,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/fotoboxx.png",
-      "stackTags": [
+      "skillTags": [
         "B2B Service Website",
         "Exhibition Stand Presentation",
         "Project-Led Service Architecture",
@@ -6876,7 +6896,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/mawelle.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Fashion Retail UX",
@@ -6924,7 +6944,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/stampli.png",
-      "stackTags": [
+      "skillTags": [
         "Enterprise SaaS Platform",
         "Module-Led Product UX",
         "ERP-Aligned Workflow Design",
@@ -6972,7 +6992,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/scdealer.png",
-      "stackTags": [
+      "skillTags": [
         "Automotive F&I Platform",
         "Dealer Program UX",
         "Product-Led Service Architecture",
@@ -7020,7 +7040,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/moonworks.png",
-      "stackTags": [
+      "skillTags": [
         "Agency Website",
         "Portfolio Presentation",
         "Service-Led UX",
@@ -7068,7 +7088,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/las.png",
-      "stackTags": [
+      "skillTags": [
         "Luxury Booking Platform",
         "Category-Driven Discovery",
         "Editorial Travel Storytelling",
@@ -7116,7 +7136,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/juwelierwagner.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Luxury Storefront UX",
         "Appointment-Driven Shopping",
@@ -7164,7 +7184,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/virtualfi.png",
-      "stackTags": [
+      "skillTags": [
         "Automotive Retail Platform",
         "Omnichannel Deal Flow UX",
         "Dealer Workflow Management",
@@ -7181,7 +7201,7 @@ export const siteContent: SiteContent = {
         "Remote F&I",
         "Documents & E-Signature",
         "Finance Management",
-        "Vehicle Delivery",
+        "Delivery",
         "vPortal",
         "vMenu",
         "vRetail",
@@ -7212,7 +7232,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/thehomesteadberry.png",
-      "stackTags": [
+      "skillTags": [
         "Hospitality Booking Platform",
         "Boutique Stay Presentation",
         "Wedding Venue UX",
@@ -7260,7 +7280,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/maybecyprus.png",
-      "stackTags": [
+      "skillTags": [
         "Property Discovery Platform",
         "Buyer Guidance UX",
         "Relocation-Focused Positioning",
@@ -7308,7 +7328,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/pactflow.png",
-      "stackTags": [
+      "skillTags": [
         "Freelancer Workflow Platform",
         "Contract & Invoice Management",
         "Stripe Payment Flow",
@@ -7351,7 +7371,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/floorland.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Filter-Driven Storefront",
         "Category-Based Shopping",
@@ -7399,7 +7419,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/gludvin.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Event-Led Brand Experience",
@@ -7447,7 +7467,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/vegamar.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Wine Retail UX",
@@ -7495,7 +7515,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/thescentstories.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Fragrance Discovery UX",
@@ -7543,7 +7563,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/showaiterdelights.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Food Retail UX",
@@ -7591,7 +7611,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/jepcimport.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Automotive Retail UX",
@@ -7639,7 +7659,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/arabianhunter.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Outdoor Retail UX",
@@ -7687,7 +7707,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/loughercontemporary.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Artist-Led Storefront",
         "Premium Art Retail UX",
@@ -7735,7 +7755,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/nextdooragency.png",
-      "stackTags": [
+      "skillTags": [
         "Real Estate Website",
         "Commune-Based Property Discovery",
         "Lead Capture UX",
@@ -7783,7 +7803,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/idealofsweden.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Fashion-Tech Retail UX",
@@ -7831,7 +7851,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/larkfunding.png",
-      "stackTags": [
+      "skillTags": [
         "Trader Evaluation Platform",
         "Challenge-Based Onboarding",
         "Payout Workflow UX",
@@ -7879,7 +7899,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/dolinskigroup.png",
-      "stackTags": [
+      "skillTags": [
         "Real Estate Website",
         "Service-Led Client UX",
         "Trust-Focused Property Guidance",
@@ -7927,7 +7947,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/pureliteelectrical.png",
-      "stackTags": [
+      "skillTags": [
         "Service Booking Website",
         "Emergency Service UX",
         "Trust-Focused Business Presentation",
@@ -7975,7 +7995,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/laborsolutionservices.png",
-      "stackTags": [
+      "skillTags": [
         "Service Booking Website",
         "Quote-Driven UX",
         "Staffing & Cleaning Service Flow",
@@ -8023,7 +8043,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/arealhomeaway.png",
-      "stackTags": [
+      "skillTags": [
         "Hospitality Booking Platform",
         "Property Discovery UX",
         "Availability Search",
@@ -8071,7 +8091,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/buggydubrovnik.png",
-      "stackTags": [
+      "skillTags": [
         "Booking Platform",
         "Tour Discovery UX",
         "Pricing-Led Conversion Flow",
@@ -8119,7 +8139,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/octoro.png",
-      "stackTags": [
+      "skillTags": [
         "Bespoke Software Platform",
         "Service-Led Business UX",
         "Trust-Focused Testimonial Design",
@@ -8167,7 +8187,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/signagecrafts.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Storefront",
         "Culture-Driven Brand Website",
         "Product Collection Navigation",
@@ -8199,14 +8219,6 @@ export const siteContent: SiteContent = {
       "title": "2Seasons (Abu Dhabi, UAE)",
       "description": "2Seasons is an e-commerce platform focused on personalized bags, luggage, and lifestyle accessories in the UAE. I worked on presenting a product-led shopping experience built around customization, travel essentials, gifting, and direct customer inquiries, with clear category navigation, brand storytelling, and conversion-focused support flows for retail, franchise, and B2B interest.",
       "tags": [
-        "E-Commerce",
-        "Personalized Products",
-        "Travel Accessories",
-        "Luggage",
-        "Handbags",
-        "Gift Store",
-        "Direct-to-Consumer",
-        "B2B Inquiries"
       ],
       "href": "https://2seasons.ae/",
       "rating": 5,
@@ -8216,17 +8228,25 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/2seasons.png",
-      "stackTags": [
+      "skillTags": [
         "Shopify",
         "Liquid",
+        "B2B"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Personalized Products",
+        "Travel Accessories",
+        "Luggage",
+        "Handbags",
+        "Gift Store",
+        "Direct-to-Consumer",
         "E-Commerce Storefront",
         "Personalized Product UX",
         "Product Collection Navigation",
         "Travel & Gift Shopping Flow",
         "Brand Storytelling Website",
-        "Conversion-Focused Support Flow"
-      ],
-      "detailTags": [
+        "Conversion-Focused Support Flow",
         "Personalized Bags",
         "Customized Luggage",
         "Weekend Bags",
@@ -8269,7 +8289,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/one8.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Storefront",
         "Culture-Led Fashion Branding",
         "Collection-Driven Merchandising",
@@ -8317,7 +8337,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/naturance.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Storefront",
         "Health-Focused Brand Website",
         "Product Collection Navigation",
@@ -8365,7 +8385,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/sueno-tattoo.png",
-      "stackTags": [
+      "skillTags": [
         "Service-Led Studio Website",
         "Artist Portfolio Presentation",
         "Consultation-Focused Booking Flow",
@@ -8415,7 +8435,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/craydl.png",
-      "stackTags": [
+      "skillTags": [
         "Builder-First Service Platform",
         "Digital Twin Workflow Presentation",
         "BIM Coordination Website",
@@ -8476,7 +8496,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/top-music-studio.png",
-      "stackTags": [
+      "skillTags": [
         "Education Service Website",
         "Lesson Program Presentation",
         "Teacher Resource Platform",
@@ -8528,7 +8548,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/onley-visuals.png",
-      "stackTags": [
+      "skillTags": [
         "Service-Led Media Website",
         "Real Estate Marketing Platform",
         "Portfolio-Driven Presentation",
@@ -8579,7 +8599,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/bosco-monte.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Storefront",
         "Product-Led Brand Website",
         "Production Transparency UX",
@@ -8630,7 +8650,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/siani.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Storefront",
         "Wellness Brand Website",
         "Product-Led Skincare UX",
@@ -8678,7 +8698,7 @@ export const siteContent: SiteContent = {
         "Web"
       ],
       "image": "/assets/projects/look-whos-outdoors.png",
-      "stackTags": [
+      "skillTags": [
         "Mobile-First Platform",
         "Event Discovery Experience",
         "Multivendor Marketplace UX",
@@ -8726,7 +8746,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/az-living-spaces.png",
-      "stackTags": [
+      "skillTags": [
         "Furniture E-Commerce Platform",
         "Interiors Service Website",
         "Catalog-Driven Product Navigation",
@@ -8776,7 +8796,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/peptana.png",
-      "stackTags": [
+      "skillTags": [
         "Scientific Brand Website",
         "Trust-Focused Verification Messaging",
         "Landing Page Experience",
@@ -8815,7 +8835,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/ceremony-coffee.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Storefront",
         "Subscription Commerce UX",
         "Multi-Location Cafe Website",
@@ -8866,7 +8886,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/dogpatch-labs.png",
-      "stackTags": [
+      "skillTags": [
         "Startup Ecosystem Platform",
         "Coworking Membership UX",
         "Community & Events Website",
@@ -8914,7 +8934,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/lamotion.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Storefront",
         "Emotion-Led Brand Website",
         "Message-Driven Product Positioning",
@@ -8965,7 +8985,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/clive-westcott-photography.png",
-      "stackTags": [
+      "skillTags": [
         "Service-Led Personal Brand Website",
         "Photography Portfolio Presentation",
         "Local Service Area UX",
@@ -9020,7 +9040,7 @@ export const siteContent: SiteContent = {
         "Desktop/Enterprise Software"
       ],
       "image": "/assets/projects/cruise-insurance-quotes.png",
-      "stackTags": [
+      "skillTags": [
         "Insurance Quote Platform",
         "Service-Led Comparison Website",
         "Destination-Based Quote Navigation",
@@ -9071,7 +9091,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/originalis.png",
-      "stackTags": [
+      "skillTags": [
         "Online Art Gallery",
         "Curated Artwork Discovery",
         "Artist Showcase Platform",
@@ -9116,7 +9136,7 @@ export const siteContent: SiteContent = {
         "Security/QA"
       ],
       "image": "/assets/projects/b10value.png",
-      "stackTags": [
+      "skillTags": [
         "Industrial Consultancy Website",
         "Compliance-Focused Service Platform",
         "Technical Service Navigation",
@@ -9167,7 +9187,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/lulus.png",
-      "stackTags": [
+      "skillTags": [
         "E-Commerce Storefront",
         "Occasion-Based Shopping UX",
         "Category-Driven Product Navigation",
@@ -9221,7 +9241,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/mango.png",
-      "stackTags": [
+      "skillTags": [
         "Multi-Category Fashion Storefront",
         "Omnichannel Retail Experience",
         "Collection-Based Product Navigation",
@@ -9276,7 +9296,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/ljosland-optikk.png",
-      "stackTags": [
+      "skillTags": [
         "Service-Led Retail Website",
         "Optical Storefront UX",
         "Eye Exam Booking Flow",
@@ -9327,7 +9347,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/vagle-optikk.png",
-      "stackTags": [
+      "skillTags": [
         "Service-Led Retail Website",
         "Optical Storefront UX",
         "Appointment Booking Flow",
@@ -9378,7 +9398,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/optiker-g-krogh.png",
-      "stackTags": [
+      "skillTags": [
         "Service-Led Retail Website",
         "Multi-Location Optician UX",
         "Eye Exam Booking Flow",
@@ -9437,7 +9457,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/havblikk-optikk.png",
-      "stackTags": [
+      "skillTags": [
         "Service-Led Retail Website",
         "Optical Storefront UX",
         "Appointment Booking Flow",
@@ -9490,7 +9510,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/nyttsyn.png",
-      "stackTags": [
+      "skillTags": [
         "Service-Led Healthcare Website",
         "Appointment Booking Flow",
         "Holistic Vision Care UX",
@@ -9543,7 +9563,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/optikkhuset.png",
-      "stackTags": [
+      "skillTags": [
         "Service-Led Retail Website",
         "Optical Storefront UX",
         "Appointment Booking Flow",
@@ -9598,7 +9618,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/boler-synssenter.png",
-      "stackTags": [
+      "skillTags": [
         "Service-Led Retail Website",
         "Optical Storefront UX",
         "Appointment Booking Flow",
@@ -9653,7 +9673,7 @@ export const siteContent: SiteContent = {
         "Blockchain/Crypto"
       ],
       "image": "/assets/projects/fluxbeam-token-creator.png",
-      "stackTags": [
+      "skillTags": [
         "Solana Token Creation Tool",
         "Wallet-Connected Web App",
         "Self-Serve Crypto Utility",
@@ -9705,7 +9725,7 @@ export const siteContent: SiteContent = {
         "Web"
       ],
       "image": "/assets/projects/betthrob.png",
-      "stackTags": [
+      "skillTags": [
         "Betting Platform",
         "Sportsbook UX",
         "Casino Navigation",
@@ -9744,7 +9764,7 @@ export const siteContent: SiteContent = {
         "Blockchain/Crypto"
       ],
       "image": "/assets/projects/dexlab.png",
-      "stackTags": [
+      "skillTags": [
         "Solana Token Platform",
         "No-Code Token Creation UX",
         "Swap & Liquidity Interface",
@@ -9791,7 +9811,7 @@ export const siteContent: SiteContent = {
         "Web"
       ],
       "image": "/assets/projects/hattrick247.png",
-      "stackTags": [
+      "skillTags": [
         "Betting Platform",
         "Sportsbook UX",
         "In-Play Betting Navigation",
@@ -9830,7 +9850,7 @@ export const siteContent: SiteContent = {
         "E-commerce",
         "Business"
       ],
-      "stackTags": [
+      "skillTags": [
         "Reference",
         "Web Storefront",
         "Responsive UI"
@@ -9879,7 +9899,7 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/go-ape.png",
-      "stackTags": [
+      "skillTags": [
         "Adventure Booking Platform",
         "Location-Based Experience Discovery",
         "Activity-Led Service Website",
@@ -9917,14 +9937,6 @@ export const siteContent: SiteContent = {
       "title": "Flip Out (United Kingdom)",
       "description": "Flip Out is a multi-location indoor adventure park platform focused on trampoline attractions, family entertainment, parties, and event-driven bookings across the UK. I worked on presenting an activity-led leisure brand experience, highlighting attraction discovery, park-location browsing, party and event journeys, and conversion-focused booking flows that help families, groups, and casual visitors find and book adventure experiences with confidence.",
       "tags": [
-        "Adventure Parks",
-        "Trampoline Parks",
-        "Family Entertainment",
-        "Indoor Activities",
-        "Parties & Events",
-        "Multi-Location Brand",
-        "Activity Booking",
-        "Leisure Platform"
       ],
       "href": "https://www.flipout.co.uk/",
       "rating": 5,
@@ -9934,15 +9946,26 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/flip-out.png",
-      "stackTags": [
+      "skillTags": [
+        "Shopify",
+        "HubSpot",
+        "CRM",
+      ],
+      "detailTags": [
+        "Adventure Parks",
+        "Trampoline Parks",
+        "Family Entertainment",
+        "Indoor Activities",
+        "Parties & Events",
+        "Multi-Location Brand",
+        "Activity Booking",
+        "Leisure Platform",
         "Multi-Location Leisure Platform",
         "Activity-Led Booking UX",
         "Attraction Discovery Website",
         "Party & Event Booking Flow",
         "Location-Based User Journey",
-        "Family Entertainment Brand Experience"
-      ],
-      "detailTags": [
+        "Family Entertainment Brand Experience",
         "Indoor Adventure Parks",
         "Trampolines",
         "Ninja Tag",
@@ -9968,68 +9991,9 @@ export const siteContent: SiteContent = {
       "developmentDate": "2025"
     },
     {
-      "title": "Interpret (Global)",
-      "description": "Interpret is a global consumer insights and research platform focused on understanding how people engage with play, media, technology, and entertainment. I worked on presenting a research-led brand experience, highlighting sector expertise, custom and syndicated insight offerings, advanced UX and behavioral research capabilities, and trust-focused service flows that help brands make smarter product, content, and market decisions.",
-      "tags": [
-        "Consumer Insights",
-        "Market Research",
-        "UX Research",
-        "Quantitative Research",
-        "Qualitative Research",
-        "Strategic Consulting",
-        "Gaming Research",
-        "Media Analytics"
-      ],
-      "href": "https://interpret.la/",
-      "rating": 5,
-      "badge": "Consumer Insights",
-      "categories": [
-        "Web",
-        "AI/Data"
-      ],
-      "image": "/assets/projects/interpret.png",
-      "stackTags": [
-        "Research-Led Corporate Website",
-        "Consumer Insights Platform",
-        "Sector-Focused Expertise Presentation",
-        "Syndicated & Bespoke Services Positioning",
-        "Global Multi-Office Brand Experience",
-        "Trust-Focused B2B Lead Flow"
-      ],
-      "detailTags": [
-        "Gaming",
-        "Entertainment",
-        "Consumer Tech",
-        "Sports",
-        "Social Media",
-        "Toys",
-        "UX Research",
-        "Quantitative Research",
-        "Qualitative Research",
-        "Strategic Consulting",
-        "New Media Measure",
-        "Good Gamer Group",
-        "Culver City Lab",
-        "Dallas Lab",
-        "Global Offices",
-        "LinkedIn",
-        "Facebook",
-        "X"
-      ],
-      "developmentDate": "2025"
-    },
-    {
       "title": "Social Coffee Roasters (Richmond Hill, Ontario, Canada)",
       "description": "Social Coffee Roasters is a coffee and tea e-commerce platform focused on fresh-roasted coffee, loose-leaf tea, and brewing essentials in Canada. I worked on presenting a product-led brand experience, highlighting signature blends, single-origin coffees, tea collections, brewing education, and wholesale support through a clean direct-to-consumer shopping flow.",
       "tags": [
-        "E-Commerce",
-        "Coffee Roaster",
-        "Tea Store",
-        "Fresh-Roasted Coffee",
-        "Loose Leaf Tea",
-        "Brewing Essentials",
-        "Wholesale Coffee",
-        "Direct-to-Consumer"
       ],
       "href": "https://socialcoffee.com/",
       "rating": 5,
@@ -10039,15 +10003,28 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/social-coffee.png",
-      "stackTags": [
+      "skillTags": [
+        "Shopify",
+        "React",
+        "Remix",
+        "CLoudflare",
+        "PayPal"
+      ],
+      "detailTags": [
         "E-Commerce Storefront",
         "Coffee Roaster Brand Website",
         "Tea & Essentials Product Navigation",
         "Wholesale Support Flow",
         "Education-Driven Product Experience",
-        "Direct-to-Consumer Shopping UX"
-      ],
-      "detailTags": [
+        "Direct-to-Consumer Shopping UX",
+        "E-Commerce",
+        "Coffee Roaster",
+        "Tea Store",
+        "Fresh-Roasted Coffee",
+        "Loose Leaf Tea",
+        "Brewing Essentials",
+        "Wholesale Coffee",
+        "Direct-to-Consumer",
         "Signature Blends",
         "Single Origin Coffee",
         "Decaf Collection",
@@ -10078,14 +10055,7 @@ export const siteContent: SiteContent = {
       "title": "Collezione Elio (Australia)",
       "description": "Collezione Elio is an Australian menswear platform focused on made-to-measure business attire, bespoke shirting, and personalized tailoring services. I worked on presenting a service-led fashion experience, highlighting custom suits, shirts, accessories, and a convenience-driven client journey built around personal consultations, fabric selection, measurements, and trust-focused testimonial content.",
       "tags": [
-        "Menswear",
-        "Made to Measure",
-        "Bespoke Shirts",
-        "Tailoring",
-        "Business Attire",
-        "Accessories",
-        "Personal Styling",
-        "Lead Generation"
+
       ],
       "href": "http://elioclothing.com/",
       "rating": 5,
@@ -10095,33 +10065,31 @@ export const siteContent: SiteContent = {
         "Design/3D/Multimedia"
       ],
       "image": "/assets/projects/collezione-elio.png",
-      "stackTags": [
-        "Service-Led Menswear Website",
-        "Made-to-Measure Tailoring UX",
-        "Personal Consultation Flow",
-        "Trust-Focused Testimonial Design",
-        "Product & Accessory Catalog",
-        "Convenience-Driven Client Journey"
+      "skillTags": [
+        "Wordpress",
+        "Woocommerce",
+        "OpenSSL"
       ],
       "detailTags": [
-        "Made to Measure Suits",
-        "Made to Measure Shirts",
-        "Bespoke Shirts",
-        "Off the Rack Suits",
-        "Off the Rack Shirts",
-        "Ties",
-        "Belts",
-        "Pocket Hankies",
-        "Gift Vouchers",
-        "Personal Tailoring Service",
-        "Fabric Selection",
-        "Measurement Service",
-        "Client Testimonials",
-        "Mobile Contact",
-        "Australia",
-        "Sydney History",
-        "Bronte Boutique",
-        "Sydney CBD Flagship"
+        "Menswear Shop",
+        "Suit",
+        "Shirt",
+        "Bespoke",
+        "Tie",
+        "Belt",
+        "Hanky",
+        "Voucher",
+        "Tailoring",
+        "Fabric",
+        "Measurement",
+        "Testimonial",
+        "Menswear",
+        "Styling",
+        "Accessory",
+        "Consultation",
+        "Product",
+        "Catalog",
+        "Journey"
       ],
       "developmentDate": "2025"
     }

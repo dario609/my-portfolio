@@ -13,7 +13,7 @@ The existing `href` and `tags` fields still work, so older entries do not need t
   categories: ["Mobile", "Business"],
 
   detailTags: ["Travel", "Booking", "Mobile App"],
-  stackTags: ["React Native", "TypeScript", "Firebase", "Google Maps"],
+  skillTags: ["React Native", "TypeScript", "Firebase", "Google Maps"],
   overview: "Built a cross-platform travel app with live itinerary sync, route previews, and booking steps.",
   developmentDate: "Mar 2024",
   details: [
@@ -42,7 +42,7 @@ The existing `href` and `tags` fields still work, so older entries do not need t
 - If `links` exists, the card renders one button for each valid URL.
 - If there is no `href` and no valid `links`, no link button is shown.
 - `detailTags` are used for the detail-category filter.
-- `stackTags` are used for the core-tech filter.
+- `skillTags` are used for the core-tech filter.
 - The `More` button expands `overview`, `details`, and the full tag groups.
 - `developmentDate` is optional. Use short values like `Mar 2024`, `Oct 2021`, or `Q4 2023` to keep the card compact.
 - `rating` is optional. Use any value from `0.5` to `5` in half-step increments, or omit it entirely when no stars should be shown.

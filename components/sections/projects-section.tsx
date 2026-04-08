@@ -96,7 +96,7 @@ const TAG_ALIASES: Record<string, string> = {
   android: "Android",
 };
 
-const projectTagGroupsCache = new WeakMap<Project, { stackTags: string[]; detailTags: string[] }>();
+const projectTagGroupsCache = new WeakMap<Project, { skillTags: string[]; detailTags: string[] }>();
 const projectSearchTextCache = new WeakMap<Project, string>();
 const projectFilterSearchTextCache = new WeakMap<Project, string>();
 const projectSearchableSkillsCache = new WeakMap<Project, string[]>();
@@ -256,7 +256,7 @@ function getProjectClassificationContext(project: Project): ProjectClassificatio
     project.title,
     ...(project.tags ?? []),
     ...(project.categories ?? []),
-    ...(project.stackTags ?? []),
+    ...(project.skillTags ?? []),
     ...(project.detailTags ?? []),
     project.badge ?? "",
     project.href ?? "",
@@ -289,7 +289,7 @@ function getProjectClassificationContext(project: Project): ProjectClassificatio
       hasCategory("automation", "automation-devops") ||
       badgeValue === "automation" ||
       hasSignal(/workflow automation|\bautomation\b|\bmake\b|\bn8n\b|\bzapier\b|\bwebhook\b|crm sync|etl|data pipeline|ticket routing|order processing|ci\/cd|devops|deployment pipeline|monitoring & alert|alert system/),
-    isShopifyEntry: hasSignal(/shopify/) || (project.stackTags ?? []).some((tag) => /shopify/i.test(tag)),
+    isShopifyEntry: hasSignal(/shopify/) || (project.skillTags ?? []).some((tag) => /shopify/i.test(tag)),
     isBlockchainEntry: hasSignal(/dao|defi|wallet|crypto|token|staking|solana|ethereum|blockchain|on-chain|nft|launchpad|pumpfun|dex\b|arbitrage|sniper bot|memecoin|web3/),
     isGameOrVrEntry: hasCategory("gaming", "game-ar-vr") || hasSignal(/metaverse|webxr|social vr|virtual world|resonite|somnium|imvu|vr platform|ar experience|immersive|3d|multiplayer game|gaming|unity sdk/),
     isAiEntry:
@@ -494,7 +494,7 @@ function getCleanLegacyTags(project: Project) {
   return uniqueTags(((project.tags ?? []) as string[]).filter(isFilterableTag).map(normalizeTag));
 }
 
-function getFallbackStackTags(project: Project, legacyTags: string[]) {
+function getFallbackskillTags(project: Project, legacyTags: string[]) {
   const categorySet = new Set(getProjectNormalizedCategoryIds(project));
   const fallback: string[] = [];
 
@@ -545,23 +545,23 @@ function getProjectTagGroups(project: Project) {
 
   const legacyTags = getCleanLegacyTags(project);
 
-  const explicitStackTags = uniqueTags(
-    ((project.stackTags ?? []) as string[]).filter(isFilterableTag).map(normalizeTag),
+  const explicitskillTags = uniqueTags(
+    ((project.skillTags ?? []) as string[]).filter(isFilterableTag).map(normalizeTag),
   );
 
   const explicitDetailTags = uniqueTags(
     ((project.detailTags ?? []) as string[]).filter(isFilterableTag).map(normalizeTag),
   );
 
-  const inferredStackTags = legacyTags.filter(isStackTag);
+  const inferredskillTags = legacyTags.filter(isStackTag);
   const inferredDetailTags = legacyTags.filter((tag) => !isStackTag(tag));
 
-  const resolvedStackTags = uniqueTags(
-    explicitStackTags.length > 0 ? [...explicitStackTags, ...inferredStackTags] : inferredStackTags,
+  const resolvedskillTags = uniqueTags(
+    explicitskillTags.length > 0 ? [...explicitskillTags, ...inferredskillTags] : inferredskillTags,
   );
 
   const resolvedTagGroups = {
-    stackTags: resolvedStackTags.length > 0 ? resolvedStackTags : getFallbackStackTags(project, legacyTags),
+    skillTags: resolvedskillTags.length > 0 ? resolvedskillTags : getFallbackskillTags(project, legacyTags),
     detailTags: uniqueTags(
       explicitDetailTags.length > 0 ? [...explicitDetailTags, ...inferredDetailTags] : inferredDetailTags,
     ),
@@ -1254,7 +1254,7 @@ function getProjectSearchableSkills(project: Project) {
     return cachedSkills;
   }
 
-  const { detailTags, stackTags } = getProjectTagGroups(project);
+  const { detailTags, skillTags } = getProjectTagGroups(project);
   const platforms = getProjectLinks(project).map((link) => link.platform ?? "");
 
   const normalizedSkills = uniqueTags(
@@ -1262,9 +1262,9 @@ function getProjectSearchableSkills(project: Project) {
       ...getProjectNormalizedCategoryLabels(project),
       ...(project.tags ?? []),
       ...(project.detailTags ?? []),
-      ...(project.stackTags ?? []),
+      ...(project.skillTags ?? []),
       ...detailTags,
-      ...stackTags,
+      ...skillTags,
       ...platforms,
       project.badge ?? "",
     ]
@@ -1282,7 +1282,7 @@ function getProjectFilterSearchText(project: Project) {
     return cachedFilterSearchText;
   }
 
-  const { detailTags, stackTags } = getProjectTagGroups(project);
+  const { detailTags, skillTags } = getProjectTagGroups(project);
   const links = getProjectLinks(project);
   const generatedProfile = inferProjectProfile(project);
 
@@ -1292,9 +1292,9 @@ function getProjectFilterSearchText(project: Project) {
     ...getProjectNormalizedCategoryLabels(project),
     ...(project.tags ?? []),
     ...(project.detailTags ?? []),
-    ...(project.stackTags ?? []),
+    ...(project.skillTags ?? []),
     ...detailTags,
-    ...stackTags,
+    ...skillTags,
     project.href ?? "",
     project.iosUrl ?? "",
     project.androidUrl ?? "",
@@ -1360,18 +1360,18 @@ function shouldOpenProjectImageFallback(project: Project, preferredMainId?: stri
 }
 
 function getProjectStackSummary(project: Project) {
-  const stackTags = getProjectTagGroups(project).stackTags;
+  const skillTags = getProjectTagGroups(project).skillTags;
 
-  if (stackTags.length >= 3) {
-    return `${stackTags[0]}, ${stackTags[1]}, and ${stackTags[2]}`;
+  if (skillTags.length >= 3) {
+    return `${skillTags[0]}, ${skillTags[1]}, and ${skillTags[2]}`;
   }
 
-  if (stackTags.length === 2) {
-    return `${stackTags[0]} and ${stackTags[1]}`;
+  if (skillTags.length === 2) {
+    return `${skillTags[0]} and ${skillTags[1]}`;
   }
 
-  if (stackTags.length === 1) {
-    return stackTags[0];
+  if (skillTags.length === 1) {
+    return skillTags[0];
   }
 
   return "the frontend and integration stack";
@@ -1777,9 +1777,9 @@ type ProjectCardViewProps = {
   activeMainCategoryId?: string;
   isLight?: boolean;
   expandedDetailTags: Record<string, boolean>;
-  expandedStackTags: Record<string, boolean>;
+  expandedskillTags: Record<string, boolean>;
   setExpandedDetailTags: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
-  setExpandedStackTags: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
+  setExpandedskillTags: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
 };
 
 function ProjectGridCard({
@@ -1787,19 +1787,19 @@ function ProjectGridCard({
   onOpen,
   onKeyDown,
   expandedDetailTags,
-  expandedStackTags,
+  expandedskillTags,
   setExpandedDetailTags,
-  setExpandedStackTags,
+  setExpandedskillTags,
   activeMainCategoryId,
   isLight = false,
 }: ProjectCardViewProps) {
-  const { detailTags, stackTags } = getProjectTagGroups(project);
+  const { detailTags, skillTags } = getProjectTagGroups(project);
   const links = getProjectLinks(project);
   const primaryLink = links[0];
   const projectCardKey = `${project.title}-${project.image}`;
-  const areStackTagsExpanded = !!expandedStackTags[projectCardKey];
-  const visibleStackTags = areStackTagsExpanded ? stackTags : stackTags.slice(0, 3);
-  const hiddenStackTagCount = Math.max(stackTags.length - 3, 0);
+  const areskillTagsExpanded = !!expandedskillTags[projectCardKey];
+  const visibleskillTags = areskillTagsExpanded ? skillTags : skillTags.slice(0, 3);
+  const hiddenStackTagCount = Math.max(skillTags.length - 3, 0);
   const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
   const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 2);
   const hiddenDetailTagCount = Math.max(detailTags.length - 2, 0);
@@ -1884,13 +1884,13 @@ function ProjectGridCard({
             </div>
           ) : null}
 
-          {visibleStackTags.length > 0 ? (
+          {visibleskillTags.length > 0 ? (
             <div className="mt-5">
               <p className={cn("mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38", isLight && "text-slate-400")}>
                 Core stack
               </p>
               <div className="flex flex-wrap gap-2">
-                {visibleStackTags.map((tag) => (
+                {visibleskillTags.map((tag) => (
                   <span
                     key={`${project.title}-stack-${tag}`}
                     className={cn("rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200", isLight && "border-teal-200/90 bg-teal-50 text-teal-700")}
@@ -1899,13 +1899,13 @@ function ProjectGridCard({
                   </span>
                 ))}
 
-                {!areStackTagsExpanded && hiddenStackTagCount > 0 ? (
+                {!areskillTagsExpanded && hiddenStackTagCount > 0 ? (
                   <button
                     type="button"
                     onClick={(event) => {
                       event.preventDefault();
                       event.stopPropagation();
-                      setExpandedStackTags((current) => ({
+                      setExpandedskillTags((current) => ({
                         ...current,
                         [projectCardKey]: true,
                       }));
@@ -1921,13 +1921,13 @@ function ProjectGridCard({
                   </button>
                 ) : null}
 
-                {areStackTagsExpanded && stackTags.length > 2 ? (
+                {areskillTagsExpanded && skillTags.length > 2 ? (
                   <button
                     type="button"
                     onClick={(event) => {
                       event.preventDefault();
                       event.stopPropagation();
-                      setExpandedStackTags((current) => ({
+                      setExpandedskillTags((current) => ({
                         ...current,
                         [projectCardKey]: false,
                       }));
@@ -2076,19 +2076,19 @@ function ProjectListCard({
   onOpen,
   onKeyDown,
   expandedDetailTags,
-  expandedStackTags,
+  expandedskillTags,
   setExpandedDetailTags,
-  setExpandedStackTags,
+  setExpandedskillTags,
   activeMainCategoryId,
   isLight = false,
 }: ProjectCardViewProps) {
-  const { detailTags, stackTags } = getProjectTagGroups(project);
+  const { detailTags, skillTags } = getProjectTagGroups(project);
   const links = getProjectLinks(project);
   const primaryLink = links[0];
   const projectCardKey = `${project.title}-${project.image}`;
-  const areStackTagsExpanded = !!expandedStackTags[projectCardKey];
-  const visibleStackTags = areStackTagsExpanded ? stackTags : stackTags.slice(0, 3);
-  const hiddenStackTagCount = Math.max(stackTags.length - 3, 0);
+  const areskillTagsExpanded = !!expandedskillTags[projectCardKey];
+  const visibleskillTags = areskillTagsExpanded ? skillTags : skillTags.slice(0, 3);
+  const hiddenStackTagCount = Math.max(skillTags.length - 3, 0);
   const areDetailTagsExpanded = !!expandedDetailTags[projectCardKey];
   const visibleDetailTags = areDetailTagsExpanded ? detailTags : detailTags.slice(0, 3);
   const hiddenDetailTagCount = Math.max(detailTags.length - 3, 0);
@@ -2171,13 +2171,13 @@ function ProjectListCard({
                   </div>
                 ) : null}
 
-                {visibleStackTags.length > 0 ? (
+                {visibleskillTags.length > 0 ? (
                   <div className={cn("rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3", isLight && "border-slate-200/90 bg-slate-50")}>
                     <p className={cn("mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/38", isLight && "text-slate-400")}>
                       Core stack
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      {visibleStackTags.map((tag) => (
+                      {visibleskillTags.map((tag) => (
                         <span
                           key={`${project.title}-list-stack-${tag}`}
                           className={cn("rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200", isLight && "border-teal-200/90 bg-teal-50 text-teal-700")}
@@ -2185,13 +2185,13 @@ function ProjectListCard({
                           {tag}
                         </span>
                       ))}
-                      {!areStackTagsExpanded && hiddenStackTagCount > 0 ? (
+                      {!areskillTagsExpanded && hiddenStackTagCount > 0 ? (
                         <button
                           type="button"
                           onClick={(event) => {
                             event.preventDefault();
                             event.stopPropagation();
-                            setExpandedStackTags((current) => ({
+                            setExpandedskillTags((current) => ({
                               ...current,
                               [projectCardKey]: true,
                             }));
@@ -2207,13 +2207,13 @@ function ProjectListCard({
                         </button>
                       ) : null}
 
-                      {areStackTagsExpanded && stackTags.length > 3 ? (
+                      {areskillTagsExpanded && skillTags.length > 3 ? (
                         <button
                           type="button"
                           onClick={(event) => {
                             event.preventDefault();
                             event.stopPropagation();
-                            setExpandedStackTags((current) => ({
+                            setExpandedskillTags((current) => ({
                               ...current,
                               [projectCardKey]: false,
                             }));
@@ -2335,7 +2335,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const [imageViewerProject, setImageViewerProject] = useState<ExtendedProject | null>(null);
   const [imageViewerZoom, setImageViewerZoom] = useState(1);
   const [expandedDetailTags, setExpandedDetailTags] = useState<Record<string, boolean>>({});
-  const [expandedStackTags, setExpandedStackTags] = useState<Record<string, boolean>>({});
+  const [expandedskillTags, setExpandedskillTags] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const rail = categoryRailRef.current;
@@ -2462,16 +2462,16 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   }, [activeCategory, activeSubcategory, baseFilteredProjects]);
 
   const availableSkillSections = useMemo(() => {
-    const coreStackTags = new Set<string>();
+    const coreskillTags = new Set<string>();
     const solutionCategories = new Set<string>();
 
     filteredProjects.forEach((project) => {
-      const { detailTags, stackTags } = getProjectTagGroups(project);
+      const { detailTags, skillTags } = getProjectTagGroups(project);
       const platforms = getProjectLinks(project).map((link) => link.platform ?? "").filter(Boolean);
 
-      stackTags.forEach((tag) => coreStackTags.add(tag));
-      (project.stackTags ?? []).forEach((tag) => {
-        if (isFilterableTag(tag)) coreStackTags.add(normalizeTag(tag));
+      skillTags.forEach((tag) => coreskillTags.add(tag));
+      (project.skillTags ?? []).forEach((tag) => {
+        if (isFilterableTag(tag)) coreskillTags.add(normalizeTag(tag));
       });
 
       [
@@ -2484,7 +2484,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
         .filter(isFilterableTag)
         .map(normalizeTag)
         .forEach((tag) => {
-          if (!coreStackTags.has(tag)) {
+          if (!coreskillTags.has(tag)) {
             solutionCategories.add(tag);
           }
         });
@@ -2492,7 +2492,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
     selectedStackFilters.forEach((selectedTag) => {
       if (isStackTag(selectedTag)) {
-        coreStackTags.add(selectedTag);
+        coreskillTags.add(selectedTag);
       } else {
         solutionCategories.add(selectedTag);
       }
@@ -2500,8 +2500,8 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
     return [
       {
-        title: "Core Tech Stack",
-        options: Array.from(coreStackTags).sort((a, b) => a.localeCompare(b)),
+        title: "Skills Required",
+        options: Array.from(coreskillTags).sort((a, b) => a.localeCompare(b)),
       },
       {
         title: "Solution Categories",
@@ -2520,7 +2520,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     setVisibleStandardCount(initial);
     setVisibleImageOnlyCount(initial);
     setExpandedDetailTags({});
-    setExpandedStackTags({});
+    setExpandedskillTags({});
   }, [activeCategory, activeSubcategory, deferredProjectSearch, projectSort, projectView, selectedStackFilters]);
 
   useEffect(() => {
@@ -2617,9 +2617,9 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   onKeyDown={handleCardKeyDown}
                   activeMainCategoryId={activeCategory === DEFAULT_PROJECT_CATEGORY_ID ? undefined : activeCategory}
                   expandedDetailTags={expandedDetailTags}
-                  expandedStackTags={expandedStackTags}
+                  expandedskillTags={expandedskillTags}
                   setExpandedDetailTags={setExpandedDetailTags}
-                  setExpandedStackTags={setExpandedStackTags}
+                  setExpandedskillTags={setExpandedskillTags}
                 />
               </Reveal>
             );
@@ -2679,9 +2679,9 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 onOpen={openProject}
                 onKeyDown={handleCardKeyDown}
                 expandedDetailTags={expandedDetailTags}
-                expandedStackTags={expandedStackTags}
+                expandedskillTags={expandedskillTags}
                 setExpandedDetailTags={setExpandedDetailTags}
-                setExpandedStackTags={setExpandedStackTags}
+                setExpandedskillTags={setExpandedskillTags}
                 activeMainCategoryId={activeCategory === DEFAULT_PROJECT_CATEGORY_ID ? undefined : activeCategory}
               />
             </Reveal>
@@ -2711,7 +2711,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const modalContributionLabel = modalIsReferenceEntry ? "Why I saved it" : "Development contribution";
   const modalTags = modalProject
     ? getProjectTagGroups(modalProject)
-    : { stackTags: [], detailTags: [] };
+    : { skillTags: [], detailTags: [] };
   const modalIosLink = modalLinks.find((link) => link.platform === "iOS");
   const modalAndroidLink = modalLinks.find((link) => link.platform === "Android");
   const modalOtherLinks = modalLinks.filter(
@@ -2886,7 +2886,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                           <input
                             value={projectSearch}
                             onChange={(event) => setProjectSearch(event.target.value)}
-                            placeholder="Search React, Tailwind CSS, car shop..."
+                            placeholder="Enter a keyword to filter suitable sites by location, type, or service."
                             className="project-search-input h-full w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35 "
                           />
                         </div>
@@ -3380,13 +3380,13 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
             </div>
 
             <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
-              {modalTags.stackTags.length > 0 ? (
+              {modalTags.skillTags.length > 0 ? (
                 <div className={cn("project-modal-card rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5", isLight && "border-slate-200/90 bg-white project-modal-card-light")}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
-                    Core tech stack
+                    Skills Required
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {modalTags.stackTags.map((tag) => (
+                    {modalTags.skillTags.map((tag) => (
                       <span
                         key={`${modalProject.title}-stack-${tag}`}
                         className={cn("rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200", isLight && "border-teal-200/90 bg-teal-50 text-teal-700")}

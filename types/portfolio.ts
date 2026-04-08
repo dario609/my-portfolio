@@ -31,7 +31,7 @@ export interface Project {
   // v2 card support.
   links?: ProjectLink[];
   detailTags?: string[];
-  stackTags?: string[];
+  skillTags?: string[];
   overview?: string;
   contribution?: string;
   details?: string[];
