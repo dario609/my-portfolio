@@ -10,7 +10,7 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { ProjectLoadMoreButton } from "@/components/sections/projects/project-load-more-button";
 import { ProjectRatingStars } from "@/components/sections/projects/project-rating-stars";
 import { getProjectViewConfig, type ProjectViewMode } from "@/components/sections/projects/view-config";
-import { DEFAULT_PROJECT_CATEGORY_ID } from "@/lib/portfolio-taxonomy";
+import { buildProjectCategoryDefinitions, DEFAULT_PROJECT_CATEGORY_ID, resolveProjectCategoryIds } from "@/lib/portfolio-taxonomy";
 import type { Project, ProjectCategory, ProjectLink, SiteContent } from "@/types/portfolio";
 
 interface ProjectsSectionProps {
@@ -177,16 +177,25 @@ const STACK_TAGS = new Set(
 
 const MAIN_CATEGORY_DEFINITIONS = [
   { id: DEFAULT_PROJECT_CATEGORY_ID, label: "All", description: "Browse every project" },
-  { id: "web", label: "Web", description: "Websites, stores, landing pages, and general web experiences" },
-  { id: "mobile", label: "Mobile", description: "iOS, Android, and cross-platform mobile products" },
-  { id: "ai-data", label: "AI/Data", description: "AI products, assistants, analytics, and data tools" },
-  { id: "game-ar-vr", label: "Game/AR/VR", description: "Games, immersive worlds, AR, and VR experiences" },
-  { id: "blockchain-crypto", label: "Blockchain/Crypto", description: "Wallets, DAOs, DeFi, NFTs, and on-chain products" },
-  { id: "desktop-enterprise-software", label: "Desktop / Enterprise Software", description: "Dashboards, SaaS platforms, enterprise workflows, and business software" },
-  { id: "automation-devops", label: "Automation / DevOps", description: "Workflow automation, integrations, infrastructure, and operations tooling" },
-  { id: "security-qa", label: "Security / QA", description: "Cybersecurity, testing, monitoring, compliance, and quality workflows" },
-  { id: "design-3d-multimedia", label: "Design/3D/Multimedia", description: "Portfolio sites, creative showcases, references, and multimedia experiences" },
+  { id: "web", label: "Web", description: "Websites, stores, landing pages, and general web experiences", aliases: ["website", "e-commerce", "ecommerce", "storefront", "shop", "health", "hospitality"] },
+  { id: "mobile", label: "Mobile", description: "iOS, Android, and cross-platform mobile products", aliases: ["ios", "android", "mobile app", "mobile game"] },
+  { id: "ai-data", label: "AI/Data", description: "AI products, assistants, analytics, and data tools", aliases: ["ai", "artificial intelligence", "data", "analytics"] },
+  { id: "game-ar-vr", label: "Game/AR/VR", description: "Games, immersive worlds, AR, and VR experiences", aliases: ["gaming", "game", "ar", "vr"] },
+  { id: "blockchain-crypto", label: "Blockchain/Crypto", description: "Wallets, DAOs, DeFi, NFTs, and on-chain products", aliases: ["blockchain", "crypto", "web3", "defi", "dao"] },
+  { id: "desktop-enterprise-software", label: "Desktop / Enterprise Software", description: "Dashboards, SaaS platforms, enterprise workflows, and business software", aliases: ["enterprise software", "desktop software", "saas", "business", "web apps", "web app"] },
+  { id: "automation-devops", label: "Automation / DevOps", description: "Workflow automation, integrations, infrastructure, and operations tooling", aliases: ["automation", "automation/devops", "automation devops", "devops"] },
+  { id: "security-qa", label: "Security / QA", description: "Cybersecurity, testing, monitoring, compliance, and quality workflows", aliases: ["security", "qa", "quality assurance", "security/qa"] },
+  { id: "design-3d-multimedia", label: "Design/3D/Multimedia", description: "Portfolio sites, creative showcases, references, and multimedia experiences", aliases: ["design", "3d", "multimedia", "themes", "theme", "reference"] },
 ] as const;
+
+const CANONICAL_CATEGORY_DEFINITIONS: Array<{ id: string; label: string; description: string; aliases?: string[]; order: number }> =
+  MAIN_CATEGORY_DEFINITIONS.map((definition, index) => ({
+    ...definition,
+    aliases: "aliases" in definition && definition.aliases ? [...definition.aliases] : undefined,
+    order: index,
+  }));
+const CANONICAL_CATEGORY_IDS = new Set<string>(CANONICAL_CATEGORY_DEFINITIONS.map((definition) => definition.id));
+const CATEGORY_LABEL_BY_ID = new Map<string, string>(CANONICAL_CATEGORY_DEFINITIONS.map((definition) => [definition.id, definition.label]));
 
 const DEFAULT_SUBCATEGORY_ID = "all";
 
@@ -197,7 +206,25 @@ type DerivedProjectTaxonomy = {
   subcategoryLabel: string;
 };
 
+type ProjectClassificationContext = {
+  hasDescriptionSignal: (pattern: RegExp) => boolean;
+  isThemeEntry: boolean;
+  isPortfolioLikeEntry: boolean;
+  isMobileEntry: boolean;
+  isAutomationEntry: boolean;
+  isShopifyEntry: boolean;
+  isBlockchainEntry: boolean;
+  isGameOrVrEntry: boolean;
+  isAiEntry: boolean;
+  isSecurityQaEntry: boolean;
+  isDesktopEnterpriseEntry: boolean;
+  isDesignEntry: boolean;
+};
+
 const projectTaxonomyCache = new WeakMap<Project, DerivedProjectTaxonomy>();
+const projectCategoryScopedTaxonomyCache = new WeakMap<Project, Map<string, DerivedProjectTaxonomy>>();
+const projectNormalizedCategoryIdsCache = new WeakMap<Project, string[]>();
+const projectClassificationContextCache = new WeakMap<Project, ProjectClassificationContext>();
 
 function slugifyTaxonomyValue(value: string) {
   return value
@@ -208,18 +235,18 @@ function slugifyTaxonomyValue(value: string) {
     .replace(/^-+|-+$/g, "");
 }
 
-function buildProjectTaxonomy(mainLabel: string, subcategoryLabel: string): DerivedProjectTaxonomy {
-  const mainDefinition = MAIN_CATEGORY_DEFINITIONS.find((definition) => definition.label === mainLabel);
+function buildProjectTaxonomy(mainId: string, subcategoryLabel: string): DerivedProjectTaxonomy {
+  const mainLabel = CATEGORY_LABEL_BY_ID.get(mainId) ?? mainId;
   return {
-    mainId: mainDefinition?.id ?? slugifyTaxonomyValue(mainLabel),
+    mainId,
     mainLabel,
     subcategoryId: slugifyTaxonomyValue(subcategoryLabel),
     subcategoryLabel,
   };
 }
 
-function getProjectTaxonomy(project: Project): DerivedProjectTaxonomy {
-  const cached = projectTaxonomyCache.get(project);
+function getProjectClassificationContext(project: Project): ProjectClassificationContext {
+  const cached = projectClassificationContextCache.get(project);
   if (cached) return cached;
 
   const descriptionText = project.description?.toLowerCase() ?? "";
@@ -245,119 +272,197 @@ function getProjectTaxonomy(project: Project): DerivedProjectTaxonomy {
   const hasSignal = (pattern: RegExp) => pattern.test(classificationText);
   const hasDescriptionSignal = (pattern: RegExp) => pattern.test(`${classificationText} ${descriptionText}`);
   const isMobileStoreHref = /apps\.apple\.com|play\.google\.com/.test(hrefValue);
-
   const isThemeEntry =
     project.entryType === "theme" ||
     Boolean(project.recommended) ||
     hasCategory("themes") ||
     hasSignal(/\btheme\b|\breference\b|\bdemo\b|inspiration/);
 
-  const isPortfolioLikeEntry = hasCategory("portfolio") || hasSignal(/portfolio|personal brand|creative portfolio/);
-  const isMobileEntry = hasMobileStoreLink || isMobileStoreHref || hasCategory("mobile") || badgeValue === "mobile-app";
+  const context: ProjectClassificationContext = {
+    hasDescriptionSignal,
+    isThemeEntry,
+    isPortfolioLikeEntry: hasCategory("portfolio") || hasSignal(/portfolio|personal brand|creative portfolio/),
+    isMobileEntry: hasMobileStoreLink || isMobileStoreHref || hasCategory("mobile") || badgeValue === "mobile-app",
+    isAutomationEntry:
+      hasCategory("automation", "automation-devops") ||
+      badgeValue === "automation" ||
+      hasSignal(/workflow automation|\bautomation\b|\bmake\b|\bn8n\b|\bzapier\b|\bwebhook\b|crm sync|etl|data pipeline|ticket routing|order processing|ci\/cd|devops|deployment pipeline|monitoring & alert|alert system/),
+    isShopifyEntry: hasSignal(/shopify/) || (project.stackTags ?? []).some((tag) => /shopify/i.test(tag)),
+    isBlockchainEntry: hasSignal(/dao|defi|wallet|crypto|token|staking|solana|ethereum|blockchain|on-chain|nft|launchpad|pumpfun|dex\b|arbitrage|sniper bot|memecoin|web3/),
+    isGameOrVrEntry: hasCategory("gaming", "game-ar-vr") || hasSignal(/metaverse|webxr|social vr|virtual world|resonite|somnium|imvu|vr platform|ar experience|immersive|3d|multiplayer game|gaming|unity sdk/),
+    isAiEntry:
+      hasCategory("ai", "ai-data") ||
+      /(^|\/)[\w-]+\.ai(\/|$)/.test(hrefValue) ||
+      hasSignal(/(\bai\b|llm|openai|gpt|assistant|chatbot|ocr|analytics|data platform|machine learning|recommendation|meetwithme|talkie\.ai|balto|intercom|twym)/),
+    isSecurityQaEntry: hasCategory("security", "qa", "security-qa") || hasSignal(/cyber|security|penetration|vulnerability|qa\b|quality assurance|testing|test automation|compliance monitoring|audit trail/),
+    isDesktopEnterpriseEntry:
+      hasCategory("business", "saas", "web-apps", "desktop-enterprise-software") ||
+      hasSignal(/enterprise|admin portal|back office|dashboard|workspace|crm|tpa|claims management|provider network|contact center|customer service platform|business platform|operations platform|inventory management|fleet workspace|support platform|member portal|saas platform/),
+    isDesignEntry:
+      isThemeEntry ||
+      hasCategory("themes", "design-3d-multimedia") ||
+      hasSignal(/photography|video production|creative agency|animation|3d|multimedia|brand showcase|design studio|reference theme/),
+  };
 
-  const isAutomationEntry =
-    hasCategory("automation", "automation-devops") ||
-    badgeValue === "automation" ||
-    hasSignal(/workflow automation|\bautomation\b|\bmake\b|\bn8n\b|\bzapier\b|\bwebhook\b|crm sync|etl|data pipeline|ticket routing|order processing|ci\/cd|devops|deployment pipeline|monitoring & alert|alert system/);
+  projectClassificationContextCache.set(project, context);
+  return context;
+}
 
-  const isShopifyEntry = hasSignal(/shopify/) || (project.stackTags ?? []).some((tag) => /shopify/i.test(tag));
-  const isBlockchainEntry = hasSignal(/dao|defi|wallet|crypto|token|staking|solana|ethereum|blockchain|on-chain|nft|launchpad|pumpfun|dex\b|arbitrage|sniper bot|memecoin|web3/);
-  const isGameOrVrEntry = hasCategory("gaming", "game-ar-vr") || hasSignal(/metaverse|webxr|social vr|virtual world|resonite|somnium|imvu|vr platform|ar experience|immersive|3d|multiplayer game|gaming|unity sdk/);
-  const isAiEntry =
-    hasCategory("ai", "ai-data") ||
-    /(^|\/)[\w-]+\.ai(\/|$)/.test(hrefValue) ||
-    hasSignal(/(\bai\b|llm|openai|gpt|assistant|chatbot|ocr|analytics|data platform|machine learning|recommendation|meetwithme|talkie\.ai|balto|intercom|twym)/);
-  const isSecurityQaEntry = hasCategory("security", "qa", "security-qa") || hasSignal(/cyber|security|penetration|vulnerability|qa\b|quality assurance|testing|test automation|compliance monitoring|audit trail/);
-  const isDesktopEnterpriseEntry =
-    hasCategory("business", "saas", "web-apps", "desktop-enterprise-software") ||
-    hasSignal(/enterprise|admin portal|back office|dashboard|workspace|crm|tpa|claims management|provider network|contact center|customer service platform|business platform|operations platform|inventory management|fleet workspace|support platform|member portal|saas platform/);
-  const isDesignEntry =
-    isThemeEntry ||
-    hasCategory("themes", "design-3d-multimedia") ||
-    hasSignal(/photography|video production|creative agency|animation|3d|multimedia|brand showcase|design studio|reference theme/);
+function deriveProjectTaxonomyForCategory(project: Project, mainId: string): DerivedProjectTaxonomy {
+  const context = getProjectClassificationContext(project);
+  const { hasDescriptionSignal, isShopifyEntry, isPortfolioLikeEntry, isThemeEntry } = context;
 
-  let taxonomy: DerivedProjectTaxonomy;
+  switch (mainId) {
+    case "mobile": {
+      let subcategory = "Mobile App";
+      if (hasDescriptionSignal(/trip|travel|road planner|tourism|hotel/)) subcategory = "Travel App";
+      else if (hasDescriptionSignal(/health|fitness|workout|brace|patient|medical/)) subcategory = "Health App";
+      else if (hasDescriptionSignal(/delivery|courier|logistics|grocery/)) subcategory = "Delivery App";
+      else if (hasDescriptionSignal(/marketplace|classified|buy and sell|property search/)) subcategory = "Marketplace App";
+      else if (hasDescriptionSignal(/game|chess|pool|voice chat|streaming/)) subcategory = "Entertainment App";
+      return buildProjectTaxonomy(mainId, subcategory);
+    }
+    case "automation-devops": {
+      let subcategory = "Workflow Automation";
+      if (hasDescriptionSignal(/monitoring|alert|uptime|observability/)) subcategory = "Ops Monitoring";
+      else if (hasDescriptionSignal(/etl|migration|data pipeline/)) subcategory = "Data Workflow";
+      else if (hasDescriptionSignal(/invoice|payment|billing/)) subcategory = "Finance Automation";
+      else if (hasDescriptionSignal(/support|ticket/)) subcategory = "Support Automation";
+      else if (hasDescriptionSignal(/ci\/cd|deployment|infrastructure|devops/)) subcategory = "DevOps Workflow";
+      return buildProjectTaxonomy(mainId, subcategory);
+    }
+    case "security-qa": {
+      let subcategory = "Security Platform";
+      if (hasDescriptionSignal(/qa\b|quality assurance|testing|test automation/)) subcategory = "QA & Testing";
+      else if (hasDescriptionSignal(/compliance|audit/)) subcategory = "Compliance & Audit";
+      return buildProjectTaxonomy(mainId, subcategory);
+    }
+    case "game-ar-vr": {
+      const subcategory = hasDescriptionSignal(/resonite|social vr|virtual world|metaverse/)
+        ? "Social VR Platform"
+        : hasDescriptionSignal(/ar|vr|immersive|webxr|3d/)
+          ? "AR/VR Experience"
+          : "Game Experience";
+      return buildProjectTaxonomy(mainId, subcategory);
+    }
+    case "blockchain-crypto": {
+      let subcategory = "Web3 Platform";
+      if (hasDescriptionSignal(/dao|governance|proposal/)) subcategory = "DAO Governance";
+      else if (hasDescriptionSignal(/defi|dex\b|staking|yield|swap|liquidity/)) subcategory = "DeFi";
+      else if (hasDescriptionSignal(/wallet|non-custodial|self-custody|payment gateway|crypto payment/)) subcategory = "Wallet & Payments";
+      else if (hasDescriptionSignal(/launchpad|token launch|pumpfun|boop\.fun/)) subcategory = "Launchpad";
+      else if (hasDescriptionSignal(/trading bot|sniper bot|arbitrage/)) subcategory = "Trading Automation";
+      else if (hasDescriptionSignal(/metaverse|nft marketplace/)) subcategory = "NFT Platform";
+      return buildProjectTaxonomy(mainId, subcategory);
+    }
+    case "ai-data": {
+      let subcategory = "AI Product";
+      if (hasDescriptionSignal(/analytics|data platform|reporting|dashboard|metrics/)) subcategory = "Analytics Platform";
+      else if (hasDescriptionSignal(/scheduling|calendar|meetwithme/)) subcategory = "Scheduling Assistant";
+      else if (hasDescriptionSignal(/support|contact center|intercom|balto|ticket/)) subcategory = "Support AI";
+      else if (hasDescriptionSignal(/health|medical|patient/)) subcategory = "Healthcare AI";
+      else if (hasDescriptionSignal(/real estate|property/)) subcategory = "PropTech AI";
+      return buildProjectTaxonomy(mainId, subcategory);
+    }
+    case "desktop-enterprise-software": {
+      let subcategory = "Business Platform";
+      if (hasDescriptionSignal(/claims management|provider network|telehealth|patient access|member portal/)) subcategory = "Healthcare Platform";
+      else if (hasDescriptionSignal(/customer service|contact center|inbox|helpdesk|support platform/)) subcategory = "Support Platform";
+      else if (hasDescriptionSignal(/crm|lead|sales/)) subcategory = "CRM Platform";
+      else if (hasDescriptionSignal(/inventory|fleet|operations|workspace|dashboard/)) subcategory = "Operations Platform";
+      else if (hasDescriptionSignal(/fintech|trading|vps hosting|payments|lending/)) subcategory = "Fintech Platform";
+      return buildProjectTaxonomy(mainId, subcategory);
+    }
+    case "design-3d-multimedia": {
+      const subcategory = hasDescriptionSignal(/photography|video production|studio|creative/)
+        ? "Creative Showcase"
+        : isThemeEntry
+          ? "Reference & Theme"
+          : hasDescriptionSignal(/3d|animation|multimedia/)
+            ? "3D / Multimedia"
+            : "Portfolio & Design";
+      return buildProjectTaxonomy(mainId, subcategory);
+    }
+    case "web":
+    default: {
+      let subcategory = "Website";
+      if (isShopifyEntry || hasDescriptionSignal(/e-commerce|ecommerce|storefront|checkout|catalog|boutique/)) subcategory = "E-commerce Website";
+      else if (hasDescriptionSignal(/agency|marketing/)) subcategory = "Agency Website";
+      else if (hasDescriptionSignal(/hotel|booking|reservation|travel stay/)) subcategory = "Hospitality Website";
+      else if (isPortfolioLikeEntry || hasDescriptionSignal(/portfolio|personal brand/)) subcategory = "Portfolio Website";
+      else if (hasDescriptionSignal(/real estate|property|estate|listing|brokerage|construction|architecture/)) subcategory = "Property Website";
+      else if (hasDescriptionSignal(/healthcare|medical|clinic|wellness|nutrition/)) subcategory = "Health Website";
+      else if (hasDescriptionSignal(/fintech|trading|forex|futures|loan|payments/)) subcategory = "Finance Website";
+      return buildProjectTaxonomy("web", subcategory);
+    }
+  }
+}
 
-  if (isMobileEntry) {
-    let subcategory = "Mobile App";
-    if (hasDescriptionSignal(/trip|travel|road planner|tourism|hotel/)) subcategory = "Travel App";
-    else if (hasDescriptionSignal(/health|fitness|workout|brace|patient|medical/)) subcategory = "Health App";
-    else if (hasDescriptionSignal(/delivery|courier|logistics|grocery/)) subcategory = "Delivery App";
-    else if (hasDescriptionSignal(/marketplace|classified|buy and sell|property search/)) subcategory = "Marketplace App";
-    else if (hasDescriptionSignal(/game|chess|pool|voice chat|streaming/)) subcategory = "Entertainment App";
-    taxonomy = buildProjectTaxonomy("Mobile", subcategory);
-  } else if (isAutomationEntry) {
-    let subcategory = "Workflow Automation";
-    if (hasDescriptionSignal(/monitoring|alert|uptime|observability/)) subcategory = "Ops Monitoring";
-    else if (hasDescriptionSignal(/etl|migration|data pipeline/)) subcategory = "Data Workflow";
-    else if (hasDescriptionSignal(/invoice|payment|billing/)) subcategory = "Finance Automation";
-    else if (hasDescriptionSignal(/support|ticket/)) subcategory = "Support Automation";
-    else if (hasDescriptionSignal(/ci\/cd|deployment|infrastructure|devops/)) subcategory = "DevOps Workflow";
-    taxonomy = buildProjectTaxonomy("Automation / DevOps", subcategory);
-  } else if (isSecurityQaEntry) {
-    let subcategory = "Security Platform";
-    if (hasDescriptionSignal(/qa\b|quality assurance|testing|test automation/)) subcategory = "QA & Testing";
-    else if (hasDescriptionSignal(/compliance|audit/)) subcategory = "Compliance & Audit";
-    taxonomy = buildProjectTaxonomy("Security / QA", subcategory);
-  } else if (isGameOrVrEntry) {
-    const subcategory = hasDescriptionSignal(/resonite|social vr|virtual world|metaverse/)
-      ? "Social VR Platform"
-      : hasDescriptionSignal(/ar|vr|immersive|webxr|3d/)
-        ? "AR/VR Experience"
-        : "Game Experience";
-    taxonomy = buildProjectTaxonomy("Game/AR/VR", subcategory);
-  } else if (isBlockchainEntry) {
-    let subcategory = "Web3 Platform";
-    if (hasDescriptionSignal(/dao|governance|proposal/)) subcategory = "DAO Governance";
-    else if (hasDescriptionSignal(/defi|dex\b|staking|yield|swap|liquidity/)) subcategory = "DeFi";
-    else if (hasDescriptionSignal(/wallet|non-custodial|self-custody|payment gateway|crypto payment/)) subcategory = "Wallet & Payments";
-    else if (hasDescriptionSignal(/launchpad|token launch|pumpfun|boop\.fun/)) subcategory = "Launchpad";
-    else if (hasDescriptionSignal(/trading bot|sniper bot|arbitrage/)) subcategory = "Trading Automation";
-    else if (hasDescriptionSignal(/metaverse|nft marketplace/)) subcategory = "NFT Platform";
-    taxonomy = buildProjectTaxonomy("Blockchain/Crypto", subcategory);
-  } else if (isAiEntry) {
-    let subcategory = "AI Product";
-    if (hasDescriptionSignal(/analytics|data platform|reporting|dashboard|metrics/)) subcategory = "Analytics Platform";
-    else if (hasDescriptionSignal(/scheduling|calendar|meetwithme/)) subcategory = "Scheduling Assistant";
-    else if (hasDescriptionSignal(/support|contact center|intercom|balto|ticket/)) subcategory = "Support AI";
-    else if (hasDescriptionSignal(/health|medical|patient/)) subcategory = "Healthcare AI";
-    else if (hasDescriptionSignal(/real estate|property/)) subcategory = "PropTech AI";
-    taxonomy = buildProjectTaxonomy("AI/Data", subcategory);
-  } else if (isDesktopEnterpriseEntry) {
-    let subcategory = "Business Platform";
-    if (hasDescriptionSignal(/claims management|provider network|telehealth|patient access|member portal/)) subcategory = "Healthcare Platform";
-    else if (hasDescriptionSignal(/customer service|contact center|inbox|helpdesk|support platform/)) subcategory = "Support Platform";
-    else if (hasDescriptionSignal(/crm|lead|sales/)) subcategory = "CRM Platform";
-    else if (hasDescriptionSignal(/inventory|fleet|operations|workspace|dashboard/)) subcategory = "Operations Platform";
-    else if (hasDescriptionSignal(/fintech|trading|vps hosting|payments|lending/)) subcategory = "Fintech Platform";
-    taxonomy = buildProjectTaxonomy("Desktop / Enterprise Software", subcategory);
-  } else if (isDesignEntry) {
-    const subcategory = hasDescriptionSignal(/photography|video production|studio|creative/)
-      ? "Creative Showcase"
-      : isThemeEntry
-        ? "Reference & Theme"
-        : hasDescriptionSignal(/3d|animation|multimedia/)
-          ? "3D / Multimedia"
-          : "Portfolio & Design";
-    taxonomy = buildProjectTaxonomy("Design/3D/Multimedia", subcategory);
-  } else {
-    let subcategory = "Website";
-    if (isShopifyEntry || hasDescriptionSignal(/e-commerce|ecommerce|storefront|checkout|catalog|boutique/)) subcategory = "E-commerce Website";
-    else if (hasDescriptionSignal(/agency|marketing/)) subcategory = "Agency Website";
-    else if (hasDescriptionSignal(/hotel|booking|reservation|travel stay/)) subcategory = "Hospitality Website";
-    else if (isPortfolioLikeEntry || hasDescriptionSignal(/portfolio|personal brand/)) subcategory = "Portfolio Website";
-    else if (hasDescriptionSignal(/real estate|property|estate|listing|brokerage|construction|architecture/)) subcategory = "Property Website";
-    else if (hasDescriptionSignal(/healthcare|medical|clinic|wellness|nutrition/)) subcategory = "Health Website";
-    else if (hasDescriptionSignal(/fintech|trading|forex|futures|loan|payments/)) subcategory = "Finance Website";
-    taxonomy = buildProjectTaxonomy("Web", subcategory);
+function getPrimaryInferredCategoryId(project: Project) {
+  const context = getProjectClassificationContext(project);
+
+  if (context.isMobileEntry) return "mobile";
+  if (context.isAutomationEntry) return "automation-devops";
+  if (context.isSecurityQaEntry) return "security-qa";
+  if (context.isGameOrVrEntry) return "game-ar-vr";
+  if (context.isBlockchainEntry) return "blockchain-crypto";
+  if (context.isAiEntry) return "ai-data";
+  if (context.isDesktopEnterpriseEntry) return "desktop-enterprise-software";
+  if (context.isDesignEntry) return "design-3d-multimedia";
+  return "web";
+}
+
+function getProjectNormalizedCategoryIds(project: Project) {
+  const cached = projectNormalizedCategoryIdsCache.get(project);
+  if (cached) return cached;
+
+  const explicitCategoryIds = resolveProjectCategoryIds(project.categories, CANONICAL_CATEGORY_DEFINITIONS);
+  const normalizedCategoryIds = explicitCategoryIds.filter((categoryId) => CANONICAL_CATEGORY_IDS.has(categoryId));
+  const inferredPrimaryCategoryId = getPrimaryInferredCategoryId(project);
+
+  if (!normalizedCategoryIds.includes(inferredPrimaryCategoryId)) {
+    normalizedCategoryIds.push(inferredPrimaryCategoryId);
   }
 
-  projectTaxonomyCache.set(project, taxonomy);
+  const resolvedCategoryIds = normalizedCategoryIds.length > 0 ? normalizedCategoryIds : [inferredPrimaryCategoryId];
+  projectNormalizedCategoryIdsCache.set(project, resolvedCategoryIds);
+  return resolvedCategoryIds;
+}
+
+function getProjectNormalizedCategoryLabels(project: Project) {
+  return getProjectNormalizedCategoryIds(project)
+    .map((categoryId) => CATEGORY_LABEL_BY_ID.get(categoryId) ?? categoryId)
+    .filter(Boolean);
+}
+
+function getProjectTaxonomy(project: Project, preferredMainId?: string): DerivedProjectTaxonomy {
+  if (!preferredMainId) {
+    const cached = projectTaxonomyCache.get(project);
+    if (cached) return cached;
+
+    const primaryCategoryId = getProjectNormalizedCategoryIds(project)[0] ?? getPrimaryInferredCategoryId(project);
+    const taxonomy = deriveProjectTaxonomyForCategory(project, primaryCategoryId);
+    projectTaxonomyCache.set(project, taxonomy);
+    return taxonomy;
+  }
+
+  const targetMainId = CANONICAL_CATEGORY_IDS.has(preferredMainId)
+    ? preferredMainId
+    : getProjectNormalizedCategoryIds(project)[0] ?? getPrimaryInferredCategoryId(project);
+
+  const scopedCache = projectCategoryScopedTaxonomyCache.get(project) ?? new Map<string, DerivedProjectTaxonomy>();
+  const cached = scopedCache.get(targetMainId);
+  if (cached) return cached;
+
+  const taxonomy = deriveProjectTaxonomyForCategory(project, targetMainId);
+  scopedCache.set(targetMainId, taxonomy);
+  projectCategoryScopedTaxonomyCache.set(project, scopedCache);
   return taxonomy;
 }
 
 function getProjectDisplayCategories(project: Project) {
-  const taxonomy = getProjectTaxonomy(project);
+  const primaryCategoryId = getProjectNormalizedCategoryIds(project)[0] ?? getProjectTaxonomy(project).mainId;
+  const taxonomy = getProjectTaxonomy(project, primaryCategoryId);
   return taxonomy.mainLabel === taxonomy.subcategoryLabel
     ? [taxonomy.mainLabel]
     : [taxonomy.mainLabel, taxonomy.subcategoryLabel];
@@ -387,7 +492,7 @@ function getCleanLegacyTags(project: Project) {
 }
 
 function getFallbackStackTags(project: Project, legacyTags: string[]) {
-  const categorySet = new Set(project.categories ?? []);
+  const categorySet = new Set(getProjectNormalizedCategoryIds(project));
   const fallback: string[] = [];
 
   const addFallbackTag = (...tags: string[]) => {
@@ -406,28 +511,24 @@ function getFallbackStackTags(project: Project, legacyTags: string[]) {
   if (legacyTags.includes("VPS Hosting")) addFallbackTag("VPS Hosting");
   if (legacyTags.includes("Windows Server")) addFallbackTag("Windows Server");
 
-  if (categorySet.has("Mobile")) {
+  if (categorySet.has("mobile")) {
     addFallbackTag("iOS", "Mobile App");
   }
 
-  if (categorySet.has("Finance")) {
+  if (categorySet.has("blockchain-crypto")) {
     addFallbackTag("Web3");
   }
 
-  if (categorySet.has("E-commerce")) {
-    addFallbackTag("Shopify");
+  if (categorySet.has("web")) {
+    addFallbackTag("React");
   }
 
-  if (categorySet.has("Automation")) {
+  if (categorySet.has("automation-devops")) {
     addFallbackTag("Make");
   }
 
-  if (categorySet.has("AI")) {
+  if (categorySet.has("ai-data")) {
     addFallbackTag("OpenAI");
-  }
-
-  if (categorySet.has("Portfolio") || categorySet.has("Business") || categorySet.has("Web Apps") || categorySet.has("Health") || categorySet.has("Real Estate")) {
-    addFallbackTag("React");
   }
 
   return fallback;
@@ -1132,7 +1233,7 @@ function getProjectSearchText(project: Project) {
     project.title,
     project.description,
     ...(project.tags ?? []),
-    ...(project.categories ?? []),
+    ...getProjectNormalizedCategoryLabels(project),
     project.href ?? "",
     project.iosUrl ?? "",
     project.androidUrl ?? "",
@@ -1155,7 +1256,7 @@ function getProjectSearchableSkills(project: Project) {
 
   const normalizedSkills = uniqueTags(
     [
-      ...(project.categories ?? []),
+      ...getProjectNormalizedCategoryLabels(project),
       ...(project.tags ?? []),
       ...(project.detailTags ?? []),
       ...(project.stackTags ?? []),
@@ -1185,7 +1286,7 @@ function getProjectFilterSearchText(project: Project) {
   const normalizedFilterSearchText = [
     project.title,
     project.description,
-    ...(project.categories ?? []),
+    ...getProjectNormalizedCategoryLabels(project),
     ...(project.tags ?? []),
     ...(project.detailTags ?? []),
     ...(project.stackTags ?? []),
@@ -1234,7 +1335,8 @@ function matchesProjectKeywordSearch(project: Project, query: string) {
 }
 
 function getProjectPrimaryCategory(project: Project) {
-  return getProjectTaxonomy(project).mainLabel;
+  const primaryCategoryId = getProjectNormalizedCategoryIds(project)[0] ?? getProjectTaxonomy(project).mainId;
+  return CATEGORY_LABEL_BY_ID.get(primaryCategoryId) ?? getProjectTaxonomy(project, primaryCategoryId).mainLabel;
 }
 
 function getProjectImageFallbackUrl(project: Project) {
@@ -2154,8 +2256,8 @@ function ProjectListCard({
 
 export function ProjectsSection({ content }: ProjectsSectionProps) {
   const categoryDefinitions = useMemo(
-    () => MAIN_CATEGORY_DEFINITIONS.map((definition, index) => ({ ...definition, order: index })),
-    [],
+    () => buildProjectCategoryDefinitions(content.projectCategories),
+    [content.projectCategories],
   );
   const shippedProjectCount = useMemo(
     () => content.projects.filter((project) => !isReferenceEntry(project)).length,
@@ -2260,10 +2362,9 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
     return content.projects.filter((project) => {
       const searchableSkills = getProjectSearchableSkills(project);
-      const taxonomy = getProjectTaxonomy(project);
 
       const matchesCategory =
-        activeCategory === DEFAULT_PROJECT_CATEGORY_ID || taxonomy.mainId === activeCategory;
+        activeCategory === DEFAULT_PROJECT_CATEGORY_ID || getProjectNormalizedCategoryIds(project).includes(activeCategory);
 
       const matchesSelectedStack =
         selectedStackFilters.length === 0 ||
@@ -2281,8 +2382,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
     const subcategoryMap = new Map<string, string>();
 
     baseFilteredProjects.forEach((project) => {
-      const taxonomy = getProjectTaxonomy(project);
-      if (taxonomy.mainId !== activeCategory) return;
+      const taxonomy = getProjectTaxonomy(project, activeCategory);
       if (!subcategoryMap.has(taxonomy.subcategoryId)) {
         subcategoryMap.set(taxonomy.subcategoryId, taxonomy.subcategoryLabel);
       }
@@ -2307,8 +2407,8 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const filteredProjects = useMemo(() => {
     if (activeSubcategory === DEFAULT_SUBCATEGORY_ID) return baseFilteredProjects;
 
-    return baseFilteredProjects.filter((project) => getProjectTaxonomy(project).subcategoryId === activeSubcategory);
-  }, [activeSubcategory, baseFilteredProjects]);
+    return baseFilteredProjects.filter((project) => getProjectTaxonomy(project, activeCategory).subcategoryId === activeSubcategory);
+  }, [activeCategory, activeSubcategory, baseFilteredProjects]);
 
   const availableSkillSections = useMemo(() => {
     const coreStackTags = new Set<string>();
