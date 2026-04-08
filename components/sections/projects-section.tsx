@@ -3005,6 +3005,19 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
                 {isSplitImagePreviewCategory && visibleImageOnlyProjects.length > 0 ? (
                   <div className={visibleStandardProjects.length > 0 ? "mt-8 sm:mt-10" : "mt-1"}>
+                    <Reveal className="mb-4 sm:mb-5" delay={0.08}>
+                      <div className="rounded-2xl border border-cyan-400/16 bg-cyan-400/[0.04] px-4 py-3 sm:px-5 sm:py-4">
+                        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
+                          <div>
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-cyan-200/80">PNG project cards</p>
+                            <h3 className="mt-1 text-lg font-semibold text-white sm:text-xl">Image-based project entries</h3>
+                          </div>
+                          <p className="max-w-2xl text-sm leading-6 text-white/60">
+                            These projects are still included in the active category, but they are grouped separately because they open image-based workflow previews instead of live URLs.
+                          </p>
+                        </div>
+                      </div>
+                    </Reveal>
                     {renderProjectCollection(visibleImageOnlyProjects, "png-only")}
                     {hasMoreImageOnlyProjects ? (
                       <Reveal className="mt-6 flex w-full justify-center" delay={0.22}>

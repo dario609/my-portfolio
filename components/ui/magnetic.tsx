@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import type { HTMLMotionProps } from "framer-motion";
 import type { ReactNode } from "react";
+import { useAnimationEffectsEnabled } from "@/components/ui/use-animation-effects";
 
 interface MagneticProps extends Omit<HTMLMotionProps<"div">, "children"> {
   children: ReactNode;
@@ -10,10 +11,15 @@ interface MagneticProps extends Omit<HTMLMotionProps<"div">, "children"> {
 }
 
 export function Magnetic({ children, className, strength = 16, ...props }: MagneticProps) {
+  const animationsEnabled = useAnimationEffectsEnabled();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 220, damping: 18, mass: 0.25 });
   const springY = useSpring(y, { stiffness: 220, damping: 18, mass: 0.25 });
+
+  if (!animationsEnabled) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div

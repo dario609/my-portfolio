@@ -177,6 +177,28 @@ img {
   mix-blend-mode: screen;
 }
 
+
+html[data-animation-effects="off"] {
+  scroll-behavior: auto;
+}
+
+html[data-animation-effects="off"] *,
+html[data-animation-effects="off"] *::before,
+html[data-animation-effects="off"] *::after {
+  animation: none !important;
+  transition-duration: 0ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-animation-effects="off"] .custom-cursor-dot,
+html[data-animation-effects="off"] .custom-cursor-ring,
+html[data-animation-effects="off"] .custom-cursor-aura,
+html[data-animation-effects="off"] .custom-cursor-pulse,
+html[data-animation-effects="off"] .custom-cursor-smoke {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .custom-cursor-dot,
   .custom-cursor-ring,

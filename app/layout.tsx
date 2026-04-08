@@ -70,8 +70,17 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
                 ? saved
                 : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
               document.documentElement.dataset.theme = theme;
+
+              var savedAnimation = localStorage.getItem("portfolio-animation-enabled");
+              var animationsEnabled = savedAnimation === "false"
+                ? false
+                : savedAnimation === "true"
+                  ? true
+                  : !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+              document.documentElement.dataset.animationEffects = animationsEnabled ? "on" : "off";
             } catch (error) {
               document.documentElement.dataset.theme = "dark";
+              document.documentElement.dataset.animationEffects = "on";
             }
           })();
         `}</Script>

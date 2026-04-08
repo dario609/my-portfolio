@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { useAnimationEffectsEnabled } from "@/components/ui/use-animation-effects";
 
 const AnimatedCursor = dynamic(
   () => import("@/components/ui/animated-cursor").then((module) => module.AnimatedCursor),
@@ -59,21 +60,24 @@ function useDesktopCursorEffects() {
 }
 
 export function ClientBackgroundEffects() {
-  const shouldRenderCursor = useDesktopCursorEffects();
+  const animationsEnabled = useAnimationEffectsEnabled();
+  const shouldRenderCursor = useDesktopCursorEffects() && animationsEnabled;
 
   return (
     <>
-      <FluidBackground />
+      {animationsEnabled ? <FluidBackground /> : null}
       {shouldRenderCursor ? <AnimatedCursor /> : null}
     </>
   );
 }
 
 export function ClientForegroundEffects() {
+  const animationsEnabled = useAnimationEffectsEnabled();
+
   return (
     <>
       <ScrollToTopButton />
-      <SpaceHeroCanvas />
+      {animationsEnabled ? <SpaceHeroCanvas /> : null}
     </>
   );
 }
