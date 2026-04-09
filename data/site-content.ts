@@ -4674,14 +4674,6 @@ export const siteContent: SiteContent = {
       "title": "Vita Architecture",
       "description": "Vita Architecture is an architecture and design-focused studio platform built to showcase crafted residential, hospitality, and healthcare projects through a visually driven portfolio experience. I worked on presenting project-led storytelling, studio credibility, editorial content, and conversion-oriented contact flows designed to support client trust, design discovery, and premium architectural lead generation.",
       "tags": [
-        "Architecture Studio",
-        "Residential Architecture",
-        "Hospitality Design",
-        "Healthcare Design",
-        "Portfolio Website",
-        "Design Studio",
-        "Lead Generation",
-        "Architectural Visualization"
       ],
       "href": "https://vitaarchitecture.com/",
       "rating": 5,
@@ -4692,14 +4684,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/vitaarchitecture.png",
       "skillTags": [
+        "Vue.js",
+        "Nuxt.js",
+        "Three.js"
+      ],
+      "detailTags": [
+        "Architecture Studio",
+        "Residential Architecture",
+        "Hospitality Design",
+        "Healthcare Design",
+        "Portfolio Website",
+        "Design Studio",
+        "Lead Generation",
+        "Architectural Visualization",
         "Architecture Portfolio Platform",
         "Project-Led Showcase UX",
         "Studio Credibility Presentation",
         "Editorial Design Website",
         "Conversion-Focused Contact Flow",
-        "Premium Visual Storytelling"
-      ],
-      "detailTags": [
+        "Premium Visual Storytelling",
         "Residential Projects",
         "Healthcare Projects",
         "Hospitality Projects",
@@ -4722,14 +4725,7 @@ export const siteContent: SiteContent = {
       "title": "e-AQUAF",
       "description": "e-AQUAF is an aquaculture intelligence and innovation platform focused on smart farming, environmental monitoring, research collaboration, and digital knowledge exchange across the Black Sea region. I worked on presenting AI-driven aquaculture observability, partner collaboration workflows, project analytics, and data-informed platform messaging designed to support sustainable fish farming, regional innovation, and smarter operational decision-making.",
       "tags": [
-        "AI Platform",
-        "AgriTech",
-        "Aquaculture Technology",
-        "Environmental Monitoring",
-        "Research Platform",
-        "Data Analytics",
-        "Smart Farming",
-        "Innovation Platform"
+
       ],
       "href": "https://aqua-forge-buddy.lovable.app/",
       "rating": 5,
@@ -4740,14 +4736,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/eaquaf.png",
       "skillTags": [
+        "React",
+        "Leaflet Maps",
+        "Lovable"
+      ],
+      "detailTags": [
+        "AI Platform",
+        "AgriTech",
+        "Aquaculture Technology",
+        "Environmental Monitoring",
+        "Research Platform",
+        "Data Analytics",
+        "Smart Farming",
+        "Innovation Platform",
         "Aquaculture Intelligence Platform",
         "AI-Driven Monitoring UX",
         "Research Collaboration Portal",
         "Data-Informed Sustainability Platform",
         "Environmental Analytics Experience",
-        "Innovation-Focused Web Application"
-      ],
-      "detailTags": [
+        "Innovation-Focused Web Application",
         "Smart Aqua Farming",
         "Black Sea Region",
         "Aquaculture Observatory",
@@ -4770,14 +4777,6 @@ export const siteContent: SiteContent = {
       "title": "IMVU",
       "description": "IMVU is a 3D avatar social platform focused on virtual identity, social interaction, creator-driven commerce, and immersive digital community experiences. I worked on presenting avatar customization, virtual-world exploration, community discovery, and conversion-focused platform flows designed to support social engagement, virtual shopping, creator participation, and long-term user retention across web and mobile experiences.",
       "tags": [
-        "Social Platform",
-        "3D Avatar App",
-        "Virtual World",
-        "Metaverse",
-        "Online Community",
-        "Creator Economy",
-        "Virtual Goods",
-        "Social App"
       ],
       "href": "https://secure.imvu.com/",
       "rating": 5,
@@ -4788,14 +4787,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/imvu.png",
       "skillTags": [
+        "osCommerce",
+        "Svelte",
+      ],
+      "detailTags": [
+        "Social Platform",
+        "3D Avatar App",
+        "Virtual World",
+        "Metaverse",
+        "Online Community",
+        "Creator Economy",
+        "Virtual Goods",
+        "Social App",
         "3D Social Platform",
         "Avatar Customization Experience",
         "Virtual Goods Marketplace",
         "Creator Program Ecosystem",
         "Community Discovery UX",
-        "Cross-Platform Social Experience"
-      ],
-      "detailTags": [
+        "Cross-Platform Social Experience",
         "Login & Signup",
         "3D Chat Rooms",
         "Avatar Creation",
@@ -4818,14 +4827,7 @@ export const siteContent: SiteContent = {
       "title": "SBX Cars",
       "description": "SBX Cars is a premium automotive marketplace platform focused on live supercar auctions, private sales, and trusted seller-buyer transactions through a globally branded digital experience. I worked on presenting high-value vehicle listings, auction-driven buyer journeys, trust-focused marketplace messaging, and conversion-oriented sales flows designed to support collectors, enthusiasts, and sellers looking for a streamlined and credible supercar transaction platform.",
       "tags": [
-        "Automotive Marketplace",
-        "Car Auctions",
-        "Luxury Cars",
-        "Supercars",
-        "Online Marketplace",
-        "Private Sales",
-        "Vehicle Listings",
-        "Auction Platform"
+        
       ],
       "href": "https://sbxcars.com/",
       "rating": 5,
@@ -4836,14 +4838,30 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/sbxcars.png",
       "skillTags": [
+       "Shopify",
+       "Stripe",
+       "ASP.NET",
+       "Blazor",
+       "Amazon Web Services",
+       "Amazon S3",
+       "LiveIntent",
+       "Google Sign-in"
+      ],
+      "detailTags": [
+        "Automotive Marketplace",
+        "Car Auctions",
+        "Luxury Cars",
+        "Supercars",
+        "Online Marketplace",
+        "Private Sales",
+        "Vehicle Listings",
+        "Auction Platform",
         "Auction Marketplace Platform",
         "Automotive Listing UX",
         "Trust-Focused Buyer Journey",
         "Seller Conversion Flow",
         "Premium Vehicle Showcase",
-        "Marketplace Discovery Experience"
-      ],
-      "detailTags": [
+        "Marketplace Discovery Experience",
         "Live Auctions",
         "Upcoming Auctions",
         "Auction Results",
@@ -4866,14 +4884,6 @@ export const siteContent: SiteContent = {
       "title": "Volex",
       "description": "Volex is an industrial manufacturing and connectivity platform focused on critical power, data, and integrated production solutions for global technology-driven markets. I worked on presenting manufacturing capabilities, market-led business positioning, investor-facing performance messaging, and trust-oriented corporate content flows designed to support enterprise credibility, product discovery, and large-scale industry engagement across complex industrial, medical, EV, and consumer sectors.",
       "tags": [
-        "Industrial Manufacturing",
-        "Power Solutions",
-        "Connectivity Solutions",
-        "EV Charging",
-        "Data Cables",
-        "Integrated Manufacturing",
-        "Corporate Platform",
-        "Investor Relations"
       ],
       "href": "https://www.volex.com/",
       "rating": 5,
@@ -4884,14 +4894,27 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/volex.png",
       "skillTags": [
+        "CMS",
+        "Umbraco",
+        "Azure",
+        "HubSpot",
+        "PWA"
+      ],
+      "detailTags": [
+        "Industrial Manufacturing",
+        "Power Solutions",
+        "Connectivity Solutions",
+        "EV Charging",
+        "Data Cables",
+        "Integrated Manufacturing",
+        "Corporate Platform",
+        "Investor Relations",
         "Corporate Manufacturing Website",
         "Investor-Facing Platform",
         "Industrial Product Discovery",
         "Market-Led Business Positioning",
         "Trust-Focused Enterprise Presentation",
-        "Conversion-Oriented B2B Web Experience"
-      ],
-      "detailTags": [
+        "Conversion-Oriented B2B Web Experience",
         "Power Cords and Connectors",
         "Custom Wiring Harnesses",
         "Battery Cables",
@@ -4914,14 +4937,6 @@ export const siteContent: SiteContent = {
       "title": "WatchWise",
       "description": "WatchWise is an entertainment discovery and watchlist platform focused on helping users search, organize, and explore movies and TV content through a clean, community-driven experience. I worked on presenting personalized discovery flows, filter-based media search, social feed interaction, and user-library journeys designed to support content tracking, watch planning, and lightweight community engagement.",
       "tags": [
-        "Entertainment Platform",
-        "Media Discovery",
-        "Watchlist App",
-        "Community Feed",
-        "Search Platform",
-        "TV & Movie Platform",
-        "User Library",
-        "Web Application"
       ],
       "href": "https://watch-wise-7t72.vercel.app/",
       "rating": 5,
@@ -4932,14 +4947,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/watchwise.png",
       "skillTags": [
+        "Next.js",
+        "Tailwind CSS"
+      ],
+      "detailTags": [
+        "Entertainment Platform",
+        "Media Discovery",
+        "Watchlist App",
+        "Community Feed",
+        "Search Platform",
+        "TV & Movie Platform",
+        "User Library",
+        "Web Application",
         "Media Discovery Platform",
         "Filter-Based Search UX",
         "Community-Driven Interface",
         "Personal Library Experience",
         "Authentication Flow",
-        "Responsive Entertainment Web App"
-      ],
-      "detailTags": [
+        "Responsive Entertainment Web App",
         "Discover Page",
         "Movie Search",
         "TV Search",
@@ -5357,7 +5382,7 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
-                "Finance App",
+        "Finance App",
         "Savings App",
         "Subscription Sharing",
         "Rental App",
@@ -5538,14 +5563,6 @@ export const siteContent: SiteContent = {
       "title": "Luca Living (Melrose Park, Australia)",
       "description": "Luca Living is a homewares and lifestyle e-commerce platform focused on storage, organisation, kitchenware, laundry solutions, and everyday household products through a clean, category-driven shopping experience. I worked on presenting practical product discovery flows, home-improvement merchandising, trust-focused retail messaging, and conversion-oriented storefront interactions designed to help customers create tidy, functional, and visually pleasing living spaces.",
       "tags": [
-        "E-Commerce",
-        "Homewares",
-        "Lifestyle Store",
-        "Storage Solutions",
-        "Kitchenware",
-        "Laundry Products",
-        "Retail",
-        "Household Products"
       ],
       "href": "https://www.lucaliving.com.au/",
       "rating": 5,
@@ -5556,14 +5573,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/lucaliving.png",
       "skillTags": [
+        "Neto"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Homewares",
+        "Lifestyle Store",
+        "Storage Solutions",
+        "Kitchenware",
+        "Laundry Products",
+        "Retail",
+        "Household Products",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Home & Lifestyle Retail UX",
         "Product-Led Merchandising",
         "Conversion-Focused Shopping",
-        "Trust-Based Commerce Experience"
-      ],
-      "detailTags": [
+        "Trust-Based Commerce Experience",
         "Garment Care",
         "Home & Living",
         "Housekeeping",
@@ -5586,14 +5612,7 @@ export const siteContent: SiteContent = {
       "title": "Words With Friends Word Game (San Mateo, California)",
       "description": "Words With Friends Word Game is a mobile word puzzle app built to help users challenge friends, play competitive word matches, improve vocabulary, and enjoy solo and multiplayer word experiences in one polished product. I worked on match-based gameplay flows, progression-driven reward systems, solo challenge interactions, and mobile-first social gaming experiences designed to keep wordplay, competition, and replayability smooth, engaging, and highly accessible.",
       "tags": [
-        "iOS",
-        "Android",
-        "Word Game",
-        "Puzzle Game",
-        "Board Game",
-        "Multiplayer Game",
-        "Casual Game",
-        "Mobile Game"
+
       ],
       "href": "https://play.google.com/store/apps/details?id=com.zynga.words3",
       "iosUrl": "https://apps.apple.com/us/app/words-with-friends-word-game/id1196764367",
@@ -5603,11 +5622,7 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/wordswithfriends.png",
       "skillTags": [
         "iOS",
-        "Android",
-        "Online Multiplayer",
-        "Solo Challenge",
-        "Rewards Pass",
-        "In-App Purchases"
+        "Android"
       ],
       "rating": 5,
       "links": [
@@ -5623,6 +5638,16 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Word Game",
+        "Puzzle Game",
+        "Board Game",
+        "Multiplayer Game",
+        "Casual Game",
+        "Mobile Game",
+        "Online Multiplayer",
+        "Solo Challenge",
+        "Rewards Pass",
+        "In-App Purchases",
         "Smart Match",
         "Friend Challenges",
         "Rewards Pass",
@@ -5637,80 +5662,60 @@ export const siteContent: SiteContent = {
       "developmentDate": "2025",
       "badge": "iOS/Android Game"
     },
-  {
-    "title": "Atlas Laravel",
-    "description": "Atlas Laravel is a business directory listing platform built to help admins launch and monetize city, niche, or industry-specific directory websites with searchable listings, subscription plans, and business-owner management tools. I worked on directory-driven discovery flows, multi-role platform experiences, booking and listing management interactions, and conversion-focused portal design designed to support business visibility, customer connection, and scalable directory operations.",
-    "tags": [
-      "Business Directory",
-      "Directory Platform",
-      "Listing Platform",
-      "Web Portal",
-      "Marketplace Platform",
-      "Business Discovery",
-      "Subscription Platform",
-      "Lead Generation"
-    ],
-    "href": "https://demo.creativeitem.com/atlas-laravel",
-    "rating": 5,
-    "badge": "Directory Platform",
-    "categories": [
-      "Web",
-      "Desktop/Enterprise Software"
-    ],
-    "image": "/assets/projects/atlaslaravel.png",
-    "skillTags": [
-      "Business Directory Platform",
-      "Listing Management UX",
-      "Multi-Role Portal Experience",
-      "Search & Discovery Flow",
-      "Subscription-Based Monetization",
-      "Conversion-Focused Web Platform"
-    ],
-    "detailTags": [
-      "Business Listings",
-      "Categories & Sub-Categories",
-      "Amenities",
-      "Cities & Maps",
-      "Advanced Search",
-      "Interactive Map Integration",
-      "Service Booking",
-      "Business Owner Panel",
-      "Agent Panel",
-      "Reviews & Ratings",
-      "Featured Listings",
-      "Verified Listings",
-      "Pricing Plans",
-      "Online & Offline Payments",
-      "Blog Management"
-    ],
-    "developmentDate": "2025"
-  },
+    {
+      "title": "Atlas Laravel Demo",
+      "description": "Atlas Laravel Demo is kept in the portfolio as a reference for Laravel-based dashboard and SaaS interface design. I use it to study clean architecture, responsive layouts, and reusable UI patterns that can inform future implementations.",
+      "image": "/assets/projects/atlas-laravel.png",
+      "href": "https://demo.creativeitem.com/atlas-laravel",
+      "tags": [
+      ],
+      "categories": [
+        "Themes",
+        "E-commerce"
+      ],
+      "skillTags": [
+        "Reference",
+        "Portfolio",
+        "Laravel",
+        "Responsive UI"
+      ],
+      "detailTags": [
+        "Dashboard",
+        "Admin Panel",
+        "Reusable Components",
+        "Data Visualization"
+      ],
+      "developmentDate": "Jan 2025",
+      "badge": "Reference",
+      "rating": 5,
+      "entryType": "theme",
+      "recommended": true,
+      "overview": "This entry is a curated reference from CreativeItem’s Atlas Laravel demo, used to study dashboard layouts, component organization, and admin panel interactions. I use it as design direction when shaping similar portfolio work, especially for SaaS interfaces where clean structure and modular patterns matter.",
+      "contribution": "I did not build this project as client work. I saved it as a recommended reference to analyze dashboard layouts, reusable components, and interface flows before applying those ideas in my own implementations.",
+      "details": [
+        "Reference type: recommended Laravel demo entry, not shipped project work.",
+        "Why it is useful: clean dashboard layouts, modular components, and responsive admin UI patterns.",
+        "How I use it: to benchmark interface structure, component organization, and data visualization flows for future Laravel or SaaS projects."
+      ]
+    },
     {
       "title": "Elevate Marketplace Demo",
       "description": "Elevate Marketplace Demo is kept in the portfolio as a design and UX reference rather than presented as shipped client work. I use it to study stronger layout structure, content hierarchy, and reusable interface ideas that can inform future implementations.",
       "image": "/assets/projects/Elevate Marketplace Demo.png",
       "href": "https://demo.creativeitem.com/index.php?marketplace=codecanyon&product=elevate",
       "tags": [
-        "Shopify",
-        "Reference",
-        "Theme",
-        "E-commerce",
-        "Portfolio"
       ],
       "categories": [
         "Themes"
       ],
       "skillTags": [
-        "Shopify",
-        "Reference",
-        "Web3"
-      ],
-      "detailTags": [
         "Reference",
         "Theme",
-        "E-commerce",
-        "Shopify",
         "Portfolio",
+        "Shopify",
+      ],
+      "detailTags": [
+        "E-commerce",
         "Web3",
         "Conversion-Focused UX",
         "Product Discovery"
@@ -5734,10 +5739,6 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/Creative Tim Laravel Template.png",
       "href": "https://creativetim.herokuapp.com/templates/laravel",
       "tags": [
-        "Reference",
-        "Theme",
-        "Admin UI",
-        "Portfolio"
       ],
       "categories": [
         "Themes",
@@ -5745,14 +5746,13 @@ export const siteContent: SiteContent = {
       ],
       "skillTags": [
         "Reference",
-        "Web Platform",
-        "Responsive UI"
+        "Theme",
+        "Portfolio",
+        "Responsive UI",
       ],
       "detailTags": [
-        "Reference",
-        "Theme",
+        "Web Platform",
         "Admin UI",
-        "Portfolio",
         "Web Platform",
         "Responsive UI"
       ],
@@ -5775,27 +5775,23 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/theme-dawn-demo.myshopify.png",
       "href": "https://theme-dawn-demo.myshopify.com",
       "tags": [
-        "demo shopify",
-        "Reference",
-        "Theme",
-        "E-commerce",
-        "Portfolio"
       ],
       "categories": [
         "Themes",
         "E-commerce"
       ],
       "skillTags": [
+        "Reference",
+        "Theme",
+        "Portfolio"
+      ],
+      "detailTags": [
         "Shopify",
         "Visa",
         "Paypal",
         "Mastercard",
         "American Express",
-      ],
-      "detailTags": [
-        "Reference",
         "Demo shopify",
-        "Theme",
         "E-commerce",
         "Payment",
       ],
