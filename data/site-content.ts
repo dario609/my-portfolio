@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/types/portfolio";
+import { q } from "framer-motion/client";
 
 export const siteContent: SiteContent = {
   "name": "Rico Navarro Pasion",
@@ -1945,6 +1946,9 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/ruggable.png",
       "skillTags": [
+        "Shopify"
+      ],
+      "detailTags": [
         "E-Commerce",
         "Home Decor",
         "Washable Rugs",
@@ -1958,9 +1962,7 @@ export const siteContent: SiteContent = {
         "Lifestyle Retail UX",
         "Collaboration-Led Merchandising",
         "Conversion-Focused Shopping",
-        "DTC Commerce Platform"
-      ],
-      "detailTags": [
+        "DTC Commerce Platform",
         "Machine-Washable Rugs",
         "Area Rugs",
         "Runner Rugs",
@@ -1983,14 +1985,7 @@ export const siteContent: SiteContent = {
       "title": "Tiny Organics",
       "description": "Tiny Organics is a direct-to-consumer baby and toddler meal e-commerce platform focused on organic, plant-based, ready-to-eat food delivered through a subscription-style shopping experience. I worked on presenting nutrition-led product storytelling, age-based meal discovery, personalized plan-building flows, and conversion-focused storefront experiences designed to support busy parents, simplify mealtime, and encourage healthy eating habits from the start.",
       "tags": [
-        "E-Commerce",
-        "Baby Food",
-        "Toddler Meals",
-        "Organic",
-        "Subscription Commerce",
-        "Plant-Based",
-        "DTC Brand",
-        "Food Delivery"
+
       ],
       "href": "https://www.tinyorganics.com/",
       "rating": 5,
@@ -2001,14 +1996,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/tinyorganics.png",
       "skillTags": [
+        "Shopify"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Baby Food",
+        "Toddler Meals",
+        "Organic",
+        "Subscription Commerce",
+        "Plant-Based",
+        "DTC Brand",
+        "Food Delivery",
         "DTC E-Commerce Platform",
         "Subscription-Style UX",
         "Plan Builder",
         "Nutrition-Focused Storefront",
         "Personalized Meal Discovery",
-        "Family-Oriented Commerce"
-      ],
-      "detailTags": [
+        "Family-Oriented Commerce",
         "Organic Baby Meals",
         "Toddler Meals",
         "Plant-Based Meals",
@@ -2031,14 +2035,6 @@ export const siteContent: SiteContent = {
       "title": "Cheekbone Beauty",
       "description": "Cheekbone Beauty is a Canadian beauty e-commerce platform focused on clean cosmetics, Indigenous-led brand storytelling, and sustainability-driven product presentation. I worked on presenting makeup collections, refill-ready beauty products, purpose-led brand messaging, and conversion-focused storefront flows designed to support conscious shopping, premium product discovery, and modern direct-to-consumer beauty retail.",
       "tags": [
-        "E-Commerce",
-        "Beauty",
-        "Cosmetics",
-        "Clean Beauty",
-        "Sustainable Brand",
-        "Indigenous-Owned",
-        "DTC Brand",
-        "Made in Canada"
       ],
       "href": "https://www.cheekbonebeauty.com/",
       "rating": 5,
@@ -2049,14 +2045,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/cheekbonebeauty.png",
       "skillTags": [
+        "Shopify"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Beauty",
+        "Cosmetics",
+        "Clean Beauty",
+        "Sustainable Brand",
+        "Indigenous-Owned",
+        "DTC Brand",
+        "Made in Canada",
         "Beauty E-Commerce Platform",
         "Brand-Led Storefront",
         "Sustainable Beauty UX",
         "Product Storytelling",
         "Conversion-Focused Shopping",
-        "DTC Cosmetics Commerce"
-      ],
-      "detailTags": [
+        "DTC Cosmetics Commerce",
         "Indigenous-Owned Brand",
         "Canada-Based",
         "Made in Canada",
@@ -2079,14 +2084,7 @@ export const siteContent: SiteContent = {
       "title": "Pip's Heirloom Snacks",
       "description": "Pip's Heirloom Snacks is a direct-to-consumer food e-commerce platform focused on heirloom corn snacks, family-farm sourcing, and better-for-you product positioning through a playful, conversion-focused storefront. I worked on presenting snack collections, bundle-building flows, ingredient-led product storytelling, and brand-driven retail experiences designed to support discovery, repeat purchase behavior, and premium packaged snack merchandising.",
       "tags": [
-        "E-Commerce",
-        "Food Brand",
-        "Snacks",
-        "DTC Brand",
-        "Heirloom Corn",
-        "CPG",
-        "Bundle Commerce",
-        "Product Storytelling"
+
       ],
       "href": "https://www.pipsnacks.com/",
       "rating": 5,
@@ -2097,14 +2095,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/pipssnacks.png",
       "skillTags": [
+        "Shopify"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Food Brand",
+        "Snacks",
+        "DTC Brand",
+        "Heirloom Corn",
+        "CPG",
+        "Bundle Commerce",
+        "Product Storytelling",
         "DTC E-Commerce Platform",
         "Food Retail UX",
         "Bundle Builder",
         "Ingredient-Led Storytelling",
         "Brand-Led Storefront",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Formerly Pipcorn",
         "Heirloom Corn",
         "Family Farms",
@@ -2127,14 +2134,7 @@ export const siteContent: SiteContent = {
       "title": "Houseplant",
       "description": "Houseplant is a design-led lifestyle e-commerce platform focused on premium home goods, cannabis-adjacent accessories, and founder-driven brand storytelling. I worked on presenting curated product collections, collaboration-led merchandising, elevated visual commerce, and conversion-focused storefront flows designed to connect design-conscious shoppers with distinctive furniture, rugs, scent products, ashtrays, and lifestyle objects.",
       "tags": [
-        "E-Commerce",
-        "Lifestyle Brand",
-        "Home Goods",
-        "Designer Accessories",
-        "Founder-Led Brand",
-        "Cannabis Lifestyle",
-        "Premium Retail",
-        "Product Storytelling"
+
       ],
       "href": "https://www.houseplant.com/",
       "rating": 5,
@@ -2145,14 +2145,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/houseplant.png",
       "skillTags": [
+        "Shopify"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Lifestyle Brand",
+        "Home Goods",
+        "Designer Accessories",
+        "Founder-Led Brand",
+        "Cannabis Lifestyle",
+        "Premium Retail",
+        "Product Storytelling",
         "Lifestyle E-Commerce Platform",
         "Founder-Led Brand UX",
         "Design-Driven Storefront",
         "Collaboration Merchandising",
         "Premium Product Storytelling",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Seth Rogen",
         "Evan Goldberg",
         "Home Goods",
@@ -2175,14 +2184,7 @@ export const siteContent: SiteContent = {
       "title": "Luxy Hair",
       "description": "Luxy Hair is a direct-to-consumer beauty e-commerce platform focused on premium hair extensions, personalized shade matching, and confidence-driven product discovery. I worked on presenting method-based extension shopping, color-guided selection flows, stylist-assisted conversion journeys, and education-focused storefront experiences designed to help customers find natural-looking solutions for length, volume, fullness, and customizable coverage.",
       "tags": [
-        "E-Commerce",
-        "Beauty",
-        "Hair Extensions",
-        "DTC Brand",
-        "Haircare",
-        "Personalized Shopping",
-        "Product Education",
-        "Lifestyle Brand"
+
       ],
       "href": "https://www.luxyhair.com/",
       "rating": 5,
@@ -2193,14 +2195,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/luxyhair.png",
       "skillTags": [
+        "Shopify"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Beauty",
+        "Hair Extensions",
+        "DTC Brand",
+        "Haircare",
+        "Personalized Shopping",
+        "Product Education",
+        "Lifestyle Brand",
         "Beauty E-Commerce Platform",
         "Method-Based Product Discovery",
         "Color Matching UX",
         "Stylist-Assisted Shopping",
         "Conversion-Focused Storefront",
-        "Education-Driven Commerce"
-      ],
-      "detailTags": [
+        "Education-Driven Commerce",
         "Hair Extensions",
         "100% Remy Human Hair",
         "Seamless Clip-Ins",
@@ -2223,14 +2234,6 @@ export const siteContent: SiteContent = {
       "title": "E-commerce Order Processing Automation",
       "description": "E-commerce Order Processing Automation is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "AI Development",
-        "Automation",
-        "API Integration",
-        "Webhooks",
-        "Data Transformation",
-        "AI Product",
-        "Conversational UX",
-        "Workflow Automation"
       ],
       "href": null,
       "categories": [
@@ -2239,14 +2242,12 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/e-commerce-order-processing-automation.png",
       "skillTags": [
-        "Make",
-        "AI Product UX",
-        "Workflow Automation"
+        "AI",
+        "Automation",
       ],
       "rating": 5,
       "detailTags": [
-        "AI Product",
-        "Automation",
+        "AI Product UX",
         "Conversational UX",
         "Workflow Automation",
         "Private workflow",
@@ -2265,14 +2266,6 @@ export const siteContent: SiteContent = {
       "title": "Customer Support Ticket Routing System",
       "description": "Customer Support Ticket Routing System is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "AI Development",
-        "Automation",
-        "n8n",
-        "Workflow Automation",
-        "Conditional Logic",
-        "Email Integration",
-        "AI Product",
-        "Conversational UX"
       ],
       "href": null,
       "categories": [
@@ -2281,22 +2274,19 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/customer-support-ticket-routing-system.png",
       "skillTags": [
+        "AI",
+        "Automation",
         "n8n",
-        "AI Product UX",
-        "Workflow Automation"
       ],
       "rating": 5,
       "detailTags": [
-        "AI Product",
-        "Automation",
+        "AI Product UX",
         "Conversational UX",
         "Workflow Automation",
         "Private workflow",
         "AI Development",
-        "n8n",
         "Conditional Logic",
         "Email Integration",
-        "AI Product UX"
       ],
       "developmentDate": "2016",
       "badge": "AI/Support",
@@ -2307,14 +2297,6 @@ export const siteContent: SiteContent = {
       "title": "Social Media Content Scheduler",
       "description": "Social Media Content Scheduler is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "Automation",
-        "Social Media API",
-        "Content Management",
-        "Scheduling",
-        "Workflow Automation",
-        "Integrations",
-        "Private workflow",
-        "AI"
       ],
       "href": null,
       "categories": [
@@ -2322,22 +2304,19 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/social-media-content-scheduler.png",
       "skillTags": [
-        "Make",
-        "AI Product UX",
-        "Workflow Automation"
+        "AI",
+        "Automation",
       ],
       "rating": 5,
       "detailTags": [
-        "Automation",
-        "Workflow Automation",
-        "Integrations",
-        "Private workflow",
+        "AI Product UX",
         "Social Media API",
         "Content Management",
         "Scheduling",
-        "AI",
-        "Make",
-        "AI Product UX"
+        "Workflow Automation",
+        "Integrations",
+        "Private workflow",
+        "Make"
       ],
       "developmentDate": "2016",
       "overview": "Internal workflow example prepared for portfolio presentation without a public live URL.",
@@ -2348,14 +2327,6 @@ export const siteContent: SiteContent = {
       "title": "Lead Generation & CRM Sync",
       "description": "Lead Generation & CRM Sync is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "Automation",
-        "n8n",
-        "CRM Integration",
-        "Lead Scoring",
-        "Data Enrichment",
-        "Workflow Automation",
-        "Integrations",
-        "Private workflow"
       ],
       "href": null,
       "categories": [
@@ -2363,17 +2334,15 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/lead-generation-crm-sync.png",
       "skillTags": [
+        "Automation",
         "n8n",
-        "AI Product UX",
-        "Workflow Automation"
+        "CRM",
       ],
       "rating": 5,
       "detailTags": [
-        "Automation",
         "Workflow Automation",
         "Integrations",
         "Private workflow",
-        "n8n",
         "CRM Integration",
         "Lead Scoring",
         "Data Enrichment",
@@ -2389,14 +2358,6 @@ export const siteContent: SiteContent = {
       "title": "Invoice & Payment Processing Automation",
       "description": "Invoice & Payment Processing Automation is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "Payment Gateway",
-        "Accounting Software",
-        "Invoice Generation",
-        "Crypto Payments",
-        "Fintech",
-        "Transactions",
-        "Private workflow",
-        "Web3"
       ],
       "href": null,
       "categories": [
@@ -2405,7 +2366,7 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/invoice-payment-processing-automation.png",
       "skillTags": [
         "Make",
-        "Web3"
+        "Web3",
       ],
       "rating": 5,
       "detailTags": [
@@ -2416,9 +2377,8 @@ export const siteContent: SiteContent = {
         "Payment Gateway",
         "Accounting Software",
         "Invoice Generation",
-        "Web3",
-        "Make",
-        "Private Workflow"
+        "Private Workflow",
+        "Payment Gateway"
       ],
       "developmentDate": "2016",
       "overview": "Internal workflow example prepared for portfolio presentation without a public live URL.",
@@ -2429,14 +2389,7 @@ export const siteContent: SiteContent = {
       "title": "Data Migration & ETL Pipeline",
       "description": "Data Migration & ETL Pipeline is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "n8n",
-        "ETL",
-        "Data Pipeline",
-        "Database Integration",
-        "Automation",
-        "Workflow Automation",
-        "Integrations",
-        "Private workflow"
+
       ],
       "href": null,
       "categories": [
@@ -2445,19 +2398,16 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/data-migration-etl-pipeline.png",
       "skillTags": [
         "n8n",
-        "AI Product UX",
-        "Workflow Automation"
+        "ETL",
+        "Automation",
       ],
       "rating": 5,
       "detailTags": [
-        "Automation",
+        "Data Pipeline",
+        "Database Integration",
         "Workflow Automation",
         "Integrations",
         "Private workflow",
-        "n8n",
-        "ETL",
-        "Data Pipeline",
-        "Database Integration",
         "AI Product UX",
         "Private Workflow"
       ],
@@ -2470,14 +2420,6 @@ export const siteContent: SiteContent = {
       "title": "Email Marketing Campaign Automation",
       "description": "Email Marketing Campaign Automation is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "Email Marketing",
-        "Segmentation",
-        "A/B Testing",
-        "Delivery",
-        "Logistics",
-        "Mobile",
-        "Live Streaming",
-        "Private workflow"
       ],
       "href": null,
       "categories": [
@@ -2486,11 +2428,12 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/email-marketing-campaign-automation.png",
       "skillTags": [
         "Make",
-        "AI Product UX",
-        "Workflow Automation"
+        "Automation"
       ],
       "rating": 5,
       "detailTags": [
+        "AI Product UX",
+        "Workflow Automation",
         "Delivery",
         "Logistics",
         "Mobile",
@@ -2499,8 +2442,6 @@ export const siteContent: SiteContent = {
         "Email Marketing",
         "Segmentation",
         "A/B Testing",
-        "Make",
-        "AI Product UX"
       ],
       "developmentDate": "2016",
       "overview": "Internal workflow example prepared for portfolio presentation without a public live URL.",
@@ -2511,14 +2452,6 @@ export const siteContent: SiteContent = {
       "title": "Inventory Management & Reordering System",
       "description": "Inventory Management & Reordering System is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "n8n",
-        "Inventory Management",
-        "Supply Chain",
-        "Alert System",
-        "Automation",
-        "Workflow Automation",
-        "Integrations",
-        "Private workflow"
       ],
       "href": null,
       "categories": [
@@ -2527,16 +2460,13 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/inventory-management-reordering-system.png",
       "skillTags": [
         "n8n",
-        "AI Product UX",
-        "Workflow Automation"
+        "Automation"
       ],
       "rating": 5,
       "detailTags": [
-        "Automation",
         "Workflow Automation",
         "Integrations",
         "Private workflow",
-        "n8n",
         "Inventory Management",
         "Supply Chain",
         "Alert System",
@@ -2552,14 +2482,6 @@ export const siteContent: SiteContent = {
       "title": "HR Onboarding & Employee Management",
       "description": "HR Onboarding & Employee Management is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "n8n",
-        "HR Automation",
-        "Employee Onboarding",
-        "Task Management",
-        "Automation",
-        "Workflow Automation",
-        "Integrations",
-        "Private workflow"
       ],
       "href": null,
       "categories": [
@@ -2568,16 +2490,13 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/hr-onboarding-employee-management.png",
       "skillTags": [
         "n8n",
-        "AI Product UX",
-        "Workflow Automation"
+        "Automation"
       ],
       "rating": 4.7,
       "detailTags": [
-        "Automation",
         "Workflow Automation",
         "Integrations",
         "Private workflow",
-        "n8n",
         "HR Automation",
         "Employee Onboarding",
         "Task Management",
@@ -2593,14 +2512,6 @@ export const siteContent: SiteContent = {
       "title": "API Monitoring & Alert System",
       "description": "API Monitoring & Alert System is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "API Monitoring",
-        "Error Tracking",
-        "Notification System",
-        "Automation",
-        "Workflow Automation",
-        "Integrations",
-        "Private workflow",
-        "AI"
       ],
       "href": null,
       "categories": [
@@ -2609,20 +2520,17 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/api-monitoring-alert-system.png",
       "skillTags": [
         "Make",
-        "AI Product UX",
-        "Workflow Automation"
+        "Automation",
+        "AI"
       ],
       "rating": 5,
       "detailTags": [
-        "Automation",
         "Workflow Automation",
         "Integrations",
         "Private workflow",
         "API Monitoring",
         "Error Tracking",
         "Notification System",
-        "AI",
-        "Make",
         "AI Product UX"
       ],
       "developmentDate": "2016",
@@ -2634,14 +2542,6 @@ export const siteContent: SiteContent = {
       "title": "Nextcare",
       "description": "Nextcare is a healthcare management and insurance technology platform focused on connecting insurers, healthcare providers, and insured members through digital health services and claims infrastructure. I worked on presenting healthcare administration workflows, partner-focused service positioning, member self-service experiences, and enterprise-grade platform messaging designed to support claims management, appointments, telehealth access, and large-scale healthcare ecosystem coordination.",
       "tags": [
-        "HealthTech",
-        "Insurance Technology",
-        "Healthcare Management",
-        "Enterprise Platform",
-        "Claims Management",
-        "Telehealth",
-        "Digital Health",
-        "Member Services"
       ],
       "href": "https://www.nextcarehealth.com/",
       "rating": 5,
@@ -2652,15 +2552,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/nextcarehealth.png",
       "skillTags": [
+        "WordPress"
+      ],
+      "detailTags": [
+        "HealthTech",
+        "Insurance Technology",
+        "Healthcare Management",
+        "Enterprise Platform",
+        "Claims Management",
+        "Telehealth",
+        "Digital Health",
+        "Member Services",
         "Healthcare Management Platform",
         "Insurance Admin UX",
         "Claims Management System",
         "Member Self-Service Portal",
         "Enterprise Health Platform",
-        "Digital Health Services"
-      ],
-      "detailTags": [
-        "Founded 1999",
+        "Digital Health Services",
         "Lebanon Origin",
         "Part of Allianz",
         "Insurers & Partners",
@@ -2682,14 +2590,6 @@ export const siteContent: SiteContent = {
       "title": "VendiBean",
       "description": "VendiBean is a smart office coffee platform focused on barista-quality automated beverages, machine management technology, and workplace amenity experiences for modern teams. I worked on presenting high-volume coffee hardware, backend dashboard capabilities, real-time service visibility, and conversion-focused B2B product messaging designed to support office operations, employee satisfaction, and return-to-office engagement.",
       "tags": [
-        "B2B Platform",
-        "Office Coffee",
-        "Smart Vending",
-        "FoodTech",
-        "Workplace Solutions",
-        "IoT",
-        "Dashboard",
-        "Coffee Technology"
       ],
       "href": "https://www.vendibean.com/",
       "rating": 5,
@@ -2700,14 +2600,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/vendibean.png",
       "skillTags": [
+        "HubSpot",
+        "Webflow",
+        "HubSpot Chat",
+        "Stripe"
+      ],
+      "detailTags": [
+        "B2B Platform",
+        "Office Coffee",
+        "Smart Vending",
+        "FoodTech",
+        "Workplace Solutions",
+        "IoT",
+        "Dashboard",
+        "Coffee Technology",
         "Smart Office Coffee Platform",
         "B2B Service UX",
         "Machine Management Dashboard",
         "Real-Time Notifications",
         "IoT-Enabled Operations",
-        "Conversion-Focused Product Site"
-      ],
-      "detailTags": [
+        "Conversion-Focused Product Site",
         "San Diego California",
         "VendiBean LLC",
         "Office Coffee Machines",
@@ -2730,14 +2642,6 @@ export const siteContent: SiteContent = {
       "title": "Energym",
       "description": "Energym is a clean-tech fitness platform focused on energy-generating smart bikes, performance-driven indoor cycling, and connected wellness experiences for home and business environments. I worked on presenting hardware-software product positioning, sustainability-led brand messaging, B2B solution flows, and conversion-focused digital journeys designed to support gyms, offices, live events, and high-performance home users.",
       "tags": [
-        "CleanTech",
-        "Fitness Technology",
-        "Smart Bike",
-        "IoT",
-        "B2B Platform",
-        "Sustainability",
-        "Connected Fitness",
-        "Wellness Tech"
       ],
       "href": "https://energym.io/",
       "rating": 5,
@@ -2748,14 +2652,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/energym.png",
       "skillTags": [
+        "Shopify",
+        "HubSpot",
+        "PayPal",
+        "B2B"
+      ],
+      "detailTags": [
+        "CleanTech",
+        "Fitness Technology",
+        "Smart Bike",
+        "IoT",
+        "B2B Platform",
+        "Sustainability",
+        "Connected Fitness",
+        "Wellness Tech",
         "Connected Fitness Platform",
         "Clean Energy Hardware UX",
         "B2B Solution Marketing",
         "Sustainability-Led Product Site",
         "Performance Data Experience",
-        "Conversion-Focused Web Platform"
-      ],
-      "detailTags": [
+        "Conversion-Focused Web Platform",
         "RE:GEN Smart Bike",
         "Energy-Generating Bike",
         "Home Fitness",
@@ -2778,14 +2694,6 @@ export const siteContent: SiteContent = {
       "title": "Jontom",
       "description": "Jontom is a multi-category e-commerce platform focused on affordable everyday products across home, beauty, grocery, fashion, toys, and lifestyle categories. I worked on presenting broad catalog navigation, category-driven product discovery, promotional storefront sections, and conversion-focused shopping flows designed to support deal-driven browsing, general retail convenience, and accessible online purchasing for a wide consumer audience.",
       "tags": [
-        "E-Commerce",
-        "Multi-Category Store",
-        "Retail",
-        "Home Goods",
-        "Beauty",
-        "Fashion",
-        "Lifestyle Commerce",
-        "UK Storefront"
       ],
       "href": "https://jontom.co.uk/new/",
       "rating": 5,
@@ -2796,14 +2704,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/jontom.png",
       "skillTags": [
+        "WordPress",
+        "WooCommerce",
+        "React",
+        "Elementor"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Multi-Category Store",
+        "Retail",
+        "Home Goods",
+        "Beauty",
+        "Fashion",
+        "Lifestyle Commerce",
+        "UK Storefront",
         "Multi-Category E-Commerce",
         "Category-Driven Storefront",
         "Promotional Retail UX",
         "General Merchandise Catalog",
         "Conversion-Focused Shopping",
-        "Discount-Led Commerce"
-      ],
-      "detailTags": [
+        "Discount-Led Commerce",
         "Scarborough UK",
         "North Yorkshire",
         "Home and Furniture",
@@ -2826,14 +2746,6 @@ export const siteContent: SiteContent = {
       "title": "8HEARTS",
       "description": "8HEARTS is a luxury diamond jewelry e-commerce platform focused on Hearts & Arrows craftsmanship, premium natural diamond collections, and appointment-led high-intent shopping experiences. I worked on presenting precision-cut diamond storytelling, category-driven product discovery, luxury brand positioning, and conversion-focused storefront flows designed to support engagements, gifting, milestone purchases, and premium jewelry browsing.",
       "tags": [
-        "E-Commerce",
-        "Luxury Jewelry",
-        "Diamonds",
-        "Natural Diamonds",
-        "Rings",
-        "Necklaces",
-        "Bracelets",
-        "Earrings"
       ],
       "href": "https://8hearts.com/",
       "rating": 5,
@@ -2843,13 +2755,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/8hearts.png",
       "skillTags": [
-        "CNS",
+        "CMS",
         "wordpress",
+        "WooCommerce",
+        "LliteSpeed",
         "Blogs",
         "Yoast SEO",
-        "Google Maps"
+        "Google Maps",
+        "Divi",
+        "Site Kit"
       ],
       "detailTags": [
+        "E-Commerce",
+        "Luxury Jewelry",
+        "Diamonds",
+        "Natural Diamonds",
+        "Rings",
+        "Necklaces",
+        "Bracelets",
+        "Earrings",
         "Luxury Jewelry Storefront",
         "Diamond Product Storytelling",
         "Appointment-Driven UX",
@@ -2876,14 +2800,6 @@ export const siteContent: SiteContent = {
       "title": "Gorilla Competitions",
       "description": "Gorilla Competitions is a UK prize-draw platform focused on live and automated competition experiences for high-interest rewards such as cars, tech, and cash prizes. I worked on presenting ticket-based entry flows, winner announcement journeys, compliance-aware draw messaging, and conversion-focused competition pages designed to support repeat participation, transparent prize visibility, and high-engagement web interactions.",
       "tags": [
-        "Competition Platform",
-        "Prize Draws",
-        "Raffle Platform",
-        "Web Platform",
-        "Ticketing",
-        "Live Draws",
-        "Consumer Engagement",
-        "UK Platform"
       ],
       "href": "https://www.gorillacompetitions.co.uk/",
       "rating": 5,
@@ -2894,14 +2810,22 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/gorillacompetitions.png",
       "skillTags": [
+      ],
+      "detailTags": [
+        "Competition Platform",
+        "Prize Draws",
+        "Raffle Platform",
+        "Web Platform",
+        "Ticketing",
+        "Live Draws",
+        "Consumer Engagement",
+        "UK Platform",
         "Competition Web Platform",
         "Ticket Purchase Flow",
         "Winner Reveal UX",
         "Live Draw Experience",
         "Compliance-Aware Messaging",
-        "Conversion-Focused Landing Pages"
-      ],
-      "detailTags": [
+        "Conversion-Focused Landing Pages",
         "Prize Draw Platform",
         "Cars",
         "Tech Prizes",
@@ -2924,14 +2848,6 @@ export const siteContent: SiteContent = {
       "title": "Herald Lenders",
       "description": "Herald Lenders is a digital lending platform focused on fast online applications, verification-driven onboarding, and accessible financing services for individuals and businesses. I worked on presenting loan-product journeys, trust-focused financial service messaging, online verification flows, and conversion-oriented application experiences designed to support quick approvals, funding accessibility, and streamlined borrower interaction.",
       "tags": [
-        "FinTech",
-        "Lending Platform",
-        "Digital Loans",
-        "Financial Services",
-        "Online Application",
-        "Business Financing",
-        "Personal Loans",
-        "Verification Flow"
       ],
       "href": "https://heraldlenders.com/",
       "rating": 5,
@@ -2942,14 +2858,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/heraldlenders.png",
       "skillTags": [
+        "React",
+        "Tailwind CSS",
+        "Radix UI",
+        "Framer Motion"
+      ],
+      "detailTags": [
+        "FinTech",
+        "Lending Platform",
+        "Digital Loans",
+        "Financial Services",
+        "Online Application",
+        "Business Financing",
+        "Personal Loans",
+        "Verification Flow",
         "Digital Lending Platform",
         "Online Application UX",
         "Verification-Driven Onboarding",
         "Financial Service Web Platform",
         "Conversion-Focused Landing Pages",
-        "Trust-Based FinTech UX"
-      ],
-      "detailTags": [
+        "Trust-Based FinTech UX",
         "Personal Loans",
         "Business Financing",
         "Emergency Cash",
@@ -2972,14 +2900,6 @@ export const siteContent: SiteContent = {
       "title": "GAIL Network",
       "description": "GAIL Network is an invite-only enterprise AI leadership platform focused on helping senior executives turn AI strategy into practical business outcomes through curated peer groups, structured sessions, and governance-focused discussions. I worked on presenting executive community positioning, industry-specific AI leadership tracks, membership-driven engagement flows, and trust-focused platform messaging designed to support strategic alignment, AI maturity growth, and real-world adoption across global organizations.",
       "tags": [
-        "AI Platform",
-        "Executive Network",
-        "Enterprise AI",
-        "Governance",
-        "Private Community",
-        "Leadership",
-        "Digital Transformation",
-        "Membership Platform"
       ],
       "href": "https://www.gailnetwork.com/",
       "rating": 5,
@@ -2990,14 +2910,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/gailnetwork.png",
       "skillTags": [
+        "React",
+        "Framer Sites",
+        "Framer Motion"
+      ],
+      "detailTags": [
+        "AI Platform",
+        "Executive Network",
+        "Enterprise AI",
+        "Governance",
+        "Private Community",
+        "Leadership",
+        "Digital Transformation",
+        "Membership Platform",
         "Enterprise AI Platform",
         "Executive Membership UX",
         "Governance-Focused Community",
         "Industry-Specific AI Programs",
         "Private Network Experience",
-        "Trust-Based B2B Platform"
-      ],
-      "detailTags": [
+        "Trust-Based B2B Platform",
         "Invite-Only Community",
         "Senior Executives",
         "Enterprise AI Adoption",
@@ -3020,14 +2951,6 @@ export const siteContent: SiteContent = {
       "title": "D² Trading",
       "description": "D² Trading is a financial trading web platform focused on secure account access, user onboarding, and branded trading-portal experiences for digital finance users. I worked on presenting a streamlined authentication flow, platform-led product positioning, and trust-focused interface structure designed to support account-based access, financial service usability, and a clean entry point for a broader trading ecosystem.",
       "tags": [
-        "FinTech",
-        "Trading Platform",
-        "Web Platform",
-        "Financial Services",
-        "User Portal",
-        "Authentication Flow",
-        "Account Access",
-        "Digital Finance"
       ],
       "href": "https://www.d2trading.com/",
       "rating": 5,
@@ -3038,14 +2961,30 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/d2trading.png",
       "skillTags": [
+        "Next.js",
+        "Vercel",
+        "Radix UI",
+        "Tailwind CSS",
+        "Turbopack",
+        "Paas",
+        "shadcn/ui",
+        "HSTS"
+      ],
+      "detailTags": [
+        "FinTech",
+        "Trading Platform",
+        "Web Platform",
+        "Financial Services",
+        "User Portal",
+        "Authentication Flow",
+        "Account Access",
+        "Digital Finance",
         "Financial Trading Platform",
         "Authentication UX",
         "Account Access Portal",
         "Trust-Focused Interface",
         "Platform Entry Experience",
-        "FinTech Web Application"
-      ],
-      "detailTags": [
+        "FinTech Web Application",
         "TradeVision",
         "Global Securities",
         "Sign In Flow",
@@ -3068,14 +3007,6 @@ export const siteContent: SiteContent = {
       "title": "Kunal Jewelers",
       "description": "Kunal Jewelers is a fine jewelry e-commerce platform focused on South Asian gold jewelry, bridal collections, and appointment-driven luxury shopping experiences. I worked on presenting category-rich product discovery, gold and diamond collection merchandising, high-intent customer support flows, and conversion-focused storefront experiences designed to support wedding purchases, gifting, milestone shopping, and premium jewelry browsing.",
       "tags": [
-        "E-Commerce",
-        "Luxury Jewelry",
-        "Gold Jewelry",
-        "Bridal Jewelry",
-        "Diamond Jewelry",
-        "South Asian Jewelry",
-        "Retail",
-        "Appointment Shopping"
       ],
       "href": "https://kunaljewels.com/",
       "rating": 5,
@@ -3086,14 +3017,27 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/kunaljewels.png",
       "skillTags": [
+        "WordPress",
+        "WhatsApp Business Chat",
+        "Yoast SEO",
+        "reCAPTCHA",
+        "HSTS"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Luxury Jewelry",
+        "Gold Jewelry",
+        "Bridal Jewelry",
+        "Diamond Jewelry",
+        "South Asian Jewelry",
+        "Retail",
+        "Appointment Shopping",
         "Luxury Jewelry Storefront",
         "Bridal Jewelry UX",
         "Category-Driven Shopping",
         "Appointment-Driven Support",
         "Premium Product Merchandising",
-        "Conversion-Focused E-Commerce"
-      ],
-      "detailTags": [
+        "Conversion-Focused E-Commerce",
         "Jackson Heights NY",
         "Hicksville NY",
         "22KT Gold Jewelry",
@@ -3116,14 +3060,6 @@ export const siteContent: SiteContent = {
       "title": "Shark Eyes Australia",
       "description": "Shark Eyes Australia is an ocean-safety and premium water-sports e-commerce platform focused on shark deterrent gear, wetsuits, and performance-driven equipment for surf, dive, and spear users. I worked on presenting product-led ocean safety storytelling, category-driven gear discovery, founder-led brand positioning, and conversion-focused storefront flows designed to support adventurous water-sport audiences with premium protective and technical equipment.",
       "tags": [
-        "E-Commerce",
-        "Ocean Safety",
-        "Water Sports",
-        "Wetsuits",
-        "Shark Deterrent",
-        "Surfing",
-        "Diving",
-        "Outdoor Gear"
       ],
       "href": "https://www.sharkeyes.com.au/",
       "rating": 5,
@@ -3134,14 +3070,28 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/sharkeyesaustralia.png",
       "skillTags": [
+        "Shopify",
+        "Vue.js",
+        "Tailwind CSS",
+        "Cloudflare",
+        "Klaviyo",
+        "Payment"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Ocean Safety",
+        "Water Sports",
+        "Wetsuits",
+        "Shark Deterrent",
+        "Surfing",
+        "Diving",
+        "Outdoor Gear",
         "E-Commerce Platform",
         "Ocean Gear Storefront",
         "Founder-Led Brand UX",
         "Technical Product Storytelling",
         "Lifestyle Commerce",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Redirects to Shark Eyes Global",
         "Premium Ocean Gear",
         "Gen3 Wetsuits",
@@ -3164,14 +3114,6 @@ export const siteContent: SiteContent = {
       "title": "thingsbetween",
       "description": "thingsbetween is a fashion and lifestyle e-commerce platform focused on curated apparel, knitwear, dresses, accessories, and small lifestyle goods through a soft, boutique-style shopping experience. I worked on presenting seasonal collections, category-driven product discovery, editorial storefront flows, and conversion-focused retail interactions designed to support trend-led browsing, everyday style shopping, and cohesive brand storytelling.",
       "tags": [
-        "E-Commerce",
-        "Fashion Boutique",
-        "Women's Fashion",
-        "Lifestyle Brand",
-        "Apparel",
-        "Accessories",
-        "Boutique Retail",
-        "Shopify"
       ],
       "href": "https://thethingsbetween.com/",
       "rating": 5,
@@ -3182,14 +3124,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/thethingsbetween.png",
       "skillTags": [
+        "Shopify",
+        "Payment",
+        "Pusher"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Fashion Boutique",
+        "Women's Fashion",
+        "Lifestyle Brand",
+        "Apparel",
+        "Accessories",
+        "Boutique Retail",
+        "Shopify",
         "Fashion E-Commerce Platform",
         "Boutique Storefront UX",
         "Seasonal Merchandising",
         "Category-Driven Shopping",
         "Lifestyle Commerce",
-        "Conversion-Focused Retail"
-      ],
-      "detailTags": [
+        "Conversion-Focused Retail",
         "Shopify Storefront",
         "Gentle Spring",
         "New Arrivals",
@@ -3211,14 +3164,6 @@ export const siteContent: SiteContent = {
       "title": "WORX",
       "description": "WORX is a consumer power tools and outdoor equipment e-commerce platform focused on cordless innovation, category-driven product discovery, and performance-led shopping experiences for home, garden, and DIY users. I worked on presenting battery-ecosystem messaging, feature-rich product families, trust-focused support flows, and conversion-oriented storefront experiences designed to support homeowners, makers, and advanced DIY customers across a wide range of project needs.",
       "tags": [
-        "E-Commerce",
-        "Power Tools",
-        "Outdoor Equipment",
-        "DIY",
-        "Lawn & Garden",
-        "Home Improvement",
-        "Cordless Tools",
-        "Consumer Hardware"
       ],
       "href": "https://www.worx.com/",
       "rating": 5,
@@ -3229,15 +3174,28 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/worx.png",
       "skillTags": [
+        "Magento",
+        "HubSpot",
+        "SEO",
+        "Paas",
+        "Amazon Web Services",
+        "A/B Testing"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Power Tools",
+        "Outdoor Equipment",
+        "DIY",
+        "Lawn & Garden",
+        "Home Improvement",
+        "Cordless Tools",
+        "Consumer Hardware",
         "Hardware E-Commerce Platform",
         "Category-Driven Storefront",
         "Battery Ecosystem UX",
         "Product-Led Merchandising",
         "Conversion-Focused Shopping",
-        "Support-Integrated Retail Experience"
-      ],
-      "detailTags": [
-        "Founded 2007",
+        "Support-Integrated Retail Experience",
         "PowerShare",
         "20V PowerShare",
         "40V PowerShare",
@@ -3259,14 +3217,7 @@ export const siteContent: SiteContent = {
       "title": "8Elements Technologies",
       "description": "8Elements Technologies is an IT consulting and staffing platform focused on technology talent solutions, enterprise support, and cloud-based service delivery for businesses across multiple industries. I worked on presenting staffing augmentation services, consulting-led business positioning, hiring-driven service pages, and trust-focused B2B messaging designed to support resource scaling, technology delivery, and long-term client partnership growth.",
       "tags": [
-        "IT Consulting",
-        "Staffing",
-        "Staff Augmentation",
-        "Enterprise Solutions",
-        "Cloud Services",
-        "B2B Services",
-        "Technology Recruiting",
-        "Digital Transformation"
+      
       ],
       "href": "https://8elementstech.com/",
       "rating": 5,
@@ -3277,14 +3228,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/8elementstech.png",
       "skillTags": [
+        "UI/UX",
+        "WordPress",
+        "LiteSpeed"
+      ],
+      "detailTags": [
+        "IT Consulting",
+        "Staffing",
+        "Staff Augmentation",
+        "Enterprise Solutions",
+        "Cloud Services",
+        "B2B Services",
+        "Technology Recruiting",
+        "Digital Transformation",
         "IT Consulting Platform",
         "Staffing Services UX",
         "B2B Service Positioning",
         "Hiring-Focused Web Platform",
         "Enterprise Solutions Marketing",
-        "Trust-Based Lead Generation"
-      ],
-      "detailTags": [
+        "Trust-Based Lead Generation",
         "Plano Texas",
         "Dallas Area",
         "IT Consulting",
@@ -3307,14 +3269,6 @@ export const siteContent: SiteContent = {
       "title": "Fun House",
       "description": "Fun House is a family entertainment web platform focused on indoor play experiences, arcade activities, rides, and birthday-party bookings through a fun, conversion-focused customer journey. I worked on presenting activity-based pricing, booking-driven user flows, membership and gift-card offerings, and family-friendly service messaging designed to support quick decision-making, repeat visits, and event-based engagement.",
       "tags": [
-        "Entertainment Platform",
-        "Family Fun Center",
-        "Arcade",
-        "Indoor Play",
-        "Birthday Parties",
-        "Booking Platform",
-        "Kids Activities",
-        "Membership"
       ],
       "href": "https://comfortfunhouse.com/",
       "rating": 5,
@@ -3325,14 +3279,27 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/funhouse.png",
       "skillTags": [
+        "WordPress",
+        "Blogs",
+        "Google Maps",
+        "Elememtor",
+        "Hello Elementor"
+      ],
+      "detailTags": [
+        "Entertainment Platform",
+        "Family Fun Center",
+        "Arcade",
+        "Indoor Play",
+        "Birthday Parties",
+        "Booking Platform",
+        "Kids Activities",
+        "Membership",
         "Family Entertainment Platform",
         "Booking-Driven UX",
         "Activity-Based Storefront",
         "Membership Sales Flow",
         "Event Conversion Experience",
-        "Customer-Friendly Web Platform"
-      ],
-      "detailTags": [
+        "Customer-Friendly Web Platform",
         "Indoor Play Area",
         "Arcade Games",
         "Rides",
@@ -3355,14 +3322,6 @@ export const siteContent: SiteContent = {
       "title": "Endorse Learning",
       "description": "Endorse Learning is an online education platform focused on accessible professional training, skills development, and category-based digital learning experiences. I worked on presenting course-led discovery flows, trust-focused educational platform messaging, structured learner journeys, and conversion-oriented enrollment experiences designed to support upskilling, certification-focused learning, and practical knowledge access across multiple industries.",
       "tags": [
-        "EdTech",
-        "E-Learning",
-        "Online Courses",
-        "Training Platform",
-        "Professional Development",
-        "Skills Learning",
-        "Digital Education",
-        "Web Platform"
       ],
       "href": "https://endorselearning.co.uk/",
       "rating": 5,
@@ -3373,14 +3332,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/endorselearning.png",
       "skillTags": [
+        "React",
+        "PWA",
+        "Stripe",
+        "Bootstrap"
+      ],
+      "detailTags": [
+        "EdTech",
+        "E-Learning",
+        "Online Courses",
+        "Training Platform",
+        "Professional Development",
+        "Skills Learning",
+        "Digital Education",
+        "Web Platform",
         "E-Learning Platform",
         "Course Discovery UX",
         "Enrollment-Focused Web Flow",
         "Category-Driven Learning Portal",
         "Digital Training Experience",
-        "Trust-Focused Education Platform"
-      ],
-      "detailTags": [
+        "Trust-Focused Education Platform",
         "Where Skills Meet Opportunity",
         "United Kingdom",
         "Construction Courses",
@@ -3403,14 +3374,6 @@ export const siteContent: SiteContent = {
       "title": "Euro Park Hotel Bursa",
       "description": "Euro Park Hotel Bursa is a hospitality and booking-focused web platform designed to showcase premium accommodation, spa amenities, dining, and event services for both leisure and business travelers. I worked on presenting room categories, event and wedding offerings, service-led hospitality messaging, and conversion-focused booking journeys designed to support hotel discovery, guest trust, and high-intent reservation engagement.",
       "tags": [
-        "Hospitality",
-        "Hotel Website",
-        "Booking Platform",
-        "Spa",
-        "Business Travel",
-        "Events",
-        "Wedding Venue",
-        "Accommodation"
       ],
       "href": "https://www.europarkhotelbursa.com/",
       "rating": 5,
@@ -3421,14 +3384,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/europarkhotelbursa.png",
       "skillTags": [
+        "Animate CSS",
+        "Bootstrap",
+        "GA4"
+      ],
+      "detailTags": [
+        "Hospitality",
+        "Hotel Website",
+        "Booking Platform",
+        "Spa",
+        "Business Travel",
+        "Events",
+        "Wedding Venue",
+        "Accommodation",
         "Hotel Booking Platform",
         "Hospitality Web Experience",
         "Room Discovery UX",
         "Event Venue Presentation",
         "Service-Led Conversion Flow",
-        "Trust-Focused Guest Journey"
-      ],
-      "detailTags": [
+        "Trust-Focused Guest Journey",
         "Nilufer Bursa",
         "Turkey",
         "131 Rooms",
@@ -3451,14 +3425,6 @@ export const siteContent: SiteContent = {
       "title": "High Ticket Solutions",
       "description": "High Ticket Solutions is a sales enablement and revenue-growth platform focused on done-for-you high-ticket sales systems, remote team buildout, and performance-driven business scaling. I worked on presenting consulting-led service flows, closer and setter recruitment positioning, analytics-backed sales operations, and conversion-focused B2B messaging designed to help founders scale premium offers through structured sales processes and outsourced growth infrastructure.",
       "tags": [
-        "Sales Platform",
-        "Revenue Growth",
-        "B2B Services",
-        "High-Ticket Sales",
-        "Lead Generation",
-        "Appointment Setting",
-        "Sales Operations",
-        "Consulting"
       ],
       "href": "https://www.highticketsolutions.com/",
       "rating": 5,
@@ -3469,14 +3435,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/highticketsolutions.png",
       "skillTags": [
+        "Webflow"
+      ],
+      "detailTags": [
+        "Sales Platform",
+        "Revenue Growth",
+        "B2B Services",
+        "High-Ticket Sales",
+        "Lead Generation",
+        "Appointment Setting",
+        "Sales Operations",
+        "Consulting",
         "Sales Enablement Platform",
         "B2B Service Positioning",
         "Closer & Setter Recruitment",
         "Performance-Driven Growth UX",
         "Analytics-Led Sales Operations",
-        "Conversion-Focused Landing Pages"
-      ],
-      "detailTags": [
+        "Conversion-Focused Landing Pages",
         "Calgary Canada",
         "Done-For-You Sales",
         "Sales and Marketing",
@@ -3499,14 +3474,6 @@ export const siteContent: SiteContent = {
       "title": "IT World",
       "description": "IT World is an IT services and infrastructure platform focused on consultancy, cybersecurity, virtualization, hardware solutions, and scalable business technology support. I worked on presenting enterprise-focused service positioning, infrastructure modernization offerings, hardware supply solutions, and trust-oriented lead-generation flows designed to support business growth, operational stability, and secure digital transformation.",
       "tags": [
-        "IT Services",
-        "IT Consultancy",
-        "Cybersecurity",
-        "Infrastructure",
-        "Server Virtualization",
-        "Hardware Solutions",
-        "B2B Services",
-        "Digital Transformation"
       ],
       "href": "https://it-world.ae/",
       "rating": 5,
@@ -3517,14 +3484,27 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/itworld.png",
       "skillTags": [
+        "UI/UX",
+        "WordPress",
+        "Site Kit",
+        "Blogs",
+        "SEO",
+        "LiteSpeed",
+        "Elementor"
+      ],
+      "detailTags": [
+        "IT Services",
+        "Cybersecurity",
+        "Infrastructure",
+        "Hardware Solutions",
+        "B2B Services",
+        "Digital Transformation",
         "IT Services Platform",
         "Infrastructure Consulting UX",
         "B2B Service Positioning",
         "Cybersecurity Service Pages",
         "Hardware Solutions Marketing",
-        "Lead-Generation Web Platform"
-      ],
-      "detailTags": [
+        "Lead-Generation Web Platform",
         "Dubai UAE",
         "IT Consultancy",
         "Server Virtualization",
@@ -3538,8 +3518,6 @@ export const siteContent: SiteContent = {
         "Skilled IT Professionals",
         "Rapid Support Response",
         "Competitive Pricing",
-        "sales@it-world.ae",
-        "+971551239888"
       ],
       "developmentDate": "2025"
     },
@@ -3547,14 +3525,7 @@ export const siteContent: SiteContent = {
       "title": "Naba Digital",
       "description": "Naba Digital is a digital marketing and web development platform focused on SEO, paid media, content creation, social media management, influencer marketing, and business growth strategy. I worked on presenting agency service positioning, conversion-focused lead-generation flows, trust-driven brand messaging, and performance-oriented digital solutions designed to help businesses improve visibility, strengthen brand presence, and scale through measurable online growth.",
       "tags": [
-        "Digital Marketing",
-        "SEO",
-        "Web Development",
-        "PPC",
-        "Social Media",
-        "Influencer Marketing",
-        "Content Creation",
-        "B2B Services"
+        
       ],
       "href": "https://nabadigital.com/",
       "rating": 5,
@@ -3565,14 +3536,28 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/nabadigital.png",
       "skillTags": [
+        "WordPress",
+        "Blogs",
+        "Elementor",
+        "HSTS",
+        "GSAP",
+        "Cloudflare"
+      ],
+      "detailTags": [
+        "Digital Marketing",
+        "SEO",
+        "Web Development",
+        "PPC",
+        "Social Media",
+        "Influencer Marketing",
+        "Content Creation",
+        "B2B Services",
         "Digital Marketing Platform",
         "Agency Lead-Generation UX",
         "SEO Service Positioning",
         "Web Design & Development",
         "Performance-Driven B2B Messaging",
-        "Conversion-Focused Service Website"
-      ],
-      "detailTags": [
+        "Conversion-Focused Service Website",
         "Dubai UAE",
         "Al Murqabat",
         "SEO Optimization",
@@ -3595,14 +3580,6 @@ export const siteContent: SiteContent = {
       "title": "NexMuv",
       "description": "NexMuv is a relocation and moving-services web platform focused on simplifying personal, corporate, and office moves through transparent pricing, centralized coordination, and service-led customer journeys. I worked on presenting quote-driven onboarding, relocation service discovery, financing-supported checkout flows, and trust-focused operational messaging designed to support smoother bookings, clearer expectations, and a more organized moving experience.",
       "tags": [
-        "Web Platform",
-        "Moving Services",
-        "Relocation",
-        "Logistics",
-        "Corporate Moving",
-        "Office Moves",
-        "Quote System",
-        "Service Platform"
       ],
       "href": "https://nexmuv.com/",
       "rating": 5,
@@ -3613,14 +3590,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/nexmuv.png",
       "skillTags": [
+        "React",
+        "Tailwind CSS",
+        "Radix UI",
+        "shadcn/ui",
+      ],
+      "detailTags": [
+        "Web Platform",
+        "Moving Services",
+        "Relocation",
+        "Logistics",
+        "Corporate Moving",
+        "Office Moves",
+        "Quote System",
+        "Service Platform",
         "Moving Services Platform",
         "Quote-Driven UX",
         "Relocation Workflow Design",
         "Customer Coordination Flow",
         "Financing-Integrated Checkout",
-        "Trust-Focused Service Website"
-      ],
-      "detailTags": [
+        "Trust-Focused Service Website",
         "Moving Made Simple",
         "Not-to-Exceed Pricing",
         "Single Point of Contact",
@@ -3643,14 +3632,6 @@ export const siteContent: SiteContent = {
       "title": "Northwick Cyber",
       "description": "Northwick Cyber is a cybersecurity services platform focused on risk reduction, incident readiness, and managed security support for businesses facing increasingly complex digital threats. I worked on presenting consulting-led security services, response-driven customer journeys, compliance-focused messaging, and trust-based B2B platform flows designed to support resilience, visibility, and stronger security posture across modern IT environments.",
       "tags": [
-        "Cybersecurity",
-        "Managed Security",
-        "Incident Response",
-        "Threat Monitoring",
-        "Risk Management",
-        "Compliance",
-        "Cloud Security",
-        "B2B Services"
       ],
       "href": "https://northwickcyber.com/",
       "rating": 5,
@@ -3661,14 +3642,22 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/northwickcyber.png",
       "skillTags": [
+      ],
+      "detailTags": [
+        "Cybersecurity",
+        "Managed Security",
+        "Incident Response",
+        "Threat Monitoring",
+        "Risk Management",
+        "Compliance",
+        "Cloud Security",
+        "B2B Services",
         "Cybersecurity Services Platform",
         "Managed Security UX",
         "Incident Response Positioning",
         "Compliance-Focused B2B Messaging",
         "Trust-Based Lead Generation",
-        "Security Consulting Website"
-      ],
-      "detailTags": [
+        "Security Consulting Website",
         "Neutral Bay NSW",
         "Australia",
         "Bushey Pty Ltd",
