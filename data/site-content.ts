@@ -4520,14 +4520,6 @@ export const siteContent: SiteContent = {
       "title": "Mea Suna Madeira",
       "description": "Mea Suna Madeira is a luxury hospitality and villa booking platform focused on private high-end stays, panoramic ocean views, and amenity-rich guest experiences on Madeira’s coastline. I worked on presenting immersive property storytelling, premium accommodation highlights, inquiry-driven booking flows, and trust-focused hospitality messaging designed to support exclusive vacation planning, private retreat discovery, and conversion-oriented guest engagement.",
       "tags": [
-        "Hospitality",
-        "Luxury Villa",
-        "Booking Platform",
-        "Travel Accommodation",
-        "Private Retreat",
-        "Vacation Rental",
-        "Premium Stay",
-        "Guest Experience"
       ],
       "href": "https://www.measuna.com/",
       "rating": 5,
@@ -4538,14 +4530,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/measuna.png",
       "skillTags": [
+        "Webflow",
+        "reCAPTCHA"
+      ],
+      "detailTags": [
+        "Hospitality",
+        "Luxury Villa",
+        "Booking Platform",
+        "Travel Accommodation",
+        "Private Retreat",
+        "Vacation Rental",
+        "Premium Stay",
+        "Guest Experience",
         "Luxury Booking Platform",
         "Hospitality Web Experience",
         "Inquiry-Driven Booking Flow",
         "Property Showcase UX",
         "Conversion-Focused Guest Journey",
-        "Premium Travel Website"
-      ],
-      "detailTags": [
+        "Premium Travel Website",
         "Instant Booking",
         "Booking Request",
         "3 Bedrooms",
@@ -4568,14 +4570,6 @@ export const siteContent: SiteContent = {
       "title": "Property Solutions Hua Hin",
       "description": "Property Solutions Hua Hin is a real estate marketplace and agency platform focused on property discovery, local market guidance, and streamlined buying and rental journeys across Hua Hin and surrounding areas. I worked on presenting category-driven property search, development-led listing discovery, trust-focused agency positioning, and conversion-oriented contact flows designed to help buyers, renters, and investors explore villas, condos, land, and new developments with clearer local guidance.",
       "tags": [
-        "Real Estate Marketplace",
-        "Property Platform",
-        "Property Listings",
-        "Buy & Rent Platform",
-        "Lead Generation",
-        "Search Platform",
-        "Real Estate Discovery",
-        "Local Agency Website"
       ],
       "href": "https://propertysolutionshuahin.com/",
       "rating": 5,
@@ -4586,14 +4580,27 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/propertysolutionshuahin.png",
       "skillTags": [
+        "WordPress",
+        "Site Kit",
+        "Blogs",
+        "WhatsApp Business Chat",
+        "RankMath SEO"
+      ],
+      "detailTags": [
+        "Real Estate Marketplace",
+        "Property Platform",
+        "Property Listings",
+        "Buy & Rent Platform",
+        "Lead Generation",
+        "Search Platform",
+        "Real Estate Discovery",
+        "Local Agency Website",
         "Real Estate Marketplace Platform",
         "Category-Driven Property Search",
         "Development Listing Experience",
         "Trust-Focused Agency Website",
         "Conversion-Focused Inquiry Flow",
-        "Local Market Guidance UX"
-      ],
-      "detailTags": [
+        "Local Market Guidance UX",
         "Property for Sale",
         "Long-Term Rentals",
         "Holiday Rentals",
@@ -4616,14 +4623,9 @@ export const siteContent: SiteContent = {
       "title": "Parker Chase Properties",
       "description": "Parker Chase Properties is a luxury hospitality and booking platform focused on ski-in/ski-out vacation stays, premium guest experiences, and high-end mountain accommodations in Deer Valley. I worked on presenting property-led accommodation discovery, trust-focused hospitality messaging, amenity-driven stay positioning, and conversion-oriented booking flows designed to support seamless vacation planning and premium guest engagement.",
       "tags": [
-        "Hospitality",
-        "Luxury Accommodations",
-        "Vacation Rentals",
-        "Booking Platform",
-        "Travel Hospitality",
-        "Property Showcase",
-        "Guest Experience",
-        "Luxury Travel"
+        "CMS",
+        "Squarespace",
+        "Zone.js"
       ],
       "href": "https://www.stayparkerchase.com/",
       "rating": 5,
@@ -4634,14 +4636,22 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/parkerchaseproperties.png",
       "skillTags": [
+      ],
+      "detailTags": [
+        "Hospitality",
+        "Luxury Accommodations",
+        "Vacation Rentals",
+        "Booking Platform",
+        "Travel Hospitality",
+        "Property Showcase",
+        "Guest Experience",
+        "Luxury Travel",
         "Luxury Booking Platform",
         "Hospitality Web Experience",
         "Property Discovery UX",
         "Amenity-Driven Showcase",
         "Conversion-Focused Booking Flow",
-        "Trust-Focused Guest Journey"
-      ],
-      "detailTags": [
+        "Trust-Focused Guest Journey",
         "Ski-In/Ski-Out",
         "Deer Valley Utah",
         "One Empire Pass",
@@ -4657,54 +4667,6 @@ export const siteContent: SiteContent = {
         "Free Park City Bus Access",
         "Recycling",
         "Luxury Home Management"
-      ],
-      "developmentDate": "2025"
-    },
-    {
-      "title": "VAM Construction",
-      "description": "VAM Construction is a residential and commercial construction platform focused on new builds, remodeling services, and trust-driven project delivery across Southern California. I worked on presenting service-led construction flows, credibility-focused company messaging, estimate-driven lead generation, and conversion-oriented project pages designed to help homeowners and businesses move from planning to execution with greater confidence.",
-      "tags": [
-        "Construction",
-        "Residential Construction",
-        "Commercial Construction",
-        "Remodeling",
-        "Contractor Services",
-        "Architecture & Design",
-        "Project Management",
-        "Lead Generation"
-      ],
-      "href": "https://vamconstructioninc.com/",
-      "rating": 5,
-      "badge": "Construction",
-      "categories": [
-        "Web",
-        "Desktop/Enterprise Software"
-      ],
-      "image": "/assets/projects/vamconstruction.png",
-      "skillTags": [
-        "Construction Services Website",
-        "Estimate-Driven UX",
-        "Service-Led Lead Generation",
-        "Trust-Focused Business Presentation",
-        "Project Showcase Experience",
-        "Conversion-Focused Service Platform"
-      ],
-      "detailTags": [
-        "Residential New Construction",
-        "Residential Remodeling",
-        "Commercial New Construction",
-        "Commercial Remodeling",
-        "Free Estimate",
-        "Financing Available",
-        "Licensed & Insured",
-        "Wildfire Rebuild Support",
-        "Permit-Ready Structural Plans",
-        "Project Gallery",
-        "Client Testimonials",
-        "FAQ Section",
-        "Glendale California",
-        "Los Angeles Service Area",
-        "Southern California"
       ],
       "developmentDate": "2025"
     },
