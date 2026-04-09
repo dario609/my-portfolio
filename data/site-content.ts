@@ -128,25 +128,20 @@ export const siteContent: SiteContent = {
         "Ethereum",
         "IP-NFT",
         "Blockchain",
+        "VR",
       ],
       "detailTags": [
         "Metaverse",
-        "VR",
-        "Web3",
-        "NFT",
         "Virtual Land",
-
         "Social VR",
         "Creator Economy",
         "Longevity Research",
-        "DAO",
+        "DAO Governance",
         "Token Governance",
         "Biotech Funding",
         "Tokenomics",
         "Research Platform",
         "AI Research Tools",
-        "DAO Governance",
-        "Longevity Research",
         "Community Funding",
         "Research Treasury",
         "VITA Token",
@@ -179,7 +174,6 @@ export const siteContent: SiteContent = {
         "VR",
         "Web3",
         "NFT",
-        "Blockchain",
       ],
       "detailTags": [
         "Social VR",
@@ -265,7 +259,10 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/bleapfinance.png",
       "skillTags": [
-        "Web3"
+        "Web3",
+        "Blockchain",
+        "Crypto",
+        "Solana"
       ],
       "detailTags": [
         "Crypto Wallet",
@@ -280,7 +277,6 @@ export const siteContent: SiteContent = {
         "Stablecoin Payments",
         "Cross-Chain Trading",
         "Savings & Yield",
-        "Mobile App",
         "Warsaw Legal Entity",
         "Crypto Debit Card",
         "Up to 20% Cashback",
@@ -1113,26 +1109,16 @@ export const siteContent: SiteContent = {
       "title": "SnappyShopper Grocery Delivery",
       "description": "SnappyShopper is a local grocery delivery app focused on fast store-to-door ordering from convenience retailers. I worked on store discovery, quick-order flows, and delivery-oriented mobile UX that keeps everyday shopping simple and accessible.",
       "tags": [
-        "iOS",
-        "Grocery Delivery",
-        "Local Shopping",
-        "Food & Drink",
-        "Convenience Stores",
-        "Same-Day Delivery"
+        
       ],
       "href": "https://apps.apple.com/gb/app/snappyshopper-grocery-delivery/id1089652370",
       "iosUrl": "https://apps.apple.com/gb/app/snappyshopper-grocery-delivery/id1089652370",
       "categories": [
-        "Mobile",
-        "E-commerce"
+        "Mobile"
       ],
       "image": "/assets/projects/snappy-shopper-grocery-delivery.png",
       "skillTags": [
-        "iOS",
-        "Marketplace Delivery",
-        "Store Discovery",
-        "Ordering UX",
-        "Last-Mile Delivery"
+        "iOS"
       ],
       "rating": 5,
       "links": [
@@ -1143,6 +1129,15 @@ export const siteContent: SiteContent = {
         }
       ],
       "detailTags": [
+        "Grocery Delivery",
+        "Local Shopping",
+        "Food & Drink",
+        "Convenience Stores",
+        "Same-Day Delivery",
+        "Marketplace Delivery",
+        "Store Discovery",
+        "Ordering UX",
+        "Last-Mile Delivery",
         "Grocery Delivery",
         "Convenience Stores",
         "Local Retail",
@@ -1156,14 +1151,6 @@ export const siteContent: SiteContent = {
       "title": "TradingVPS (Elmhurst, New York, USA)",
       "description": "TradingVPS is a low-latency VPS hosting platform built for traders who need fast execution, stable uptime, and infrastructure optimized for futures, forex, crypto, and multi-platform trading workflows. I worked on infrastructure-focused product flows, plan selection UX, hosting comparison experiences, and performance-oriented service presentation designed to make professional VPS deployment clearer, faster, and more reliable for active traders.",
       "tags": [
-        "Trading VPS",
-        "Low Latency",
-        "Infrastructure",
-        "Forex",
-        "Futures Trading",
-        "Crypto Trading",
-        "VPS Hosting",
-        "Performance Hosting"
       ],
       "href": "https://tradingvps.io/",
       "rating": 5,
@@ -1174,14 +1161,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/tradingvps.png",
       "skillTags": [
+       "Trading",
+       "Crypto"
+      ],
+      "detailTags": [
+        "Trading VPS",
+        "Low Latency",
+        "Infrastructure",
+        "Forex",
+        "Futures Trading",
+        "Crypto Trading",
         "VPS Hosting",
+        "Performance Hosting",
+         "VPS Hosting",
         "Windows Server 2022",
         "Ubuntu 22.04",
         "Low-Latency Infrastructure",
         "DDoS Protection",
-        "Remote Desktop Access"
-      ],
-      "detailTags": [
+        "Remote Desktop Access",
         "Elmhurst New York",
         "5 Minute Setup",
         "1-3 Day Trial",
@@ -1199,14 +1196,7 @@ export const siteContent: SiteContent = {
       "title": "Spaace",
       "description": "Spaace is a gamified NFT marketplace built to make NFT trading more interactive through quests, XP, ranks, referrals, rewards, and creator-focused marketplace experiences. I worked on Web3 marketplace flows, gamified trading UX, reward-driven engagement systems, and NFT launch interactions designed to make digital asset discovery, trading, and community participation feel more immersive and production-ready.",
       "tags": [
-        "NFT Marketplace",
-        "Web3",
-        "Gamification",
-        "Rewards",
-        "Leaderboard",
-        "NFT Trading",
-        "Launchpad",
-        "AI-Native"
+
       ],
       "href": "https://spaace.io/",
       "rating": 5,
@@ -1217,21 +1207,31 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/spaace.png",
       "skillTags": [
+        "Web3",
+        "NFT",
+        "AI"
+      ],
+      "detailTags": [
+        "NFT Marketplace",
+        "Web3",
+        "Gamification",
+        "Rewards",
+        "Leaderboard",
+        "NFT Trading",
+        "Launchpad",
+        "AI-Native",
         "NFT Marketplace",
         "Gamified UX",
         "Battle Pass",
         "Referral Rewards",
         "AI-Native Launchpad",
-        "Web3 Platform"
-      ],
-      "detailTags": [
+        "Web3 Platform",
         "Battle Pass",
         "Quest System",
         "XP Progression",
         "Ranks",
         "Mystery Chests",
         "Leaderboard",
-        "$SPAACE Airdrops",
         "Revenue Sharing",
         "FLIP Launchpad",
         "Launch in Minutes"
@@ -1242,14 +1242,7 @@ export const siteContent: SiteContent = {
       "title": "TradoxVPS",
       "description": "TradoxVPS is a trading-focused VPS platform built for futures, forex, and algorithmic traders who need stable, low-latency Windows infrastructure. I worked on positioning the platform around performance-driven hosting, trading-platform compatibility, infrastructure credibility, and conversion-focused product presentation for serious retail and professional trading users.",
       "tags": [
-        "Trading VPS",
-        "Low Latency",
-        "Windows VPS",
-        "Cloud Hosting",
-        "Algo Trading",
-        "Performance Infrastructure",
-        "Forex",
-        "Futures Trading"
+
       ],
       "href": "https://tradoxvps.com/",
       "rating": 5,
@@ -1260,14 +1253,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/tradoxvps.png",
       "skillTags": [
+        "trading"
+      ],
+      "detailTags": [
+        "Trading VPS",
+        "Low Latency",
+        "Windows VPS",
+        "Cloud Hosting",
+        "Algo Trading",
+        "Performance Infrastructure",
+        "Forex",
+        "Futures Trading",
         "Trading VPS",
         "Windows Server Hosting",
         "Low-Latency Infrastructure",
         "Performance Optimization",
         "Cloud Platform",
-        "Conversion-Focused Web Platform"
-      ],
-      "detailTags": [
+        "Conversion-Focused Web Platform",
         "Chicago Hosting",
         "Dublin Location",
         "Ryzen 9 9950X",
@@ -1290,14 +1292,6 @@ export const siteContent: SiteContent = {
       "title": "Solana Sniper Bot",
       "description": "Solana Sniper Bot is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "Automation",
-        "Solana",
-        "Trading Bot",
-        "Sniper Bot",
-        "Web3",
-        "Blockchain",
-        "On-chain UX",
-        "Wallets"
       ],
       "href": null,
       "rating": 5,
@@ -1308,19 +1302,20 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/solana-sniper-bot.png",
       "skillTags": [
         "Solana",
-        "Web3"
+        "Web3",
+        "Automation",
+        "Trading",
+        "Blockchain",
       ],
       "detailTags": [
+        "Trading Bot",
+        "Sniper Bot",
+        "On-chain UX",
+        "Wallets",
         "Blockchain",
-        "Web3",
         "On-chain UX",
         "Wallets",
         "Private workflow",
-        "Automation",
-        "Solana",
-        "Trading Bot",
-        "Sniper Bot",
-        "Private Workflow"
       ],
       "developmentDate": "2016",
       "badge": "Web3",
@@ -1331,14 +1326,7 @@ export const siteContent: SiteContent = {
       "title": "Arbitrage Bot",
       "description": "Arbitrage Bot is an internal portfolio example focused on reusable workflow design and clearer implementation thinking. I use it to show how I structure product logic, user flow clarity, and production-minded execution even when the live system is private.",
       "tags": [
-        "Automation",
-        "Arbitrage Trading",
-        "Trading Bot",
-        "Solana",
-        "DEX Arbitrage",
-        "Blockchain",
-        "Web3",
-        "On-chain UX"
+
       ],
       "href": null,
       "categories": [
@@ -1348,20 +1336,18 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/arbitrage-bot.png",
       "skillTags": [
         "Solana",
-        "Web3"
+        "Web3",
+        "Automation",
+        "Blockchain",
       ],
       "rating": 5,
       "detailTags": [
-        "Blockchain",
-        "Web3",
+        "Arbitrage Trading",
+        "Trading Bot",
+        "DEX Arbitrage",
         "On-chain UX",
         "Wallets",
         "Private workflow",
-        "Automation",
-        "Arbitrage Trading",
-        "Trading Bot",
-        "Solana",
-        "DEX Arbitrage"
       ],
       "developmentDate": "2016",
       "badge": "Web3",
@@ -1372,14 +1358,7 @@ export const siteContent: SiteContent = {
       "title": "Nordic Rooms",
       "description": "Nordic Rooms is a Scandinavian homewares e-commerce platform focused on bringing authentic Nordic design to the Australian market. I worked on presenting premium home décor, kitchen accessories, giftware, and brand-led product collections through a clean online shopping experience that emphasizes craftsmanship, timeless aesthetics, retail conversion, and wholesale-ready product presentation.",
       "tags": [
-        "E-Commerce",
-        "Homewares",
-        "Scandinavian Design",
-        "Retail",
-        "Wholesale",
-        "Lifestyle Brand",
-        "Giftware",
-        "Interior Decor"
+
       ],
       "href": "https://www.nordicrooms.com.au/",
       "rating": 5,
@@ -1390,14 +1369,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/nordicrooms.png",
       "skillTags": [
-        "E-Commerce Platform",
+        "Neto Ecommerce",
+        "Podium Live chat",
+        "Stripe",
+        "Cloudflare",
+        "Klaviyo Marketing automation"
+      ],
+      "detailTags": [
+        "Homewares",
+        "Scandinavian Design",
+        "Retail",
+        "Wholesale",
+        "Lifestyle Brand",
+        "Giftware",
+        "Interior Decor",
         "Lifestyle Retail UX",
         "Product Catalog",
         "Brand-Led Storefront",
         "Wholesale-Ready Commerce",
-        "Home Decor Marketplace"
-      ],
-      "detailTags": [
+        "Home Decor Marketplace",
         "Scandinavian Homewares",
         "Australian Market",
         "Founded 2014",
@@ -1420,14 +1410,6 @@ export const siteContent: SiteContent = {
       "title": "Shark Eyes Global",
       "description": "Shark Eyes Global is an ocean-safety and premium water-sports e-commerce platform focused on shark deterrent gear, wetsuits, and waterman training experiences. I worked on presenting safety-focused product innovation, founder-led brand storytelling, ocean lifestyle commerce, and education-driven user journeys that connect surf, dive, and marine adventure audiences with practical protective gear and training services.",
       "tags": [
-        "E-Commerce",
-        "Ocean Safety",
-        "Shark Deterrent",
-        "Water Sports",
-        "Surfing",
-        "Diving",
-        "Outdoor Gear",
-        "Training Courses"
       ],
       "href": "https://www.sharkeyesglobal.com/",
       "rating": 5,
@@ -1438,14 +1420,54 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/sharkeyesglobal.png",
       "skillTags": [
-        "E-Commerce Platform",
+        "Shopify",
+        "ShopPay",
+        "PayPal",
+        "Visa",
+        "Mastercard",
+        "GooglePay",
+        "ApplePay",
+        "AmEx",
+        "React",
+        "Vue",
+        "Preact",
+        "Tailwind",
+        "FramerMotion",
+        "Flickity",
+        "LazySizes",
+        "Goober",
+        "corejs",
+        "GA4",
+        "Clarity",
+        "FacebookPixel",
+        "GTM",
+        "Klaviyo",
+        "AdRoll",
+        "HSTS",
+        "HTTP3",
+        "Cloudflare",
+        "PriorityHints",
+        "OpenGraph",
+        "RSS",
+        "GoogleFonts",
+        "KiwiSizing",
+        "JudgeMe",
+        "CookieCompliance"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Ocean Safety",
+        "Shark Deterrent",
+        "Water Sports",
+        "Surfing",
+        "Diving",
+        "Outdoor Gear",
+        "Training Courses",
         "Founder-Led Brand UX",
         "Ocean Safety Products",
         "Lifestyle Commerce",
         "Training Course Sales",
-        "Product Storytelling"
-      ],
-      "detailTags": [
+        "Product Storytelling",
         "Shark Deterrents",
         "Premium Ocean Hardware",
         "Wetsuits",
@@ -1468,14 +1490,7 @@ export const siteContent: SiteContent = {
       "title": "Topify Store",
       "description": "Topify Store is a Canadian multi-category e-commerce platform focused on affordable lifestyle, tech, home, and family products through a simple, conversion-oriented online shopping experience. I worked on structuring a broad Shopify product catalog, category-driven storefront navigation, bilingual commerce presentation, and trust-focused retail flows designed to support accessible pricing, everyday product discovery, and nationwide online sales.",
       "tags": [
-        "E-Commerce",
-        "Shopify",
-        "Retail",
-        "Multi-Category Store",
-        "Consumer Products",
-        "Bilingual Storefront",
-        "Lifestyle Commerce",
-        "Canada"
+
       ],
       "href": "https://topifystore.ca/",
       "rating": 5,
@@ -1486,17 +1501,35 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/topifystore.png",
       "skillTags": [
+        "Shopify",
+        "FacebookPixel",
+        "GA4",
+        "OpenGraph",
+        "Visa",
+        "Mastercard",
+        "GooglePay",
+        "ApplePay",
+        "AmEx",
+        "GTM",
+        "corejs",
+        "JudgeMe",
+        "PriorityHints"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Retail",
+        "Multi-Category Store",
+        "Consumer Products",
+        "Bilingual Storefront",
+        "Lifestyle Commerce",
+        "Canada",
         "Shopify Storefront",
         "Multi-Category Commerce",
         "Bilingual UX",
         "Retail Product Catalog",
         "Conversion-Focused Store",
-        "Consumer E-Commerce Platform"
-      ],
-      "detailTags": [
+        "Consumer E-Commerce Platform",
         "Laval Quebec",
-        "Founded 2025",
-        "Shopify",
         "Bilingual Store",
         "Fashion",
         "Electronics",
@@ -1516,14 +1549,6 @@ export const siteContent: SiteContent = {
       "title": "RS Chrono",
       "description": "RS Chrono is an automotive-inspired watch e-commerce platform focused on car wheel design, motorsport aesthetics, and collectible timepieces for enthusiasts. I worked on presenting gyro watch mechanics, performance-driven product storytelling, automotive lifestyle branding, and conversion-focused retail flows that connect car culture audiences with premium wristwear inspired by iconic supercars and racing design.",
       "tags": [
-        "E-Commerce",
-        "Watches",
-        "Automotive",
-        "Motorsport",
-        "Fashion Accessories",
-        "Lifestyle Brand",
-        "Retail",
-        "Product Storytelling"
       ],
       "href": "https://www.rschrono.com/",
       "rating": 5,
@@ -1534,14 +1559,52 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/rschrono.png",
       "skillTags": [
+        "Shopify",
+        "MicrosoftClarity",
+        "GA4",
+        "FacebookPixel",
+        "GTM",
+        "HSTS",
+        "OpenGraph",
+        "HTTP3",
+        "Cloudflare",
+        "AmazonS3",
+        "AWS",
+        "Klaviyo",
+        "Visa",
+        "PayPal",
+        "Mastercard",
+        "GooglePay",
+        "ApplePay",
+        "AmEx",
+        "AmazonPay",
+        "lit-html",
+        "lit-element",
+        "Flickity",
+        "core-js",
+        "Tailwind",
+        "KlaviyoReviews",
+        "Loox",
+        "PriorityHints",
+        "GoogleFonts",
+        "CookieCompliance",
+        "AdRoll"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Watches",
+        "Automotive",
+        "Motorsport",
+        "Fashion Accessories",
+        "Lifestyle Brand",
+        "Retail",
+        "Product Storytelling",
         "E-Commerce Platform",
         "Automotive Lifestyle UX",
         "Product Catalog",
         "Conversion-Focused Storefront",
         "Brand-Led Retail Experience",
-        "Watch Commerce Platform"
-      ],
-      "detailTags": [
+        "Watch Commerce Platform",
         "Automotive-Inspired Watches",
         "Car Wheel Watches",
         "Gyro Watches",
@@ -1564,14 +1627,7 @@ export const siteContent: SiteContent = {
       "title": "UltimaPeak",
       "description": "UltimaPeak is a men’s wellness e-commerce platform focused on performance, vitality, and supplement-driven product marketing through a direct-to-consumer storefront. I worked on presenting conversion-focused product pages, wellness brand storytelling, subscription-ready commerce flows, and high-intent landing page experiences designed to support customer trust, product education, and repeat purchase behavior.",
       "tags": [
-        "E-Commerce",
-        "Shopify",
-        "Wellness",
-        "Supplements",
-        "Men's Health",
-        "DTC Brand",
-        "Subscription Commerce",
-        "Product Marketing"
+
       ],
       "href": "https://ultimapeak.com/",
       "rating": 5,
@@ -1582,14 +1638,21 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/ultimapeak.png",
       "skillTags": [
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Wellness",
+        "Supplements",
+        "Men's Health",
+        "DTC Brand",
+        "Subscription Commerce",
+        "Product Marketing",
         "Shopify Storefront",
         "DTC Wellness Commerce",
         "Landing Page Funnels",
         "Subscription-Ready UX",
         "Product Storytelling",
-        "Conversion-Focused Store"
-      ],
-      "detailTags": [
+        "Conversion-Focused Store",
         "Men's Wellness",
         "Shilajit Gummies",
         "Performance Support",
@@ -1612,14 +1675,7 @@ export const siteContent: SiteContent = {
       "title": "9Teen Boutique",
       "description": "9Teen Boutique is a women’s fashion e-commerce platform focused on trendy, affordable apparel through a category-driven online shopping experience. I worked on presenting new arrivals, seasonal edits, discount-led product discovery, and conversion-focused storefront flows designed to support style exploration, fast browsing, and retail engagement for fashion-conscious shoppers.",
       "tags": [
-        "E-Commerce",
-        "Women's Fashion",
-        "Apparel",
-        "Retail",
-        "Lifestyle Brand",
-        "Trend-Driven Store",
-        "Seasonal Collections",
-        "Fashion Commerce"
+
       ],
       "href": "https://9teenboutique.com/",
       "rating": 5,
@@ -1630,12 +1686,21 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/9teenboutique.png",
       "skillTags": [
-        "Shopify",
+        "Shopify"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Women's Fashion",
+        "Apparel",
+        "Retail",
+        "Lifestyle Brand",
         "Apple Pay",
         "Amazon Web Services",
         "Cloudflare",
-      ],
-      "detailTags": [
+        "Chatbot",
+        "Trend-Driven Store",
+        "Seasonal Collections",
+        "Fashion Commerce",
         "Fashion E-Commerce Platform",
         "Category-Driven Storefront",
         "Discount-Led UX",
@@ -1664,21 +1729,12 @@ export const siteContent: SiteContent = {
       "title": "Ambiance Luxury Boutique",
       "description": "Ambiance Luxury Boutique is a premium women’s fashion e-commerce platform focused on designer apparel, accessories, and curated seasonal shopping experiences. I worked on presenting luxury retail collections, brand-led merchandising, category-driven product discovery, and conversion-focused storefront flows designed to support elevated browsing, boutique credibility, and high-intent fashion shopping.",
       "tags": [
-        "E-Commerce",
-        "Luxury Fashion",
-        "Women's Fashion",
-        "Designer Boutique",
-        "Retail",
-        "Accessories",
-        "Lifestyle Brand",
-        "Premium Shopping"
       ],
       "href": "https://www.shopambiance.com/",
       "rating": 5,
       "badge": "E-Commerce",
       "categories": [
-        "Web",
-        "Design/3D/Multimedia"
+        "Web"
       ],
       "image": "/assets/projects/shopambiance.png",
       "skillTags": [
@@ -1695,6 +1751,14 @@ export const siteContent: SiteContent = {
         "Kiaviyo Marketing automation",
       ],
       "detailTags": [
+        "E-Commerce",
+        "Luxury Fashion",
+        "Women's Fashion",
+        "Designer Boutique",
+        "Retail",
+        "Accessories",
+        "Lifestyle Brand",
+        "Premium Shopping",
         "Fashion E-Commerce Platform",
         "Designer Retail UX",
         "Category-Driven Storefront",
@@ -1723,14 +1787,7 @@ export const siteContent: SiteContent = {
       "title": "Knee Brace Australia",
       "description": "Knee Brace Australia is a niche health-support e-commerce platform focused on knee braces, compression supports, and injury-prevention products for active and recovery-oriented users. I worked on presenting targeted product education, trust-focused storefront messaging, category-driven product discovery, and conversion-oriented retail flows designed to support comfort, mobility, and practical brace selection for everyday use and sports activity.",
       "tags": [
-        "E-Commerce",
-        "Health Support",
-        "Knee Braces",
-        "Recovery Products",
-        "Sports Support",
-        "Mobility",
-        "Wellness Retail",
-        "Australia"
+
       ],
       "href": "https://kneebraceaustralia.com.au/",
       "rating": 5,
@@ -1741,14 +1798,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/kneebraceaustralia.png",
       "skillTags": [
+        "WordPress",
+        "WooCommerce"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Health Support",
+        "Knee Braces",
+        "Recovery Products",
+        "Sports Support",
+        "Mobility",
+        "Wellness Retail",
+        "Australia",
         "E-Commerce Platform",
         "Niche Product Storefront",
         "Health Support Retail UX",
         "Category-Driven Shopping",
         "Conversion-Focused Store",
-        "Trust-Based Commerce"
-      ],
-      "detailTags": [
+        "Trust-Based Commerce",
         "Australian Owned",
         "Free Shipping",
         "Delivery",
@@ -1771,14 +1838,7 @@ export const siteContent: SiteContent = {
       "title": "Fragrance One",
       "description": "Fragrance One is a direct-to-consumer fragrance e-commerce platform focused on occasion-based scent collections, premium product storytelling, and creator-led brand positioning. I worked on presenting men’s and women’s fragrances, limited-edition drops, candles, and bundled offers through a conversion-focused storefront designed to support strong brand identity, product differentiation, and lifestyle-driven online purchasing.",
       "tags": [
-        "E-Commerce",
-        "Fragrance",
-        "Beauty",
-        "Luxury Retail",
-        "DTC Brand",
-        "Lifestyle Brand",
-        "Product Storytelling",
-        "Creator-Led Commerce"
+
       ],
       "href": "https://www.fragrance.one/",
       "rating": 5,
@@ -1789,14 +1849,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/fragranceone.png",
       "skillTags": [
+        "Shopify"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Fragrance",
+        "Beauty",
+        "Luxury Retail",
+        "DTC Brand",
+        "Lifestyle Brand",
+        "Product Storytelling",
+        "Creator-Led Commerce",
         "Fragrance E-Commerce Platform",
         "Creator-Led Brand UX",
         "Product Storytelling",
         "Bundle Sales Strategy",
         "Conversion-Focused Storefront",
-        "Lifestyle Commerce"
-      ],
-      "detailTags": [
+        "Lifestyle Commerce",
         "Jeremy Fragrance",
         "Alberto Morillas",
         "Kickstarter Launch",
@@ -1818,14 +1887,6 @@ export const siteContent: SiteContent = {
       "title": "Gymshark",
       "description": "Gymshark is a global fitness apparel and accessories e-commerce platform focused on performance-driven activewear, community-led brand identity, and high-conversion retail experiences. I worked on presenting category-rich workout collections, product-led merchandising, athlete-inspired commerce flows, and scalable storefront experiences designed to support international shopping, strong brand engagement, and modern fitness lifestyle positioning.",
       "tags": [
-        "E-Commerce",
-        "Fitness Apparel",
-        "Activewear",
-        "Sportswear",
-        "Global Retail",
-        "Lifestyle Brand",
-        "Accessories",
-        "Performance Wear"
       ],
       "href": "https://www.gymshark.com/",
       "rating": 5,
@@ -1836,15 +1897,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/gymshark.png",
       "skillTags": [
+        "Shopify",
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Fitness Apparel",
+        "Activewear",
+        "Sportswear",
+        "Global Retail",
+        "Lifestyle Brand",
+        "Accessories",
+        "Performance Wear",
         "Fitness E-Commerce Platform",
         "Global Storefront UX",
         "Performance Apparel Retail",
         "Category-Driven Merchandising",
         "Brand-Led Commerce",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
-        "Founded 2012",
+        "Conversion-Focused Shopping",
         "Birmingham UK",
         "Ben Francis",
         "Global Fitness Brand",
@@ -1866,14 +1935,6 @@ export const siteContent: SiteContent = {
       "title": "Ruggable",
       "description": "Ruggable is a home décor e-commerce platform focused on machine-washable rugs, doormats, bath mats, and design-led home accessories through a premium direct-to-consumer shopping experience. I worked on presenting category-driven product discovery, collaboration-led merchandising, lifestyle-focused product storytelling, and conversion-oriented storefront flows designed to support modern interior shopping, practical home care, and visually rich retail engagement.",
       "tags": [
-        "E-Commerce",
-        "Home Decor",
-        "Washable Rugs",
-        "Interior Design",
-        "Lifestyle Brand",
-        "DTC Brand",
-        "Retail",
-        "Product Storytelling"
       ],
       "href": "https://ruggable.com/",
       "rating": 5,
@@ -1884,6 +1945,14 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/ruggable.png",
       "skillTags": [
+        "E-Commerce",
+        "Home Decor",
+        "Washable Rugs",
+        "Interior Design",
+        "Lifestyle Brand",
+        "DTC Brand",
+        "Retail",
+        "Product Storytelling",
         "Home Decor E-Commerce",
         "Category-Driven Storefront",
         "Lifestyle Retail UX",
@@ -5608,8 +5677,7 @@ export const siteContent: SiteContent = {
         "Portfolio"
       ],
       "categories": [
-        "Themes",
-        "E-commerce"
+        "Themes"
       ],
       "skillTags": [
         "Shopify",
