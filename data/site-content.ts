@@ -5809,65 +5809,10 @@ export const siteContent: SiteContent = {
       ]
     },
     {
-      "title": "Porsche (Stuttgart, Germany)",
-      "description": "Porsche is a global automotive brand platform focused on luxury sports cars, performance SUVs, electric mobility, and premium ownership experiences through a high-end digital brand journey. I worked on presenting model-led vehicle discovery, performance-focused product storytelling, dealer and service access, and conversion-oriented automotive flows designed to support exploration, configuration, and brand engagement across Porsche’s global lineup.",
-      "tags": [
-        "Automotive Brand",
-        "Luxury Cars",
-        "Sports Cars",
-        "Electric Vehicles",
-        "SUV",
-        "Performance Cars",
-        "Premium Brand",
-        "Automotive Platform"
-      ],
-      "href": "https://www.porsche.com/",
-      "rating": 5,
-      "badge": "Automotive",
-      "categories": [
-        "Web",
-        "Design/3D/Multimedia"
-      ],
-      "image": "/assets/projects/porsche.png",
-      "skillTags": [
-        "Automotive Brand Website",
-        "Model Discovery Experience",
-        "Configurator-Led UX",
-        "Dealer & Service Navigation",
-        "Premium Product Storytelling",
-        "High-End Brand Presentation"
-      ],
-      "detailTags": [
-        "Model Overview",
-        "Car Configurator",
-        "Dealer Locator",
-        "Service Information",
-        "E-Performance",
-        "Electric Models",
-        "Hybrid Models",
-        "911",
-        "718",
-        "Taycan",
-        "Panamera",
-        "Macan",
-        "Cayenne",
-        "Porsche Museum",
-        "Brand Stories"
-      ],
-      "developmentDate": "2025"
-    },
-    {
       "title": "Covert Instruments",
       "description": "Covert Instruments is a specialty e-commerce platform focused on locksport tools, training gear, and instructional resources through a product-led shopping experience. I worked on presenting category-driven product discovery, training-focused merchandising, educational content access, and conversion-oriented storefront flows designed to support enthusiasts, learners, and collectors with a polished and highly organized gear platform.",
       "tags": [
-        "E-Commerce",
-        "Security Tools",
-        "Locksport",
-        "Training Gear",
-        "Retail Catalog",
-        "Specialty Tools",
-        "Gear Brand",
-        "Product Education"
+        "Shopify"
       ],
       "href": "https://covertinstruments.com/",
       "rating": 5,
@@ -5878,14 +5823,22 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/covertinstruments.png",
       "skillTags": [
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Security Tools",
+        "Locksport",
+        "Training Gear",
+        "Retail Catalog",
+        "Specialty Tools",
+        "Gear Brand",
+        "Product Education",
         "E-Commerce Platform",
         "Product Catalog UX",
         "Training Gear Merchandising",
         "Custom Kit Builder",
         "Instructional Content Hub",
-        "Conversion-Focused Storefront"
-      ],
-      "detailTags": [
+        "Conversion-Focused Storefront",
         "Lock Picks",
         "Bypass Tools",
         "Training Gear",
@@ -5908,14 +5861,7 @@ export const siteContent: SiteContent = {
       "title": "Můj Revizák (Prague, Czechia)",
       "description": "Můj Revizák is an industrial inspection and compliance services platform focused on electrical revisions, machinery inspections, workplace safety support, and technical maintenance for businesses across the Czech Republic. I worked on presenting service-led B2B flows, trust-focused compliance messaging, quote-driven conversion journeys, and operationally clear service architecture designed to help companies manage inspections, documentation, and safety obligations more efficiently.",
       "tags": [
-        "Inspection Services",
-        "Compliance Platform",
-        "Industrial Services",
-        "Electrical Inspections",
-        "Workplace Safety",
-        "B2B Services",
-        "Technical Maintenance",
-        "Lead Generation"
+       
       ],
       "href": "https://www.mujrevizak.cz/",
       "rating": 5,
@@ -5926,14 +5872,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/mujrevizak.png",
       "skillTags": [
+         "WordPress",
+        "reCAPTCHA"
+      ],
+      "detailTags": [
+        "Inspection Services",
+        "Compliance Platform",
+        "Industrial Services",
+        "Electrical Inspections",
+        "Workplace Safety",
+        "B2B Services",
+        "Technical Maintenance",
+        "Lead Generation",
         "B2B Service Platform",
         "Quote-Driven UX",
         "Compliance Service Architecture",
         "Operational Workflow Presentation",
         "Trust-Focused Business Website",
-        "Conversion-Focused Service Pages"
-      ],
-      "detailTags": [
+        "Conversion-Focused Service Pages",
         "Appliance Inspections",
         "Electrical Installation Inspections",
         "Machinery Inspections",
@@ -5956,14 +5912,6 @@ export const siteContent: SiteContent = {
       "title": "hanyelevate",
       "description": "hanyelevate is a fashion and lifestyle e-commerce platform focused on men’s and women’s clothing, beauty products, and trend-driven everyday shopping through a category-based storefront experience. I worked on presenting collection-led product discovery, promotional merchandising, policy-driven trust content, and conversion-oriented shopping flows designed to support fast browsing, accessible fashion discovery, and streamlined retail engagement.",
       "tags": [
-        "E-Commerce",
-        "Fashion Store",
-        "Lifestyle Retail",
-        "Women's Fashion",
-        "Men's Fashion",
-        "Beauty Products",
-        "Online Store",
-        "Retail Catalog"
       ],
       "href": "https://hanyelevate.com/",
       "rating": 5,
@@ -5974,14 +5922,29 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/hanyelevate.png",
       "skillTags": [
+        "WordPress",
+        "WooCommerce",
+        "Elementor",
+        "PhotoSwipe",
+        "Amazone Web Services",
+        "Blogs",
+        "Photo galleries"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Fashion Store",
+        "Lifestyle Retail",
+        "Women's Fashion",
+        "Men's Fashion",
+        "Beauty Products",
+        "Online Store",
+        "Retail Catalog",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Fashion Retail UX",
         "Promotional Merchandising",
         "Conversion-Focused Shopping",
-        "Trust-Based Commerce Experience"
-      ],
-      "detailTags": [
+        "Trust-Based Commerce Experience",
         "Men's Clothing",
         "Women's Clothing",
         "Health & Beauty",
@@ -6004,14 +5967,6 @@ export const siteContent: SiteContent = {
       "title": "Wholesalers Online (North Rocks, Australia)",
       "description": "Wholesalers Online is a B2B wholesale e-commerce platform focused on bulk product supply, category-driven shopping, and Australia-wide industrial and commercial product distribution. I worked on presenting multi-category wholesale product discovery, trust-focused supplier messaging, pricing-led conversion flows, and practical commerce interactions designed to help businesses source products efficiently across glassware, tapes, pumps, filters, truck parts, and related trade supplies.",
       "tags": [
-        "E-Commerce",
-        "Wholesale Marketplace",
-        "B2B Commerce",
-        "Industrial Supplies",
-        "Retail Catalog",
-        "Bulk Ordering",
-        "Supplier Platform",
-        "Commercial Products"
       ],
       "href": "https://wholesalersonline.com.au/",
       "rating": 5,
@@ -6022,14 +5977,29 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/wholesalersonline.png",
       "skillTags": [
+        "WordPress",
+        "WooCommerce",
+        "Elementor",
+        "PhotoSwipe",
+        "Photo galleries",
+        "Site Kit",
+        "Yoast SEO"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Wholesale Marketplace",
+        "B2B Commerce",
+        "Industrial Supplies",
+        "Retail Catalog",
+        "Bulk Ordering",
+        "Supplier Platform",
+        "Commercial Products",
         "Wholesale E-Commerce Platform",
         "B2B Product Catalog UX",
         "Category-Driven Marketplace",
         "Bulk Order Commerce Flow",
         "Trust-Focused Supplier Website",
-        "Conversion-Oriented Shopping Experience"
-      ],
-      "detailTags": [
+        "Conversion-Oriented Shopping Experience",
         "Glassware Products",
         "Adhesive & Carpet Tapes",
         "Event Carpets",
@@ -6052,14 +6022,6 @@ export const siteContent: SiteContent = {
       "title": "Albionshire Car Diagnostics (UK)",
       "description": "Albionshire Car Diagnostics is an automotive diagnostics e-commerce platform focused on OBD2 scanners, car diagnostic tools, reset tools, and workshop-grade accessories for professionals and DIY users. I worked on presenting category-driven product discovery, vehicle-make navigation, function-based tool filtering, and trust-focused storefront flows designed to help customers quickly find reliable diagnostic tools for specific brands, maintenance tasks, and workshop needs.",
       "tags": [
-        "E-Commerce",
-        "Automotive Tools",
-        "Diagnostic Tools",
-        "OBD2 Scanners",
-        "Workshop Equipment",
-        "Retail Catalog",
-        "Automotive Accessories",
-        "Product Discovery"
       ],
       "href": "https://albionshire.co.uk/",
       "rating": 5,
@@ -6070,14 +6032,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/albionshirecardiagnostics.png",
       "skillTags": [
+        "WordPress",
+        "WooCommerce",
+        "SEO",
+        "Blogs"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Automotive Tools",
+        "Diagnostic Tools",
+        "OBD2 Scanners",
+        "Workshop Equipment",
+        "Retail Catalog",
+        "Automotive Accessories",
+        "Product Discovery",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Vehicle-Specific Product Navigation",
         "Function-Based Filtering",
         "Trust-Focused Commerce UX",
-        "Conversion-Oriented Product Discovery"
-      ],
-      "detailTags": [
+        "Conversion-Oriented Product Discovery",
         "Hand-held Scanners",
         "Smart Phone Diagnostic Tools",
         "Vehicle Make Categories",
@@ -6100,14 +6074,7 @@ export const siteContent: SiteContent = {
       "title": "Backcountry Digital (Maple Grove, Minnesota)",
       "description": "Backcountry Digital is a digital marketing and e-commerce growth platform focused on helping outdoor, local, and multi-location businesses scale through strategy, technology, and performance-driven execution. I worked on presenting service-led agency positioning, growth-focused eCommerce messaging, trust-oriented consulting flows, and conversion-driven lead-generation experiences designed to support sustainable revenue, stronger systems, and long-term digital growth.",
       "tags": [
-        "Digital Marketing",
-        "E-Commerce Marketing",
-        "SEO",
-        "PPC",
-        "Social Media Marketing",
-        "Web Development",
-        "Email Marketing",
-        "Business Consulting"
+
       ],
       "href": "https://backcountrydigital.com/",
       "rating": 5,
@@ -6118,14 +6085,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/backcountrydigital.png",
       "skillTags": [
+        "WordPress",
+        "Yoast SEO",
+        "Blogs",
+        "Vimeo"
+      ],
+      "detailTags": [
+        "Digital Marketing",
+        "E-Commerce Marketing",
+        "SEO",
+        "PPC",
+        "Social Media Marketing",
+        "Web Development",
+        "Email Marketing",
+        "Business Consulting",
         "Agency Service Website",
         "E-Commerce Growth Strategy",
         "Lead-Generation UX",
         "Consulting-Led Positioning",
         "Performance Marketing Presentation",
-        "Trust-Focused B2B Platform"
-      ],
-      "detailTags": [
+        "Trust-Focused B2B Platform",
         "Outdoor Marketing",
         "Local Business Marketing",
         "Multi-Location Business Support",
@@ -6148,14 +6127,6 @@ export const siteContent: SiteContent = {
       "title": "GCCM Gold Coast Mackay Yacht Race (Gold Coast, Australia)",
       "description": "GCCM Gold Coast Mackay Yacht Race is an event and race-information platform built to support competitors, spectators, and media around a major offshore sailing race on Australia’s Queensland coast. I worked on presenting race-entry flows, event information architecture, live race-following experiences, and content-driven engagement designed to help participants access documents, track boats, review results, and stay connected with race updates and sponsorship activity.",
       "tags": [
-        "Event Platform",
-        "Sports Event",
-        "Sailing Race",
-        "Race Website",
-        "Live Tracking",
-        "Competition Portal",
-        "Media Platform",
-        "Event Information"
       ],
       "href": "https://goldcoastmackay.com/",
       "rating": 5,
@@ -6166,17 +6137,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/goldcoastmackay.png",
       "skillTags": [
+        "Squarespace",
+        "Zone.js",
+        "Youtube"
+      ],
+      "detailTags": [
+        "Event Platform",
+        "Sports Event",
+        "Sailing Race",
+        "Race Website",
+        "Live Tracking",
+        "Competition Portal",
+        "Media Platform",
+        "Event Information",
         "Event Information Platform",
         "Race Entry Flow",
         "Live Tracker Experience",
         "Results & Media Hub",
         "Sponsor-Focused Event Website",
-        "Content-Driven Sports Portal"
-      ],
-      "detailTags": [
-        "2026 Entries Open",
-        "2026 Entrants",
-        "2025 Entrants",
+        "Content-Driven Sports Portal",
         "Race Documents",
         "Mandatory Race Forms",
         "Start and Finish Lines",
@@ -6196,14 +6175,6 @@ export const siteContent: SiteContent = {
       "title": "Sunday Red Golf",
       "description": "Sunday Red Golf is a golf community and content platform focused on events, articles, offers, and course discovery for everyday golfers who want a more social and relaxed way to enjoy the game. I worked on presenting community-led engagement flows, event-driven golf interactions, content-based discovery, and conversion-oriented membership experiences designed to keep golfers connected through banter, competition, course exploration, and shared experiences.",
       "tags": [
-        "Community Platform",
-        "Golf Platform",
-        "Content Platform",
-        "Events Platform",
-        "Membership Platform",
-        "Sports Community",
-        "Lead Generation",
-        "Lifestyle Platform"
       ],
       "href": "https://sundayredgolf.com/",
       "rating": 5,
@@ -6214,14 +6185,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/sundayredgolf.png",
       "skillTags": [
+        "WordPress",
+        "Yoast SEO",
+        "reCAPTCHA",
+        "SiteGround"
+      ],
+      "detailTags": [
+        "Community Platform",
+        "Golf Platform",
+        "Content Platform",
+        "Events Platform",
+        "Membership Platform",
+        "Sports Community",
+        "Lead Generation",
+        "Lifestyle Platform",
         "Community-Led Web Platform",
         "Event Discovery UX",
         "Content-Driven Engagement",
         "Membership Conversion Flow",
         "Lifestyle Sports Website",
-        "Trust-Focused Community Presentation"
-      ],
-      "detailTags": [
+        "Trust-Focused Community Presentation",
         "Join The Club",
         "Golf Events",
         "Articles",
@@ -6244,14 +6227,6 @@ export const siteContent: SiteContent = {
       "title": "GladiatorBoost",
       "description": "GladiatorBoost is a gaming services marketplace focused on boosting, coaching, currencies, and progression support across a wide range of competitive and MMO titles. I worked on presenting category-driven service discovery, game-specific order flows, trust-focused purchase messaging, and conversion-oriented storefront interactions designed to help players quickly find, purchase, and track progression services in one streamlined platform.",
       "tags": [
-        "Gaming Marketplace",
-        "Boosting Platform",
-        "Service Marketplace",
-        "Game Services",
-        "E-Commerce",
-        "Digital Services",
-        "Player Progression",
-        "Conversion Platform"
       ],
       "href": "https://gladiatorboost.com/",
       "rating": 5,
@@ -6262,14 +6237,27 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/gladiatorboost.png",
       "skillTags": [
+        "WordPress",
+        "Yoast SEO",
+        "Blogs",
+        "reCAPTCHA",
+        "Animate.css"
+      ],
+      "detailTags": [
+        "Gaming Marketplace",
+        "Boosting Platform",
+        "Service Marketplace",
+        "Game Services",
+        "E-Commerce",
+        "Digital Services",
+        "Player Progression",
+        "Conversion Platform",
         "Service Marketplace Platform",
         "Game-Specific Product Catalog",
         "Category-Driven Discovery",
         "Order Flow UX",
         "Trust-Focused Checkout Journey",
-        "Conversion-Oriented Gaming Storefront"
-      ],
-      "detailTags": [
+        "Conversion-Oriented Gaming Storefront",
         "Multi-Game Boosting",
         "Game Coaching",
         "Buy Gold",
@@ -6292,14 +6280,6 @@ export const siteContent: SiteContent = {
       "title": "Volodarka (Vinnytsia, Ukraine)",
       "description": "Volodarka is a menswear e-commerce platform focused on classic tailoring, business style, and formal wardrobe essentials through a category-driven online shopping experience. I worked on presenting structured product discovery, fit-oriented service pages, tailoring-related support content, and conversion-focused storefront flows designed to help customers browse suits, jackets, shirts, trousers, and accessories with greater confidence and convenience.",
       "tags": [
-        "E-Commerce",
-        "Menswear",
-        "Fashion Retail",
-        "Classic Clothing",
-        "Tailoring Services",
-        "Formalwear",
-        "Retail Catalog",
-        "Product Discovery"
       ],
       "href": "https://volodarka.com/",
       "rating": 5,
@@ -6310,14 +6290,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/volodarka.png",
       "skillTags": [
+        "WordPress",
+        "WooCommerce"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Menswear",
+        "Fashion Retail",
+        "Classic Clothing",
+        "Tailoring Services",
+        "Formalwear",
+        "Retail Catalog",
+        "Product Discovery",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Menswear Retail UX",
         "Tailoring Service Presentation",
         "Fit-Focused Shopping Experience",
-        "Conversion-Focused Product Discovery"
-      ],
-      "detailTags": [
+        "Conversion-Focused Product Discovery",
         "Suits",
         "Shirts",
         "Jackets",
@@ -6340,14 +6330,6 @@ export const siteContent: SiteContent = {
       "title": "Elvis van Tomato (Warsaw, Poland)",
       "description": "Elvis van Tomato is an audio production and recording studio platform focused on commercial sound production, voice-over recording, music composition, and film post-production through a professional studio-led service experience. I worked on presenting service-based audio workflows, studio credibility, artist and commercial recording capabilities, and conversion-oriented contact flows designed to support brands, agencies, vocalists, and media producers with polished sound production services.",
       "tags": [
-        "Audio Production",
-        "Recording Studio",
-        "Voice-Over Recording",
-        "Music Production",
-        "Sound Design",
-        "Post-Production",
-        "Commercial Audio",
-        "Studio Services"
       ],
       "href": "https://elvisvantomato.com/",
       "rating": 5,
@@ -6358,14 +6340,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/elvisvantomato.png",
       "skillTags": [
+        "WordPress"
+      ],
+      "detailTags": [
+        "Audio Production",
+        "Recording Studio",
+        "Voice-Over Recording",
+        "Music Production",
+        "Sound Design",
+        "Post-Production",
+        "Commercial Audio",
+        "Studio Services",
         "Studio Service Website",
         "Audio Production UX",
         "Commercial Recording Presentation",
         "Creative Service Positioning",
         "Trust-Focused Studio Branding",
-        "Conversion-Focused Contact Flow"
-      ],
-      "detailTags": [
+        "Conversion-Focused Contact Flow",
         "Radio Commercials",
         "TV Commercial Sound",
         "Voice-Over Recording",
@@ -6388,14 +6379,7 @@ export const siteContent: SiteContent = {
       "title": "TerraLiving (Melaka, Malaysia)",
       "description": "TerraLiving is a botanical art and terrarium e-commerce platform focused on preserved moss sculptures, geometric glass creations, and immersive nature-inspired décor through a premium visual shopping experience. I worked on presenting collection-led product discovery, care-focused educational content, gallery-driven brand storytelling, and conversion-oriented storefront flows designed to help customers explore distinctive terrariums, preserved botanical art, and sculptural living-space pieces with greater confidence and inspiration.",
       "tags": [
-        "E-Commerce",
-        "Home Decor",
-        "Botanical Art",
-        "Terrariums",
-        "Lifestyle Retail",
-        "Glass Art",
-        "Sculptural Design",
-        "Premium Storefront"
+
       ],
       "href": "https://www.theterraliving.com/",
       "rating": 5,
@@ -6406,14 +6390,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/terraliving.png",
       "skillTags": [
+        "Wix",
+        "Blogs"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Home Decor",
+        "Botanical Art",
+        "Terrariums",
+        "Lifestyle Retail",
+        "Glass Art",
+        "Sculptural Design",
+        "Premium Storefront",
         "E-Commerce Platform",
         "Collection-Driven Storefront",
         "Visual Product Storytelling",
         "Gallery-Led Brand Experience",
         "Care Guide Content",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "ZERO Moss Collection",
         "Preserved Moss Terrariums",
         "Botanical Sculptures",
@@ -6436,14 +6430,7 @@ export const siteContent: SiteContent = {
       "title": "Meten Solutions (Thessaloniki, Greece)",
       "description": "Meten Solutions is an energy technology and consulting platform focused on software solutions, renewable forecasting, battery optimization, and financial analysis for modern energy systems. I worked on presenting service-led technical workflows, AI- and analytics-driven energy use cases, trust-focused B2B messaging, and conversion-oriented contact flows designed to help energy companies make smarter operational, forecasting, and market-participation decisions.",
       "tags": [
-        "Energy Technology",
-        "AI Platform",
-        "Renewable Energy",
-        "Forecasting",
-        "Battery Optimization",
-        "Financial Modeling",
-        "B2B Services",
-        "Consulting Platform"
+
       ],
       "href": "https://metensolutions.com/",
       "rating": 5,
@@ -6454,14 +6441,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/metensolutions.png",
       "skillTags": [
+        "WordPress",
+        "Blogs"
+      ],
+      "detailTags": [
+        "Energy Technology",
+        "AI Platform",
+        "Renewable Energy",
+        "Forecasting",
+        "Battery Optimization",
+        "Financial Modeling",
+        "B2B Services",
+        "Consulting Platform",
         "Energy Services Platform",
         "AI-Driven Analytics UX",
         "Forecasting & Optimization Workflows",
         "B2B Service Positioning",
         "Trust-Focused Technical Website",
-        "Conversion-Focused Quote Flow"
-      ],
-      "detailTags": [
+        "Conversion-Focused Quote Flow",
         "Sustainability Engineering & Tech Services",
         "Financial Services",
         "Renewable Energy Forecasting",
@@ -6481,65 +6478,9 @@ export const siteContent: SiteContent = {
       "developmentDate": "2025"
     },
     {
-      "title": "Teacher Ink (Bangalore, India)",
-      "description": "Teacher Ink is an educator-focused learning and professional development platform built to make high-quality teacher training, reading resources, and community-driven learning experiences more accessible. I worked on programme-led course discovery, resource-based content flows, educator engagement journeys, and conversion-oriented enrolment interactions designed to support teacher development through structured learning, curated books, videos, and collaborative initiatives.",
-      "tags": [
-        "EdTech",
-        "Learning Platform",
-        "Teacher Training",
-        "Professional Development",
-        "Educational Resources",
-        "Community Learning",
-        "Web Platform",
-        "Course Platform"
-      ],
-      "href": "https://teacherink.in/",
-      "rating": 5,
-      "badge": "EdTech",
-      "categories": [
-        "Web",
-        "Desktop/Enterprise Software"
-      ],
-      "image": "/assets/projects/teacherink.png",
-      "skillTags": [
-        "Learning Platform",
-        "Programme Discovery UX",
-        "Resource Library Experience",
-        "Educator Community Flow",
-        "Content-Driven Enrolment",
-        "Trust-Focused Education Website"
-      ],
-      "detailTags": [
-        "TI Ingenuities",
-        "Teacher Intersect",
-        "Master Teacher Educator Certificate",
-        "Teachers' Reading Circle",
-        "Teacher Travelogues",
-        "Teacher Bibliotheca",
-        "TI Flicks",
-        "TI Galleria",
-        "TI Founder Diaries",
-        "Tariff Plans",
-        "Books",
-        "Videos",
-        "Calendar of Events",
-        "People We Work With",
-        "Newsletter Subscription"
-      ],
-      "developmentDate": "2025"
-    },
-    {
       "title": "Hipcamp (San Francisco, California)",
       "description": "Hipcamp is a camping and outdoor booking platform focused on campsite discovery, roadtrip planning, and real-time reservations across private land, public parks, caravan sites, and glamping stays. I worked on presenting location-driven search experiences, map-based camping discovery, review-led trust flows, and conversion-oriented booking journeys designed to help travellers find and reserve outdoor stays more easily across a wide range of camping styles.",
       "tags": [
-        "Travel Platform",
-        "Camping Marketplace",
-        "Booking Platform",
-        "Outdoor Travel",
-        "Glamping",
-        "Roadtrip Planning",
-        "Accommodation Discovery",
-        "Marketplace UX"
       ],
       "href": "https://www.hipcamp.com/en-AU",
       "rating": 5,
@@ -6550,14 +6491,30 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/hipcamp.png",
       "skillTags": [
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Google Sign-in Authentication",
+        "Emotion",
+        "Vercel",
+        "Amazon Web Services",
+        "Segment"
+      ],
+      "detailTags": [
+        "Travel Platform",
+        "Camping Marketplace",
+        "Booking Platform",
+        "Outdoor Travel",
+        "Glamping",
+        "Roadtrip Planning",
+        "Accommodation Discovery",
+        "Marketplace UX",
         "Booking Marketplace Platform",
         "Map-Based Discovery UX",
         "Review-Driven Trust Design",
         "Search & Filter Experience",
         "Roadtrip Planning Flow",
-        "Conversion-Focused Travel Platform"
-      ],
-      "detailTags": [
+        "Conversion-Focused Travel Platform",
         "Tent Sites",
         "RV Sites",
         "Lodging",
@@ -6580,14 +6537,6 @@ export const siteContent: SiteContent = {
       "title": "IAMAI",
       "description": "IAMAI is an AI-powered education and tutoring platform focused on personalized study guides, practice tests, tutor workflows, and student progress management through a streamlined digital learning experience. I worked on presenting AI-assisted study support, tutor-facing management flows, structured learning interactions, and conversion-oriented education journeys designed to help students prepare more efficiently while giving tutors better tools for planning, tracking, and delivering support.",
       "tags": [
-        "EdTech",
-        "AI Platform",
-        "Tutoring Platform",
-        "Learning Platform",
-        "Study Tools",
-        "Education SaaS",
-        "Student Management",
-        "Practice Testing"
       ],
       "href": "https://iamai.co/",
       "rating": 5,
@@ -6598,14 +6547,27 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/iamai.png",
       "skillTags": [
+        "React",
+        "Emotion",
+        "PWA",
+        "Amazon Web Services",
+        "Amazon S3"
+      ],
+      "detailTags": [
+        "EdTech",
+        "AI Platform",
+        "Tutoring Platform",
+        "Learning Platform",
+        "Study Tools",
+        "Education SaaS",
+        "Student Management",
+        "Practice Testing",
         "AI Learning Platform",
         "Tutor CRM",
         "Student Progress Tracking",
         "Practice Test Experience",
         "Tutor Workflow Management",
-        "Personalized Study Support"
-      ],
-      "detailTags": [
+        "Personalized Study Support",
         "Personalized Study Guides",
         "Practice Tests",
         "Review Assessments",
