@@ -6590,14 +6590,6 @@ export const siteContent: SiteContent = {
       "title": "Triyana",
       "description": "Triyana is a handmade gemstone jewellery and wellness e-commerce platform focused on intentional design, holistic living, and spiritually inspired accessories through a premium category-driven shopping experience. I worked on presenting collection-led product discovery, wellness-oriented brand storytelling, sustainability-focused messaging, and conversion-oriented storefront flows designed to help customers explore meaningful jewellery, crystal décor, and ritual-based lifestyle products with clarity and inspiration.",
       "tags": [
-        "E-Commerce",
-        "Jewellery Store",
-        "Wellness Brand",
-        "Lifestyle Retail",
-        "Gemstone Jewellery",
-        "Holistic Living",
-        "Retail Catalog",
-        "Product Discovery"
       ],
       "href": "https://www.triyana.in/",
       "rating": 5,
@@ -6608,14 +6600,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/triyana.png",
       "skillTags": [
+        "Shopify",
+        "Kiaviyyo Marketing automation"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Jewellery Store",
+        "Wellness Brand",
+        "Lifestyle Retail",
+        "Gemstone Jewellery",
+        "Holistic Living",
+        "Retail Catalog",
+        "Product Discovery",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Jewellery Retail UX",
         "Wellness Brand Storytelling",
         "Sustainability-Led Commerce",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Women's Necklaces",
         "Women's Bracelets",
         "Women's Earrings",
@@ -6638,14 +6640,6 @@ export const siteContent: SiteContent = {
       "title": "Baraf Desserts (Dubai, UAE)",
       "description": "Baraf Desserts is a dessert and coffee e-commerce storefront focused on handcrafted sweets, Afghan-inspired frozen treats, specialty drinks, and café-style indulgence through a visually driven menu experience. I worked on presenting category-led product discovery, offer-based merchandising, trust-focused brand storytelling, and conversion-oriented storefront flows designed to help customers explore fresh desserts, premium beverages, and signature treats with ease.",
       "tags": [
-        "E-Commerce",
-        "Dessert Shop",
-        "Coffee Shop",
-        "Food & Beverage",
-        "Cafe Storefront",
-        "Menu Platform",
-        "Retail Catalog",
-        "Product Discovery"
       ],
       "href": "https://barafdesserts.com/",
       "rating": 5,
@@ -6656,14 +6650,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/barafdesserts.png",
       "skillTags": [
+        "WordPress",
+        "PWA"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Dessert Shop",
+        "Coffee Shop",
+        "Food & Beverage",
+        "Cafe Storefront",
+        "Menu Platform",
+        "Retail Catalog",
+        "Product Discovery",
         "E-Commerce Platform",
         "Menu-Driven Storefront",
         "Food Retail UX",
         "Offer-Led Merchandising",
         "Visual Product Storytelling",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Sheer Yakh",
         "Coffee",
         "Waffles",
@@ -6686,14 +6690,6 @@ export const siteContent: SiteContent = {
       "title": "MyPlates (UAE)",
       "description": "MyPlates is a premium number-plate marketplace platform focused on helping buyers and sellers discover, list, and trade distinctive registration plates through a streamlined classified-commerce experience. I worked on presenting listing-led product discovery, seller onboarding flows, premium-upgrade visibility mechanics, and trust-focused marketplace interactions designed to help collectors, enthusiasts, and plate sellers connect more efficiently across the UAE.",
       "tags": [
-        "Marketplace Platform",
-        "Automotive Marketplace",
-        "Classified Platform",
-        "Listing Platform",
-        "Buyer-Seller Platform",
-        "Trading Platform",
-        "Premium Listings",
-        "Lead Generation"
       ],
       "href": "https://myplates.ae/",
       "rating": 5,
@@ -6704,14 +6700,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/myplates.png",
       "skillTags": [
+        "CMS"
+      ],
+      "detailTags": [
+        "Marketplace Platform",
+        "Automotive Marketplace",
+        "Classified Platform",
+        "Listing Platform",
+        "Buyer-Seller Platform",
+        "Trading Platform",
+        "Premium Listings",
+        "Lead Generation",
         "Marketplace UX",
         "Listing Management Flow",
         "Seller Onboarding",
         "Premium Visibility Upgrade",
         "Bilingual Platform Experience",
-        "Conversion-Focused Classified Portal"
-      ],
-      "detailTags": [
+        "Conversion-Focused Classified Portal",
         "License Plate Listings",
         "Seller Accounts",
         "Buyer Discovery",
@@ -6734,14 +6739,6 @@ export const siteContent: SiteContent = {
       "title": "Turbulent (Montréal, Canada)",
       "description": "Turbulent is a digital product and web experience platform focused on building audience-igniting products, digital ecosystems, and high-impact brand experiences through a blend of technology, artistry, and strategy. I worked on presenting service-led creative positioning, trust-focused agency messaging, and polished digital experience storytelling designed to help brands create stronger engagement, deeper audience connection, and more meaningful product interactions.",
       "tags": [
-        "Digital Agency",
-        "Web Development",
-        "Product Design",
-        "Creative Technology",
-        "Interactive Media",
-        "Brand Experience",
-        "Digital Strategy",
-        "Audience Engagement"
       ],
       "href": "https://turbulent.ca/",
       "rating": 5,
@@ -6752,14 +6749,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/turbulent.png",
       "skillTags": [
+        "WordPress",
+        "Three.js",
+        "PWA"
+      ],
+      "detailTags": [
+        "Digital Agency",
+        "Web Development",
+        "Product Design",
+        "Creative Technology",
+        "Interactive Media",
+        "Brand Experience",
+        "Digital Strategy",
+        "Audience Engagement",
         "Agency Website",
         "Digital Product Positioning",
         "Creative Service Presentation",
         "Trust-Focused Brand Experience",
         "Portfolio-Driven Storytelling",
-        "Conversion-Focused Lead Generation"
-      ],
-      "detailTags": [
+        "Conversion-Focused Lead Generation",
         "Tech Artistry and Strategy",
         "Audience-Igniting Products",
         "Digital Ecosystems",
@@ -6782,14 +6790,7 @@ export const siteContent: SiteContent = {
       "title": "Likes.io",
       "description": "Likes.io is a digital services e-commerce platform focused on social media growth products, platform-specific engagement packages, and conversion-driven purchase flows for creators, brands, and accounts looking to increase visibility across major social platforms. I worked on presenting service-led product discovery, multi-platform navigation, trust-focused storefront messaging, and streamlined account-based purchase interactions designed to help users browse, compare, and order growth packages efficiently.",
       "tags": [
-        "E-Commerce",
-        "Digital Services",
-        "Social Media Marketing",
-        "Growth Services",
-        "Creator Tools",
-        "Service Marketplace",
-        "Online Store",
-        "Product Discovery"
+
       ],
       "href": "https://likes.io",
       "rating": 5,
@@ -6800,14 +6801,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/likesio.png",
       "skillTags": [
+        "Next.js",
+        "React",
+        "AngularJS",
+        "Tailwind CSS"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Digital Services",
+        "Social Media Marketing",
+        "Growth Services",
+        "Creator Tools",
+        "Service Marketplace",
+        "Online Store",
+        "Product Discovery",
         "E-Commerce Platform",
         "Multi-Platform Service Catalog",
         "Account-Based Purchase Flow",
         "Conversion-Focused Storefront",
         "Category-Driven Navigation",
-        "Digital Service Merchandising"
-      ],
-      "detailTags": [
+        "Digital Service Merchandising",
         "Instagram Likes",
         "Instagram Followers",
         "Instagram Views",
@@ -6830,14 +6843,6 @@ export const siteContent: SiteContent = {
       "title": "Sales Aida (Muscat, Oman)",
       "description": "Sales Aida is a luxury real estate landing platform focused on high-end villas, mansions, gated-community living, and conversion-driven property inquiry flows for buyers exploring premium coastal residences in Muscat. I worked on presenting product-led unit discovery, payment-plan messaging, lifestyle-driven location storytelling, and trust-focused lead capture experiences designed to support investor interest, buyer engagement, and premium property enquiries.",
       "tags": [
-        "Real Estate",
-        "Luxury Property",
-        "Property Landing Page",
-        "Lead Generation",
-        "Villa Sales",
-        "Gated Community",
-        "Property Marketing",
-        "High-End Real Estate"
       ],
       "href": "https://sales-aida.com/",
       "rating": 5,
@@ -6848,14 +6853,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/salesaida.png",
       "skillTags": [
+        "WordPress",
+        "Blogs",
+        "WhatsApp Business",
+        "LiteSpeed"
+      ],
+      "detailTags": [
+        "Real Estate",
+        "Luxury Property",
+        "Property Landing Page",
+        "Lead Generation",
+        "Villa Sales",
+        "Gated Community",
+        "Property Marketing",
+        "High-End Real Estate",
         "Real Estate Landing Page",
         "Lead Capture UX",
         "Luxury Property Presentation",
         "Payment-Plan Messaging",
         "Conversion-Focused Inquiry Flow",
-        "Lifestyle-Driven Property Storytelling"
-      ],
-      "detailTags": [
+        "Lifestyle-Driven Property Storytelling",
         "AIDA Oceana",
         "Muscat Oman",
         "Luxury Villas",
@@ -6878,14 +6895,6 @@ export const siteContent: SiteContent = {
       "title": "FOTOBOXX (Dubai, UAE)",
       "description": "FOTOBOXX is an exhibition stand and experiential marketing platform focused on booth design, stand production, brand activation, and end-to-end exhibition execution for businesses across the Middle East and Europe. I worked on presenting service-led event workflows, trust-focused project messaging, visually driven stand-build positioning, and conversion-oriented contact flows designed to help brands plan, build, and manage exhibition experiences with greater confidence and operational clarity.",
       "tags": [
-        "Event Services",
-        "Exhibition Platform",
-        "Booth Design",
-        "Brand Activation",
-        "Experiential Design",
-        "Project Management",
-        "B2B Services",
-        "Lead Generation"
       ],
       "href": "https://fotoboxx.live/",
       "rating": 5,
@@ -6896,14 +6905,22 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/fotoboxx.png",
       "skillTags": [
+      ],
+      "detailTags": [
+        "Event Services",
+        "Exhibition Platform",
+        "Booth Design",
+        "Brand Activation",
+        "Experiential Design",
+        "Project Management",
+        "B2B Services",
+        "Lead Generation",
         "B2B Service Website",
         "Exhibition Stand Presentation",
         "Project-Led Service Architecture",
         "Trust-Focused Business Website",
         "Conversion-Focused Contact Flow",
-        "Visual Service Storytelling"
-      ],
-      "detailTags": [
+        "Visual Service Storytelling",
         "Consultation & Innovation",
         "Booth Design & Build",
         "Project Management",
