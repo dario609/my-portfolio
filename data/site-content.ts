@@ -7411,14 +7411,6 @@ export const siteContent: SiteContent = {
       "title": "Floor Land (Warrington, UK)",
       "description": "Floor Land is a flooring e-commerce platform focused on carpets, laminate, parquet, luxury vinyl tiles, wood flooring, and matching accessories through a highly filter-driven shopping experience. I worked on presenting category-led product discovery, finish and installation-based filtering, trust-focused retail messaging, and conversion-oriented storefront flows designed to help customers find suitable flooring options quickly across style, colour, thickness, and room-use needs.",
       "tags": [
-        "E-Commerce",
-        "Flooring Store",
-        "Home Improvement",
-        "Retail Catalog",
-        "Interior Products",
-        "Product Discovery",
-        "Home Decor",
-        "Online Store"
       ],
       "href": "https://www.floor-land.co.uk/",
       "rating": 5,
@@ -7429,14 +7421,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/floorland.png",
       "skillTags": [
+        "Shopify",
+        "Multi-Payment",
+        "Pusher Live chat",
+        "Amazon Web Services"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Flooring Store",
+        "Home Improvement",
+        "Retail Catalog",
+        "Interior Products",
+        "Product Discovery",
+        "Home Decor",
+        "Online Store",
         "E-Commerce Platform",
         "Filter-Driven Storefront",
         "Category-Based Shopping",
         "Product Attribute Navigation",
         "Conversion-Focused Shopping",
-        "Home Retail UX"
-      ],
-      "detailTags": [
+        "Home Retail UX",
         "Carpets",
         "Laminate",
         "Parquet",
@@ -7459,14 +7463,6 @@ export const siteContent: SiteContent = {
       "title": "Glud Vin (Randers, Denmark)",
       "description": "Glud Vin is a wine and specialty-drinks e-commerce platform focused on direct-imported wines, curated tasting experiences, and premium gift-oriented shopping through a category-driven storefront. I worked on presenting collection-led product discovery, event-focused brand storytelling, trust-based commerce messaging, and conversion-oriented retail flows designed to help customers explore distinctive wines, spirits, and tasting experiences with more confidence and inspiration.",
       "tags": [
-        "E-Commerce",
-        "Wine Store",
-        "Beverage Retail",
-        "Gift Store",
-        "Specialty Retail",
-        "Event Commerce",
-        "Online Store",
-        "Product Discovery"
       ],
       "href": "https://www.gludvin.dk/",
       "rating": 5,
@@ -7477,14 +7473,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/gludvin.png",
       "skillTags": [
+        "Odoo",
+        "Amazon Web Services",
+        "Python"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Wine Store",
+        "Beverage Retail",
+        "Gift Store",
+        "Specialty Retail",
+        "Event Commerce",
+        "Online Store",
+        "Product Discovery",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Event-Led Brand Experience",
         "Gift-Oriented Merchandising",
         "Trust-Based Commerce UX",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Webshop",
         "Wine Tastings",
         "Current Events",
@@ -7507,14 +7514,6 @@ export const siteContent: SiteContent = {
       "title": "Vegamar (Calles, Valencia)",
       "description": "Vegamar is a winery and gourmet e-commerce platform focused on wines, tastings, wine tourism, and premium food products through a category-driven shopping and booking experience. I worked on presenting collection-led product discovery, winery-visit storytelling, gift-oriented merchandising, and conversion-focused storefront flows designed to help customers explore wines, gourmet packs, tastings, and cellar experiences with clarity and confidence.",
       "tags": [
-        "E-Commerce",
-        "Winery Store",
-        "Wine Shop",
-        "Gourmet Retail",
-        "Food & Beverage",
-        "Wine Tourism",
-        "Retail Catalog",
-        "Product Discovery"
       ],
       "href": "https://vegamar.es/en",
       "rating": 5,
@@ -7525,14 +7524,28 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/vegamar.png",
       "skillTags": [
+        "Odoo",
+        "Yimeo",
+        "Ubutu",
+        "Python",
+        "Firebase",
+        "PostgreSQL"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Winery Store",
+        "Wine Shop",
+        "Gourmet Retail",
+        "Food & Beverage",
+        "Wine Tourism",
+        "Retail Catalog",
+        "Product Discovery",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Wine Retail UX",
         "Booking-Integrated Experience",
         "Gift-Oriented Merchandising",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Winery Visits",
         "Wine Tastings",
         "Wine Tourism",
@@ -7555,14 +7568,6 @@ export const siteContent: SiteContent = {
       "title": "The Scent Stories (Mumbai, India)",
       "description": "The Scent Stories is a luxury fragrance e-commerce platform focused on perfume discovery through miniatures, samples, pocket perfumes, testers, and full-size retail packs. I worked on presenting category-led product discovery, trust-focused fragrance storytelling, gift-oriented merchandising, and conversion-focused storefront flows designed to help customers explore designer and niche scents more confidently before committing to full-size purchases.",
       "tags": [
-        "E-Commerce",
-        "Luxury Fragrances",
-        "Perfume Store",
-        "Beauty Retail",
-        "Product Discovery",
-        "Gift Store",
-        "Online Store",
-        "Retail Catalog"
       ],
       "href": "https://thescentstories.com",
       "rating": 5,
@@ -7573,14 +7578,22 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/thescentstories.png",
       "skillTags": [
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Luxury Fragrances",
+        "Perfume Store",
+        "Beauty Retail",
+        "Product Discovery",
+        "Gift Store",
+        "Online Store",
+        "Retail Catalog",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Fragrance Discovery UX",
         "Gift-Oriented Merchandising",
         "Beauty Retail Experience",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Vials & Samples",
         "Miniatures",
         "Pocket Perfumes",
@@ -7603,14 +7616,6 @@ export const siteContent: SiteContent = {
       "title": "Showaiter Delights (Bahrain)",
       "description": "Showaiter Delights is a sweets and café e-commerce platform focused on traditional Bahraini treats, snacks, gifts, and catering services through a category-driven shopping experience. I worked on presenting product-led discovery flows, gift and event-oriented merchandising, trust-focused food retail messaging, and conversion-oriented storefront interactions designed to help customers browse sweets, café items, and catering options more easily for everyday orders and special occasions.",
       "tags": [
-        "E-Commerce",
-        "Food & Beverage",
-        "Sweets Store",
-        "Cafe Storefront",
-        "Gift Store",
-        "Catering Services",
-        "Retail Catalog",
-        "Product Discovery"
       ],
       "href": "https://www.showaiterdelights.com/",
       "rating": 5,
@@ -7621,14 +7626,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/showaiterdelights.png",
       "skillTags": [
+        "Odoo",
+        "Python",
+        "PostgreSQL"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Food & Beverage",
+        "Sweets Store",
+        "Cafe Storefront",
+        "Gift Store",
+        "Catering Services",
+        "Retail Catalog",
+        "Product Discovery",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Food Retail UX",
         "Gift & Catering Merchandising",
         "Cafe Menu Presentation",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Bahrain Sweets",
         "Chocolate & Nuts",
         "Savory Snack",
@@ -7651,14 +7667,6 @@ export const siteContent: SiteContent = {
       "title": "Jepc Import",
       "description": "Jepc Import is an automotive and mobility parts e-commerce platform focused on motorcycle tires, bicycle tires, tubes, batteries, and essential riding accessories through a category-driven shopping experience. I worked on presenting product-led discovery flows, performance-focused merchandising, trust-oriented storefront messaging, and conversion-focused retail interactions designed to help customers and distributors browse durable parts and maintenance essentials more efficiently.",
       "tags": [
-        "E-Commerce",
-        "Automotive Parts",
-        "Motorcycle Tires",
-        "Bicycle Tires",
-        "Batteries",
-        "Accessories",
-        "Retail Catalog",
-        "Product Discovery"
       ],
       "href": "https://ecommerce.jepc-import.com",
       "rating": 5,
@@ -7669,14 +7677,29 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/jepcimport.png",
       "skillTags": [
+        "Odoo",
+        "Python",
+        "Firebase",
+        "PostgreSQL",
+        "PWA",
+        "Popper",
+        "Open Grapg"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Automotive Parts",
+        "Motorcycle Tires",
+        "Bicycle Tires",
+        "Batteries",
+        "Accessories",
+        "Retail Catalog",
+        "Product Discovery",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Automotive Retail UX",
         "Product-Led Merchandising",
         "Trust-Focused Commerce Flow",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Motorcycle Tires",
         "Bicycle Tires",
         "Inner Tubes",
@@ -7699,14 +7722,6 @@ export const siteContent: SiteContent = {
       "title": "Arabian Hunter (Saudi Arabia)",
       "description": "Arabian Hunter is a hunting and outdoor e-commerce platform focused on air rifles, optics, accessories, camping gear, and specialty sporting products through a category-driven shopping experience. I worked on presenting performance-led product discovery, trust-focused storefront messaging, support-driven buying flows, and conversion-oriented retail interactions designed to help customers browse precision gear, outdoor equipment, and after-sales resources more efficiently.",
       "tags": [
-        "E-Commerce",
-        "Outdoor Gear",
-        "Hunting Store",
-        "Sporting Goods",
-        "Retail Catalog",
-        "Product Discovery",
-        "Specialty Retail",
-        "Online Store"
       ],
       "href": "https://www.arabianhunter.com/",
       "rating": 5,
@@ -7717,14 +7732,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/arabianhunter.png",
       "skillTags": [
+        "Odoo",
+        "Python",
+        "PostgreSQL",
+        "WhatsApp Business Chat"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Outdoor Gear",
+        "Hunting Store",
+        "Sporting Goods",
+        "Retail Catalog",
+        "Product Discovery",
+        "Specialty Retail",
+        "Online Store",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Outdoor Retail UX",
         "Support-Integrated Shopping",
         "Product-Led Merchandising",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Air Rifles",
         "Air Pistols",
         "Pellets",
@@ -7747,14 +7774,6 @@ export const siteContent: SiteContent = {
       "title": "Lougher Contemporary",
       "description": "Lougher Contemporary is a contemporary art e-commerce and gallery platform focused on editions, multiples, consignments, and collector-led discovery through a premium digital art-buying experience. I worked on presenting artist-led collection browsing, trust-focused gallery messaging, editorial-driven engagement, and conversion-oriented storefront flows designed to help collectors explore, acquire, and consign contemporary artworks with greater clarity and confidence.",
       "tags": [
-        "E-Commerce",
-        "Art Gallery",
-        "Contemporary Art",
-        "Art Marketplace",
-        "Luxury Retail",
-        "Collector Platform",
-        "Online Store",
-        "Product Discovery"
       ],
       "href": "https://www.loughercontemporary.com/",
       "rating": 5,
@@ -7765,14 +7784,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/loughercontemporary.png",
       "skillTags": [
+        "Shopify",
+        "Multi-payment",
+        "Kiaviyo Marketing automation"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Art Gallery",
+        "Contemporary Art",
+        "Art Marketplace",
+        "Luxury Retail",
+        "Collector Platform",
+        "Online Store",
+        "Product Discovery",
         "E-Commerce Platform",
         "Artist-Led Storefront",
         "Premium Art Retail UX",
         "Editorial Content Experience",
         "Collector-Focused Discovery",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Contemporary Art Editions",
         "Prints & Multiples",
         "Consignments",
@@ -7795,14 +7825,6 @@ export const siteContent: SiteContent = {
       "title": "Nextdoor Agency (Auderghem, Belgium)",
       "description": "Nextdoor Agency is a real estate platform focused on property sales, rentals, valuation, and personalized buyer support through a service-led digital experience. I worked on presenting commune-based property discovery, trust-focused agency messaging, tailored client-support flows, and conversion-oriented real-estate interactions designed to help buyers, renters, and owners navigate transactions with more clarity, guidance, and confidence.",
       "tags": [
-        "Real Estate",
-        "Property Platform",
-        "Real Estate Agency",
-        "Property Search",
-        "Lead Generation",
-        "Rental Platform",
-        "Sales Platform",
-        "Buyer Support"
       ],
       "href": "https://www.nextdooragency.be/",
       "rating": 5,
@@ -7813,14 +7835,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/nextdooragency.png",
       "skillTags": [
+        "Webflow"
+      ],
+      "detailTags": [
+        "Real Estate",
+        "Property Platform",
+        "Real Estate Agency",
+        "Property Search",
+        "Lead Generation",
+        "Rental Platform",
+        "Sales Platform",
+        "Buyer Support",
         "Real Estate Website",
         "Commune-Based Property Discovery",
         "Lead Capture UX",
         "Trust-Focused Agency Presentation",
         "Service-Led Conversion Flow",
-        "Property Search Experience"
-      ],
-      "detailTags": [
+        "Property Search Experience",
         "À vendre",
         "À louer",
         "Estimation gratuite",
@@ -7843,14 +7874,6 @@ export const siteContent: SiteContent = {
       "title": "IDEAL OF SWEDEN (Stockholm, Sweden)",
       "description": "IDEAL OF SWEDEN is a fashion-tech accessories e-commerce platform focused on stylish phone cases, mobile accessories, and bags through a trend-driven shopping experience. I worked on presenting collection-led product discovery, brand-focused merchandising, fashion-oriented accessory storytelling, and conversion-focused storefront flows designed to help customers explore protective and stylish everyday tech accessories with ease.",
       "tags": [
-        "E-Commerce",
-        "Tech Accessories",
-        "Phone Cases",
-        "Mobile Accessories",
-        "Fashion Retail",
-        "Lifestyle Brand",
-        "Bags & Accessories",
-        "Product Discovery"
       ],
       "href": "https://idealofsweden.us",
       "rating": 5,
@@ -7861,14 +7884,28 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/idealofsweden.png",
       "skillTags": [
+        "Centra",
+        "React",
+        "Emotion",
+        "Node.js",
+        "Express",
+        "VWO A/B testing"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Tech Accessories",
+        "Phone Cases",
+        "Mobile Accessories",
+        "Fashion Retail",
+        "Lifestyle Brand",
+        "Bags & Accessories",
+        "Product Discovery",
         "E-Commerce Platform",
         "Category-Driven Storefront",
         "Fashion-Tech Retail UX",
         "Collection-Based Merchandising",
         "Accessory-Led Product Discovery",
-        "Conversion-Focused Shopping"
-      ],
-      "detailTags": [
+        "Conversion-Focused Shopping",
         "Phone Cases",
         "Bags",
         "Screen Protectors",
