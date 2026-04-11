@@ -7160,14 +7160,6 @@ export const siteContent: SiteContent = {
       "title": "Juwelier Wagner Wien (Vienna, Austria)",
       "description": "Juwelier Wagner is a luxury jewelry and watch e-commerce platform focused on fine jewellery, Swiss timepieces, bridal collections, and heritage craftsmanship through a premium appointment-led shopping experience. I worked on presenting brand-led product discovery, collection-focused merchandising, atelier-driven trust messaging, and conversion-oriented storefront flows designed to help customers explore exceptional watches, jewellery, and wedding pieces with confidence and refinement.",
       "tags": [
-        "E-Commerce",
-        "Luxury Jewelry",
-        "Luxury Watches",
-        "Bridal Jewelry",
-        "Swiss Watches",
-        "Retail Catalog",
-        "Premium Storefront",
-        "Product Discovery"
       ],
       "href": "https://www.juwelier-wagner.at/",
       "rating": 5,
@@ -7178,14 +7170,27 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/juwelierwagner.png",
       "skillTags": [
+        "WordPress",
+        "Blogs",
+        "Yoast SEO",
+        "TailwindCSS",
+        "reCAPTCHA"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Luxury Jewelry",
+        "Luxury Watches",
+        "Bridal Jewelry",
+        "Swiss Watches",
+        "Retail Catalog",
+        "Premium Storefront",
+        "Product Discovery",
         "E-Commerce Platform",
         "Luxury Storefront UX",
         "Appointment-Driven Shopping",
         "Brand-Led Merchandising",
         "Collection-Based Discovery",
-        "Conversion-Focused Retail Experience"
-      ],
-      "detailTags": [
+        "Conversion-Focused Retail Experience",
         "Rolex",
         "Breitling",
         "Cartier",
@@ -7208,14 +7213,6 @@ export const siteContent: SiteContent = {
       "title": "Virtual F&I",
       "description": "Virtual F&I is an automotive retail and finance platform focused on modernizing the dealership buying journey through online, hybrid, and in-store deal experiences. I worked on presenting product-led workflow discovery, trust-focused dealership messaging, omnichannel customer-flow positioning, and conversion-oriented SaaS interactions designed to help dealers streamline F&I operations, improve transparency, and guide buyers from vehicle selection through finance, documents, and delivery.",
       "tags": [
-        "Automotive SaaS",
-        "FinTech",
-        "Dealership Platform",
-        "F&I Platform",
-        "Digital Retailing",
-        "Workflow Automation",
-        "Enterprise SaaS",
-        "B2B Platform"
       ],
       "href": "https://virtualfi.com/",
       "rating": 5,
@@ -7226,14 +7223,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/virtualfi.png",
       "skillTags": [
+        "WordPress",
+        "Elementor",
+        "Site Kit",
+        "Yoast SEO"
+      ],
+      "detailTags": [
+        "Automotive SaaS",
+        "FinTech",
+        "Dealership Platform",
+        "F&I Platform",
+        "Digital Retailing",
+        "Workflow Automation",
+        "Enterprise SaaS",
+        "B2B Platform",
         "Automotive Retail Platform",
         "Omnichannel Deal Flow UX",
         "Dealer Workflow Management",
         "F&I Product Presentation",
         "Trust-Focused SaaS Positioning",
-        "Conversion-Focused B2B Website"
-      ],
-      "detailTags": [
+        "Conversion-Focused B2B Website",
         "100% Online Experience",
         "Hybrid Deal Flow",
         "In-Store Experience",
@@ -7256,14 +7265,6 @@ export const siteContent: SiteContent = {
       "title": "The Homestead Berry (Berry, Australia)",
       "description": "The Homestead Berry is a boutique hospitality and event platform focused on luxury rural accommodation, wedding experiences, and scenic getaway stays through a premium countryside booking journey. I worked on presenting stay-led property discovery, event-focused service storytelling, trust-driven guest messaging, and conversion-oriented booking flows designed to help visitors explore boutique accommodation, special events, and relaxing Berry experiences in one polished destination platform.",
       "tags": [
-        "Hospitality",
-        "Boutique Accommodation",
-        "Luxury Stay",
-        "Wedding Venue",
-        "Event Venue",
-        "Travel Accommodation",
-        "Guest Experience",
-        "Booking Platform"
       ],
       "href": "https://thehomesteadberry.com/",
       "rating": 5,
@@ -7274,14 +7275,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/thehomesteadberry.png",
       "skillTags": [
+        "WordPress",
+        "Yoast SEO",
+        "Blogs",
+        "LiteSpeed"
+      ],
+      "detailTags": [
+        "Hospitality",
+        "Boutique Accommodation",
+        "Luxury Stay",
+        "Wedding Venue",
+        "Event Venue",
+        "Travel Accommodation",
+        "Guest Experience",
+        "Booking Platform",
         "Hospitality Booking Platform",
         "Boutique Stay Presentation",
         "Wedding Venue UX",
         "Event-Focused Property Storytelling",
         "Trust-Focused Guest Journey",
-        "Conversion-Focused Travel Website"
-      ],
-      "detailTags": [
+        "Conversion-Focused Travel Website",
         "Luxury Accommodation",
         "Weddings & Events",
         "The Dairy",
@@ -7304,16 +7317,8 @@ export const siteContent: SiteContent = {
       "title": "Maybe Cyprus (Paphos, Cyprus)",
       "description": "Maybe Cyprus is a real estate and relocation platform focused on helping buyers explore apartments, houses, and lifestyle-driven property opportunities in Cyprus through a personalized matchmaking approach. I worked on presenting trust-focused property guidance, relocation-oriented discovery flows, and polished brand messaging designed to help clients navigate Cyprus real estate with more clarity, confidence, and local insight.",
       "tags": [
-        "Real Estate",
-        "Property Platform",
-        "Relocation Services",
-        "Property Advisory",
-        "Luxury Property",
-        "Lead Generation",
-        "Real Estate Discovery",
-        "Buyer Support"
       ],
-      "href": "https://www.maybecyprus.co",
+      "href": "https://www.maybecyprus.com",
       "rating": 5,
       "badge": "Real Estate",
       "categories": [
@@ -7322,14 +7327,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/maybecyprus.png",
       "skillTags": [
+        "Webflow"
+      ],
+      "detailTags": [
+        "Real Estate",
+        "Property Platform",
+        "Relocation Services",
+        "Property Advisory",
+        "Luxury Property",
+        "Lead Generation",
+        "Real Estate Discovery",
+        "Buyer Support",
         "Property Discovery Platform",
         "Buyer Guidance UX",
         "Relocation-Focused Positioning",
         "Trust-Based Lead Generation",
         "Lifestyle-Driven Real Estate Storytelling",
-        "Conversion-Focused Property Website"
-      ],
-      "detailTags": [
+        "Conversion-Focused Property Website",
         "Cyprus Real Estate",
         "Apartment Buying",
         "House Buying",
@@ -7352,14 +7366,6 @@ export const siteContent: SiteContent = {
       "title": "PactFlow",
       "description": "PactFlow is a freelancer operations platform focused on managing contracts, generating invoices, collecting online payments, and automating payment reminders through a streamlined business workflow. I worked on presenting service-led freelancer tooling, trust-focused financial workflow messaging, and conversion-oriented SaaS interactions designed to help independent professionals handle agreements, billing, and payments more efficiently.",
       "tags": [
-        "Freelancer SaaS",
-        "Contract Management",
-        "Invoicing Platform",
-        "Online Payments",
-        "Stripe Integration",
-        "Billing Automation",
-        "Productivity Platform",
-        "Business Operations"
       ],
       "href": "https://pactflow.it/",
       "rating": 5,
@@ -7370,14 +7376,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/pactflow.png",
       "skillTags": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "detailTags": [
+        "Freelancer SaaS",
+        "Contract Management",
+        "Invoicing Platform",
+        "Online Payments",
+        "Stripe Integration",
+        "Billing Automation",
+        "Productivity Platform",
+        "Business Operations",
         "Freelancer Workflow Platform",
         "Contract & Invoice Management",
         "Stripe Payment Flow",
         "Billing Automation UX",
         "Trust-Focused SaaS Positioning",
-        "Conversion-Focused Product Website"
-      ],
-      "detailTags": [
+        "Conversion-Focused Product Website",
         "Contract Creation",
         "PDF Invoice Generation",
         "Online Payments",
