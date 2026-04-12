@@ -9663,14 +9663,6 @@ export const siteContent: SiteContent = {
       "title": "Havblikk Optikk (Ulsteinvik, Norway)",
       "description": "Havblikk Optikk is an independent optical retail and eye care platform focused on eye exams, contact lenses, glasses, sunglasses, and specialist vision support in Ulsteinvik, Norway. I worked on presenting a service-led optician experience, highlighting eye health services, product discovery, trust-focused local business information, and appointment-driven contact flows that help customers explore vision care and eyewear solutions with confidence.",
       "tags": [
-        "Optician",
-        "Eyewear Store",
-        "Eye Exams",
-        "Glasses",
-        "Sunglasses",
-        "Contact Lenses",
-        "Dry Eye Care",
-        "Local Business"
       ],
       "href": "https://www.havblikk-optikk.no/",
       "rating": 5,
@@ -9681,14 +9673,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/havblikk-optikk.png",
       "skillTags": [
+        "Squarespace",
+        "Zone.js"
+      ],
+      "detailTags": [
+        "Optician",
+        "Eyewear Store",
+        "Eye Exams",
+        "Glasses",
+        "Sunglasses",
+        "Contact Lenses",
+        "Dry Eye Care",
+        "Local Business",
         "Service-Led Retail Website",
         "Optical Storefront UX",
         "Appointment Booking Flow",
         "Trust-Focused Local Business Design",
         "Eye Health Service Presentation",
-        "Workshop & Product Navigation"
-      ],
-      "detailTags": [
+        "Workshop & Product Navigation",
         "Eye Exams",
         "Contact Lenses",
         "Lens Checkups",
@@ -9716,14 +9718,6 @@ export const siteContent: SiteContent = {
       "title": "NyttSyn (Stavanger, Norway)",
       "description": "NyttSyn is an optician and vision care platform focused on holistic visual health, functional optometry, and rehabilitation services in Stavanger, Norway. I worked on presenting a service-led care experience, highlighting advanced vision evaluation, vision training, neuro-optometric rehabilitation, and patient-focused booking and contact flows that help children and adults explore eye health and vision-function support with confidence.",
       "tags": [
-        "Optician",
-        "Vision Care",
-        "Functional Optometry",
-        "Vision Training",
-        "Neuro-Optometric Rehabilitation",
-        "Dry Eye Care",
-        "Contact Lenses",
-        "Local Business"
       ],
       "href": "https://www.nyttsyn.no/",
       "rating": 5,
@@ -9734,14 +9728,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/nyttsyn.png",
       "skillTags": [
+        "Squarespace",
+        "Zone.js",
+        "reCAPTCHA",
+        "Google Maps"
+      ],
+      "detailTags": [
+        "Optician",
+        "Vision Care",
+        "Functional Optometry",
+        "Vision Training",
+        "Neuro-Optometric Rehabilitation",
+        "Dry Eye Care",
+        "Contact Lenses",
+        "Local Business",
         "Service-Led Healthcare Website",
         "Appointment Booking Flow",
         "Holistic Vision Care UX",
         "Functional Optometry Presentation",
         "Trust-Focused Local Business Design",
-        "Patient Education Website"
-      ],
-      "detailTags": [
+        "Patient Education Website",
         "Vision Training",
         "Vision-Related Learning Difficulties",
         "Neuro-Optometric Rehabilitation",
@@ -9769,14 +9775,6 @@ export const siteContent: SiteContent = {
       "title": "Optikkhuset (Grimstad, Norway)",
       "description": "Optikkhuset is an independent optical retail and eye care platform focused on eye exams, premium eyewear, contact lenses, and specialist dry-eye services in Grimstad, Norway. I worked on presenting a service-led optician experience, highlighting appointment booking, handcrafted eyewear fitting, eye health services, and trust-focused local business information that helps customers explore vision care and eyewear solutions with confidence.",
       "tags": [
-        "Optician",
-        "Eyewear Store",
-        "Eye Exams",
-        "Contact Lenses",
-        "Dry Eye Care",
-        "Children's Glasses",
-        "Designer Eyewear",
-        "Local Business"
       ],
       "href": "https://optikkhuset.no/",
       "rating": 5,
@@ -9787,14 +9785,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/optikkhuset.png",
       "skillTags": [
+        "WordPress"
+      ],
+      "detailTags": [
+        "Optician",
+        "Eyewear Store",
+        "Eye Exams",
+        "Contact Lenses",
+        "Dry Eye Care",
+        "Children's Glasses",
+        "Designer Eyewear",
+        "Local Business",
         "Service-Led Retail Website",
         "Optical Storefront UX",
         "Appointment Booking Flow",
         "Premium Eyewear Presentation",
         "Trust-Focused Local Business Design",
-        "Eye Health Service Experience"
-      ],
-      "detailTags": [
+        "Eye Health Service Experience",
         "Eye Exams",
         "Digital Retinal Imaging",
         "Retina Scanning",
@@ -9824,14 +9831,6 @@ export const siteContent: SiteContent = {
       "title": "Bøler Synssenter (Oslo, Norway)",
       "description": "Bøler Synssenter is a local optical retail and eye care platform focused on eye exams, contact lens services, children’s vision support, and eyewear solutions in Oslo. I worked on presenting a service-led optician experience, highlighting appointment-driven care, trust-focused local business information, product and pricing clarity, and customer support flows that help customers explore vision care and eyewear options with confidence.",
       "tags": [
-        "Optician",
-        "Eyewear Store",
-        "Eye Exams",
-        "Contact Lenses",
-        "Children's Vision",
-        "Eye Care",
-        "Designer Eyewear",
-        "Local Business"
       ],
       "href": "https://www.bolersynssenter.no/",
       "rating": 5,
@@ -9842,14 +9841,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/boler-synssenter.png",
       "skillTags": [
+        "Open Graph"
+      ],
+      "detailTags": [
+        "Optician",
+        "Eyewear Store",
+        "Eye Exams",
+        "Contact Lenses",
+        "Children's Vision",
+        "Eye Care",
+        "Designer Eyewear",
+        "Local Business",
         "Service-Led Retail Website",
         "Optical Storefront UX",
         "Appointment Booking Flow",
         "Trust-Focused Local Business Design",
         "Product & Pricing Presentation",
-        "Eye Health Content Website"
-      ],
-      "detailTags": [
+        "Eye Health Content Website",
         "Synstest",
         "Samsyn for Barn",
         "Kontaktlinsetilpasning",
@@ -9879,14 +9887,6 @@ export const siteContent: SiteContent = {
       "title": "FluxBeam Token Creator",
       "description": "FluxBeam Token Creator is a Solana-based web tool for creating SPL tokens and Token Extensions through a wallet-connected workflow. I worked on presenting a utility-led crypto product experience, highlighting token setup, metadata creation, extension-based configuration, and an action-oriented creation flow that helps users launch Solana tokens with a cleaner self-serve process.",
       "tags": [
-        "Blockchain",
-        "Crypto Tools",
-        "Solana",
-        "Token Creator",
-        "SPL Tokens",
-        "Token Extensions",
-        "Web App",
-        "Wallet Integration"
       ],
       "href": "https://fluxbeam.xyz/token-creator",
       "rating": 5,
@@ -9897,14 +9897,28 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/fluxbeam-token-creator.png",
       "skillTags": [
+        "React",
+        "Open Graph",
+        "Node.js",
+        "Bootstrap",
+        "Animate.css",
+        "Axios"
+      ],
+      "detailTags": [
+        "Blockchain",
+        "Crypto Tools",
+        "Solana",
+        "Token Creator",
+        "SPL Tokens",
+        "Token Extensions",
+        "Web App",
+        "Wallet Integration",
         "Solana Token Creation Tool",
         "Wallet-Connected Web App",
         "Self-Serve Crypto Utility",
         "Metadata Creation Workflow",
         "Token Extension Configuration",
-        "Action-Oriented Product UX"
-      ],
-      "detailTags": [
+        "Action-Oriented Product UX",
         "FluxTools",
         "V1 Token Creation",
         "V2 Token Creation",
@@ -9933,15 +9947,13 @@ export const siteContent: SiteContent = {
       "title": "Betthrob",
       "description": "Betthrob is a web platform focused on online sports betting and casino gaming. I worked on presenting a utility-led betting experience, highlighting sportsbook access, casino navigation, and a streamlined user journey designed around quick entry into gaming and wagering sections.",
       "tags": [
-        "Sports Betting",
-        "Online Casino",
-        "Gambling Platform",
-        "Betting Website",
-        "Casino Games",
-        "Sportsbook",
-        "Web Platform"
+        "React",
+        "Emotion",
+        "Express",
+        "Node.js",
+        ""
       ],
-      "href": "https://betthrob.com/",
+      "href": "",
       "rating": 5,
       "badge": "Sportsbook & Casino",
       "categories": [
@@ -9949,14 +9961,21 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/betthrob.png",
       "skillTags": [
+      ],
+      "detailTags": [
+        "Sports Betting",
+        "Online Casino",
+        "Gambling Platform",
+        "Betting Website",
+        "Casino Games",
+        "Sportsbook",
+        "Web Platform",
         "Betting Platform",
         "Sportsbook UX",
         "Casino Navigation",
         "Gaming-Focused Web Experience",
         "Utility-Led Landing Flow",
-        "Action-Oriented Product Design"
-      ],
-      "detailTags": [
+        "Action-Oriented Product Design",
         "Online Gambling Platform",
         "Sports Betting",
         "Casino Games",
@@ -9970,15 +9989,7 @@ export const siteContent: SiteContent = {
       "title": "Dexlab",
       "description": "Dexlab is a Solana-based token creation and trading platform focused on helping users mint, launch, manage, and trade tokens through a no-code web experience. I worked on presenting a utility-led crypto product experience, highlighting token creation, liquidity and swap tools, Telegram-based actions, and developer-facing APIs that help creators and traders move from token setup to market activity with a streamlined workflow.",
       "tags": [
-        "Blockchain",
-        "Solana",
-        "Token Creation",
-        "Crypto Trading",
-        "DEX",
-        "Liquidity Pools",
-        "Developer API",
-        "Web App"
-      ],
+     ],
       "href": "https://www.dexlab.space/",
       "rating": 5,
       "badge": "Solana Token Platform",
@@ -9988,14 +9999,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/dexlab.png",
       "skillTags": [
+        "Blockchain",
+        "Solana",
+        "Trading",
+        "Crypto"
+      ],
+      "detailTags": [
+        "Token Creation",
+        "Liquidity Pools",
+        "Developer API",
+        "Web App",
+        "DEX",
         "Solana Token Platform",
         "No-Code Token Creation UX",
         "Swap & Liquidity Interface",
         "Telegram Bot Integration",
         "Developer API Platform",
-        "Utility-Led Crypto Product Design"
-      ],
-      "detailTags": [
+        "Utility-Led Crypto Product Design",
         "DEXLAB Factory",
         "Token Factory",
         "Swap / Pool",
@@ -10018,14 +10038,6 @@ export const siteContent: SiteContent = {
       "title": "Hattrick247",
       "description": "Hattrick247 is an online betting and casino platform focused on sportsbook access, in-play wagering, casino games, and provider-led gaming sections. I worked on presenting a utility-led betting experience, highlighting quick entry into sports, live betting, casino content, and game-provider sections through a streamlined action-oriented user journey.",
       "tags": [
-        "Sports Betting",
-        "Betting Exchange",
-        "Online Casino",
-        "In-Play Betting",
-        "Casino Games",
-        "Sportsbook",
-        "Gaming Platform",
-        "Web Platform"
       ],
       "href": "https://hattrick247.com/",
       "rating": 5,
@@ -10035,14 +10047,29 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/hattrick247.png",
       "skillTags": [
+        "React",
+        "Node.js",
+        "Express",
+        "Material UI",
+        "Emotion",
+        "Cloudflare",
+        "PWA"
+      ],
+      "detailTags": [
+        "Sports Betting",
+        "Betting Exchange",
+        "Online Casino",
+        "In-Play Betting",
+        "Casino Games",
+        "Sportsbook",
+        "Gaming Platform",
+        "Web Platform",
         "Betting Platform",
         "Sportsbook UX",
         "In-Play Betting Navigation",
         "Casino Section Architecture",
         "Provider-Based Game Navigation",
-        "Action-Oriented Product Design"
-      ],
-      "detailTags": [
+        "Action-Oriented Product Design",
         "Sports",
         "In-Play",
         "Casino",
@@ -10063,10 +10090,6 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/electro.png",
       "href": "https://themes.shopify.com/themes/electro/presets/skatewear?surface_detail=clothing&surface_inter_position=5&surface_intra_position=11&surface_type=industry",
       "tags": [
-        "Reference",
-        "Theme",
-        "E-commerce",
-        "Portfolio"
       ],
       "categories": [
         "Themes",
@@ -10074,15 +10097,12 @@ export const siteContent: SiteContent = {
         "Business"
       ],
       "skillTags": [
-        "Reference",
-        "Web Storefront",
-        "Responsive UI"
+        "Theme",
       ],
       "detailTags": [
-        "Reference",
-        "Theme",
         "E-commerce",
         "Portfolio",
+        "Reference",
         "Web Storefront",
         "Responsive UI",
         "Conversion-Focused UX",
