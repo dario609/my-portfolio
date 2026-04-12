@@ -1561,6 +1561,11 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/rschrono.png",
       "skillTags": [
         "Shopify",
+        "Multi-payment",
+        "Tailwind CSS",
+        "Klaviyo Marketing automation",
+      ],
+      "detailTags": [
         "MicrosoftClarity",
         "GA4",
         "FacebookPixel",
@@ -1589,9 +1594,7 @@ export const siteContent: SiteContent = {
         "PriorityHints",
         "GoogleFonts",
         "CookieCompliance",
-        "AdRoll"
-      ],
-      "detailTags": [
+        "AdRoll",
         "E-Commerce",
         "Watches",
         "Automotive",
@@ -4119,7 +4122,7 @@ export const siteContent: SiteContent = {
         "Next.js",
         "Tailwind CSS",
         "HubSpot",
-        "A/B testing",
+        "A/B Testing",
         "Vercel"
       ],
       "detailTags": [
@@ -6950,7 +6953,7 @@ export const siteContent: SiteContent = {
         "Yoast SEO",
         "AngularJS",
         "HubSpot",
-        "A/B testing"
+        "A/B Testing"
       ],
       "href": "https://www.stampli.com/",
       "rating": 5,
@@ -7889,7 +7892,7 @@ export const siteContent: SiteContent = {
         "Emotion",
         "Node.js",
         "Express",
-        "VWO A/B testing"
+        "A/B Testing"
       ],
       "detailTags": [
         "E-Commerce",
@@ -9386,7 +9389,7 @@ export const siteContent: SiteContent = {
         "PerimeterX Security",
         "Paas",
         "Amazon Web Services",
-        "A/B testing",
+        "A/B Testing",
         "Webpack",
         "PWA",
         "Amazon S3",
@@ -10125,14 +10128,6 @@ export const siteContent: SiteContent = {
       "title": "Go Ape (United Kingdom)",
       "description": "Go Ape is an outdoor adventure platform focused on high ropes, zip lines, forest activities, and group experiences across multiple UK locations. I worked on presenting an activity-led brand experience, highlighting adventure discovery, location-based booking, school and group offerings, and conversion-focused journey paths that help families, thrill seekers, and teams find and book outdoor experiences with confidence.",
       "tags": [
-        "Outdoor Adventure",
-        "High Ropes",
-        "Zip Lines",
-        "Family Activities",
-        "Group Bookings",
-        "School Trips",
-        "Activity Booking",
-        "Multi-Location Brand"
       ],
       "href": "https://goape.co.uk/",
       "rating": 5,
@@ -10143,14 +10138,28 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/go-ape.png",
       "skillTags": [
+        "Astro",
+        "Live chat",
+        "CRM",
+        "Intercom",
+        "Tailwind CSS",
+        "Google Maps"
+      ],
+      "detailTags": [
+        "Outdoor Adventure",
+        "High Ropes",
+        "Zip Lines",
+        "Family Activities",
+        "Group Bookings",
+        "School Trips",
+        "Activity Booking",
+        "Multi-Location Brand",
         "Adventure Booking Platform",
         "Location-Based Experience Discovery",
         "Activity-Led Service Website",
         "Group & School Booking UX",
         "Multi-Location Brand Navigation",
-        "Conversion-Focused Booking Flow"
-      ],
-      "detailTags": [
+        "Conversion-Focused Booking Flow",
         "Treetop Challenge",
         "Challenge Plus",
         "Treetop Adventure Plus",
