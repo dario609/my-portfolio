@@ -8296,14 +8296,6 @@ export const siteContent: SiteContent = {
       "title": "Signage Clothing & Crafts (Paradise, Newfoundland, Canada)",
       "description": "Signage Clothing & Crafts is an e-commerce platform focused on African-inspired clothing, handmade crafts, textiles, bags, and home décor products in Canada. I worked on presenting a culture-driven brand story, organizing product collections across fashion and craft categories, and supporting a direct-to-consumer shopping experience with product discovery, testimonials, FAQs, and customer contact flows.",
       "tags": [
-        "E-Commerce",
-        "African Fashion",
-        "Handmade Crafts",
-        "Textiles",
-        "Home Decor",
-        "Accessories",
-        "Online Store",
-        "Cultural Brand"
       ],
       "href": "https://signagecrafts.ca/",
       "rating": 5,
@@ -8314,14 +8306,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/signagecrafts.png",
       "skillTags": [
+        "Shopify",
+        "Multi-Payment"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "African Fashion",
+        "Handmade Crafts",
+        "Textiles",
+        "Home Decor",
+        "Accessories",
+        "Online Store",
+        "Cultural Brand",
         "E-Commerce Storefront",
         "Culture-Driven Brand Website",
         "Product Collection Navigation",
         "Direct-to-Consumer Shopping Flow",
         "Testimonial-Based Trust Design",
-        "FAQ and Contact Support UX"
-      ],
-      "detailTags": [
+        "FAQ and Contact Support UX",
         "African-Inspired Clothing",
         "Handmade Crafts",
         "Fabric",
@@ -8398,14 +8400,7 @@ export const siteContent: SiteContent = {
       "title": "One8 (Dubai, United Arab Emirates)",
       "description": "One8 is a Dubai-based vintage Arabian streetwear e-commerce platform focused on Gulf-inspired apparel and accessories. I worked on presenting a culture-led fashion brand experience, organizing product collections across tees, trucker hats, and sale items, and supporting a direct-to-consumer shopping flow with strong brand storytelling, collection-led merchandising, and contact-driven customer support.",
       "tags": [
-        "E-Commerce",
-        "Streetwear",
-        "Fashion Brand",
-        "Apparel Store",
-        "T-Shirts",
-        "Trucker Hats",
-        "Gulf Culture",
-        "Shopify Store"
+
       ],
       "href": "https://www.one8.co/",
       "rating": 5,
@@ -8416,14 +8411,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/one8.png",
       "skillTags": [
+        "Shopify",
+        "Cloudflare",
+        "Pusher Licve chat"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Streetwear",
+        "Fashion Brand",
+        "Apparel Store",
+        "T-Shirts",
+        "Trucker Hats",
+        "Gulf Culture",
+        "Shopify Store",
         "E-Commerce Storefront",
         "Culture-Led Fashion Branding",
         "Collection-Driven Merchandising",
         "Direct-to-Consumer Shopping Flow",
         "Brand Storytelling Website",
-        "Shopify Commerce Platform"
-      ],
-      "detailTags": [
+        "Shopify Commerce Platform",
         "Vintage Arabian Streetwear",
         "Dubai Streetwear",
         "T-Shirts",
@@ -8446,14 +8452,6 @@ export const siteContent: SiteContent = {
       "title": "Naturance (Pakistan)",
       "description": "Naturance is a health-focused e-commerce platform centered on oats blends, roasted nuts and seed mixes, cinnamon, and wellness-oriented food bundles in Pakistan. I worked on presenting a clean product-led shopping experience, highlighting ingredient transparency, educational content, and conversion-focused support flows that help customers explore simple daily nutrition products with confidence.",
       "tags": [
-        "E-Commerce",
-        "Health Foods",
-        "Oats Blends",
-        "Seed Mixes",
-        "Cinnamon Products",
-        "Wellness Brand",
-        "Direct-to-Consumer",
-        "Nutrition Content"
       ],
       "href": "https://naturance.shop/",
       "rating": 5,
@@ -8464,14 +8462,23 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/naturance.png",
       "skillTags": [
+        "Shopify"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Health Foods",
+        "Oats Blends",
+        "Seed Mixes",
+        "Cinnamon Products",
+        "Wellness Brand",
+        "Direct-to-Consumer",
+        "Nutrition Content",
         "E-Commerce Storefront",
         "Health-Focused Brand Website",
         "Product Collection Navigation",
         "Ingredient Transparency UX",
         "Conversion-Focused Support Flow",
-        "Content-Driven Product Education"
-      ],
-      "detailTags": [
+        "Content-Driven Product Education",
         "Oats with Nuts",
         "Roasted Mix Seeds",
         "Organic Seeds",
@@ -8494,14 +8501,6 @@ export const siteContent: SiteContent = {
       "title": "Sueno Tattoo (Silver Spring, Maryland, USA)",
       "description": "Sueno Tattoo is a custom tattoo studio platform focused on original tattoo design, cover-ups, and professional aftercare support in Silver Spring, Maryland. I worked on presenting a service-led studio experience, highlighting artist credibility, visual portfolio work, client reviews, consultation-based conversion flows, and specialty offerings that make it easier for customers to explore custom tattoo services with confidence.",
       "tags": [
-        "Tattoo Studio",
-        "Custom Tattoos",
-        "Cover-Ups",
-        "Fine Line Tattoos",
-        "Realism Tattoos",
-        "Black & Grey",
-        "Lead Generation",
-        "Portfolio Showcase"
       ],
       "href": "https://www.suenotattoo.com/",
       "rating": 5,
@@ -8512,14 +8511,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/sueno-tattoo.png",
       "skillTags": [
+        "Next.js",
+        "Tailwind CSS",        
+        "Framer Motion"
+      ],
+      "detailTags": [
+        "Tattoo Studio",
+        "Custom Tattoos",
+        "Cover-Ups",
+        "Fine Line Tattoos",
+        "Realism Tattoos",
+        "Black & Grey",
+        "Lead Generation",
+        "Portfolio Showcase",
         "Service-Led Studio Website",
         "Artist Portfolio Presentation",
         "Consultation-Focused Booking Flow",
         "Trust-Focused Review Design",
         "Aftercare Support UX",
-        "Conversion-Oriented Local Business Website"
-      ],
-      "detailTags": [
+        "Conversion-Oriented Local Business Website",
         "Custom Tattoo Design",
         "Cover-Ups",
         "Fine Line",
@@ -8544,6 +8554,22 @@ export const siteContent: SiteContent = {
       "title": "CRAYDL (Scottsdale, Arizona, USA)",
       "description": "CRAYDL is a virtual design and construction platform focused on reducing rework and improving coordination for custom luxury home projects. I worked on presenting a builder-first service experience, highlighting digital twin workflows, BIM coordination, visualization tools, and consultation-driven conversion flows that help builders, homeowners, developers, and design teams move into construction with greater clarity and confidence.",
       "tags": [
+      ],
+      "href": "",
+      "rating": 5,
+      "badge": "Architecture & VDC",
+      "categories": [
+        "Web",
+        "Design/3D/Multimedia"
+      ],
+    "image": "/assets/projects/craydl.png",
+      "skillTags": [
+        "Amazon Web Services",
+        "Amazon S3",
+        "Paas",
+        "HubSpot"
+      ],
+      "detailTags": [
         "Virtual Design Construction",
         "Architectural Design",
         "BIM Coordination",
@@ -8551,25 +8577,13 @@ export const siteContent: SiteContent = {
         "Luxury Homes",
         "3D Visualization",
         "VR Walkthroughs",
-        "Pre-Construction"
-      ],
-      "href": "https://www.craydl.com/",
-      "rating": 5,
-      "badge": "Architecture & VDC",
-      "categories": [
-        "Web",
-        "Design/3D/Multimedia"
-      ],
-      "image": "/assets/projects/craydl.png",
-      "skillTags": [
+        "Pre-Construction",
         "Builder-First Service Platform",
         "Digital Twin Workflow Presentation",
         "BIM Coordination Website",
         "Preconstruction Consultation Flow",
         "3D & VR Visualization UX",
-        "Case-Study-Driven Trust Design"
-      ],
-      "detailTags": [
+        "Case-Study-Driven Trust Design",
         "Virtual Design Construction",
         "Custom Luxury Homes",
         "Pre-Construction Programming",
@@ -8605,14 +8619,6 @@ export const siteContent: SiteContent = {
       "title": "Top Music Studio (Sandy, Utah, USA)",
       "description": "Top Music Studio is a music education platform focused on private piano instruction, early childhood group classes, and teacher support resources in Sandy, Utah. I worked on presenting a service-led education experience, highlighting lesson programs, student development pathways, teacher-focused materials, and inquiry-driven contact flows that help families and music educators explore classes, studio policies, and training opportunities with clarity.",
       "tags": [
-        "Music Education",
-        "Piano Lessons",
-        "Kids Music Classes",
-        "Teacher Training",
-        "Private Lessons",
-        "Group Classes",
-        "Lead Generation",
-        "Educational Website"
       ],
       "href": "https://www.topmusicstudios.com/",
       "rating": 5,
@@ -8623,14 +8629,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/top-music-studio.png",
       "skillTags": [
+        "Wix",
+        "React",
+        "CRM",
+        "Wix eCommerce"
+      ],
+      "detailTags": [
+        "Music Education",
+        "Piano Lessons",
+        "Kids Music Classes",
+        "Teacher Training",
+        "Private Lessons",
+        "Group Classes",
+        "Lead Generation",
+        "Educational Website",
         "Education Service Website",
         "Lesson Program Presentation",
         "Teacher Resource Platform",
         "Inquiry-Focused Contact Flow",
         "Curriculum & Policy Content UX",
-        "Newsletter and Content Website"
-      ],
-      "detailTags": [
+        "Newsletter and Content Website",
         "Private Music Lessons",
         "Piano Lessons",
         "Kids Group Classes",
@@ -8657,14 +8675,6 @@ export const siteContent: SiteContent = {
       "title": "Onley Visuals (Pleasanton, California, USA)",
       "description": "Onley Visuals is a real estate media platform focused on helping agents, homeowners, and property managers market properties through photography, video, 3D tours, and aerial content. I worked on presenting a service-led media brand, highlighting portfolio-driven proof, structured package pricing, and conversion-focused booking flows that make it easier for clients to order visual marketing services for residential and commercial listings.",
       "tags": [
-        "Real Estate Photography",
-        "Videography",
-        "Matterport 3D Tours",
-        "Aerial Photography",
-        "Property Marketing",
-        "Commercial Photography",
-        "Lead Generation",
-        "Booking Platform"
       ],
       "href": "https://www.onleyvisuals.com/",
       "rating": 5,
@@ -8675,14 +8685,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/onley-visuals.png",
       "skillTags": [
+        "Wix",
+        "Wix eCommerce",
+        "React",
+        "LaaS"
+      ],
+      "detailTags": [
+        "Real Estate Photography",
+        "Videography",
+        "Matterport 3D Tours",
+        "Aerial Photography",
+        "Property Marketing",
+        "Commercial Photography",
+        "Lead Generation",
+        "Booking Platform",
         "Service-Led Media Website",
         "Real Estate Marketing Platform",
         "Portfolio-Driven Presentation",
         "Package-Based Pricing UX",
         "Conversion-Focused Booking Flow",
-        "Property Showcase Website"
-      ],
-      "detailTags": [
+        "Property Showcase Website",
         "Interior/Exterior Photography",
         "Matterport 3D Virtual Tours",
         "Cinematic Video Tours",
@@ -8708,14 +8730,6 @@ export const siteContent: SiteContent = {
       "title": "Bosco Monte (Ljubljana, Slovenia)",
       "description": "Bosco Monte is an extra virgin olive oil e-commerce platform focused on premium olive oil products and gift sets connected to an olive plantation in Istria. I worked on presenting a product-led brand experience, highlighting cultivation quality, production transparency, international awards, and a clean direct-to-consumer shopping flow that helps customers explore olive oil bottles, gift packaging, and curated gift boxes with confidence.",
       "tags": [
-        "E-Commerce",
-        "Olive Oil",
-        "Extra Virgin Olive Oil",
-        "Gourmet Foods",
-        "Gift Boxes",
-        "Direct-to-Consumer",
-        "Award-Winning Product",
-        "Premium Food Brand"
       ],
       "href": "https://boscomonte.si/",
       "rating": 5,
@@ -8726,14 +8740,29 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/bosco-monte.png",
       "skillTags": [
+        "WordPress",
+        "WooCommerce",
+        "Elementor",
+        "Yoast SEO",
+        "React",
+        "Youtube Video Players",
+        "OceanWP WordPress themes"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Olive Oil",
+        "Extra Virgin Olive Oil",
+        "Gourmet Foods",
+        "Gift Boxes",
+        "Direct-to-Consumer",
+        "Award-Winning Product",
+        "Premium Food Brand",
         "E-Commerce Storefront",
         "Product-Led Brand Website",
         "Production Transparency UX",
         "Gift Box Shopping Flow",
         "Award-Driven Trust Positioning",
-        "Direct-to-Consumer Food Commerce"
-      ],
-      "detailTags": [
+        "Direct-to-Consumer Food Commerce",
         "Extra Virgin Olive Oil",
         "Cold Pressing",
         "Hand Harvesting",
@@ -8759,14 +8788,6 @@ export const siteContent: SiteContent = {
       "title": "Siani (Sunshine Coast, Queensland, Australia)",
       "description": "Siani is a holistic skin health and wellness e-commerce platform focused on Australian-made natural skincare and wellness products. I worked on presenting a product-led wellness brand experience, highlighting science-backed formulation, ingredient transparency, and native botanical positioning, while supporting a direct-to-consumer shopping flow that helps customers explore skincare and holistic wellness products with confidence.",
       "tags": [
-        "E-Commerce",
-        "Skincare",
-        "Wellness Products",
-        "Australian Botanicals",
-        "Holistic Health",
-        "Direct-to-Consumer",
-        "Ingredient Transparency",
-        "Science-Backed Formulation"
       ],
       "href": "https://siani.com.au/",
       "rating": 5,
@@ -8777,14 +8798,28 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/siani.png",
       "skillTags": [
+        "React",
+        "Vite",
+        "PWA",
+        "Framer Montion",
+        "Australlia Post Shipping carriers",
+        "Cloudflare"
+      ],
+      "detailTags": [
+        "E-Commerce",
+        "Skincare",
+        "Wellness Products",
+        "Australian Botanicals",
+        "Holistic Health",
+        "Direct-to-Consumer",
+        "Ingredient Transparency",
+        "Science-Backed Formulation",
         "E-Commerce Storefront",
         "Wellness Brand Website",
         "Product-Led Skincare UX",
         "Ingredient Transparency Positioning",
         "Science-Backed Brand Messaging",
-        "Direct-to-Consumer Shopping Flow"
-      ],
-      "detailTags": [
+        "Direct-to-Consumer Shopping Flow",
         "Holistic Skin Health",
         "Natural Organic Skincare",
         "Wellness Tools",
@@ -8807,14 +8842,6 @@ export const siteContent: SiteContent = {
       "title": "Look Who's Outdoors (Dallas, Texas, USA)",
       "description": "Look Who's Outdoors is an outdoor community and commerce platform built around event discovery, host-led experiences, and a multivendor marketplace for gear and merchandise. I worked on presenting a mobile-first product experience that combines community interaction, event participation, seller storefronts, and product discovery into a single platform designed for outdoor enthusiasts, hosts, and vendors.",
       "tags": [
-        "Mobile App",
-        "Outdoor Community",
-        "Event Platform",
-        "Marketplace",
-        "Multivendor Commerce",
-        "Social Networking",
-        "Merchandise",
-        "iOS & Android"
       ],
       "href": "https://lookwhosoutdoorsshop.com/",
       "rating": 5,
@@ -8825,14 +8852,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/look-whos-outdoors.png",
       "skillTags": [
+        "WordPress",
+        "Yoast SEO"
+      ],
+      "detailTags": [
+        "Mobile App",
+        "Outdoor Community",
+        "Event Platform",
+        "Marketplace",
+        "Multivendor Commerce",
+        "Social Networking",
+        "Merchandise",
+        "iOS & Android",
         "Mobile-First Platform",
         "Event Discovery Experience",
         "Multivendor Marketplace UX",
         "Community-Driven Social Features",
         "Host Profile System",
-        "Cross-Platform App Promotion"
-      ],
-      "detailTags": [
+        "Cross-Platform App Promotion",
         "Outdoor Events",
         "Event Creation",
         "Event Booking",
@@ -8855,14 +8892,6 @@ export const siteContent: SiteContent = {
       "title": "AZ Living Spaces (Lahore, Pakistan)",
       "description": "AZ Living Spaces is a furniture and interiors platform focused on bespoke home and office furniture solutions in Lahore. I worked on presenting a product-and-service-led brand experience, highlighting furniture collections, interior projects, catalog-driven browsing, customization options, and inquiry-focused support flows that help customers explore tailored residential and workplace solutions with confidence.",
       "tags": [
-        "Furniture Store",
-        "Interior Design",
-        "Home Furniture",
-        "Office Furniture",
-        "Bespoke Furniture",
-        "E-Commerce",
-        "Customization",
-        "Lead Generation"
       ],
       "href": "https://az-livingspaces.com/",
       "rating": 5,
@@ -8873,14 +8902,28 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/az-living-spaces.png",
       "skillTags": [
+        "WordPress",
+        "WooCommerce",
+        "Chaty Live chat",
+        "Yoast SEO",
+        "LiteSpeed",
+        "Elementor"
+      ],
+      "detailTags": [
+        "Furniture Store",
+        "Interior Design",
+        "Home Furniture",
+        "Office Furniture",
+        "Bespoke Furniture",
+        "E-Commerce",
+        "Customization",
+        "Lead Generation",
         "Furniture E-Commerce Platform",
         "Interiors Service Website",
         "Catalog-Driven Product Navigation",
         "Customization-Focused Shopping UX",
         "Project Showcase Presentation",
-        "WhatsApp Conversion Flow"
-      ],
-      "detailTags": [
+        "WhatsApp Conversion Flow",
         "Home Furniture",
         "Office Furniture",
         "Bed Sets",
@@ -8907,12 +8950,6 @@ export const siteContent: SiteContent = {
       "title": "Peptana",
       "description": "Peptana is a web platform focused on research-grade peptides with third-party verification as a core trust signal. I worked on presenting a science-led brand experience, emphasizing product credibility, quality-focused messaging, and a clean landing-page structure designed to communicate trust and clarity around research-oriented peptide offerings.",
       "tags": [
-        "Research Peptides",
-        "Biotech Brand",
-        "Scientific Product Website",
-        "Third-Party Verification",
-        "Trust-Focused Branding",
-        "Web Platform"
       ],
       "href": "https://pure-research-companion.lovable.app/",
       "rating": 5,
@@ -8923,14 +8960,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/peptana.png",
       "skillTags": [
+        "React",
+        "Lovable",
+        "Tailwind CSS",
+        "Cloudflare",
+      ],
+      "detailTags": [
+        "Research Peptides",
+        "Biotech Brand",
+        "Scientific Product Website",
+        "Third-Party Verification",
+        "Trust-Focused Branding",
+        "Web Platform",
         "Scientific Brand Website",
         "Trust-Focused Verification Messaging",
         "Landing Page Experience",
         "Quality-Centered Product Positioning",
         "Research-Oriented Brand Presentation",
-        "Clean Conversion-Focused Layout"
-      ],
-      "detailTags": [
+        "Clean Conversion-Focused Layout",
         "Peptana",
         "Research-Grade Peptides",
         "Third-Party Verified",
@@ -8944,14 +8991,6 @@ export const siteContent: SiteContent = {
       "title": "Ceremony Coffee Roasters (Maryland, USA)",
       "description": "Ceremony Coffee Roasters is a specialty coffee e-commerce and café platform focused on roasted coffee, subscriptions, wholesale partnerships, education, and multi-location retail experiences. I worked on presenting a product-and-service-led brand experience, highlighting seasonal coffees, subscription commerce, wholesale program value, café discovery, and educational offerings through a clean shopping and location-driven user journey.",
       "tags": [
-        "Coffee Roaster",
-        "E-Commerce",
-        "Subscriptions",
-        "Wholesale Coffee",
-        "Cafe Brand",
-        "Specialty Coffee",
-        "Classes & Events",
-        "Retail Locations"
       ],
       "href": "https://ceremonycoffee.com/",
       "rating": 5,
@@ -8962,14 +9001,25 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/ceremony-coffee.png",
       "skillTags": [
+        "Shopify",
+        "Klaviyo Marketing automation",
+        "Apple Payment"
+      ],
+      "detailTags": [
+        "Coffee Roaster",
+        "E-Commerce",
+        "Subscriptions",
+        "Wholesale Coffee",
+        "Cafe Brand",
+        "Specialty Coffee",
+        "Classes & Events",
+        "Retail Locations",
         "E-Commerce Storefront",
         "Subscription Commerce UX",
         "Multi-Location Cafe Website",
         "Wholesale Program Presentation",
         "Education & Events Platform",
-        "Product-Led Brand Experience"
-      ],
-      "detailTags": [
+        "Product-Led Brand Experience",
         "Single Origin Coffee",
         "Blend Coffee",
         "Espresso",
@@ -8995,14 +9045,6 @@ export const siteContent: SiteContent = {
       "title": "Dogpatch Labs (Dublin, Ireland)",
       "description": "Dogpatch Labs is a startup hub and innovation platform focused on coworking, community building, mentorship, accelerator programmes, and corporate innovation in Dublin. I worked on presenting a founder-first ecosystem experience, highlighting flexible memberships, events, mentor access, national startup programmes, and join-driven conversion flows that help startups, freelancers, investors, and corporate partners engage with Ireland’s tech community.",
       "tags": [
-        "Startup Hub",
-        "Coworking Space",
-        "Corporate Innovation",
-        "Accelerator Programmes",
-        "Mentorship",
-        "Community Events",
-        "Flexible Workspace",
-        "Tech Ecosystem"
       ],
       "href": "https://dogpatchlabs.com/",
       "rating": 5,
@@ -9013,14 +9055,26 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/dogpatch-labs.png",
       "skillTags": [
+        "WordPress",
+        "Keafket Maps",
+        "Google Maps",
+        "Yoast SEO"
+      ],
+      "detailTags": [
+        "Startup Hub",
+        "Coworking Space",
+        "Corporate Innovation",
+        "Accelerator Programmes",
+        "Mentorship",
+        "Community Events",
+        "Flexible Workspace",
+        "Tech Ecosystem",
         "Startup Ecosystem Platform",
         "Coworking Membership UX",
         "Community & Events Website",
         "Mentorship & Accelerator Presentation",
         "Corporate Innovation Service Flow",
-        "Join-Focused Conversion Design"
-      ],
-      "detailTags": [
+        "Join-Focused Conversion Design",
         "Hotdesking",
         "Dedicated Desks",
         "Private Offices",
