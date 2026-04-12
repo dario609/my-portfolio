@@ -7928,14 +7928,6 @@ export const siteContent: SiteContent = {
       "title": "Lark Funding (Montréal, Canada)",
       "description": "Lark Funding is a prop trading and trader-evaluation platform focused on simulated funded accounts, structured challenge models, and payout-driven progression for traders building a performance-based trading career. I worked on presenting program-led product discovery, trader-focused onboarding flows, trust-oriented payout and rules messaging, and conversion-focused platform interactions designed to help users evaluate, qualify, and manage funded-style trading accounts with greater clarity and confidence.",
       "tags": [
-        "FinTech",
-        "Prop Trading",
-        "Trading Platform",
-        "Trader Evaluation",
-        "Funded Accounts",
-        "Financial Services",
-        "SaaS Platform",
-        "Performance Tracking"
       ],
       "href": "https://larkfunding.com/",
       "rating": 5,
@@ -7946,14 +7938,22 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/larkfunding.png",
       "skillTags": [
+      ],
+      "detailTags": [
+        "FinTech",
+        "Prop Trading",
+        "Trading Platform",
+        "Trader Evaluation",
+        "Funded Accounts",
+        "Financial Services",
+        "SaaS Platform",
+        "Performance Tracking",
         "Trader Evaluation Platform",
         "Challenge-Based Onboarding",
         "Payout Workflow UX",
         "Rules & Dashboard Experience",
         "Trust-Focused FinTech Website",
-        "Conversion-Focused Trading Portal"
-      ],
-      "detailTags": [
+        "Conversion-Focused Trading Portal",
         "1-Step Career Evaluation",
         "2-Step Evaluation",
         "3-Step Evaluation",
@@ -7976,14 +7976,6 @@ export const siteContent: SiteContent = {
       "title": "Dolinski Group (Lansing, Michigan)",
       "description": "Dolinski Group is a real estate platform focused on probate, estate-related, and inherited property transactions through a service-led and guidance-driven client experience. I worked on presenting trust-focused real estate support, transition-oriented property messaging, and conversion-focused contact flows designed to help executors, trustees, and families navigate estate property sales with more clarity, coordination, and confidence.",
       "tags": [
-        "Real Estate",
-        "Property Platform",
-        "Probate Real Estate",
-        "Estate Services",
-        "Inherited Property",
-        "Lead Generation",
-        "Real Estate Advisory",
-        "Client Guidance"
       ],
       "href": "https://dolinskigroup.com/",
       "rating": 5,
@@ -7994,14 +7986,24 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/dolinskigroup.png",
       "skillTags": [
+        "WordPress",
+        "Yoast SEO",
+      ],
+      "detailTags": [
+        "Real Estate",
+        "Property Platform",
+        "Probate Real Estate",
+        "Estate Services",
+        "Inherited Property",
+        "Lead Generation",
+        "Real Estate Advisory",
+        "Client Guidance",
         "Real Estate Website",
         "Service-Led Client UX",
         "Trust-Focused Property Guidance",
         "Probate-Oriented Positioning",
         "Lead Capture Flow",
-        "Transition-Focused Messaging"
-      ],
-      "detailTags": [
+        "Transition-Focused Messaging",
         "Probate Real Estate",
         "Estate Property Sales",
         "Inherited Property Support",
