@@ -5929,7 +5929,7 @@ export const siteContent: SiteContent = {
         "WooCommerce",
         "Elementor",
         "PhotoSwipe",
-        "Amazone Web Services",
+        "Amazon Web Services",
         "Blogs",
         "Photo galleries"
       ],
