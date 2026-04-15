@@ -9114,7 +9114,7 @@ export const siteContent: SiteContent = {
         "Multi-Payment",
         "Lunio",
         "Klama Checkout",
-        "Buyt now pay later",
+        "Buy now pay later",
         "Marketing automation",
         "Lunio",
         "Klaviyo"
