@@ -486,7 +486,7 @@ export const siteContent: SiteContent = {
       "skillTags": [
         "AI",
         "Automation",
-        "Saas",
+        "SaaS",
       ],
       "detailTags": [
         "Collections",
@@ -618,8 +618,7 @@ export const siteContent: SiteContent = {
         "AI",
         "CRM",
         "Automation",
-        "Chatbot",
-        "Real Estate"
+        "Chatbot"
       ],
       "detailTags": [
         "PropTech",
@@ -1254,7 +1253,7 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/tradoxvps.png",
       "skillTags": [
-        "trading"
+        "Trading"
       ],
       "detailTags": [
         "Trading VPS",
@@ -1430,7 +1429,7 @@ export const siteContent: SiteContent = {
         "ApplePay",
         "AmEx",
         "React",
-        "Vue",
+        "Vue.js",
         "Preact",
         "Tailwind",
         "FramerMotion",
@@ -1743,7 +1742,7 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/shopambiance.png",
       "skillTags": [
         "Shopify",
-        "VIsa Payment",
+        "Visa Payment",
         "PayPal Payment",
         "Mastercard Payment",
         "Google Payment",
@@ -2863,7 +2862,6 @@ export const siteContent: SiteContent = {
       "skillTags": [
         "React",
         "Tailwind CSS",
-        "Radix UI",
         "Framer Motion"
       ],
       "detailTags": [
@@ -2965,12 +2963,9 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/d2trading.png",
       "skillTags": [
         "Next.js",
-        "Vercel",
-        "Radix UI",
         "Tailwind CSS",
         "Turbopack",
         "Paas",
-        "shadcn/ui",
         "HSTS"
       ],
       "detailTags": [
@@ -3595,8 +3590,7 @@ export const siteContent: SiteContent = {
       "skillTags": [
         "React",
         "Tailwind CSS",
-        "Radix UI",
-        "shadcn/ui",
+        "Radix UI"
       ],
       "detailTags": [
         "Web Platform",
@@ -4118,7 +4112,7 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/coastpay.png",
       "skillTags": [
-        "Saas",
+        "SaaS",
         "Next.js",
         "Tailwind CSS",
         "HubSpot",
@@ -5547,7 +5541,6 @@ export const siteContent: SiteContent = {
         "user-friendly design. 2025",
         "Web Experience",
         "Web Platform",
-        "Responsive UI",
         "diagnostics",
         "and patient care services",
         "designing a clean",
@@ -5678,9 +5671,7 @@ export const siteContent: SiteContent = {
       ],
       "skillTags": [
         "Reference",
-        "Portfolio",
         "Laravel",
-        "Responsive UI"
       ],
       "detailTags": [
         "Dashboard",
@@ -5714,7 +5705,6 @@ export const siteContent: SiteContent = {
       "skillTags": [
         "Reference",
         "Theme",
-        "Portfolio",
         "Shopify",
       ],
       "detailTags": [
@@ -5750,8 +5740,6 @@ export const siteContent: SiteContent = {
       "skillTags": [
         "Reference",
         "Theme",
-        "Portfolio",
-        "Responsive UI",
       ],
       "detailTags": [
         "Web Platform",
@@ -5786,7 +5774,6 @@ export const siteContent: SiteContent = {
       "skillTags": [
         "Reference",
         "Theme",
-        "Portfolio"
       ],
       "detailTags": [
         "Shopify",
@@ -6142,7 +6129,6 @@ export const siteContent: SiteContent = {
       "skillTags": [
         "Squarespace",
         "Zone.js",
-        "Youtube"
       ],
       "detailTags": [
         "Event Platform",
@@ -8197,7 +8183,7 @@ export const siteContent: SiteContent = {
       ],
       "image": "/assets/projects/buggydubrovnik.png",
       "skillTags": [
-        "WordPrss",
+        "WordPress",
         "WooCommerce",
         "Site Kit",
         "Elementor",
@@ -8416,7 +8402,7 @@ export const siteContent: SiteContent = {
       "skillTags": [
         "Shopify",
         "Cloudflare",
-        "Pusher Licve chat"
+        "Pusher Live chat"
       ],
       "detailTags": [
         "E-Commerce",
@@ -8634,8 +8620,7 @@ export const siteContent: SiteContent = {
       "skillTags": [
         "Wix",
         "React",
-        "CRM",
-        "Wix eCommerce"
+        "CRM"
       ],
       "detailTags": [
         "Music Education",
@@ -8689,9 +8674,7 @@ export const siteContent: SiteContent = {
       "image": "/assets/projects/onley-visuals.png",
       "skillTags": [
         "Wix",
-        "Wix eCommerce",
-        "React",
-        "LaaS"
+        "React"
       ],
       "detailTags": [
         "Real Estate Photography",
@@ -8748,7 +8731,7 @@ export const siteContent: SiteContent = {
         "Elementor",
         "Yoast SEO",
         "React",
-        "Youtube Video Players",
+        "YouTube Video Players",
         "OceanWP WordPress themes"
       ],
       "detailTags": [
