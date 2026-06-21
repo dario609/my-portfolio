@@ -25,9 +25,17 @@ export function ContactSection({ content }: ContactSectionProps) {
         </Reveal>
         <Reveal delay={0.08}>
           <p className="mx-auto mt-16 text-center text-2xl font-semibold leading-6">
-            {content.availability}
+            <span className="rounded-md text-blue-600 px-3 py-1 text-white">Whatsapp:</span> +639392878787
           </p>
         </Reveal>
+        <p className="mx-auto mt-6 text-center text-2xl font-semibold leading-6">
+          <span className="rounded-md text-blue-600 px-3 py-1 text-white">Email Address:</span> riconavarropasion737@gmail.com
+        </p>
+        <p className="mx-auto mt-6 text-center text-2xl font-semibold leading-6">
+          <span className="rounded-md text-blue-600 px-3 py-1 text-white">
+            LinkedIn:
+          </span>{" "}riconavarropasion737@gmail.com
+        </p>
       </div>
     </section>
   );
